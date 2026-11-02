@@ -11,11 +11,11 @@ plugins {
     `maven-publish`
 }
 
-group = "org.fossify"
+group = "com.klaver"
 version = findProperty("VERSION")?.toString() ?: System.getenv("VERSION") ?: "1.0.0"
 
 android {
-    namespace = "org.fossify.commons"
+    namespace = "com.klaver.commons"
 
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
@@ -64,7 +64,7 @@ android {
                 "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
                 "-opt-in=androidx.compose.material.ExperimentalMaterialApi",
                 "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
-                "-Xcontext-receivers"
+                "-Xcontext-parameters"
             )
         )
     }
