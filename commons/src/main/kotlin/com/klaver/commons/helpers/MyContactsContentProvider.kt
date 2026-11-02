@@ -14,7 +14,12 @@ import com.klaver.commons.models.contacts.Contact
 // used for sharing privately stored contacts in Simple Contacts with Simple Dialer, Simple SMS Messenger and Simple Calendar Pro
 class MyContactsContentProvider {
     companion object {
-        private const val AUTHORITY = "com.klaver.commons.contactsprovider"
+        // authority exposed by the installed Fossify Contacts app, must not be renamed
+        private const val AUTHORITY = "org.fossify.commons.contactsprovider"
+        private val ALLOWED_PACKAGES = setOf(
+            "org.fossify.phone", "org.fossify.messages", "org.fossify.calendar",
+            "com.klaver.phone", "com.klaver.messages", "com.klaver.calendar"
+        )
         val CONTACTS_CONTENT_URI = Uri.parse("content://$AUTHORITY/contacts")
 
         const val FAVORITES_ONLY = "favorites_only"
@@ -29,7 +34,7 @@ class MyContactsContentProvider {
         fun getSimpleContacts(context: Context, cursor: Cursor?): ArrayList<SimpleContact> {
             val contacts = ArrayList<SimpleContact>()
             val packageName = context.packageName.removeSuffix(".debug")
-            if (packageName != "org.fossify.phone" && packageName != "org.fossify.messages" && packageName != "org.fossify.calendar") {
+            if (packageName !in ALLOWED_PACKAGES) {
                 return contacts
             }
 
@@ -65,7 +70,7 @@ class MyContactsContentProvider {
         fun getContacts(context: Context, cursor: Cursor?): ArrayList<Contact> {
             val contacts = ArrayList<Contact>()
             val packageName = context.packageName.removeSuffix(".debug")
-            if (packageName != "org.fossify.phone" && packageName != "org.fossify.messages" && packageName != "org.fossify.calendar") {
+            if (packageName !in ALLOWED_PACKAGES) {
                 return contacts
             }
 
