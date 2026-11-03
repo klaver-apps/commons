@@ -27,6 +27,9 @@
     <!-- Tailles -->
     <dimen name="ardoise_touch_min">48dp</dimen>
     <dimen name="ardoise_control_lg">52dp</dimen>
+    <!-- TextField : boîte de control-lg (52dp) = interligne body (24sp) + 2 × 14dp ; trois lignes au repos en multiligne -->
+    <dimen name="ardoise_text_field_padding_vertical">14dp</dimen>
+    <dimen name="ardoise_text_field_multiline_min_height">104dp</dimen>
     <dimen name="ardoise_control_md">40dp</dimen>
     <dimen name="ardoise_control_sm">32dp</dimen>
     <dimen name="ardoise_row_min">56dp</dimen>

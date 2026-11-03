@@ -121,4 +121,63 @@
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Subtext</item>
         <item name="android:textColor">?android:attr/textColorSecondary</item>
     </style>
+
+    <!--
+        TextField en vues : boîte de 52dp (control-lg), fond surface, bord 1dp line-strong → 2dp accent au focus,
+        radius-md. S'applique à un MyEditText / MyAutoCompleteTextView ; le libellé est un TextView
+        Widget.Ardoise.TextFieldLabel au-dessus, relié par android:labelFor (jamais un libellé flottant, jamais le
+        texte indicatif comme seul libellé). Bloc libellé + champ : Widget.Ardoise.TextFieldBlock.
+    -->
+    <style name="Widget.Ardoise.TextField" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/ardoise_control_lg</item>
+        <item name="android:background">@drawable/ardoise_text_field_background</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">@dimen/ardoise_space_4</item>
+        <item name="android:paddingEnd">@dimen/ardoise_space_4</item>
+        <item name="android:paddingTop">@dimen/ardoise_text_field_padding_vertical</item>
+        <item name="android:paddingBottom">@dimen/ardoise_text_field_padding_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Body</item>
+        <item name="ardoiseTextField">true</item>
+    </style>
+
+    <!-- TextField multiline (notes, texte long) : texte en haut, environ trois lignes au repos -->
+    <style name="Widget.Ardoise.TextField.Multiline">
+        <item name="android:gravity">top|start</item>
+        <item name="android:minHeight">@dimen/ardoise_text_field_multiline_min_height</item>
+    </style>
+
+    <!--
+        Champ de choix (date, sonnerie, compte…) sur un TextView : même boîte, ripple, flèche en fin qui dit qu'un
+        choix s'ouvre. Remplacer android:drawableEnd pour une icône plus précise (calendrier…).
+    -->
+    <style name="Widget.Ardoise.TextField.Picker">
+        <item name="android:background">@drawable/ardoise_text_field_picker_background</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:paddingEnd">@dimen/ardoise_space_3</item>
+        <item name="android:drawableEnd">@drawable/ardoise_ic_arrow_drop_down</item>
+        <item name="android:drawablePadding">@dimen/ardoise_space_2</item>
+        <item name="android:drawableTint">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- Libellé fixe d'un TextField : subtext en ink-secondary, space-1 au-dessus de la boîte -->
+    <style name="Widget.Ardoise.TextFieldLabel" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/ardoise_space_1</item>
+        <item name="android:paddingStart">@dimen/ardoise_space_1</item>
+        <item name="android:paddingEnd">@dimen/ardoise_space_1</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Subtext</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+
+    <!-- Bloc vertical libellé + champ, space-3 sous le bloc (espacement entre deux champs d'un formulaire) -->
+    <style name="Widget.Ardoise.TextFieldBlock" parent="">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginBottom">@dimen/ardoise_space_3</item>
+        <item name="android:orientation">vertical</item>
+    </style>
 </resources>

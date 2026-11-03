@@ -21,4 +21,15 @@
     <declare-styleable name="MyAppBarLayout">
         <attr name="applyWindowInsets" />
     </declare-styleable>
+
+    <!-- Ardoise TextField (Widget.Ardoise.TextField) : la boîte garde son fond, setColors ne le teinte plus en accent -->
+    <attr name="ardoiseTextField" format="boolean" />
+
+    <declare-styleable name="MyEditText">
+        <attr name="ardoiseTextField" />
+    </declare-styleable>
+
+    <declare-styleable name="MyAutoCompleteTextView">
+        <attr name="ardoiseTextField" />
+    </declare-styleable>
 </resources>
