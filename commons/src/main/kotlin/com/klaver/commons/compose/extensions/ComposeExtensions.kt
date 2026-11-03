@@ -29,7 +29,6 @@ import com.klaver.commons.compose.system_ui_controller.rememberSystemUiControlle
 import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.theme.isLitWell
 import com.klaver.commons.extensions.darkenColor
-import com.klaver.commons.extensions.launchViewIntent
 
 fun Context.getActivity(): Activity {
     return when (this) {
@@ -163,11 +162,4 @@ internal fun TransparentSystemBars(darkIcons: Boolean = !isSystemInDarkTheme()) 
     }
 }
 
-@Composable
-fun composeDonateIntent(): () -> Unit {
-    val localContext = LocalContext.current
-    val localView = LocalView.current
-    return {
-        if (localView.isInEditMode) Unit else localContext.getActivity().launchViewIntent(R.string.thank_you_url)
-    }
-}
+

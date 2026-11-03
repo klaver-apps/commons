@@ -11,7 +11,6 @@
     <string name="edit_with">Golygu gyda</string>
     <string name="no_app_found">Ni chanfuwyd ap dilys</string>
     <string name="set_as">Gosod fel</string>
-    <string name="value_copied_to_clipboard">Copïwyd y gwerth i\'r clipfwrdd</string>
     <string name="value_copied_to_clipboard_show">Copïwyd y gwerth i\'r clipfwrdd:\n%s</string>
     <string name="unknown">Anhysbys</string>
     <string name="always">Pob tro</string>
@@ -23,7 +22,6 @@
     <string name="transparent">Tryloyw</string>
     <string name="transparent_color">Lliw tryloyw</string>
     <string name="select_a_different_color">Dewis lliw gwahanol</string>
-    <string name="download">Lawrlwytho</string>
     <string name="number">Rhif</string>
     <string name="no_contacts_found">Ni chanfuwyd unrhyw gysylltiadau</string>
     <string name="request_the_required_permissions">Gofyn am y caniatâd sydd ei angen</string>
@@ -206,8 +204,6 @@
     <string name="undo_changes">Dad-wneud newidiadau</string>
     <string name="undo_changes_confirmation">Wyt ti yn bendant eisiau dad-wneud a cholli dy newidiadau?</string>
     <string name="save_before_closing">Mae gennyt newidiadau heb eu cadw. Cadw cyn gadael?</string>
-    <string name="global_theme_success">Diweddarwyd y lliwiau yn llwyddiannus. Mae thema newydd o\'r enw \'Rhennir\' wedi ei ychwanegu. Defnyddia honno i ddiweddaru lliwiau pob ap yn y dyfodol.</string>
-    <string name="purchase_thank_you"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Pryna <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a> i ddatgloi’r nodwedd hon a chefnogi datblygiad, os gweli’n dda. Diolch!\n \u0020 \u0020 \u0020 \u0020]]></string>
     <string name="light_theme">Golau</string>
     <string name="dark_theme">Tywyll</string>
     <string name="solarized">Solareiddiwyd</string>
@@ -644,16 +640,8 @@
     <string name="about">Ynghylch</string>
     <string name="website_label">Am y ffynonellau, gweler</string>
     <string name="email_label">Anfona dy adborth neu awgrymiadau at</string>
-    <string name="invite_friends">Gwahodd ffrindiau</string>
-    <string name="share_text">Hei, cymer olwg ar %1$s a %2$s</string>
-    <string name="invite_via">Gwahodd trwy</string>
-    <string name="donate">Rhoddi</string>
     <string name="follow_us">Dilyn ni</string>
     <string name="additional_info">Gwybodaeth ychwanegol</string>
-    <string name="app_version">Fersiwn ap: %s</string>
-    <string name="device_os">System y ddyfais: %s</string>
-    <string name="purchase">Prynu</string>
-    <string name="before_asking_question_read_faq">Cyn gofyn cwestiwn, gwiria osodiadau\'r ap a\'r atebion i Gwestiynau Cyffredin yn gyntaf. Gall fod y datrysiad yno.</string>
     <string name="new_app"><![CDATA[
             S\'mae,<br><br>
             Jyst yn rhoi gwybod i ti am ap newydd wedi\'i ryddhau yn ddiweddar:<br><br>
@@ -663,43 +651,6 @@
             Gellir ei lawrlwytho gan glicio\'r teitl.<br><br>
             Hwyl.
         ]]></string>
-    <string name="sideloaded_app"><![CDATA[
-            Mae\'n ymddangos bod fersiwn dy ap yn llwgr. Lawrlwytha\'r fersiwn gwreiddiol <a href="%s">yma</a>.
-        ]]></string>
-    <string name="frequently_asked_questions">Cwestiynau cyffredin</string>
-    <string name="before_asking_question">Cyn ofyn cwestiwn, gweler y</string>
-    <string name="faq_1_title_commons">Pam nad ydw i\'n gweld teclyn yr ap hwn yn y rhestr teclynnau?</string>
-    <string name="faq_1_text_commons">Mwyaf debyg wyt wedi symud yr ap i gerdyn SD. Mae rhwystr yn system Android sy\'n cuddio teclynnau apiau sydd ar y cerdyn SD. Yr unig datrysiad yw mynd i osodiadau dy ddyfais a symud yr ap nôl i\'r storfa fewnol.</string>
-    <string name="faq_2_title_commons">Dw i eisiau cefnogi, ond dw i methu rhoi arian. Oes rhywbeth arall galla\'i wneud?</string>
-    <string name="faq_3_title_commons">Dw i wedi dileu ffeiliau ar gam. Sut ydw i\'n eu hadfer nhw?</string>
-    <string name="faq_3_text_commons">Yn anffodus, nid yw\'n bosib. Mae ffeiliau yn cael eu dileu ar unwaith ar ôl y deialog cadarnhau. Does dim bin sbwriel.</string>
-    <string name="faq_4_title_commons">Dw i\'m yn hoffi lliwiau\'r teclyn. Ga\'i newid nhw?</string>
-    <string name="faq_4_text_commons">Cei. Wrth i ti lusgo teclyn ar dy sgrin gartref mae sgrin addasu\'r teclyn yn ymddangos. Gweli sgwariau lliwiau yn y gornel gwaelod chwith. Gwasga fanno i ddewis lliw newydd. Gellir defnyddio\'r llithrydd i addasu\'r alffa hefyd.</string>
-    <string name="faq_5_title_commons">Ydy\'n bosib adfer ffeiliau wedi\'u dileu?</string>
-    <string name="faq_6_title_commons">Mae eicon lansio\'r ap wedi diflannu. Beth alla\'i wneud?</string>
-    <string name="third_party_licences">Trwyddedau trydydd-parti</string>
-    <string name="kotlin_title">Kotlin (iaith rhaglennu)</string>
-    <string name="glide_title">Glide (llwytho a cadw delweddau dros dro)</string>
-    <string name="picasso_title">Picasso (llwytho a cadw delweddau dros dro)</string>
-    <string name="cropper_title">Android Image Cropper (tocio a throi delweddau)</string>
-    <string name="rtl_viewpager_title">RtlViewPager (llithro dde i\'r chwith)</string>
-    <string name="joda_title">Joda-Time (amnewidyn dyddiad Java)</string>
-    <string name="stetho_title">Stetho (dadfygio cronfeydd data)</string>
-    <string name="otto_title">Otto (bws digwyddiadau)</string>
-    <string name="photoview_title">PhotoView (GIFiau chwyddadwy)</string>
-    <string name="pattern_title">PatternLockView (diogelwch patrwm)</string>
-    <string name="reprint_title">Reprint (diogelwch ôl bys)</string>
-    <string name="gif_drawable_title">Gif Drawable (GIFiau llwytho)</string>
-    <string name="autofittextview_title">AutoFitTextView (newid maint testun)</string>
-    <string name="robolectric_title">Robolectric (fframwaith profi)</string>
-    <string name="espresso_title">Espresso (cynorthwyydd profi)</string>
-    <string name="gson_title">Gson (dosrannydd JSON)</string>
-    <string name="leak_canary_title">Leak Canary (synhwyrydd cof yn gollwng)</string>
-    <string name="number_picker_title">Number Picker (dewisydd rhifau addasedig)</string>
-    <string name="exoplayer_title">ExoPlayer (chwaraeydd fideo)</string>
-    <string name="sanselan_title">Apache Sanselan (darllen metadata delweddau)</string>
-    <string name="filters_title">Android Photo Filters (hidlyddion delweddau)</string>
-    <string name="gesture_views_title">Gesture Views (delweddau chwyddadwy)</string>
     <plurals name="trial_expires_days">
         <item quantity="zero">Your trial expires in %d day.</item>
         <item quantity="one">Your trial expires in %d days.</item>

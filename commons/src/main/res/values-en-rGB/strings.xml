@@ -23,11 +23,9 @@
     <string name="edit">Edit</string>
     <string name="no_app_found">No valid app found</string>
     <string name="no_browser_found">No browser found</string>
-    <string name="no_email_client_found">No email client found</string>
     <string name="set_as">Set as</string>
     <string name="copy_to_clipboard">Copy to clipboard</string>
     <string name="copy_number_to_clipboard">Copy number to clipboard</string>
-    <string name="value_copied_to_clipboard">Value copied to clipboard</string>
     <string name="value_copied_to_clipboard_show">Value copied to clipboard:\n%s</string>
     <string name="dial_number">Dial number</string>
     <string name="unknown">Unknown</string>
@@ -39,7 +37,6 @@
     <string name="none">None</string>
     <string name="label">Label</string>
     <string name="transparent">Transparent</string>
-    <string name="download">Download</string>
     <string name="notification">Notification</string>
     <string name="notifications">Notifications</string>
     <string name="open_biometric_dialog">Open biometric ID verification dialogue</string>
@@ -60,8 +57,6 @@
     <string name="insert_text_here">Insert text here</string>
     <string name="call_person">Call %s</string>
     <string name="confirm_calling_person">Confirm calling %s</string>
-    <string name="zip4j_title">Zip4j (ZIP compression and decompression)</string>
-    <string name="enables_more_customization">Enables more customisation</string>
     <string name="zero">Zero</string>
     <string name="one">One</string>
     <string name="two">Two</string>
@@ -75,7 +70,6 @@
     <string name="value">Value</string>
     <string name="create_new_contact">Create new contact</string>
     <string name="add_to_existing_contact">Add to an existing contact</string>
-    <string name="app_corrupt">App Corrupt</string>
     <string name="disclaimer">Disclaimer</string>
     <string name="take_photo">Take photo</string>
     <string name="choose_photo">Choose photo</string>
@@ -159,7 +153,6 @@
     <string name="change_color">Change colour</string>
     <string name="changing_color_description">Changing a colour will make it switch to Custom theme</string>
     <string name="solarized">Solarized</string>
-    <string name="pro_app_refund">Don\'t forget that if you uninstall any paid app within 2 hours, you will automatically be refunded. If you want a refund any time later, just contact us at hello@fossify.org and you will get it. That makes it easy to try it out :)</string>
     <string name="developer_description">A group of simple, open source Android apps with customisable widgets, without ads and unnecessary permissions.</string>
     <plurals name="items">
         <item quantity="one">%d item</item>

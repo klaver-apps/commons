@@ -44,9 +44,7 @@ import androidx.fragment.app.FragmentActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
-import com.klaver.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
 import com.klaver.commons.databinding.DialogTitleBinding
-import com.klaver.commons.dialogs.AppSideloadedDialog
 import com.klaver.commons.dialogs.ConfirmationAdvancedDialog
 import com.klaver.commons.dialogs.ConfirmationDialog
 import com.klaver.commons.dialogs.CustomIntervalPickerDialog
@@ -70,8 +68,6 @@ import com.klaver.commons.helpers.PROTECTION_FINGERPRINT
 import com.klaver.commons.helpers.REAL_FILE_PATH
 import com.klaver.commons.helpers.REQUEST_EDIT_IMAGE
 import com.klaver.commons.helpers.REQUEST_SET_AS
-import com.klaver.commons.helpers.SIDELOADING_FALSE
-import com.klaver.commons.helpers.SIDELOADING_TRUE
 import com.klaver.commons.helpers.SILENT
 import com.klaver.commons.helpers.ensureBackgroundThread
 import com.klaver.commons.helpers.isOnMainThread
@@ -97,7 +93,6 @@ fun Activity.appLaunched(appId: String) {
     baseConfig.appId = appId
     // Ardoise : plus de bascule des alias d'icône (couleur d'icône fixe, voir checkAppIconColor)
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun Activity.isAppInstalledOnSDCard(): Boolean = try {
@@ -352,42 +347,6 @@ fun BaseSimpleActivity.showOTGPermissionDialog(path: String) {
                 }
             }
         }
-    }
-}
-
-fun Activity.launchPurchaseThankYouIntent() {
-    hideKeyboard()
-    launchViewIntent(getString(R.string.thank_you_url))
-}
-
-fun Activity.launchMoreAppsFromUsIntent() {
-    launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-}
-
-fun Activity.launchViewIntent(id: Int) = launchViewIntent(getString(id))
-
-fun Activity.launchViewIntent(url: String) {
-    hideKeyboard()
-    ensureBackgroundThread {
-        Intent(Intent.ACTION_VIEW, url.toUri()).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            try {
-                startActivity(this)
-            } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_browser_found)
-            } catch (e: Exception) {
-                showErrorToast(e)
-            }
-        }
-    }
-}
-
-fun Activity.launchAppRatingPage() {
-    hideKeyboard()
-    try {
-        launchViewIntent("market://details?id=${packageName.removeSuffix(".debug")}")
-    } catch (ignored: ActivityNotFoundException) {
-        launchViewIntent(getStoreUrl())
     }
 }
 
@@ -1707,27 +1666,6 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
 fun BaseSimpleActivity.showModdedAppWarning() = Unit
 
 // Vérification anti-sideloading supprimée (build Klaver) : le reset efface le statut d'une installation précédente
-@Deprecated("Klaver : contrôle anti-sideloading de Fossify supprimé, renvoie toujours false.")
-fun Activity.checkAppSideloading(): Boolean {
-    baseConfig.appSideloadingStatus = SIDELOADING_FALSE
-    return false
-}
-
-fun Activity.isAppSideloaded(): Boolean {
-    return try {
-        getDrawable(R.drawable.ic_camera_vector)
-        false
-    } catch (e: Exception) {
-        true
-    }
-}
-
-fun Activity.showSideloadingDialog() {
-    AppSideloadedDialog(this) {
-        finish()
-    }
-}
-
 fun Activity.onApplyWindowInsets(callback: (WindowInsetsCompat) -> Unit) {
     window.decorView.setOnApplyWindowInsetsListener { view, insets ->
         callback(WindowInsetsCompat.toWindowInsetsCompat(insets))

@@ -42,37 +42,11 @@
         </provider>
 
         <activity
-            android:name="com.klaver.commons.activities.ContributorsActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/contributors"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
-            android:name="com.klaver.commons.activities.FAQActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/frequently_asked_questions"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
-            android:name="com.klaver.commons.activities.LicenseActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/third_party_licences"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
             android:name=".activities.ManageBlockedNumbersActivity"
             android:configChanges="orientation"
             android:enableOnBackInvokedCallback="true"
             android:exported="false"
             android:label="@string/manage_blocked_numbers" />
-
-        <activity
-            android:name=".activities.DonationActivity"
-            android:exported="false"
-            android:label="@string/donate_to_fossify" />
 
         <activity
             android:name=".activities.AppearanceActivity"

@@ -16,13 +16,6 @@ import com.klaver.commons.overloads.times
 const val EXTERNAL_STORAGE_PROVIDER_AUTHORITY = "com.android.externalstorage.documents"
 const val EXTRA_SHOW_ADVANCED = "android.content.extra.SHOW_ADVANCED"
 
-const val APP_NAME = "app_name"
-const val APP_LICENSES = "app_licenses"
-const val APP_FAQ = "app_faq"
-const val APP_VERSION_NAME = "app_version_name"
-const val APP_PACKAGE_NAME = "app_package_name"
-const val APP_REPOSITORY_NAME = "app_repo_name"
-const val APP_ABOUT_CONFIG = "app_about_config"
 const val APP_ICON_IDS = "app_icon_ids"
 const val APP_ID = "app_id"
 const val APP_LAUNCHER_NAME = "app_launcher_name"
@@ -35,7 +28,6 @@ const val BLOCKED_NUMBERS_EXPORT_DELIMITER = ","
 const val BLOCKED_NUMBERS_EXPORT_EXTENSION = ".txt"
 const val NOMEDIA = ".nomedia"
 const val YOUR_ALARM_SOUNDS_MIN_ID = 1000
-const val SHOW_FAQ_BEFORE_MAIL = "show_faq_before_mail"
 const val CHOPPED_LIST_DEFAULT_SIZE = 50
 const val SAVE_DISCARD_PROMPT_INTERVAL = 1000L
 const val SD_OTG_PATTERN = "^/storage/[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$"
@@ -84,10 +76,6 @@ const val YEAR_SECONDS = YEAR_MINUTES * 60
 // shared preferences
 const val PREFS_KEY = "Prefs"
 const val APP_RUN_COUNT = "app_run_count"
-const val SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP = "support_prompt_first_launch_timestamp"
-const val WAS_RATE_PROMPT_SHOWN = "was_rate_prompt_shown"
-const val WAS_DONATION_PROMPT_SHOWN = "was_donation_prompt_shown"
-const val WAS_RATE_PROMPT_ACCEPTED = "was_rate_prompt_accepted"
 const val LAST_VERSION = "last_version"
 const val SD_TREE_URI = "tree_uri_2"
 const val PRIMARY_ANDROID_DATA_TREE_URI = "primary_android_data_tree_uri_2"
@@ -136,7 +124,6 @@ const val SHOW_INFO_BUBBLE = "show_info_bubble"
 const val LAST_CONFLICT_RESOLUTION = "last_conflict_resolution"
 const val LAST_CONFLICT_APPLY_TO_ALL = "last_conflict_apply_to_all"
 const val LAST_COPY_PATH = "last_copy_path"
-const val HAD_THANK_YOU_INSTALLED = "had_thank_you_installed"
 const val SKIP_DELETE_CONFIRMATION = "skip_delete_confirmation"
 const val ENABLE_PULL_TO_REFRESH = "enable_pull_to_refresh"
 const val SCROLL_HORIZONTALLY = "scroll_horizontally"
@@ -159,7 +146,6 @@ const val WAS_ORANGE_ICON_CHECKED = "was_orange_icon_checked"
 const val WAS_APP_ON_SD_SHOWN = "was_app_on_sd_shown"
 const val WAS_BEFORE_ASKING_SHOWN = "was_before_asking_shown"
 const val WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN = "was_app_icon_customization_warning_shown"
-const val APP_SIDELOADING_STATUS = "app_sideloading_status"
 const val DATE_FORMAT = "date_format"
 const val WAS_OTG_HANDLED = "was_otg_handled_2"
 const val WAS_SORTING_BY_NUMERIC_VALUE_ADDED = "was_sorting_by_numeric_value_added"
@@ -238,57 +224,6 @@ const val MOBILE = "MOBILE"
 const val HANGOUTS = "Hangouts"
 const val QQ = "QQ"
 const val JABBER = "Jabber"
-
-// licenses
-internal const val LICENSE_KOTLIN = 1L
-const val LICENSE_SUBSAMPLING = 2L
-const val LICENSE_GLIDE = 4L
-const val LICENSE_CROPPER = 8L
-const val LICENSE_FILTERS = 16L
-const val LICENSE_RTL = 32L
-const val LICENSE_JODA = 64L
-const val LICENSE_STETHO = 128L
-const val LICENSE_OTTO = 256L
-const val LICENSE_PHOTOVIEW = 512L
-const val LICENSE_PICASSO = 1024L
-const val LICENSE_PATTERN = 2048L
-const val LICENSE_REPRINT = 4096L
-const val LICENSE_GIF_DRAWABLE = 8192L
-const val LICENSE_AUTOFITTEXTVIEW = 16384L
-const val LICENSE_ROBOLECTRIC = 32768L
-const val LICENSE_ESPRESSO = 65536L
-const val LICENSE_GSON = 131072L
-const val LICENSE_LEAK_CANARY = 262144L
-const val LICENSE_NUMBER_PICKER = 524288L
-const val LICENSE_EXOPLAYER = 1048576L
-const val LICENSE_PANORAMA_VIEW = 2097152L
-const val LICENSE_SANSELAN = 4194304L
-const val LICENSE_GESTURE_VIEWS = 8388608L
-const val LICENSE_INDICATOR_FAST_SCROLL = 16777216L
-const val LICENSE_EVENT_BUS = 33554432L
-const val LICENSE_AUDIO_RECORD_VIEW = 67108864L
-const val LICENSE_SMS_MMS = 134217728L
-const val LICENSE_APNG = 268435456L
-const val LICENSE_PDF_VIEW_PAGER = 536870912L
-const val LICENSE_M3U_PARSER = 1073741824L
-const val LICENSE_ANDROID_LAME = 2147483648L
-const val LICENSE_PDF_VIEWER = 4294967296L
-const val LICENSE_ZIP4J = 8589934592L
-const val LICENSE_EVALEX = 17179869184L
-const val LICENSE_MAMMOTH = 34359738368L
-const val LICENSE_COMMONMARK = 68719476736L
-const val LICENSE_JSOUP = 137438953472L
-const val LICENSE_COMMONS_CSV = 274877906944L
-
-// Ardoise : police Figtree embarquée dans Commons, sa licence est toujours affichée
-internal const val LICENSE_FIGTREE = 549755813888L
-const val LICENSE_KOIN = 1L shl 40
-const val LICENSE_SQLCIPHER = 1L shl 41
-const val LICENSE_PRETTYTIME = 1L shl 42
-const val LICENSE_SIMPLE_XML = 1L shl 43
-const val LICENSE_CUSTOM_ACTIVITY_ON_CRASH = 1L shl 44
-const val LICENSE_ZSTD_JNI = 1L shl 45
-const val LICENSE_ANDROID_FAST_SCROLL = 1L shl 46
 
 // global intents
 const val OPEN_DOCUMENT_TREE_FOR_ANDROID_DATA_OR_OBB = 1000
@@ -411,9 +346,6 @@ const val EVERY_DAY_BIT =
 const val WEEK_DAYS_BIT = MONDAY_BIT or TUESDAY_BIT or WEDNESDAY_BIT or THURSDAY_BIT or FRIDAY_BIT
 const val WEEKENDS_BIT = SATURDAY_BIT or SUNDAY_BIT
 
-const val SIDELOADING_UNCHECKED = 0
-const val SIDELOADING_TRUE = 1
-const val SIDELOADING_FALSE = 2
 
 // default tabs
 const val TAB_LAST_USED = 0

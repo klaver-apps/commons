@@ -140,8 +140,6 @@ class ViewDialogsActivity : BaseSimpleActivity() {
 
     override fun getAppLauncherName() = getString(com.klaver.commons.samples.R.string.commons_app_name)
 
-    override fun getRepositoryName() = "General-Discussion"
-
     companion object {
         const val EXTRA_OPEN = "open"
         const val EXTRA_HIGH_CONTRAST = "hc"

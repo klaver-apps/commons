@@ -10,7 +10,6 @@ import com.klaver.commons.extensions.baseConfig
 import com.klaver.commons.extensions.getInternalStoragePath
 import com.klaver.commons.extensions.isAppInstalledOnSDCard
 import com.klaver.commons.extensions.random
-import com.klaver.commons.extensions.showAutomaticSupportPromptIfEligible
 import com.klaver.commons.extensions.updateSDCardPath
 import com.klaver.commons.helpers.isOreoMr1Plus
 import com.klaver.commons.models.Release
@@ -23,7 +22,6 @@ fun ComponentActivity.appLaunchedCompose(
     baseConfig.appId = appId
     // Ardoise : plus de bascule des alias d'icône (couleur d'icône fixe, voir checkAppIconColor)
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion: Int, showWhatsNewDialog: (List<Release>) -> Unit) {
@@ -42,7 +40,6 @@ fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion:
     baseConfig.lastVersion = currVersion
 }
 
-const val DEVELOPER_PLAY_STORE_URL = "https://play.google.com/store/apps/dev?id=7297838378654322558"
 @Deprecated("Klaver : contrôle anti-« version modifiée » de Fossify supprimé, ne fait plus rien.")
 @Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
 fun Context.fakeVersionCheck(

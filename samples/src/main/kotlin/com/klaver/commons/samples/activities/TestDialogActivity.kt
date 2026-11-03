@@ -38,14 +38,12 @@ import com.klaver.commons.dialogs.ConfirmationAdvancedAlertDialog
 import com.klaver.commons.dialogs.ConfirmationAlertDialog
 import com.klaver.commons.dialogs.CreateNewFolderAlertDialog
 import com.klaver.commons.dialogs.CustomIntervalPickerAlertDialog
-import com.klaver.commons.dialogs.DonateAlertDialog
 import com.klaver.commons.dialogs.EnterPasswordAlertDialog
 import com.klaver.commons.dialogs.FileConflictAlertDialog
 import com.klaver.commons.dialogs.FolderLockingNoticeAlertDialog
 import com.klaver.commons.dialogs.LineColorPickerAlertDialog
 import com.klaver.commons.dialogs.OpenDeviceSettingsAlertDialog
 import com.klaver.commons.dialogs.PermissionRequiredAlertDialog
-import com.klaver.commons.dialogs.PurchaseThankYouAlertDialog
 import com.klaver.commons.dialogs.RadioGroupAlertDialog
 import com.klaver.commons.dialogs.WhatsNewAlertDialog
 import com.klaver.commons.dialogs.WritePermissionAlertDialog
@@ -78,8 +76,6 @@ class TestDialogActivity : ComponentActivity() {
                     ShowButton(getConfirmationAlertDialogState(), text = "Confirmation normal")
                     ShowButton(getConfirmationAdvancedAlertDialogState(), text = "Confirmation advanced")
                     ShowButton(getPermissionRequiredAlertDialogState(), text = "Permission required")
-                    ShowButton(getDonateAlertDialogState(), text = "Donate")
-                    ShowButton(getPurchaseThankYouAlertDialogState(), text = "Purchase thank you")
                     ShowButton(getLineColorPickerAlertDialogState(), text = "Line color picker")
                     ShowButton(getOpenDeviceSettingsAlertDialogState(), text = "Open device settings")
                     ShowButton(getColorPickerAlertDialogState(), text = "Color picker")
@@ -274,26 +270,11 @@ class TestDialogActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun getPurchaseThankYouAlertDialogState() = rememberAlertDialogState().apply {
-        DialogMember {
-            PurchaseThankYouAlertDialog(alertDialogState = this)
-        }
-    }
-
-    @Composable
     private fun getCallConfirmationAlertDialogState() = rememberAlertDialogState().apply {
         DialogMember {
-            CallConfirmationAlertDialog(alertDialogState = this, callee = "Fossify") {}
+            CallConfirmationAlertDialog(alertDialogState = this, callee = "Klaver") {}
         }
     }
-
-    @Composable
-    private fun getDonateAlertDialogState() =
-        rememberAlertDialogState().apply {
-            DialogMember {
-                DonateAlertDialog(alertDialogState = this)
-            }
-        }
 
 
     @Composable

@@ -15,7 +15,6 @@
     <string name="set_as">இதுவாக அமை</string>
     <string name="copy_to_clipboard">நினைவிக்கு நகலெடு</string>
     <string name="copy_number_to_clipboard">நினைவிக்கு எண்ணை நகலெடு</string>
-    <string name="value_copied_to_clipboard">மதிப்பு நினைவிக்கு நகலெடுக்கப்பட்டது</string>
     <string name="value_copied_to_clipboard_show">மதிப்பு நினைவிக்கு நகலெடுக்கப்பட்டது:\n%s</string>
     <string name="dial_number">டயல் எண்</string>
     <string name="unknown">தெரியவில்லை</string>
@@ -29,7 +28,6 @@
     <string name="transparent">ஒளிபுகும்</string>
     <string name="transparent_color">ஒளிபுகு நிறம்</string>
     <string name="select_a_different_color">வேறு நிறத்தைத் தேர்ந்தெடு</string>
-    <string name="download">பதிவிறக்கு</string>
     <string name="notification">அறிவிப்பு</string>
     <string name="email">மின்னஞ்சல்</string>
     <string name="previous">முந்தைய</string>
@@ -348,10 +346,7 @@
     <string name="more_info">மேலும் தகவல்</string>
     <string name="upgrade">தரமுயர்த்து</string>
     <string name="about">பற்றி</string>
-    <string name="invite_friends">நன்பர்களை அழைப்பிடு</string>
-    <string name="donate">நன்கொடையளி</string>
     <string name="follow_us">எம்மை பின்தொடர்</string>
-    <string name="app_version">செயலி பதிப்பு: %s</string>
     <string name="app_launcher_short">செயலி ஏவி</string>
     <string name="calculator_short">கணிப்பபொறி</string>
     <string name="calendar_short">நாட்காட்டி</string>
@@ -366,5 +361,4 @@
     <string name="sms_messenger_short">குறுஞ்செய்தி தூதர்</string>
     <string name="thank_you_short">நன்றி</string>
     <string name="voice_recorder_short">குரல் பதிவான்</string>
-    <string name="third_party_licences">மூன்றாம் தரப்பு உரிமங்கள்</string>
 </resources>

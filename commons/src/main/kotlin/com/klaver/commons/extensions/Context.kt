@@ -604,35 +604,8 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
 
 fun Context.isThankYouInstalled() = isPackageInstalled(FossifyThankYou.PACKAGE_NAME)
 
-fun Context.isThankYouFontsSupported(): Boolean {
-    return try {
-        val thankYouAppInfo = packageManager.getPackageInfo(FossifyThankYou.PACKAGE_NAME, 0)
-        if (isPiePlus()) {
-            thankYouAppInfo.longVersionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        } else {
-            @Suppress("DEPRECATION")
-            thankYouAppInfo.versionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        }
-    } catch (_: Exception) {
-        false
-    }
-}
-
 fun Context.canAccessGlobalConfig(): Boolean {
     return isThankYouInstalled() && ContextCompat.checkSelfPermission(this, PERMISSION_WRITE_GLOBAL_SETTINGS) == PERMISSION_GRANTED
-}
-
-fun Context.hasThankYouUnlock(): Boolean {
-    return when {
-        isThankYouInstalled() -> {
-            if (!baseConfig.hadThankYouInstalled) {
-                baseConfig.hadThankYouInstalled = true
-            }
-            true
-        }
-        baseConfig.hadThankYouInstalled -> true
-        else -> false
-    }
 }
 
 fun Context.isPackageInstalled(pkgName: String): Boolean {
@@ -856,8 +829,6 @@ fun Context.saveExifRotation(exif: ExifInterface, degrees: Int) {
 }
 
 fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseConfig.appId)
-
-fun Context.getStoreUrl() = "https://play.google.com/store/apps/details?id=${packageName.removeSuffix(".debug")}"
 
 // Ardoise : les dates et les heures suivent toujours le téléphone (locale et réglage 12 h / 24 h) ; l'app n'a plus
 // de réglage de format. Les motifs renvoyés conviennent à SimpleDateFormat, DateTimeFormatter et Joda-Time.

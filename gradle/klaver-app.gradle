@@ -6,7 +6,7 @@
  *     apply(from = "../../commons/gradle/klaver-app.gradle")
  *
  * - BuildConfig.COMMONS_REV : sha court du commit de Commons compilé, suffixé de « -dirty » si Commons a des
- *   modifications non commitées. Affiché dans le journal du build et à côté de la version dans À propos.
+ *   modifications non commitées. Affiché dans le journal du build.
  * - checkCommonsClean : fait échouer assemble*Release / bundle*Release (et Beta) si Commons n'est pas sur la
  *   branche klaver ou a des modifications non commitées : une version publiée doit pouvoir être reconstruite.
  *   -PallowDirtyCommons le contourne pour un build local (mesure de poids, essai), jamais pour une publication.

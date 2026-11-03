@@ -67,7 +67,7 @@ fun LinkifyTextComponent(
 @Composable
 @MyDevices
 private fun LinkifyTextComponentPreview() = AppThemeSurface {
-    val source = stringResource(id = R.string.contributors_label)
+    val source = "Texte <b>en gras</b> et <i>en italique</i>"
     LinkifyTextComponent {
         source.fromHtml()
     }

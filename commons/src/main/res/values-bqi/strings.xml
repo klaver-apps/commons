@@ -18,11 +18,9 @@
     <string name="edit">آلشت</string>
     <string name="no_app_found">برنومه ای ک زبال بۊ، نجۊرست</string>
     <string name="no_browser_found">برنومه گشت گری نجۊرست</string>
-    <string name="no_email_client_found">هیچ کلاینت ایمیلی نجۊرست</string>
     <string name="set_as">سامووݩ و عونوان</string>
     <string name="copy_to_clipboard">لف گیری منه کیلیپ بورد</string>
     <string name="copy_number_to_clipboard">لف گیری شوماره منه کیلیپ بورد</string>
-    <string name="value_copied_to_clipboard">مقدار من کیلیپ بورد لف گیری وابی</string>
     <string name="value_copied_to_clipboard_show">مقدار من کیلیپ بورد لف گیری وابی:\n%s</string>
     <string name="dial_number">شوماره گردووݩ</string>
     <string name="unknown">ناشناس</string>
@@ -33,7 +31,6 @@
     <string name="deleting_folder">هونی دوبلگه ن پاک اکونه «%s»</string>
     <string name="none">هیچ کویکسووݩ</string>
     <string name="select_a_different_color">پسند ی رنگ ی جۊر دی</string>
-    <string name="download">دانلود</string>
     <string name="notification">وارسۊوی</string>
     <string name="notifications">وارسۊویا</string>
     <string name="previous">دیندایی</string>
@@ -51,7 +48,6 @@
     <string name="nine">نوه</string>
     <string name="create_new_contact">وورکل هومدنگ نۊ</string>
     <string name="add_to_existing_contact">ٱووردن و هومدنگ مۉجۊد</string>
-    <string name="app_corrupt">برنومه خراو هڌ</string>
     <string name="disclaimer">رفع مسعۊلیت</string>
     <string name="take_photo">گرؽڌن شؽوات</string>
     <string name="choose_photo">پسند شؽوات</string>

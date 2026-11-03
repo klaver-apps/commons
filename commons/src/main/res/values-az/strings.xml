@@ -10,7 +10,6 @@
     <string name="open_with">Bununla aç</string>
     <string name="no_app_found">Etibarlı tətbiq tapılmadı</string>
     <string name="set_as">Təyin et</string>
-    <string name="value_copied_to_clipboard">Miqdar panelə kopyalandı</string>
     <string name="value_copied_to_clipboard_show">Miqdar panelə kopyalandı:\n%s</string>
     <string name="unknown">Bilinməyən</string>
     <string name="always">Həmişə</string>
@@ -155,8 +154,6 @@
     <string name="undo_changes">Dəyişiklikləri geri al</string>
     <string name="undo_changes_confirmation">Dəyişiklikləri geri almaq istədiyinizə əminsiniz?</string>
     <string name="save_before_closing">Yadda saxlamadığınız dəyişikliklər var. Çıxmazdan əvvəl saxlanılsın?</string>
-    <string name="global_theme_success">Rənglər uğurla yeniləndi. \'Paylanmış\' adlı yeni tema əlavə edildi, xahiş olunur gələcəkdə bütün tətbiqlərin yeniləmələri üçün bundan istifadə edin.</string>
-    <string name="purchase_thank_you"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Lütfən bağış edin <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Bu funksiyanı açdığınız və təkmilləşdirməni dəstəklədiyiniz üçün Sadə Təşəkkür</a>. Çox Sağolun!\n \u0020 \u0020 \u0020 \u0020]]></string>
     <string name="light_theme">İşıqlı</string>
     <string name="dark_theme">Qaranlıq</string>
     <string name="solarized">Közərmiş</string>
@@ -413,15 +410,8 @@
     <string name="about">Haqqında</string>
     <string name="website_label">Kök koda keçiş üçün</string>
     <string name="email_label">Geri dönüş və tövsiyələrinizi göndərin</string>
-    <string name="invite_friends">Dostları dəvət et</string>
-    <string name="share_text">Ey! gəl sən də %2$s\'də %1$s\'ə nəzər yetir!</string>
-    <string name="invite_via">Dəvət et</string>
-    <string name="donate">İanə et</string>
     <string name="follow_us">İzlə</string>
     <string name="additional_info">Əlavə məlumat</string>
-    <string name="app_version">Tətbiq versiyası: %s</string>
-    <string name="device_os">Cihaz ƏS: %s</string>
-    <string name="purchase">Ödəniş Et</string>
     <string name="calculator_short">Kalkulyator</string>
     <string name="calendar_short">Təqvim</string>
     <string name="camera_short">Kamera</string>
@@ -434,12 +424,6 @@
     <string name="music_player_short">Musiqi Çalar</string>
     <string name="notes_short">Qeydlər</string>
     <string name="thank_you_short">Təşəkkürlər</string>
-    <string name="frequently_asked_questions">Tez-tez Soruşulan Suallar</string>
-    <string name="before_asking_question">Xahiş olunur sual verməmişdən qabaq aşağıdakı bölməni oxuyun</string>
-    <string name="third_party_licences">Üçüncü partiya lisenziyaları</string>
-    <string name="kotlin_title">Kotlin (proqramlaşdırma dili)</string>
-    <string name="subsampling_title">Subsampling Scale Image View (yaxınlaşdırılan şəkillər)</string>
-    <string name="glide_title">Glide (şəkil açma və keşləmə)</string>
     <string name="search_groups">Qrupları axtar</string>
     <string name="add_number_to_contact">Kontakta nömrə əlavə et</string>
     <string name="close">Bağla</string>

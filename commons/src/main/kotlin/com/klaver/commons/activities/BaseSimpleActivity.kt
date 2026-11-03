@@ -97,15 +97,6 @@ import com.klaver.commons.extensions.storeAndroidTreeUri
 import com.klaver.commons.extensions.toast
 import com.klaver.commons.extensions.updateOTGPathFromPartition
 import com.klaver.commons.extensions.writeLn
-import com.klaver.commons.helpers.APP_ABOUT_CONFIG
-import com.klaver.commons.helpers.APP_FAQ
-import com.klaver.commons.helpers.APP_ICON_IDS
-import com.klaver.commons.helpers.APP_LAUNCHER_NAME
-import com.klaver.commons.helpers.APP_LICENSES
-import com.klaver.commons.helpers.APP_NAME
-import com.klaver.commons.helpers.APP_PACKAGE_NAME
-import com.klaver.commons.helpers.APP_REPOSITORY_NAME
-import com.klaver.commons.helpers.APP_VERSION_NAME
 import com.klaver.commons.helpers.CONFLICT_KEEP_BOTH
 import com.klaver.commons.helpers.CONFLICT_SKIP
 import com.klaver.commons.helpers.CREATE_DOCUMENT_SDK_30
@@ -124,7 +115,6 @@ import com.klaver.commons.helpers.REQUEST_CODE_SET_DEFAULT_CALLER_ID
 import com.klaver.commons.helpers.REQUEST_CODE_SET_DEFAULT_DIALER
 import com.klaver.commons.helpers.SD_OTG_SHORT
 import com.klaver.commons.helpers.SELECT_EXPORT_SETTINGS_FILE_INTENT
-import com.klaver.commons.helpers.SHOW_FAQ_BEFORE_MAIL
 import com.klaver.commons.helpers.ensureBackgroundThread
 import com.klaver.commons.helpers.getConflictResolution
 import com.klaver.commons.helpers.isQPlus
@@ -133,8 +123,6 @@ import com.klaver.commons.helpers.isTiramisuPlus
 import com.klaver.commons.helpers.isUpsideDownCakePlus
 import com.klaver.commons.helpers.sumByLong
 import com.klaver.commons.interfaces.CopyMoveListener
-import com.klaver.commons.models.AboutConfig
-import com.klaver.commons.models.FAQItem
 import com.klaver.commons.models.FileDirItem
 import com.klaver.commons.views.MyAppBarLayout
 import java.io.File
@@ -171,16 +159,13 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     /**
-     * Icônes de l'app (écran À propos, icône des tâches récentes). Ardoise : la couleur d'icône n'est plus
+     * Icônes de l'app (icône des tâches récentes). Ardoise : la couleur d'icône n'est plus
      * personnalisable, une seule icône suffit ; par défaut, celle du manifeste.
      */
     open fun getAppIconIDs(): ArrayList<Int> = arrayListOf(applicationInfo.icon)
 
     /** Nom de l'app dans le lanceur ; par défaut, le libellé du manifeste. */
     open fun getAppLauncherName(): String = applicationInfo.loadLabel(packageManager).toString()
-
-    /** Nom du dépôt Fossify de l'app (liens GitHub de l'écran À propos), null s'il n'y en a pas. */
-    open fun getRepositoryName(): String? = null
 
     /**
      * Return true if the back press was consumed.
@@ -665,32 +650,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
             isPathOnOTG(path) -> isOTGAndroidDir(uri)
             isPathOnSD(path) -> isSDAndroidDir(uri)
             else -> isInternalStorageAndroidDir(uri)
-        }
-    }
-
-    fun startAboutActivity(
-        appNameId: Int,
-        licenseMask: Long,
-        versionName: String,
-        faqItems: ArrayList<FAQItem>,
-        showFAQBeforeMail: Boolean,
-        aboutConfig: AboutConfig? = null,
-    ) {
-        hideKeyboard()
-        Intent(applicationContext, AboutActivity::class.java).apply {
-            if (aboutConfig != null) {
-                putExtra(APP_ABOUT_CONFIG, aboutConfig)
-            }
-            putExtra(APP_ICON_IDS, getAppIconIDs())
-            putExtra(APP_LAUNCHER_NAME, getAppLauncherName())
-            putExtra(APP_NAME, getString(appNameId))
-            putExtra(APP_REPOSITORY_NAME, getRepositoryName())
-            putExtra(APP_LICENSES, licenseMask)
-            putExtra(APP_VERSION_NAME, versionName)
-            putExtra(APP_PACKAGE_NAME, baseConfig.appId)
-            putExtra(APP_FAQ, faqItems)
-            putExtra(SHOW_FAQ_BEFORE_MAIL, showFAQBeforeMail)
-            startActivity(this)
         }
     }
 

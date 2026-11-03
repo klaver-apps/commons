@@ -15,11 +15,9 @@
     <string name="edit">Chỉnh sửa</string>
     <string name="no_app_found">Không tìm thấy ứng dụng hợp lệ</string>
     <string name="no_browser_found">Không tìm thấy trình duyệt</string>
-    <string name="no_email_client_found">Không tìm thấy ứng dụng email</string>
     <string name="set_as">Đặt làm</string>
     <string name="copy_to_clipboard">Sao chép vào clipboard</string>
     <string name="copy_number_to_clipboard">Sao chép số vào clipboard</string>
-    <string name="value_copied_to_clipboard">Đã sao chép giá trị</string>
     <string name="value_copied_to_clipboard_show">Đã sao chép giá trị:\n%s</string>
     <string name="dial_number">Gọi</string>
     <string name="unknown">Không xác định</string>
@@ -33,7 +31,6 @@
     <string name="transparent">Trong suốt</string>
     <string name="transparent_color">Màu trong suốt</string>
     <string name="select_a_different_color">Chọn một màu khác</string>
-    <string name="download">Tải xuống</string>
     <string name="notification">Thông báo</string>
     <string name="previous">Trước đó</string>
     <string name="playpause">Phát / Dừng</string>
@@ -54,7 +51,6 @@
     <string name="value">Giá trị</string>
     <string name="create_new_contact">Tạo liên hệ mới</string>
     <string name="add_to_existing_contact">Thêm vào một liên hệ hiện có</string>
-    <string name="app_corrupt">Ứng dụng bị gián đoạn</string>
     <string name="disclaimer">Lưu ý quan trọng</string>
     <string name="take_photo">Chụp ảnh</string>
     <string name="choose_photo">Chọn ảnh</string>
@@ -270,10 +266,6 @@
     <string name="undo_changes_confirmation">Hoàn tác các thay đổi?</string>
     <string name="cannot_be_undone">Hành động này không thể hoàn tác.</string>
     <string name="save_before_closing">Bạn có các thay đổi chưa lưu. Lưu trước khi thoát?</string>
-    <string name="global_theme_success">Chủ đề hiện tại đã được áp dụng thành công cho tất cả ứng dụng Fossify. Bất kỳ thay đổi nào trong tương lai đối với chủ đề này sẽ được đồng bộ hóa tự động.</string>
-    <string name="purchase_thank_you"><![CDATA[
-            Hãy mua <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a> để dùng tính năng này và hỗ trợ nhà phát triển. Cảm ơn!
-        ]]></string>
     <string name="light_theme">Sáng</string>
     <string name="dark_theme">Tối</string>
     <string name="auto_light_dark_theme">Tự động</string>
@@ -549,18 +541,9 @@
     <string name="about">Giới thiệu</string>
     <string name="website_label">Mã nguồn</string>
     <string name="email_label">Góp ý hoặc đề xuất</string>
-    <string name="invite_friends">Mời bạn bè</string>
-    <string name="share_text">Êy, hãy dùng thử %1$s trên %2$s</string>
-    <string name="invite_via">Mời qua</string>
     <string name="follow_us">Theo dõi</string>
     <string name="additional_info">Thông tin bổ sung</string>
-    <string name="app_version">Phiên bản ứng dụng: %s</string>
-    <string name="device_os">Phiên bản Android %s</string>
-    <string name="purchase">Mua</string>
-    <string name="before_asking_question_read_faq">Trước khi đặt câu hỏi, vui lòng kiểm tra cài đặt và đọc Câu hỏi thường gặp trước. Có thể giải pháp ở đó.</string>
-    <string name="make_sure_latest">Hãy đảm bảo rằng bạn đang sử dụng phiên bản ứng dụng mới nhất.</string>
     <string name="read_it">Hãy đọc</string>
-    <string name="read_faq">Đọc Câu hỏi thường gặp</string>
     <string name="new_app"><![CDATA[
             Này,<br><br>
             bạn có biết rằng, vài ứng dụng mới đã được ra mắt gần đây:<br><br>
@@ -570,47 +553,7 @@
             Bạn có thể tải chúng xuống bằng cách nhấn vào tên hoặc biểu tượng của chúng.<br><br>
             Cảm ơn
         ]]></string>
-    <string name="sideloaded_app"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Có vẻ như phiên bản ứng dụng của bạn bị hỏng. Vui lòng tải phiên bản gốc <a href="%s">tại đây</a>.\n \u0020 \u0020 \u0020 \u0020]]></string>
-    <string name="frequently_asked_questions">Câu hỏi thường gặp</string>
-    <string name="before_asking_question">Trước khi bạn đặt câu hỏi, hãy đọc</string>
-    <string name="faq_1_title_commons">Tại sao tôi không thấy widget app này trong danh sách widget?</string>
-    <string name="faq_1_text_commons">Có thể là do bạn đã di chuyển ứng dụng vào thẻ SD. Có một giới hạn hệ thống Android sẽ ẩn các widget ứng dụng đã cho trong trường hợp đó. Cách duy nhất là chuyển ứng dụng trở lại bộ nhớ điện thoại thông qua cài đặt thiết bị của bạn.</string>
-    <string name="faq_2_title_commons">Tôi muốn ủng hộ nhưng không có tiền. Tôi có thể làm gì khác không?</string>
-    <string name="faq_3_title_commons">Làm sao để khôi phục các tệp bị xóa nhầm?</string>
-    <string name="faq_3_text_commons">Bạn không thể. Các tệp sẽ bị xóa ngay lập tức sau khi xác nhận, không có sẵn thùng rác.</string>
-    <string name="faq_4_title_commons">Tôi không thích màu của widget, tôi có thể thay đổi chúng không?</string>
-    <string name="faq_4_text_commons">Được chứ, khi bạn kéo một widget trên màn hình chính, màn hình cấu hình widget sẽ xuất hiện. Bạn sẽ thấy các ô vuông màu ở góc dưới bên trái, chỉ cần nhấn chúng để chọn màu mới. Bạn cũng có thể sử dụng thanh trượt để điều chỉnh độ trong suốt.</string>
-    <string name="faq_5_title_commons">Làm sao để khôi phục các tệp đã xóa?</string>
-    <string name="faq_5_text_commons">Nếu chúng thực sự bị xóa, bạn không thể. Tuy nhiên, có một Thùng rác được bật theo mặc định, nó sẽ khiến các tệp được di chuyển vào Thùng rác thay vì xóa chúng.</string>
-    <string name="faq_6_title_commons">Làm sao khi biểu tượng ứng dụng biến mất?</string>
-    <string name="faq_7_title_commons">Làm sao khi đã bị trừ tiền trong tài khoản ngân hàng, nhưng không thể tải xuống ứng dụng?</string>
-    <string name="faq_7_text_commons">Thanh toán được xử lý hoàn toàn bởi Google, hệ thống của họ thỉnh thoảng bị trục trặc. Chỉ cần xóa bộ nhớ cache ứng dụng Google Play của bạn và khởi động lại thiết bị, sau đó thử tải xuống lại.</string>
-    <string name="third_party_licences">Giấy phép bên thứ ba</string>
-    <string name="kotlin_title">Kotlin (ngôn ngữ lập trình)</string>
-    <string name="subsampling_title">Lấy mẫu tỷ lệ xem hình ảnh (phóng to hình ảnh)</string>
-    <string name="glide_title">Glide (nạp hình ảnh và bộ nhớ đệm)</string>
-    <string name="picasso_title">Picasso (nạp hình ảnh và bộ nhớ đệm)</string>
-    <string name="cropper_title">Android Image Cropper (cắt và xoay hình ảnh)</string>
-    <string name="rtl_viewpager_title">RtlViewPager (vuốt từ phải sang trái)</string>
-    <string name="joda_title">Joda-Time (thay thế ngày Java)</string>
-    <string name="stetho_title">Stetho (cơ sở dữ liệu gỡ lỗi)</string>
-    <string name="photoview_title">PhotoView (phóng to GIF)</string>
-    <string name="pattern_title">PatternLockView (bảo vệ mẫu hình mở khóa)</string>
-    <string name="reprint_title">Reprint (bảo vệ vân tay)</string>
-    <string name="gif_drawable_title">Gif Drawable (nạp GIF)</string>
-    <string name="autofittextview_title">AutoFitTextView (thay đổi cỡ chữ)</string>
-    <string name="robolectric_title">Robolectric (framework thử nghiệm)</string>
-    <string name="espresso_title">Espresso (giúp đỡ thử nghiệm)</string>
-    <string name="gson_title">Gson (Trình phân tích cú pháp JSON)</string>
-    <string name="leak_canary_title">Leak Canary (phát hiện rò rỉ bộ nhớ)</string>
-    <string name="number_picker_title">Number Picker (bộ chọn số tùy chỉnh)</string>
-    <string name="exoplayer_title">ExoPlayer (trình phát video)</string>
-    <string name="sanselan_title">Apache Sanselan (đọc siêu dữ liệu hình ảnh)</string>
-    <string name="filters_title">Android Photo Filters (bộ lọc hình ảnh)</string>
-    <string name="gesture_views_title">Gesture Views (thu phóng hình ảnh)</string>
-    <string name="pro_app_refund">Đừng quên rằng nếu bạn gỡ cài đặt bất kỳ ứng dụng trả phí nào trong vòng 2 giờ, bạn sẽ tự động được hoàn tiền. Nếu bạn muốn hoàn lại tiền bất cứ lúc nào sau đó, chỉ cần liên hệ với chúng tôi qua hello@fossify.org và bạn sẽ được hoàn ngay. Thật dễ đúng không :)</string>
     <string name="developer_description">Một bộ sưu tập ứng dụng Android đơn giản, mã nguồn mở, với các widget có thể tùy chỉnh, không quảng cáo và không yêu cầu quyền không cần thiết.</string>
-    <string name="faq_9_title_commons">Làm sao chọn nhiều mục cùng lúc?</string>
     <string name="error">Lỗi: %s</string>
     <string name="notifications">Thông báo</string>
     <string name="email">Email</string>
@@ -643,11 +586,9 @@
     <plurals name="deleting_items">
         <item quantity="other">Đang xóa %d mục</item>
     </plurals>
-    <string name="faq_9_text_commons">Có nhiều cách thực hiện. Cách đầu tiên là nhấn giữ một mục, sau đó nhấn nhanh vào các mục khác để chọn chúng. Cách thứ hai tương tự như chọn các mục trên PC bằng chuột: nhấn giữ một mục, sau đó giữ ngón tay của bạn vuốt qua các mục khác để chọn. Cách thứ ba là nhấn giữ một mục, sau đó nhấn giữ một mục khác và mọi thứ ở giữa sẽ được chọn. Nếu bạn muốn chọn tất cả các mục, chỉ cần nhấn giữ một mục, sau đó nhấn vào bộ đếm mục đã chọn ở góc trên cùng bên trái. Thao tác đó sẽ chọn hoặc bỏ chọn tất cả mọi thứ.</string>
     <string name="theme_and_colors">Chủ đề &amp; màu</string>
     <string name="widgets">Widget</string>
     <string name="list_view">Danh sách</string>
-    <string name="copyright">v %1$s\nBản quyền © Fossify %2$d</string>
     <string name="root">Root</string>
     <string name="exif">EXIF</string>
     <string name="system_default">Theo hệ thống</string>
@@ -670,8 +611,6 @@
     <plurals name="in_years">
         <item quantity="other">%d năm</item>
     </plurals>
-    <string name="development">Lập trình</string>
-    <string name="other_help">Hỗ trợ khác</string>
     <string name="welcome_to_app_name">Chào mừng đến với %s!</string>
     <string name="ok">Đồng ý</string>
     <string name="next">Kế tiếp</string>
@@ -715,51 +654,15 @@
     <string name="files_tab">Tệp</string>
     <string name="recent_files_tab">Tệp gần đây</string>
     <string name="usb">USB</string>
-    <string name="donate">Ủng hộ</string>
-    <string name="platforms">Nền tảng</string>
     <string name="file_manager_short">Quản lý Tệp</string>
-    <string name="donate_to_fossify">Ủng hộ Fossify</string>
-    <string name="contributors">Những người đóng góp</string>
-    <string name="translation">Biên dịch</string>
-    <string name="purchase_simple_thank_you">Fossify Thank You</string>
-    <string name="known_issues">Báo lỗi</string>
-    <string name="support">Hỗ trợ</string>
-    <string name="help_us">Ủng hộ</string>
-    <string name="social">Mạng xã hội</string>
     <string name="other">Khác</string>
-    <string name="privacy_policy">Chính sách bảo mật</string>
-    <string name="version_placeholder">Phiên bản %s</string>
-    <string name="about_footer">Lập trình bằng ❤️ từ Slovakia</string>
-    <string name="all_fossify_apps">Bộ ứng dụng Fossify</string>
     <string name="translation_vietnamese">Tiếng Việt</string>
-    <string name="little_to_no_fee">Ít hoặc không tốn phí</string>
-    <string name="fee_up_to_pct">Phí tối đa %1$d%%</string>
-    <string name="cryptocurrency">Tiền điện tử</string>
-    <string name="zip4j_title">Zip4j (nén &amp; giải nén ZIP)</string>
     <string name="app_icon_color_warning">Cẩn thận: Một số trình launcher có thể không xử lý đúng tùy chỉnh biểu tượng ứng dụng. Nếu biểu tượng biến mất, hãy thử mở ứng dụng thông qua Google Play hoặc widget. Sau khi mở được, hãy khôi phục màu biểu tượng xanh lá cây mặc định #106D1F. Trong trường hợp hiếm, có thể cần phải cài đặt lại ứng dụng.</string>
     <plurals name="files_saved">
         <item quantity="other">Đã lưu tệp thành công</item>
     </plurals>
     <string name="confirm_storage_access_restricted_text_not_found">Không tìm thấy ứng dụng quản lý tệp hệ thống.</string>
     <string name="date_time_pattern_info">Bạn có thể sử dụng các mẫu sau để đặt tên tệp tự động.:\n\n%Y - năm\n%M - tháng\n%D - ngày\n%h - giờ\n%m - phút\n%s - giây</string>
-    <string name="faq_2_text_commons"><![CDATA[
-            Tất nhiên rồi. Bạn có thể chia sẻ thông tin về ứng dụng hoặc xếp hạng và đánh giá tích cực. Bạn cũng có thể giúp đỡ bằng cách dịch ứng dụng sang ngôn ngữ mới, hoặc chỉ cần cập nhật một số bản dịch hiện có.
-            Hướng dẫn dịch thuật có tại <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">trang web này</a>, hoặc liên hệ qua <a href="mailto:hello@fossify.org">hello@fossify.org</a> nếu bạn có câu hỏi khác.
-        ]]></string>
-    <string name="contributors_label"><![CDATA[
-            Danh sách này gồm những người đã đóng góp đáng kể cho bất kỳ ứng dụng nào của Fossify, không chỉ riêng ứng dụng này. Việc dịch thuật được thực hiện bởi các tình nguyện viên,
-            cho chúng tôi biết nếu bạn cũng muốn đóng góp. Xem hướng dẫn dịch thuật tại <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">trang web này</a>, hoặc liên hệ qua <a href="mailto:hello@fossify.org">hello@fossify.org</a> nếu bạn có câu hỏi khác.
-            Xin cảm ơn tất cả những người đóng góp và hỗ trợ!
-        ]]></string>
-    <string name="m3u_parser_title">M3U Parser (xử lý tệp danh sách phát m3u)</string>
-    <string name="more_fossify_apps">Bộ ứng dụng Fossify</string>
-    <string name="faq_6_text_commons">Sự cố này xảy ra khi trình launcher của bạn không hỗ trợ việc tùy chỉnh biểu tượng. Hãy thử mở ứng dụng thông qua Google Play hoặc widget (nếu có). Sau khi mở được, hãy khôi phục màu biểu tượng xanh lá cây mặc định #106D1F. Trong trường hợp nghiêm trọng, có thể cần phải cài đặt lại ứng dụng.</string>
-    <string name="faq_10_title_commons">Làm sao khi đã mua ứng dụng nhưng không thể tải trên thiết bị khác?</string>
-    <string name="faq_10_text_commons">Chỉ cần xóa bộ nhớ cache ứng dụng Google Play của bạn và khởi động lại thiết bị. Đây là lỗi do Google Play.</string>
-    <string name="rate_this_app">Xếp hạng ứng dụng</string>
-    <string name="requires_fossify_thank_you">Cần mua Fossify Thank You trước</string>
-    <string name="apply_to_all_apps">Áp dụng màu cho tất cả ứng dụng Fossify</string>
-    <string name="enables_more_customization">Cho phép tùy chỉnh nhiều hơn</string>
     <string name="number_of_items">Số lượng mục</string>
     <string name="format_phone_numbers">Định dạng số điện thoại</string>
     <string name="middle_name">Tên đệm</string>
@@ -774,7 +677,6 @@
     <string name="solarized">Phơi sáng</string>
     <string name="view_contact_details">Xem chi tiết liên hệ</string>
     <string name="send_sms">Gửi SMS</string>
-    <string name="send_email">Gửi email</string>
     <string name="contact_details">Chi tiết liên hệ</string>
     <string name="add_contact">Thêm liên hệ</string>
     <string name="reorder_items_by_dragging">Kéo để sắp xếp lại các mục</string>
@@ -840,8 +742,6 @@
     <string name="october_short">Th10</string>
     <string name="november_short">Th11</string>
     <string name="december_short">Th12</string>
-    <string name="donate_short">Thích Fossify? Ủng hộ việc phát triển các ứng dụng không có quảng cáo của chúng tôi bằng cách mua &lt;a href=\"https://play.google.com/store/apps/details?id=org.fossify.thankyou\"&gt;Fossify Thank You&lt;/a&gt;. Nó cho phép sử dụng phông chữ tùy chỉnh và chia sẻ tùy chỉnh giữa các ứng dụng Fossify. Cảm ơn sự hỗ trợ của bạn!</string>
-    <string name="update_thank_you">Vui lòng cập nhật Fossify Thank You lên phiên bản mới nhất</string>
     <string name="thank_you">Cảm ơn bạn</string>
     <string name="app_launcher_short">Trình khởi động ứng dụng</string>
     <string name="calculator_short">Máy tính</string>
@@ -862,67 +762,17 @@
     <string name="voice_recorder_short">Ghi âm</string>
     <string name="badge_deprecated">(lỗi thời)</string>
     <string name="label_with_badge">%1$s %2$s</string>
-    <string name="translation_arabic">Ả Rập</string>
-    <string name="translation_azerbaijani">Azerbaijani</string>
     <string name="translation_belarusian">Belarus</string>
-    <string name="translation_bengali">Bengal</string>
     <string name="translation_breton">Breton</string>
     <string name="translation_bulgarian">Bulgaria</string>
     <string name="translation_central_kurdish">Kurdish</string>
-    <string name="translation_catalan">Catalan</string>
     <string name="translation_chuvash">Chuvash</string>
-    <string name="translation_czech">Czech</string>
     <string name="translation_esperanto">Quốc tế ngữ</string>
-    <string name="translation_welsh">Welsh</string>
-    <string name="translation_danish">Đan Mạch</string>
     <string name="translation_english">Anh</string>
-    <string name="translation_german">Đức</string>
-    <string name="translation_greek">Hy Lạp</string>
-    <string name="translation_spanish">Tây Ban Nha</string>
-    <string name="translation_basque">Basque</string>
-    <string name="translation_persian">Ba Tư</string>
-    <string name="translation_finnish">Phần Lan</string>
-    <string name="translation_french">Pháp</string>
-    <string name="translation_galician">Galicia</string>
     <string name="translation_gujarati">Gujarati</string>
-    <string name="translation_hindi">Hindi</string>
-    <string name="translation_croatian">Croatia</string>
-    <string name="translation_hungarian">Hungary</string>
-    <string name="translation_indonesian">Indonesia</string>
-    <string name="translation_italian">Ý</string>
-    <string name="translation_hebrew">Do Thái</string>
-    <string name="translation_japanese">Nhật Bản</string>
     <string name="translation_kabyle">Kabyle</string>
-    <string name="translation_korean">Hàn Quốc</string>
     <string name="translation_latvian">Latvia</string>
-    <string name="translation_lithuanian">Litva</string>
-    <string name="translation_nepali">Nepal</string>
-    <string name="translation_norwegian">Na Uy</string>
-    <string name="translation_dutch">Hà Lan</string>
-    <string name="translation_polish">Ba Lan</string>
-    <string name="translation_portuguese">Bồ Đào Nha</string>
-    <string name="translation_romanian">Romani</string>
-    <string name="translation_russian">Nga</string>
-    <string name="translation_slovak">Slovakia</string>
-    <string name="translation_slovenian">Slovenia</string>
     <string name="translation_serbian">Serbia</string>
-    <string name="translation_swedish">Thụy Điển</string>
-    <string name="translation_tamil">Tamil</string>
-    <string name="translation_turkish">Thổ Nhĩ Kỳ</string>
-    <string name="translation_ukrainian">Ukraine</string>
-    <string name="translation_chinese_hk">Trung Quốc (Hồng Kông)</string>
-    <string name="translation_chinese_cn">Trung Quốc (Giản Thể)</string>
-    <string name="translation_chinese_tw">Trung Quốc (Phồn Thể)</string>
-    <string name="otto_title">Otto (bus sự kiện)</string>
-    <string name="indicator_fast_scroll_title">Indicator Fast Scroll (chữ trên thanh cuộn)</string>
-    <string name="event_bus_title">Event Bus (giao tiếp trong ứng dụng)</string>
-    <string name="audio_record_view_title">Audio Record View (hình ảnh hóa âm thanh)</string>
-    <string name="sms_mms_title">SMS MMS (SMS và MMS)</string>
-    <string name="apng_title">APNG Android (hỗ trợ WebP động)</string>
-    <string name="pdf_view_pager_title">PDFViewPager (trình xem PDF)</string>
-    <string name="pdf_viewer_title">Android PdfViewer (trình xem PDF)</string>
-    <string name="android_lame_title">AndroidLame (giải mã mp3)</string>
-    <string name="evalex_title">EvalEx (đánh giá biểu thức toán học)</string>
     <string name="trial_expired">Đã hết hạn dùng thử</string>
     <string name="start_free_trial">Bắt đầu dùng thử</string>
     <string name="trial_expires_soon">Bạn sắp hết hạn dùng thử.</string>
@@ -934,10 +784,4 @@
     <string name="on_contact_click">Khi nhấn vào liên hệ</string>
     <string name="call_contact">Gọi liên hệ</string>
     <string name="view_contact">Xem chi tiết liên hệ</string>
-    <string name="mammoth_title">Mammoth (Chuyển đổi DOCX)</string>
-    <string name="commonmark_title">CommonMark (Markdown parser)</string>
-    <string name="jsoup_title">jsoup (HTML parser)</string>
-    <string name="commons_csv_title">Apache Commons CSV (CSV parser)</string>
-    <string name="donation_prompt">Nếu bạn thích sử dụng ứng dụng này, vui lòng cân nhắc hỗ trợ việc phát triển Fossify.</string>
-    <string name="rate_app_prompt">Bạn thấy ứng dụng tốt? Hãy đánh giá ứng dụng trên Google Play.</string>
 </resources>
