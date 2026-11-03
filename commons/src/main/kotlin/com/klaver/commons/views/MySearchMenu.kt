@@ -63,7 +63,9 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
         val params = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            scrollFlags = LayoutParams.SCROLL_FLAG_SCROLL
+            // le doigt peut faire défiler le titre en partie (défilement imbriqué) : au lâcher, il finit déplié ou
+            // replié, jamais à mi-course
+            scrollFlags = LayoutParams.SCROLL_FLAG_SCROLL or LayoutParams.SCROLL_FLAG_SNAP
         }
         addView(title, 0, params)
         largeTitle = title
