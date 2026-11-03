@@ -487,4 +487,29 @@
         <item name="tint">?attr/colorOnPrimary</item>
         <item name="elevation">@dimen/ardoise_elevation_float</item>
     </style>
+
+    <!--
+        ListRow à avatar (contacts, conversations, appels récents) : mêmes avatar et nom dans toutes les apps.
+        Avatar list-avatar (52dp) sans marge interne ; le layout pose l'écart space-3 avec le nom.
+    -->
+    <style name="Widget.Ardoise.ListRow.Avatar" parent="">
+        <item name="android:layout_width">@dimen/ardoise_list_avatar</item>
+        <item name="android:layout_height">@dimen/ardoise_list_avatar</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!--
+        Nom d'une ligne à avatar : body en graisse 600 (Figtree variable, entrée 600 de res/font/figtree.xml,
+        résolue par android:textFontWeight dès l'API 28), une ligne tronquée en fin. La hauteur minimale reprend
+        la hauteur de ligne de body, qu'Android n'applique pas à un texte d'une seule ligne. Une graisse qui
+        change selon l'état (conversation non lue) se pose en code avec FontHelper.getWeightedTypeface.
+    -->
+    <style name="Widget.Ardoise.ListRow.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Body.Emphasis</item>
+        <item name="android:minHeight">@dimen/ardoise_line_body</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
 </resources>

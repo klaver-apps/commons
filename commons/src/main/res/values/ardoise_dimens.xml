@@ -38,6 +38,8 @@
     <dimen name="ardoise_icon_empty">48dp</dimen>
     <dimen name="ardoise_lead_tile">32dp</dimen>
     <dimen name="ardoise_avatar">40dp</dimen>
+    <!-- list-avatar : avatar d'une ligne de liste (contact, conversation, appel), sans marge interne -->
+    <dimen name="ardoise_list_avatar">52dp</dimen>
     <dimen name="ardoise_fab">56dp</dimen>
     <dimen name="ardoise_accent_swatch">44dp</dimen>
     <dimen name="ardoise_nav_indicator_width">64dp</dimen>

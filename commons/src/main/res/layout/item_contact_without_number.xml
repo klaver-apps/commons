@@ -13,11 +13,13 @@
     android:paddingHorizontal="@dimen/list_item_padding_horizontal"
     android:paddingVertical="@dimen/list_item_padding_vertical">
 
+    <!--
+        Avatar et nom communs aux lignes à avatar (Widget.Ardoise.ListRow.*) : avatar list-avatar (52dp) sans
+        marge interne, écart space-3 avec le nom, nom en body semi-gras sur une ligne.
+    -->
     <ImageView
         android:id="@+id/item_contact_image"
-        android:layout_width="@dimen/list_icon_size_medium"
-        android:layout_height="@dimen/list_icon_size_medium"
-        android:padding="@dimen/tiny_margin"
+        style="@style/Widget.Ardoise.ListRow.Avatar"
         android:src="@drawable/ic_person_vector"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -25,13 +27,11 @@
 
     <TextView
         android:id="@+id/item_contact_name"
+        style="@style/Widget.Ardoise.ListRow.Title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/list_item_padding_horizontal"
-        android:ellipsize="end"
-        android:maxLines="1"
+        android:layout_marginHorizontal="@dimen/ardoise_space_3"
         android:textDirection="locale"
-        android:textAppearance="@style/TextAppearance.Ardoise.Body"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/drag_handle_icon"
         app:layout_constraintStart_toEndOf="@+id/item_contact_image"
