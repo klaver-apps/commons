@@ -64,3 +64,9 @@
 -keepclassmembers,allowobfuscation,allowoptimization class <1> {
   <init>();
 }
+
+# BaseSimpleActivity n'enregistre son rappel de retour que si l'activité surcharge onBackPressedCompat() :
+# le nom de la méthode est lu par réflexion et doit survivre à l'obfuscation des apps.
+-keepclassmembernames class * extends com.klaver.commons.activities.BaseSimpleActivity {
+    boolean onBackPressedCompat();
+}

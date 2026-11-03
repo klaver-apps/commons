@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : styles XML des composants (vues), branchés dans AppTheme.Ardoise. Les valeurs viennent des jetons
+    (ardoise_colors, ardoise_dimens, ardoise_type) via les attributs du thème : elles suivent le mode clair / sombre,
+    le contraste élevé et la couleur d'accent. Spécifications : design/design-system/components/<Composant>/README.md.
+-->
+<resources>
+
+    <!--
+        Card : surface, radius-lg, sans bordure ni ombre ; bord surface-edge (visible en contraste élevé seulement).
+        Le padding de 16dp (space-4) est posé par le contenu de la carte.
+    -->
+    <style name="Widget.Ardoise.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="cardElevation">0dp</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Large</item>
+        <item name="strokeColor">?attr/ardoiseSurfaceEdge</item>
+        <item name="strokeWidth">@dimen/ardoise_line_width</item>
+    </style>
+
+    <!-- Chip de filtre : 32dp visibles (48dp touchables), radius-sm, sélectionnée en accent-soft, label -->
+    <style name="Widget.Ardoise.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Small</item>
+        <item name="chipMinHeight">@dimen/ardoise_control_sm</item>
+        <item name="chipMinTouchTargetSize">@dimen/ardoise_touch_min</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
+    </style>
+
+    <!-- Chip d'information (pièce jointe, rappel) : surface-high, ink, sans bordure, radius-sm -->
+    <style name="Widget.Ardoise.Chip.Assist" parent="Widget.Material3.Chip.Assist">
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Small</item>
+        <item name="chipBackgroundColor">?attr/colorSurfaceContainerHighest</item>
+        <item name="chipStrokeWidth">0dp</item>
+        <item name="chipMinHeight">@dimen/ardoise_control_sm</item>
+        <item name="chipMinTouchTargetSize">@dimen/ardoise_touch_min</item>
+        <item name="chipIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="chipIconSize">@dimen/ardoise_icon_small</item>
+        <item name="closeIconTint">?attr/colorOnSurfaceVariant</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="elevation">0dp</item>
+    </style>
+
+    <!-- FAB étendu : accent, radius-lg, libellé en label, élévation float (comme Widget.Ardoise.FloatingActionButton) -->
+    <style name="Widget.Ardoise.ExtendedFloatingActionButton" parent="Widget.Material3.ExtendedFloatingActionButton.Icon.Primary">
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="android:textColor">?attr/colorOnPrimary</item>
+        <item name="iconTint">?attr/colorOnPrimary</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Ardoise.Large</item>
+        <item name="android:minHeight">@dimen/ardoise_fab</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
+        <item name="elevation">@dimen/ardoise_elevation_float</item>
+    </style>
+
+    <!-- TextField : contour line-strong, radius-md, contour accent au focus -->
+    <style name="Widget.Ardoise.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Medium</item>
+        <item name="boxStrokeColor">@color/ardoise_text_field_stroke</item>
+        <item name="hintTextColor">?attr/colorPrimary</item>
+    </style>
+
+    <!--
+        SegmentedControl : piste surface-high en pilule, segment actif accent-soft (secondaryContainer), 40dp
+        visibles dans 48dp touchables. Le groupe porte la piste ; chaque bouton prend Widget.Ardoise.Button.Segment.
+    -->
+    <style name="Widget.Ardoise.MaterialButtonToggleGroup" parent="Widget.Material3.MaterialButtonToggleGroup">
+        <item name="android:background">@drawable/ardoise_segmented_track</item>
+        <item name="android:padding">@dimen/ardoise_space_1</item>
+        <item name="android:spacing">0dp</item>
+        <item name="innerCornerSize">50%</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Full</item>
+        <item name="singleSelection">true</item>
+        <item name="selectionRequired">true</item>
+    </style>
+
+    <style name="Widget.Ardoise.Button.Segment" parent="Widget.Material3.Button.TextButton">
+        <item name="backgroundTint">@color/ardoise_segment_background</item>
+        <item name="android:textColor">@color/ardoise_segment_content</item>
+        <item name="iconTint">@color/ardoise_segment_content</item>
+        <item name="rippleColor">?attr/colorControlHighlight</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Ardoise.Full</item>
+        <item name="android:minHeight">@dimen/ardoise_control_md</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:checkable">true</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconSize">@dimen/ardoise_icon_small</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
+    </style>
+
+    <!--
+        ListGroup XML (DS-028) : groupe de réglages en encart, surface aux coins radius-lg, marges space-4.
+        À poser sur le conteneur (LinearLayout vertical) des lignes SettingsHolder* d'une même section.
+    -->
+    <style name="Widget.Ardoise.SettingsGroup" parent="">
+        <item name="android:orientation">vertical</item>
+        <item name="android:background">@drawable/ardoise_list_group_background</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:layout_marginStart">@dimen/ardoise_space_4</item>
+        <item name="android:layout_marginEnd">@dimen/ardoise_space_4</item>
+    </style>
+</resources>

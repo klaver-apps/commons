@@ -149,7 +149,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     var checkedDocumentPath = ""
     var configItemsToExport = LinkedHashMap<String, Any>()
 
-    private lateinit var backCallback: OnBackPressedCallback
+    private var backCallback: OnBackPressedCallback? = null
     private var useBinaryStorageUnits = false
     private var appliedAccentChoice = 0
     private var appliedHighContrast = false
@@ -182,19 +182,37 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     /** Nom du dépôt Fossify de l'app (liens GitHub de l'écran À propos), null s'il n'y en a pas. */
     open fun getRepositoryName(): String? = null
 
-    /** Return true if the back press was consumed. */
+    /**
+     * Return true if the back press was consumed.
+     *
+     * Ardoise : le rappel de retour de Commons n'est enregistré que si l'activité surcharge cette méthode. Un rappel
+     * actif empêche l'animation de retour prédictif du système : les écrans qui ne gèrent pas le retour la gardent.
+     */
     protected open fun onBackPressedCompat(): Boolean = false
 
     /** Use when a screen needs to temporarily ignore back (e.g., during animations). */
     protected fun setBackHandlingEnabled(enabled: Boolean) {
-        backCallback.isEnabled = enabled
+        backCallback?.isEnabled = enabled
     }
 
     /** If a subclass wants to explicitly trigger the default behaviour. */
     protected fun performDefaultBack() {
-        backCallback.isEnabled = false
+        val callback = backCallback
+        callback?.isEnabled = false
         onBackPressedDispatcher.onBackPressed()
-        backCallback.isEnabled = true
+        callback?.isEnabled = true
+    }
+
+    /** Vrai si une sous-classe surcharge [onBackPressedCompat] (nom conservé par consumer-rules.pro). */
+    private fun overridesOnBackPressedCompat(): Boolean {
+        var type: Class<*>? = javaClass
+        while (type != null && type != BaseSimpleActivity::class.java) {
+            if (type.declaredMethods.any { it.name == "onBackPressedCompat" && it.parameterCount == 0 }) {
+                return true
+            }
+            type = type.superclass
+        }
+        return false
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -289,6 +307,9 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     fun registerBackPressedCallback() {
+        if (backCallback != null || !overridesOnBackPressedCompat()) {
+            return
+        }
         backCallback = onBackPressedDispatcher.addCallback(this) {
             if (onBackPressedCompat()) return@addCallback
             // fallback to system

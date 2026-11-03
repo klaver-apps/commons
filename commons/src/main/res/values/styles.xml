@@ -344,28 +344,20 @@
         <item name="android:popupElevation">@dimen/ardoise_elevation_float</item>
     </style>
 
-    <style name="AppTheme.Material3.BottomSheetDialogTheme" parent="Theme.Material3.DayNight.BottomSheetDialog">
+    <!--
+        Surcouche des feuilles (bottom sheets) : appliquée par-dessus le thème de l'activité, elle garde ses rôles
+        d'accent (couleur choisie dans Réglages › Apparence) et le contraste élevé ; seule la surface devient
+        surface-raised.
+    -->
+    <style name="AppTheme.Material3.BottomSheetDialogTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount</item>
         <item name="bottomSheetStyle">@style/AppTheme.Material3.BottomSheetModalStyle</item>
-        <!-- thème complet : les rôles Ardoise sont redonnés pour ne pas retomber sur ceux de Material 3 -->
-        <item name="colorPrimary">@color/ardoise_accent</item>
-        <item name="colorOnPrimary">@color/ardoise_on_accent</item>
-        <item name="colorSecondaryContainer">@color/ardoise_accent_soft</item>
-        <item name="colorOnSecondaryContainer">@color/ardoise_on_accent_soft</item>
-        <item name="colorSurface">@color/ardoise_surface_raised</item>
-        <item name="colorSurfaceContainerHigh">@color/ardoise_surface_raised</item>
-        <item name="colorSurfaceContainerHighest">@color/ardoise_surface_high</item>
-        <item name="colorOnSurface">@color/ardoise_ink</item>
-        <item name="colorOnSurfaceVariant">@color/ardoise_ink_secondary</item>
-        <item name="colorOutline">@color/ardoise_line_strong</item>
-        <item name="colorOutlineVariant">@color/ardoise_line</item>
-        <item name="android:textColorPrimary">@color/ardoise_ink</item>
-        <item name="android:textColorSecondary">@color/ardoise_ink_secondary</item>
-        <item name="ardoiseSurfaceEdge">@color/ardoise_surface_edge</item>
+        <!-- surface-raised du thème de l'activité (suit le contraste élevé) -->
+        <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
         <item name="android:fontFamily">@font/figtree</item>
         <item name="fontFamily">@font/figtree</item>
         <item name="elevationOverlayEnabled">false</item>
-        <item name="android:navigationBarColor">@color/ardoise_surface_raised</item>
+        <item name="android:navigationBarColor">?attr/colorSurfaceContainerHigh</item>
     </style>
 
     <style name="AppTheme.Material3.BottomSheetModalStyle" parent="Widget.Material3.BottomSheet.Modal">

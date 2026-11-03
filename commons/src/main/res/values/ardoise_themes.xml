@@ -94,6 +94,11 @@
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Ardoise.Medium</item>
         <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Ardoise.Large</item>
         <item name="floatingActionButtonStyle">@style/Widget.Ardoise.FloatingActionButton</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.Ardoise.ExtendedFloatingActionButton</item>
+        <item name="materialCardViewStyle">@style/Widget.Ardoise.Card</item>
+        <item name="chipStyle">@style/Widget.Ardoise.Chip.Assist</item>
+        <item name="textInputStyle">@style/Widget.Ardoise.TextInputLayout</item>
+        <item name="materialButtonToggleGroupStyle">@style/Widget.Ardoise.MaterialButtonToggleGroup</item>
 
         <!-- Composants -->
         <item name="android:spinnerItemStyle">@style/SpinnerItem</item>
