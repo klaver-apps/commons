@@ -10,7 +10,7 @@ import java.io.File
 /**
  * Ardoise : une seule famille, Figtree (res/font/figtree.xml, police variable). Les thèmes XML et Compose
  * l'appliquent déjà ; cet utilitaire sert aux vues créées dans le code et aux dessins sur Canvas.
- * L'ancienne police personnalisée de Fossify (import d'un fichier, monospace) n'existe plus.
+ * L'ancienne police personnalisée d'origine (import d'un fichier, monospace) n'existe plus.
  */
 object FontHelper {
     private const val REGULAR_WEIGHT = 400

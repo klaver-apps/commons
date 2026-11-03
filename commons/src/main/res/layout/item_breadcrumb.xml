@@ -12,4 +12,4 @@
     android:paddingEnd="@dimen/tiny_margin"
     android:textAppearance="@style/TextAppearance.Ardoise.Body"
     tools:drawableStart="@drawable/ic_chevron_right_vector"
-    tools:text="Fossify" />
+    tools:text="Klaver" />

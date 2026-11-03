@@ -92,7 +92,7 @@ fun Context.getDatePickerDialogTheme() = R.style.MyDialogTheme
 fun Context.getPopupMenuTheme(): Int = R.style.AppTheme_YouPopupMenuStyle
 
 /**
- * Synchronise les réglages partagés par l'app Fossify « Thank You ». Ardoise : seules les unités de
+ * Synchronise les réglages partagés par l'app « Thank You ». Ardoise : seules les unités de
  * stockage restent importées ; couleurs, police et coches ne sont plus personnalisables.
  */
 fun Context.syncGlobalConfig(callback: (() -> Unit)? = null) {

@@ -6,7 +6,7 @@ import android.content.Intent
 import com.klaver.commons.extensions.syncGlobalConfig
 import com.klaver.commons.helpers.MyContentProvider
 
-class FossifyBroadcastReceiver : BroadcastReceiver() {
+class KlaverBroadcastReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context?, intent: Intent?) {
         if (intent?.action == MyContentProvider.ACTION_GLOBAL_CONFIG_UPDATED) {
             context?.let {

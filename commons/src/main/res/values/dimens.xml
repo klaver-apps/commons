@@ -1,4 +1,4 @@
-<!-- Ardoise : les anciens dimens de Fossify pointent vers les jetons (ardoise_dimens.xml, ardoise_type.xml) -->
+<!-- Ardoise : les anciens dimens d'origine pointent vers les jetons (ardoise_dimens.xml, ardoise_type.xml) -->
 <resources>
     <dimen name="one_dp">1dp</dimen>
     <dimen name="tiny_margin">@dimen/ardoise_space_1</dimen>

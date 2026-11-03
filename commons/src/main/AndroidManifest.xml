@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <queries>
-        <package android:name="org.fossify.thankyou.debug" />
-        <package android:name="org.fossify.thankyou" />
+        <package android:name="com.klaver.thankyou.debug" />
+        <package android:name="com.klaver.thankyou" />
     </queries>
 
     <uses-feature
@@ -28,7 +28,7 @@
         android:name="com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
         tools:node="remove" />
 
-    <uses-permission android:name="org.fossify.android.permission.WRITE_GLOBAL_SETTINGS" />
+    <uses-permission android:name="com.klaver.android.permission.WRITE_GLOBAL_SETTINGS" />
 
     <application android:supportsRtl="true">
         <provider
@@ -58,11 +58,11 @@
             android:exported="false" />
 
         <receiver
-            android:name=".receivers.FossifyBroadcastReceiver"
+            android:name=".receivers.KlaverBroadcastReceiver"
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="org.fossify.android.GLOBAL_CONFIG_UPDATED" />
+                <action android:name="com.klaver.android.GLOBAL_CONFIG_UPDATED" />
             </intent-filter>
         </receiver>
     </application>

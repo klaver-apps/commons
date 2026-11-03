@@ -1,36 +1,36 @@
 package com.klaver.commons.compose.theme
 
-// Ardoise : palette Material 2 de Fossify, conservée pour les apps qui en dépendent (avatars, pastilles…).
+// Ardoise : palette Material 2 d'origine, conservée pour les apps qui en dépendent (avatars, pastilles…).
 // Les couleurs d'interface viennent des jetons Ardoise (ArdoiseTheme.colors, ressources ardoise_*).
 
 import androidx.compose.ui.graphics.Color
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val color_primary = Color(0xFF106D1F)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val color_on_primary = Color.White
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val color_primary_dark = Color(0xFF89CA8D)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val color_accent = color_primary
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val pressed_item_foreground = Color(0x08000000)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val activated_item_foreground = Color(0x44888888)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val divider_grey = Color(0x55808080)
 val gradient_grey_start = Color(0xCC000000)
 val dark_grey = Color(0xFF333333)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val bottom_tabs_light_background = Color(0xFFF1F1F1)
 val disabled_text_color_highlight = Color(0x00FFFFFF)
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val hint_white = Color(0x99FFFFFF)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val hint_black = Color(0x66000000)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val light_grey_stroke = Color(0x40FFFFFF)
 
 val thumb_deactivated = Color(0xFFECECEC)
@@ -438,40 +438,40 @@ val md_yellow_700_dark = Color(0xFFFBB504)
 val md_yellow_800_dark = Color(0xFFEF9606)
 val md_yellow_900_dark = Color(0xFFDA6B09)
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_light_text_color = md_grey_800_dark
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_light_background_color = md_grey_white
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_dark_text_color = md_grey_200
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_dark_background_color = md_grey_800_dark
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_solarized_background_color = md_indigo_900_dark
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_solarized_text_color = md_amber_700
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_solarized_primary_color = md_indigo_900
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val theme_dark_red_primary_color = md_red_700
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val default_text_color = theme_dark_text_color
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val default_background_color = theme_dark_background_color
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val default_primary_color = color_primary
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val default_app_icon_color = color_primary
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val default_accent_color = color_primary
 val default_widget_bg_color = Color(0xAA000000)
 val default_widget_text_color = color_primary
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val ripple_light = Color(0x1f000000)
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val ripple_dark = Color(0x33ffffff)
 
-@Deprecated("Ardoise : couleur de l'ancien thème Fossify, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
+@Deprecated("Ardoise : couleur de l'ancien thème Material 2, utiliser ArdoiseTheme.colors ou MaterialTheme.colorScheme.")
 val actionModeColor = Color(0xFF2D231D)

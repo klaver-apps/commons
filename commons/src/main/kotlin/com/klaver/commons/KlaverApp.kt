@@ -5,7 +5,7 @@ import androidx.lifecycle.ProcessLifecycleOwner
 import com.klaver.commons.extensions.appLockManager
 import com.klaver.commons.extensions.checkUseEnglish
 
-open class FossifyApp : Application() {
+open class KlaverApp : Application() {
 
     open val isAppLockFeatureAvailable = false
 

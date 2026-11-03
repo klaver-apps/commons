@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!--
-        Ardoise : les anciennes couleurs de Fossify restent déclarées pour ne pas casser les apps,
+        Ardoise : les anciennes couleurs d'origine restent déclarées pour ne pas casser les apps,
         mais pointent vers les jetons Ardoise (ardoise_colors.xml, clair/sombre via values-night).
     -->
     <color name="color_primary">@color/ardoise_accent</color>
@@ -20,7 +20,7 @@
     <color name="hint_black">@color/ardoise_placeholder</color>
     <color name="light_grey_stroke">@color/ardoise_surface_edge</color>
 
-    <!-- Anciennes couleurs de personnalisation (thèmes Fossify retirés) -->
+    <!-- Anciennes couleurs de personnalisation (thèmes d'origine retirés) -->
     <color name="theme_light_text_color">@color/ardoise_ink</color>
     <color name="theme_light_background_color">@color/ardoise_bg</color>
     <color name="theme_dark_text_color">@color/ardoise_ink</color>

@@ -7,7 +7,7 @@ import com.klaver.commons.R
 import com.klaver.commons.compose.alert_dialog.rememberAlertDialogState
 import com.klaver.commons.dialogs.ConfirmationAlertDialog
 
-@Deprecated("Klaver : contrôle anti-« version modifiée » de Fossify supprimé, ne fait plus rien.")
+@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
 @Composable
 fun FakeVersionCheck() = Unit
 

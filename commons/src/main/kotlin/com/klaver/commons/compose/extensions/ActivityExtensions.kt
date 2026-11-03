@@ -40,7 +40,7 @@ fun ComponentActivity.checkWhatsNewCompose(releases: List<Release>, currVersion:
     baseConfig.lastVersion = currVersion
 }
 
-@Deprecated("Klaver : contrôle anti-« version modifiée » de Fossify supprimé, ne fait plus rien.")
+@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
 @Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
 fun Context.fakeVersionCheck(
     showConfirmationDialog: () -> Unit

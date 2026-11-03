@@ -144,7 +144,7 @@ import java.util.Date
 import java.util.Locale
 import androidx.core.net.toUri
 import com.klaver.commons.helpers.FontHelper
-import com.klaver.commons.helpers.FossifyThankYou
+import com.klaver.commons.helpers.KlaverThankYou
 import com.klaver.commons.helpers.isPiePlus
 import kotlin.math.roundToInt
 
@@ -392,7 +392,7 @@ fun Context.launchActivityIntent(intent: Intent) {
 
 fun Context.getFilePublicUri(file: File, applicationId: String): Uri {
     // for images/videos/gifs try getting a media content uri first, like content://media/external/images/media/438
-    // if media content uri is null, get our custom uri like content://org.fossify.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
+    // if media content uri is null, get our custom uri like content://com.klaver.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
     var uri = if (file.isMediaFile()) {
         getMediaContentUri(file.absolutePath)
     } else {
@@ -602,7 +602,7 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
     return mimeType
 }
 
-fun Context.isThankYouInstalled() = isPackageInstalled(FossifyThankYou.PACKAGE_NAME)
+fun Context.isThankYouInstalled() = isPackageInstalled(KlaverThankYou.PACKAGE_NAME)
 
 fun Context.canAccessGlobalConfig(): Boolean {
     return isThankYouInstalled() && ContextCompat.checkSelfPermission(this, PERMISSION_WRITE_GLOBAL_SETTINGS) == PERMISSION_GRANTED
@@ -1085,11 +1085,12 @@ val Context.realScreenSize: Point
 
 fun Context.getCornerRadius() = resources.getDimension(R.dimen.rounded_corner_radius_small)
 
-// we need the Default Dialer functionality only in Simple Dialer and in Simple Contacts for now
+// we need the Default Dialer functionality only in Klaver Phone and in Klaver Contacts for now
 fun Context.isDefaultDialer(): Boolean {
-    return if (!packageName.startsWith("org.fossify.contacts") && !packageName.startsWith("org.fossify.phone")) {
+    val isDialerCapableApp = packageName.startsWith("com.klaver.contacts") || packageName.startsWith("com.klaver.phone")
+    return if (!isDialerCapableApp) {
         true
-    } else if ((packageName.startsWith("org.fossify.contacts") || packageName.startsWith("org.fossify.phone")) && isQPlus()) {
+    } else if (isQPlus()) {
         val roleManager = getSystemService(RoleManager::class.java)
         roleManager!!.isRoleAvailable(RoleManager.ROLE_DIALER) && roleManager.isRoleHeld(RoleManager.ROLE_DIALER)
     } else {

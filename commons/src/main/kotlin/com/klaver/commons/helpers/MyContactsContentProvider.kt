@@ -14,12 +14,9 @@ import com.klaver.commons.models.contacts.Contact
 // used for sharing privately stored contacts in Simple Contacts with Simple Dialer, Simple SMS Messenger and Simple Calendar Pro
 class MyContactsContentProvider {
     companion object {
-        // authority exposed by the installed Fossify Contacts app, must not be renamed
-        private const val AUTHORITY = "org.fossify.commons.contactsprovider"
-        private val ALLOWED_PACKAGES = setOf(
-            "org.fossify.phone", "org.fossify.messages", "org.fossify.calendar",
-            "com.klaver.phone", "com.klaver.messages", "com.klaver.calendar"
-        )
+        // authority exposed by Klaver Contacts (see its AndroidManifest.xml), must stay in sync
+        private const val AUTHORITY = "com.klaver.commons.contactsprovider"
+        private val ALLOWED_PACKAGES = setOf("com.klaver.phone", "com.klaver.messages", "com.klaver.calendar")
         val CONTACTS_CONTENT_URI = Uri.parse("content://$AUTHORITY/contacts")
 
         const val FAVORITES_ONLY = "favorites_only"

@@ -104,7 +104,7 @@ private fun CallConfirmationAlertDialogPreview() {
     AppThemeSurface {
         CallConfirmationAlertDialog(
             alertDialogState = rememberAlertDialogState(),
-            callee = "Fossify"
+            callee = "Klaver"
         ) {}
     }
 }

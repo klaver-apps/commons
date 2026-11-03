@@ -172,7 +172,7 @@ class PropertiesDialog : BasePropertiesDialog {
                 return
             }
 
-            if (mActivity.baseConfig.appId.removeSuffix(".debug") == "org.fossify.filemanager") {
+            if (mActivity.baseConfig.appId.removeSuffix(".debug") == "com.klaver.filemanager") {
                 calculateAndDisplayHash(
                     path = path,
                     labelRes = R.string.md5,

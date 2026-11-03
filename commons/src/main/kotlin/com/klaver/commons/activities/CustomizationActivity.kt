@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 
 /**
- * Ardoise : l'ancien écran de personnalisation de Fossify (thèmes multiples, nuancier libre, police, taille et
+ * Ardoise : l'ancien écran de personnalisation d'origine (thèmes multiples, nuancier libre, police, taille et
  * couleur d'icône) n'existe plus. La classe reste déclarée dans les manifestes des apps et redirige vers
  * Réglages › Apparence ([AppearanceActivity]).
  */

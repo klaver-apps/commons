@@ -4,14 +4,14 @@ import android.net.Uri
 import androidx.core.net.toUri
 
 object MyContentProvider {
-    private const val AUTHORITY = "org.fossify.android.provider"
+    private const val AUTHORITY = "com.klaver.android.provider"
     val MY_CONTENT_URI: Uri = "content://$AUTHORITY/settings".toUri()
     val FONTS_URI: Uri = "content://$AUTHORITY/fonts".toUri()
 
-    const val ACTION_GLOBAL_CONFIG_UPDATED = "org.fossify.android.GLOBAL_CONFIG_UPDATED"
-    const val PERMISSION_WRITE_GLOBAL_SETTINGS = "org.fossify.android.permission.WRITE_GLOBAL_SETTINGS"
+    const val ACTION_GLOBAL_CONFIG_UPDATED = "com.klaver.android.GLOBAL_CONFIG_UPDATED"
+    const val PERMISSION_WRITE_GLOBAL_SETTINGS = "com.klaver.android.permission.WRITE_GLOBAL_SETTINGS"
 
-    const val COL_ID = "_id"    // used in Fossify Thank You
+    const val COL_ID = "_id"    // used in Klaver Thank You
 
     // Color customization
     const val COL_THEME_TYPE = "theme_type"

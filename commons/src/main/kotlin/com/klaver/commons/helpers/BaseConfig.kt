@@ -254,7 +254,7 @@ open class BaseConfig(val context: Context) {
 
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
-    @Deprecated("Ardoise : le thème global de l'app Fossify Thank You n'est plus appliqué.")
+    @Deprecated("Ardoise : le thème global de l'app Thank You n'est plus appliqué.")
     var isGlobalThemeEnabled: Boolean
         get() = false
         set(@Suppress("UNUSED_PARAMETER") isGlobalThemeEnabled) = Unit
