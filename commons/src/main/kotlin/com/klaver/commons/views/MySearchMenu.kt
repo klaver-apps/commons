@@ -9,6 +9,9 @@ import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.core.widget.NestedScrollView
+import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
@@ -37,6 +40,81 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
 
     override val toolbar: MaterialToolbar?
         get() = binding.topToolbar
+
+    /** Grand titre de l'écran racine, au-dessus du champ de recherche, cf. [addLargeTitle]. */
+    var largeTitle: ArdoiseLargeTitle? = null
+        private set
+
+    /**
+     * Écran racine Ardoise : grand titre (le nom de l'app) au-dessus du champ de recherche. Il se replie dès que le
+     * contenu défile et revient quand il est de nouveau en haut ([followScroll]) ; la recherche, elle, reste en place.
+     *
+     * La vue du contenu est dimensionnée pour la barre repliée : titre déplié, son bas sort de l'écran de la hauteur
+     * du titre. [onHiddenBottomChanged] reçoit cette hauteur, à retirer en marge basse du contenu pour garder le Fab,
+     * la fin de la liste ou les onglets du bas au-dessus du bord.
+     */
+    fun addLargeTitle(
+        text: CharSequence,
+        onHiddenBottomChanged: ((hiddenBottom: Int) -> Unit)? = null,
+    ): ArdoiseLargeTitle {
+        val title = ArdoiseLargeTitle(context).apply {
+            this.text = text
+            setTextColor(context.getProperTextColor())
+        }
+
+        val params = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
+            scrollFlags = LayoutParams.SCROLL_FLAG_SCROLL
+        }
+        addView(title, 0, params)
+        largeTitle = title
+
+        var hiddenBottom = 0
+        addOnOffsetChangedListener { appBar, offset ->
+            // le titre s'efface en se repliant, pour ne pas passer sous les icônes de la barre d'état
+            val range = appBar.totalScrollRange
+            title.alpha = if (range == 0) 1f else 1f + offset.toFloat() / range
+
+            val newHiddenBottom = range + offset
+            if (newHiddenBottom != hiddenBottom) {
+                hiddenBottom = newHiddenBottom
+                onHiddenBottomChanged?.invoke(newHiddenBottom)
+            }
+        }
+        return title
+    }
+
+    /** Déplie le grand titre (contenu en haut) ou le replie ; sans effet pendant une recherche. */
+    fun setLargeTitleExpanded(expanded: Boolean) {
+        if (largeTitle != null && !isSearchOpen) {
+            setExpanded(expanded, true)
+        }
+    }
+
+    /** Le grand titre se replie quand [list] quitte le haut et revient quand elle y retourne. */
+    fun followScroll(list: RecyclerView) {
+        var atTop = true
+        list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                val isAtTop = !recyclerView.canScrollVertically(-1)
+                if (isAtTop != atTop) {
+                    atTop = isAtTop
+                    setLargeTitleExpanded(isAtTop)
+                }
+            }
+        })
+    }
+
+    /** Comme [followScroll] pour une liste, pour une [NestedScrollView] (remplace son écouteur de défilement). */
+    fun followScroll(scrollView: NestedScrollView) {
+        var atTop = true
+        scrollView.setOnScrollChangeListener { view: NestedScrollView, _, _, _, _ ->
+            val isAtTop = !view.canScrollVertically(-1)
+            if (isAtTop != atTop) {
+                atTop = isAtTop
+                setLargeTitleExpanded(isAtTop)
+            }
+        }
+    }
 
     fun setupMenu() {
         binding.topToolbarSearchIcon.setOnClickListener {
@@ -129,6 +207,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         val inkSecondary = context.getArdoiseColor(ArdoiseColor.INK_SECONDARY)
 
         setBackgroundColor(backgroundColor)
+        largeTitle?.setTextColor(context.getProperTextColor())
         binding.topToolbarSearchIcon.applyColorFilter(inkSecondary)
         binding.topToolbarSearchClear.applyColorFilter(inkSecondary)
         binding.toolbarContainer.background?.applyColorFilter(

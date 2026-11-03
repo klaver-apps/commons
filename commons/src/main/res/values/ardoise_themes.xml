@@ -504,6 +504,19 @@
         la hauteur de ligne de body, qu'Android n'applique pas à un texte d'une seule ligne. Une graisse qui
         change selon l'état (conversation non lue) se pose en code avec FontHelper.getWeightedTypeface.
     -->
+    <!--
+        Grand titre d'écran racine (le nom de l'app, au-dessus du champ de recherche), cf. ArdoiseLargeTitle :
+        large-title en graisse 700, marge de page sur les côtés, légère marge avant la barre de recherche.
+    -->
+    <style name="Widget.Ardoise.LargeTitle" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="android:paddingStart">@dimen/ardoise_space_4</item>
+        <item name="android:paddingEnd">@dimen/ardoise_space_4</item>
+        <item name="android:paddingTop">@dimen/ardoise_space_2</item>
+        <item name="android:paddingBottom">@dimen/ardoise_space_2</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
     <style name="Widget.Ardoise.ListRow.Title" parent="">
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Body.Emphasis</item>
         <item name="android:minHeight">@dimen/ardoise_line_body</item>
