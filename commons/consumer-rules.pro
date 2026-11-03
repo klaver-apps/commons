@@ -70,3 +70,9 @@
 -keepclassmembernames class * extends com.klaver.commons.activities.BaseSimpleActivity {
     boolean onBackPressedCompat();
 }
+
+# ez-vcard embarque FreeMarker, qui référence des API absentes d'Android (java.beans, Jython, JRebel) :
+# sans ces règles, R8 échoue dans une app minifiée qui ne garde pas déjà ces avertissements (Notes).
+-dontwarn java.beans.**
+-dontwarn org.python.core.PyObject
+-dontwarn org.zeroturnaround.javarebel.**
