@@ -22,11 +22,16 @@
         <item name="popupTheme">?attr/actionBarPopupTheme</item>
     </style>
 
-    <!-- material dialogs -->
+    <!--
+        Dialogues Material : surface-raised (colorSurfaceContainerHigh), titre en ink, corps en ink-secondary.
+        Cette surcouche est appliquée de force par-dessus le thème de l'activité : elle ne doit JAMAIS redéfinir
+        un attribut par une référence à lui-même (ex. android:textColorPrimary = ?android:attr/textColorPrimary),
+        sinon l'attribut devient circulaire et le gonflage de DialogTitle plante (UnsupportedOperationException
+        « Failed to resolve attribute »). Les couleurs de texte (ink, ink-secondary, et leurs variantes de
+        contraste élevé) et colorOnSurface viennent donc du thème de l'activité, sans redéfinition ici.
+    -->
     <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
-        <item name="colorOnSurface">?android:attr/textColorPrimary</item>
-        <item name="android:textColorPrimary">?android:attr/textColorPrimary</item>
         <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount</item>
         <item name="materialAlertDialogBodyTextStyle">@style/MaterialAlertDialog.App.Body.Text</item>
         <item name="alertDialogStyle">@style/MaterialAlertDialog.App</item>

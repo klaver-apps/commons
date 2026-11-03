@@ -38,6 +38,9 @@ class MainActivity : BaseSimpleActivity() {
                     showComposeDialogs = {
                         startActivity(Intent(this@MainActivity, TestDialogActivity::class.java))
                     },
+                    showViewDialogs = {
+                        startActivity(Intent(this@MainActivity, ViewDialogsActivity::class.java))
+                    },
                     openTestButton = {
                         // confirmation destructive Ardoise : seul « Supprimer » appelle le callback
                         ConfirmationDialog(

@@ -40,6 +40,12 @@
             android:enableOnBackInvokedCallback="true"
             android:exported="false" />
 
+        <!-- Banc d’essai des dialogues à vues ; exporté pour être ouvert par adb (extra « open », voir la classe) -->
+        <activity
+            android:name="com.klaver.commons.samples.activities.ViewDialogsActivity"
+            android:configChanges="orientation"
+            android:exported="true" />
+
         <activity-alias
             android:name="com.klaver.commons.samples.activities.SplashActivity.Red"
             android:enabled="false"

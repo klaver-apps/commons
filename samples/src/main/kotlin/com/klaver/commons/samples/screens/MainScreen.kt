@@ -33,6 +33,7 @@ fun MainScreen(
     openColorCustomization: () -> Unit,
     manageBlockedNumbers: () -> Unit,
     showComposeDialogs: () -> Unit,
+    showViewDialogs: () -> Unit,
     openTestButton: () -> Unit,
     showMoreApps: Boolean,
     openAbout: () -> Unit,
@@ -92,6 +93,11 @@ fun MainScreen(
                 Text("Compose dialogs")
             }
             Button(
+                onClick = showViewDialogs
+            ) {
+                Text("View dialogs")
+            }
+            Button(
                 onClick = openTestButton
             ) {
                 Text("Test button")
@@ -130,6 +136,7 @@ private fun MainScreenPreview() {
             openColorCustomization = {},
             manageBlockedNumbers = {},
             showComposeDialogs = {},
+            showViewDialogs = {},
             openTestButton = {},
             showMoreApps = true,
             openAbout = {},
