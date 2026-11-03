@@ -46,6 +46,7 @@ internal fun HelpUsSection(
     showInvite: Boolean,
     showDonate: Boolean,
     onDonateClick: () -> Unit,
+    showContributors: Boolean = true,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -69,11 +70,13 @@ internal fun HelpUsSection(
             )
         }
 
-        TwoLinerTextItem(
-            click = onContributorsClick,
-            text = stringResource(id = R.string.contributors),
-            icon = R.drawable.ic_groups_outline_vector
-        )
+        if (showContributors) {
+            TwoLinerTextItem(
+                click = onContributorsClick,
+                text = stringResource(id = R.string.contributors),
+                icon = R.drawable.ic_groups_outline_vector
+            )
+        }
 
         if (showDonate) {
             TwoLinerTextItem(
@@ -96,6 +99,7 @@ internal fun OtherSection(
     versionName: String,
     packageName: String,
     onVersionClick: () -> Unit,
+    showPrivacyPolicy: Boolean = true,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -111,11 +115,13 @@ internal fun OtherSection(
             )
         }
 
-        TwoLinerTextItem(
-            click = onPrivacyPolicyClick,
-            text = stringResource(id = R.string.privacy_policy),
-            icon = R.drawable.ic_policy_outline_vector
-        )
+        if (showPrivacyPolicy) {
+            TwoLinerTextItem(
+                click = onPrivacyPolicyClick,
+                text = stringResource(id = R.string.privacy_policy),
+                icon = R.drawable.ic_policy_outline_vector
+            )
+        }
         TwoLinerTextItem(
             click = onLicenseClick,
             text = stringResource(id = R.string.third_party_licences),
@@ -142,6 +148,8 @@ internal fun AboutSection(
     onFAQClick: () -> Unit,
     onKnownIssuesClick: () -> Unit,
     onEmailClick: () -> Unit,
+    showEmail: Boolean = true,
+    emailLabel: String? = null,
 ) {
     SettingsGroup(title = {
         SettingsTitleTextComponent(
@@ -165,11 +173,13 @@ internal fun AboutSection(
             )
         }
 
-        TwoLinerTextItem(
-            click = onEmailClick,
-            text = stringResource(id = R.string.my_email),
-            icon = R.drawable.ic_contact_support_outline_vector
-        )
+        if (showEmail) {
+            TwoLinerTextItem(
+                click = onEmailClick,
+                text = emailLabel ?: stringResource(id = R.string.my_email),
+                icon = R.drawable.ic_contact_support_outline_vector
+            )
+        }
         SettingsHorizontalDivider()
     }
 }

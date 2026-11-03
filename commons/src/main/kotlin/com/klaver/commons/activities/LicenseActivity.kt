@@ -51,6 +51,13 @@ import com.klaver.commons.helpers.LICENSE_SMS_MMS
 import com.klaver.commons.helpers.LICENSE_STETHO
 import com.klaver.commons.helpers.LICENSE_SUBSAMPLING
 import com.klaver.commons.helpers.LICENSE_ZIP4J
+import com.klaver.commons.helpers.LICENSE_KOIN
+import com.klaver.commons.helpers.LICENSE_SQLCIPHER
+import com.klaver.commons.helpers.LICENSE_PRETTYTIME
+import com.klaver.commons.helpers.LICENSE_SIMPLE_XML
+import com.klaver.commons.helpers.LICENSE_CUSTOM_ACTIVITY_ON_CRASH
+import com.klaver.commons.helpers.LICENSE_ZSTD_JNI
+import com.klaver.commons.helpers.LICENSE_ANDROID_FAST_SCROLL
 import com.klaver.commons.models.License
 
 class LicenseActivity : BaseComposeActivity() {
@@ -153,6 +160,13 @@ class LicenseActivity : BaseComposeActivity() {
         License(LICENSE_COMMONMARK, R.string.commonmark_title, R.string.commonmark_text, R.string.commonmark_url),
         License(LICENSE_JSOUP, R.string.jsoup_title, R.string.jsoup_text, R.string.jsoup_url),
         License(LICENSE_COMMONS_CSV, R.string.commons_csv_title, R.string.commons_csv_text, R.string.commons_csv_url),
-        License(LICENSE_FIGTREE, R.string.figtree_title, R.string.figtree_text, R.string.figtree_url)
+        License(LICENSE_FIGTREE, R.string.figtree_title, R.string.figtree_text, R.string.figtree_url),
+        License(LICENSE_KOIN, R.string.koin_title, R.string.koin_text, R.string.koin_url),
+        License(LICENSE_SQLCIPHER, R.string.sqlcipher_title, R.string.sqlcipher_text, R.string.sqlcipher_url),
+        License(LICENSE_PRETTYTIME, R.string.prettytime_title, R.string.prettytime_text, R.string.prettytime_url),
+        License(LICENSE_SIMPLE_XML, R.string.simple_xml_title, R.string.simple_xml_text, R.string.simple_xml_url),
+        License(LICENSE_CUSTOM_ACTIVITY_ON_CRASH, R.string.custom_activity_on_crash_title, R.string.custom_activity_on_crash_text, R.string.custom_activity_on_crash_url),
+        License(LICENSE_ZSTD_JNI, R.string.zstd_jni_title, R.string.zstd_jni_text, R.string.zstd_jni_url),
+        License(LICENSE_ANDROID_FAST_SCROLL, R.string.android_fast_scroll_title, R.string.android_fast_scroll_text, R.string.android_fast_scroll_url),
     )
 }

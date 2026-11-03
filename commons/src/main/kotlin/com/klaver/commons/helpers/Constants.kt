@@ -22,6 +22,7 @@ const val APP_FAQ = "app_faq"
 const val APP_VERSION_NAME = "app_version_name"
 const val APP_PACKAGE_NAME = "app_package_name"
 const val APP_REPOSITORY_NAME = "app_repo_name"
+const val APP_ABOUT_CONFIG = "app_about_config"
 const val APP_ICON_IDS = "app_icon_ids"
 const val APP_ID = "app_id"
 const val APP_LAUNCHER_NAME = "app_launcher_name"
@@ -281,6 +282,13 @@ const val LICENSE_COMMONS_CSV = 274877906944L
 
 // Ardoise : police Figtree embarquée dans Commons, sa licence est toujours affichée
 internal const val LICENSE_FIGTREE = 549755813888L
+const val LICENSE_KOIN = 1L shl 40
+const val LICENSE_SQLCIPHER = 1L shl 41
+const val LICENSE_PRETTYTIME = 1L shl 42
+const val LICENSE_SIMPLE_XML = 1L shl 43
+const val LICENSE_CUSTOM_ACTIVITY_ON_CRASH = 1L shl 44
+const val LICENSE_ZSTD_JNI = 1L shl 45
+const val LICENSE_ANDROID_FAST_SCROLL = 1L shl 46
 
 // global intents
 const val OPEN_DOCUMENT_TREE_FOR_ANDROID_DATA_OR_OBB = 1000

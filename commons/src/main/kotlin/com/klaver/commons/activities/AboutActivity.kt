@@ -37,6 +37,7 @@ import com.klaver.commons.extensions.launchPurchaseThankYouIntent
 import com.klaver.commons.extensions.launchViewIntent
 import com.klaver.commons.extensions.showErrorToast
 import com.klaver.commons.extensions.toast
+import com.klaver.commons.helpers.APP_ABOUT_CONFIG
 import com.klaver.commons.helpers.APP_FAQ
 import com.klaver.commons.helpers.APP_ICON_IDS
 import com.klaver.commons.helpers.APP_LAUNCHER_NAME
@@ -46,10 +47,19 @@ import com.klaver.commons.helpers.APP_PACKAGE_NAME
 import com.klaver.commons.helpers.APP_REPOSITORY_NAME
 import com.klaver.commons.helpers.APP_VERSION_NAME
 import com.klaver.commons.helpers.SHOW_FAQ_BEFORE_MAIL
+import com.klaver.commons.models.AboutConfig
 import com.klaver.commons.models.FAQItem
 
 class AboutActivity : BaseComposeActivity() {
     private val appName get() = intent.getStringExtra(APP_NAME) ?: ""
+
+    /** Configuration d'une app non Fossify (null : comportement Fossify d'origine). */
+    private val aboutConfig: AboutConfig? by lazy {
+        intent.getSerializableExtra(APP_ABOUT_CONFIG, AboutConfig::class.java)
+    }
+
+    private val contactEmail: String?
+        get() = aboutConfig?.let { it.contactEmail?.takeIf(String::isNotBlank) }
 
     private var firstVersionClickTS = 0L
     private var clicksSinceFirstClick = 0
@@ -69,24 +79,38 @@ class AboutActivity : BaseComposeActivity() {
                 val showGoogleRelations =
                     remember { resources.getBoolean(R.bool.is_google_play_build) }
                 val showGithubRelations = showGithubRelations()
-                val showDonationLinks = remember { !isThankYouInstalled() || !showGoogleRelations }
+                val config = aboutConfig
+                val showDonationLinks = remember {
+                    (!isThankYouInstalled() || !showGoogleRelations) && config?.showDonations != false
+                }
+                val showContributors = config?.showContributors != false
+                val showInvite = showGoogleRelations || showGithubRelations
+                val showEmail = config == null || contactEmail != null
                 val onEmailClickAlertDialogState = getOnEmailClickAlertDialogState()
                 AboutScreen(
                     goBack = ::finish,
                     helpUsSection = {
-                        HelpUsSection(
-                            onRateThisAppClick = ::onRateThisAppClick,
-                            onInviteClick = ::onInviteClick,
-                            onContributorsClick = ::onContributorsClick,
-                            showDonate = showDonationLinks,
-                            onDonateClick = ::onDonateClick,
-                            showInvite = showGoogleRelations || showGithubRelations,
-                            showRateUs = showGoogleRelations
-                        )
+                        if (showGoogleRelations || showInvite || showContributors || showDonationLinks) {
+                            HelpUsSection(
+                                onRateThisAppClick = ::onRateThisAppClick,
+                                onInviteClick = ::onInviteClick,
+                                onContributorsClick = ::onContributorsClick,
+                                showDonate = showDonationLinks,
+                                onDonateClick = ::onDonateClick,
+                                showInvite = showInvite,
+                                showRateUs = showGoogleRelations,
+                                showContributors = showContributors
+                            )
+                        }
                     },
                     aboutSection = {
                         val setupFAQ = showFAQ()
-                        if (setupFAQ || showGithubRelations) {
+                        val showSection = if (config == null) {
+                            setupFAQ || showGithubRelations
+                        } else {
+                            setupFAQ || showGithubRelations || showEmail
+                        }
+                        if (showSection) {
                             AboutSection(
                                 setupFAQ = setupFAQ,
                                 setupKnownIssues = showGithubRelations,
@@ -94,21 +118,26 @@ class AboutActivity : BaseComposeActivity() {
                                 onKnownIssuesClick = ::launchIssueTracker,
                                 onEmailClick = {
                                     onEmailClick(onEmailClickAlertDialogState::show)
-                                }
+                                },
+                                showEmail = showEmail,
+                                emailLabel = contactEmail ?: stringResource(R.string.my_email)
                             )
                         }
                     },
                     socialSection = {
-                        SocialSection(
-                            onGithubClick = ::onGithubClick,
-                            onRedditClick = ::onRedditClick,
-                            onTelegramClick = ::onTelegramClick
-                        )
+                        if (config?.showSocial != false) {
+                            SocialSection(
+                                onGithubClick = ::onGithubClick,
+                                onRedditClick = ::onRedditClick,
+                                onTelegramClick = ::onTelegramClick
+                            )
+                        }
                     }
                 ) {
                     val (versionName, packageName) = getPackageInfo()
                     OtherSection(
-                        showMoreApps = showGoogleRelations,
+                        showMoreApps = showGoogleRelations && config == null,
+                        showPrivacyPolicy = config == null || !config.privacyPolicyUrl.isNullOrBlank(),
                         onMoreAppsClick = ::launchMoreAppsFromUsIntent,
                         onPrivacyPolicyClick = ::onPrivacyPolicyClick,
                         onLicenseClick = ::onLicenseClick,
@@ -122,6 +151,7 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun getGithubUrl(): String {
+        aboutConfig?.repositoryUrl?.takeIf(String::isNotBlank)?.let { return it.trimEnd('/') }
         return "https://github.com/FossifyOrg/${intent.getStringExtra(APP_REPOSITORY_NAME)}"
     }
 
@@ -131,7 +161,14 @@ class AboutActivity : BaseComposeActivity() {
 
     @Composable
     private fun showGithubRelations() =
-        remember { !intent.getStringExtra(APP_REPOSITORY_NAME).isNullOrEmpty() }
+        remember {
+            val config = aboutConfig
+            if (config != null) {
+                !config.repositoryUrl.isNullOrBlank()
+            } else {
+                !intent.getStringExtra(APP_REPOSITORY_NAME).isNullOrEmpty()
+            }
+        }
 
     @Composable
     private fun getPackageInfo(): Pair<String, String> {
@@ -201,7 +238,7 @@ class AboutActivity : BaseComposeActivity() {
         val separator = "------------------------------"
         val body = "$appVersion$newline$deviceOS$newline$separator$newline$newline"
 
-        val address = if (packageName.startsWith("org.fossify")) {
+        val address = contactEmail ?: if (packageName.startsWith("org.fossify")) {
             getString(R.string.my_email)
         } else {
             getString(R.string.my_fake_email)
@@ -279,6 +316,10 @@ class AboutActivity : BaseComposeActivity() {
     }
 
     private fun onPrivacyPolicyClick() {
+        aboutConfig?.privacyPolicyUrl?.takeIf(String::isNotBlank)?.let {
+            launchViewIntent(it)
+            return
+        }
         val appId = baseConfig.appId.removeSuffix(".debug")
             .removePrefix("org.fossify.")
         val url = "https://www.fossify.org/policy/$appId"

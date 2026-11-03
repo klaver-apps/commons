@@ -97,6 +97,7 @@ import com.klaver.commons.extensions.storeAndroidTreeUri
 import com.klaver.commons.extensions.toast
 import com.klaver.commons.extensions.updateOTGPathFromPartition
 import com.klaver.commons.extensions.writeLn
+import com.klaver.commons.helpers.APP_ABOUT_CONFIG
 import com.klaver.commons.helpers.APP_FAQ
 import com.klaver.commons.helpers.APP_ICON_IDS
 import com.klaver.commons.helpers.APP_LAUNCHER_NAME
@@ -132,6 +133,7 @@ import com.klaver.commons.helpers.isTiramisuPlus
 import com.klaver.commons.helpers.isUpsideDownCakePlus
 import com.klaver.commons.helpers.sumByLong
 import com.klaver.commons.interfaces.CopyMoveListener
+import com.klaver.commons.models.AboutConfig
 import com.klaver.commons.models.FAQItem
 import com.klaver.commons.models.FileDirItem
 import com.klaver.commons.views.MyAppBarLayout
@@ -650,10 +652,14 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         licenseMask: Long,
         versionName: String,
         faqItems: ArrayList<FAQItem>,
-        showFAQBeforeMail: Boolean
+        showFAQBeforeMail: Boolean,
+        aboutConfig: AboutConfig? = null,
     ) {
         hideKeyboard()
         Intent(applicationContext, AboutActivity::class.java).apply {
+            if (aboutConfig != null) {
+                putExtra(APP_ABOUT_CONFIG, aboutConfig)
+            }
             putExtra(APP_ICON_IDS, getAppIconIDs())
             putExtra(APP_LAUNCHER_NAME, getAppLauncherName())
             putExtra(APP_NAME, getString(appNameId))
