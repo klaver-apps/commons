@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : Material Symbols Rounded « contact_support » (graisse 400, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
+<!-- Ardoise : Material Symbols Outlined « contact_support » (graisse 400, grade 0, FILL 0, taille optique 24, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="@dimen/ardoise_icon"
     android:height="@dimen/ardoise_icon"
@@ -8,6 +8,6 @@
     <group android:translateY="960">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M505-190h-40q-143 0-244-101T120-535q0-143 101.5-244T467-880q71 0 131.5 25.5T704-783q45 46 70.5 108.5T800-538q0 131-68 245T557-108q-7 5-15 5t-15-3q-7-3-11.5-9.5T510-130l-5-60Zm60 2q82-69 128.5-162.5T740-538q0-124-77.5-203T467-820q-120 0-203.5 83.5T180-535q0 118 83.5 201.5T465-250h100v62Zm-71-126q11-11 11-27t-11-27q-11-11-27-11t-27 11q-11 11-11 27t11 27q11 11 27 11t27-11ZM370-634q10 4 19.5 0t16.5-13q9-13 24.5-20.5T469-675q26 0 44.5 14t18.5 39q0 19-10.5 38.5T485-538q-23 23-33.5 40.5T441-466q0 11 6.5 19t17.5 8q11 0 18.5-7t9.5-18q3-11 11.5-24t25.5-30q29-29 41-53.5t12-50.5q0-47-33-75t-81-28q-29 0-60.5 13.5T362-670q-6 11-4 21.5t12 14.5Zm90 130Z" />
+            android:pathData="m480-80-10-120h-10q-142 0-241-99t-99-241q0-142 99-241t241-99q71 0 132.5 26.5t108 73q46.5 46.5 73 108T800-540q0 75-24.5 144t-67 128q-42.5 59-101 107T480-80Zm80-146q71-60 115.5-140.5T720-540q0-109-75.5-184.5T460-800q-109 0-184.5 75.5T200-540q0 109 75.5 184.5T460-280h100v54Zm-72-107q12-12 12-29t-12-29q-12-12-29-12t-29 12q-12 12-12 29t12 29q12 12 29 12t29-12Zm-58-115h60q0-30 6-42t38-44q18-18 30-39t12-45q0-51-34.5-76.5T460-720q-44 0-74 24.5T344-636l56 22q5-17 19-33.5t41-16.5q27 0 40.5 15t13.5 33q0 17-10 30.5T480-558q-35 30-42.5 47.5T430-448Zm30-65Z" />
     </group>
 </vector>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : Material Symbols Rounded « label » (graisse 400, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
+<!-- Ardoise : Material Symbols Outlined « label » (graisse 400, grade 0, FILL 0, taille optique 24, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="@dimen/ardoise_icon"
     android:height="@dimen/ardoise_icon"
@@ -8,6 +8,6 @@
     <group android:translateY="960">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M140-160q-24.75 0-42.37-17.63Q80-195.25 80-220v-520q0-24.75 17.63-42.38Q115.25-800 140-800h471q14.25 0 27 6.37 12.75 6.38 21 17.63l195 260q12 15.68 12 35.84Q866-460 854-444L660-184q-8.25 11.25-21 17.62-12.75 6.38-27 6.38H140Zm0-60h471l195-260-195-260H140v520Zm333-260Z" />
+            android:pathData="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h440q19 0 36 8.5t28 23.5l216 288-216 288q-11 15-28 23.5t-36 8.5H160Zm0-80h440l180-240-180-240H160v480Zm220-240Z" />
     </group>
 </vector>

@@ -470,7 +470,7 @@
     <!-- FAB : 56dp, radius-lg, accent -->
     <!--
         Sélecteur d'heure Material : les boutons qui basculent entre cadran et clavier prennent les symboles
-        Material Symbols Rounded « schedule » et « keyboard » au lieu des icônes Material de la bibliothèque.
+        Material Symbols Outlined « schedule » et « keyboard » au lieu des icônes Material de la bibliothèque.
     -->
     <style name="ThemeOverlay.Ardoise.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
         <item name="materialTimePickerStyle">@style/Widget.Ardoise.MaterialTimePicker</item>

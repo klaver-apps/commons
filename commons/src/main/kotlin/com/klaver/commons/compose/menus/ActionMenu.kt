@@ -53,7 +53,7 @@ data class ActionItem(
     val overflowMode: OverflowMode = OverflowMode.IF_NECESSARY,
     val doAction: () -> Unit,
     val iconColor: Color? = null,
-    /** Ardoise : icône du jeu Material Symbols Rounded (ardoise_ic_*), prioritaire sur [icon]. */
+    /** Ardoise : icône du jeu Material Symbols Outlined (ardoise_ic_*), prioritaire sur [icon]. */
     @DrawableRes
     val iconRes: Int? = null,
 ) {

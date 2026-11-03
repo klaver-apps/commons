@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     Avatar d'une conversation ou d'un groupe sans photo : pastille colorée (teinte posée par le code) et symbole
-    Material Symbols Rounded « group ». Le symbole garde la même proportion quelle que soit la taille de l'avatar.
+    Material Symbols Outlined « group ». Le symbole garde la même proportion quelle que soit la taille de l'avatar.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/attendee_circular_background">

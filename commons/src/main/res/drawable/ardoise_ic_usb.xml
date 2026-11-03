@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : Material Symbols Rounded « usb » (graisse 400, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
+<!-- Ardoise : Material Symbols Outlined « usb » (graisse 400, grade 0, FILL 0, taille optique 24, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="@dimen/ardoise_icon"
     android:height="@dimen/ardoise_icon"
@@ -8,6 +8,6 @@
     <group android:translateY="960">
         <path
             android:fillColor="#FFFFFFFF"
-            android:pathData="M428-100q-20-20-20-52 0-22 11-40t31-29v-111H302q-24 0-42-18t-18-42v-109q-20-9-31-26.5T200-568q0-32 20-52t52-20q32 0 52 20t20 52q0 23-11 40.5T302-501v109h148v-340h-50q-9 0-13-8t1-16l80-109q5-6 12-6t12 6l80 109q5 8 1 16t-13 8h-50v340h148v-104h-27q-6 0-10.5-4.5T616-511v-114q0-6 4.5-10.5T631-640h114q6 0 10.5 4.5T760-625v114q0 6-4.5 10.5T745-496h-27v104q0 24-18 42t-42 18H510v111q20 11 31 30t11 39q0 32-20 52t-52 20q-32 0-52-20Z" />
+            android:pathData="M423.5-103.5Q400-127 400-160q0-21 11-39t29-29v-92H320q-33 0-56.5-23.5T240-400v-92q-18-9-29-27t-11-41q0-33 23.5-56.5T280-640q33 0 56.5 23.5T360-560q0 23-11 40t-29 28v92h120v-320h-80l120-160 120 160h-80v320h120v-80h-40v-160h160v160h-40v80q0 33-23.5 56.5T640-320H520v92q19 10 29.5 28t10.5 40q0 33-23.5 56.5T480-80q-33 0-56.5-23.5Z" />
     </group>
 </vector>
