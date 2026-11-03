@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Yhteystietoja ei löytynyt</string>
     <string name="request_the_required_permissions">Pyydä tarvittavia oikeuksia</string>
     <string name="no_access_to_contacts">Sovelluksella ei ole käyttöoikeutta yhteystietoihin</string>
-    <string name="no_phone_call_permission">Sovelluksella ei ole käyttöoikeutta puhelujen aloittamiseen, myönnä käyttöoikeus laitteen asetuksissa</string>
     <string name="insert_text_here">Lisää teksti tähän</string>
     <string name="call_person">Soita %s</string>
     <string name="confirm_calling_person">Vahvista puhelu yhteystiedolle %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Kahdeksan</string>
     <string name="nine">Yhdeksän</string>
     <string name="value">Arvo</string>
-    <string name="value_cannot_be_empty">Arvo ei voi olla tyhjä</string>
     <string name="create_new_contact">Luo uusi yhteystieto</string>
     <string name="add_to_existing_contact">Lisää olemassa olevaan yhteystietoon</string>
     <string name="app_corrupt">App korruptoitunut</string>
@@ -161,31 +159,19 @@
     <string name="no_camera_permissions">Lupa kameraan vaaditaan</string>
     <string name="no_audio_permissions">Lupa ääneen vaaditaan</string>
     <string name="no_permission">Käyttöoikeutta ei ole</string>
-    <string name="allow_notifications_reminders">Muistutusten näyttäminen vaatii, että sallit sovelluksen ilmoitusten näyttämisen.</string>
-    <string name="allow_full_screen_notifications_reminders">Salli sovelluksen koko näytön ilmoitusten näyttäminen; muuten osa ilmoituksista saattaa jäädä näyttämättä.</string>
-    <string name="allow_notifications_files">Salli sovelluksen ilmoitusten näyttäminen, jotta voit nähdä edistymispalkin.</string>
-    <string name="allow_notifications_music_player">Salli sovelluksen ilmoitusten näyttäminen, jotta kappaleita voidaan toistaa.</string>
-    <string name="allow_notifications_voice_recorder">Salli sovelluksen ilmoitusten näyttäminen, jotta ääntä voidaan nauhoittaa.</string>
-    <string name="allow_notifications_incoming_calls">Salli sovelluksen ilmoitusten näyttäminen, jotta tulevat puhelut voidaan näyttää.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Salli sovelluksen koko näytön ilmoitusten näyttäminen; muuten osa tulevista puheluista saattaa jäädä näyttämättä.</string>
     <string name="allow_notifications_incoming_messages">Salli sovelluksen ilmoitusten näyttäminen, jotta viestit voidaan näyttää.</string>
     <string name="allow_alarm_scheduled_messages">Salli sovelluksen käyttöoikeus sisäisiin hälytyksiin, jotta ajastettuja viestejä voidaan lähettää.</string>
-    <string name="allow_location_permission">Salli sovelluksen sijainnin käyttö.</string>
     <string name="grant_permission">Anna käyttöoikeus</string>
     <string name="permission_required">Käyttöoikeus vaaditaan</string>
     <string name="rename_file">Uudelleennimeä tiedosto</string>
     <string name="rename_folder">Uudelleennimeä kansio</string>
     <string name="rename_file_error">Tiedostoa ei voitu uudelleennimetä</string>
     <string name="rename_folder_error">Kansiota ei voitu uudelleennimetä</string>
-    <string name="rename_folder_empty">Kansiolle täytyy antaa nimi</string>
     <string name="rename_folder_exists">Nimi on jo käytössä</string>
     <string name="rename_folder_root">Juurihakemistoa ei voi uudelleennimetä</string>
     <string name="rename_folder_ok">Kansio uudelleennimetty</string>
     <string name="renaming_folder">Uudelleennimetään kansio</string>
-    <string name="filename_cannot_be_empty">Tiedostolle täytyy antaa nimi</string>
-    <string name="filename_invalid_characters">Tiedostonimi sisältää kiellettyjä merkkejä</string>
     <string name="filename_invalid_characters_placeholder">Tiedostonimi \'%s\' sisältää kiellettyjä merkkejä</string>
-    <string name="extension_cannot_be_empty">Tiedostomuoto ei voi olla tyhjä</string>
     <string name="source_file_doesnt_exist">Lähdetiedostoa %s ei löydy</string>
     <string name="prepend_filenames">Lisää tekstiä tiedostonimen eteen</string>
     <string name="append_filenames">Lisää tekstiä tiedostonimien taakse</string>
@@ -205,7 +191,6 @@
     <string name="source">Lähde</string>
     <string name="destination">Kohde</string>
     <string name="select_destination">Valitse kohde</string>
-    <string name="click_select_destination">Kosketa valitaksesi kohteen</string>
     <string name="invalid_destination">Valittuun kohteeseen ei voitu kirjoittaa</string>
     <string name="please_select_destination">Valitse kohde</string>
     <string name="source_and_destination_same">Lähde ja kohde eivät voi olla samat</string>
@@ -213,7 +198,6 @@
     <string name="copying">Kopioidaan…</string>
     <string name="copying_success">Tiedostot kopioitu onnistuneesti</string>
     <string name="copying_success_one">Tiedosto kopioitu onnistuneesti</string>
-    <string name="copy_move_failed">Tapahtui virhe</string>
     <string name="moving">Siirretään…</string>
     <string name="moving_success">Tiedostot siirretty onnistuneesti</string>
     <string name="moving_success_one">Tiedosto siirretty onnistuneesti</string>
@@ -259,7 +243,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Paina \'&lt;b&gt;Tallenna&lt;/b&gt;\' seuraavan ruudun alalaidasta luodaksesi uuden kansion.</string>
     <string name="confirm_selection">Vahvista valinta</string>
     <string name="loading">Ladataan…</string>
-    <string name="access_storage_prompt">Anna sovellukselle käyttöoikeus kaikkiin tiedoistoihin, muutoin se ei välttämättä toimi.</string>
     <plurals name="items">
         <item quantity="one">%d kohde</item>
         <item quantity="other">%d kohdetta</item>
@@ -415,10 +398,6 @@
     <string name="yes">Kyllä</string>
     <string name="no">Peruuta</string>
     <string name="maybe">Ehkä</string>
-    <plurals name="delete_warning">
-        <item quantity="one">VAROITUS: Olet poistamassa %d kansion</item>
-        <item quantity="other">VAROITUS: Olet poistamassa %d kansiota</item>
-    </plurals>
     <string name="enter_pin">Syötä PIN</string>
     <string name="please_enter_pin">Syötä PIN</string>
     <string name="wrong_pin">Väärä PIN</string>
@@ -573,7 +552,6 @@
     <string name="time_remaining">Aikaa jäljellä: \n%s</string>
     <string name="alarm_warning">Varmista että hälytys toimii ennenkuin turvaudut siihen. Se voi toimia virheellisesti laitteesi virransäästötoiminnoista riippuen.</string>
     <string name="reminder_warning">Varmista että muistutus toimii ennenkuin turvaudut siihen. Se voi toimia virheellisesti laitteesi virransäästötoiminnoista riippuen.</string>
-    <string name="notifications_disabled">Tämän sovelluksen ilmoitukset ovat poissa käytöstä. Kytke ilmoitukset päälle laitteesi asetuksista.</string>
     <string name="alarm">Herätys</string>
     <string name="snooze">Torkuta</string>
     <string name="dismiss">Hylkää</string>
@@ -752,7 +730,6 @@
     <string name="other">Muut</string>
     <string name="privacy_policy">Tietosuojakäytäntö</string>
     <string name="version_placeholder">Versio %s</string>
-    <string name="hello">Hei :)</string>
     <string name="about_footer">Tehty ❤️:llä Slovakiassa</string>
     <string name="additional_info">Lisätietoa</string>
     <string name="app_version">Sovelluksen versio: %s</string>
@@ -935,7 +912,6 @@
     <string name="known_issues">Tunnettuja ongelmia</string>
     <string name="number_of_items">Kohteiden lukumäärä</string>
     <string name="all_fossify_apps">Kaikki Fossify sovellukset</string>
-    <string name="allow_alarm_sleep_timer">Sovellus tarvitsee pääsyn hälytyksiin. Muutoin hälytystä ei voi kytkeä pois päältä uniajastimen ajan loputtua.</string>
     <string name="purchase_simple_thank_you">Osta Fossify Thank You</string>
     <string name="theme_and_colors">Teema ja värit</string>
     <string name="app_icon_color_warning">Varoitus: Tietyt käynnistimet eivät välttämättä käsittele mukautettuja sovelluskuvakkeita oikein. Mikäli kuvake katoaa, yritä käynnistää sovellus Google Play:n tai sovelman kautta. Käynnistyksen jälkeen, palauta kuvakkeen vihreä väri #106D1F. Joissain tapauksissa sovelluksen uudelleenasennus voi olla tarpeen.</string>

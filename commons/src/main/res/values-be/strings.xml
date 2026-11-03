@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Кантакты не знойдзены</string>
     <string name="request_the_required_permissions">Запытайце неабходныя дазволы</string>
     <string name="no_access_to_contacts">Праграма не можа атрымаць доступ да вашых кантактаў</string>
-    <string name="no_phone_call_permission">Прыкладанне не мае дазволу ініцыяваць тэлефонныя званкі, дайце яго ў наладах прылады</string>
     <string name="insert_text_here">Устаўце сюды тэкст</string>
     <string name="call_person">Выклік %s</string>
     <string name="confirm_calling_person">Пацвердзіце выклік %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Восем</string>
     <string name="nine">Дзевяць</string>
     <string name="value">Значэнне</string>
-    <string name="value_cannot_be_empty">Значэнне не можа быць пустым</string>
     <string name="create_new_contact">Стварыць новы кантакт</string>
     <string name="add_to_existing_contact">Дадаць да існуючага кантакту</string>
     <string name="app_corrupt">Прыкладанне пашкоджана</string>
@@ -149,11 +147,6 @@
     <string name="no_camera_permissions">Патрабуецца дазвол на доступ да камеры</string>
     <string name="no_audio_permissions">Патрабуецца дазвол на доступ да мікрафону</string>
     <string name="no_permission">Няма дазволу</string>
-    <string name="allow_notifications_reminders">Вы павінны дазволіць праграме паказваць апавяшчэнні, інакш яна не можа паказваць напаміны.</string>
-    <string name="allow_notifications_files">Вы павінны дазволіць праграме паказваць апавяшчэнні, у адваротным выпадку яна не можа паказваць панэль прагрэсу.</string>
-    <string name="allow_notifications_music_player">Вы павінны дазволіць праграме паказ апавяшчэнняў, інакш яна не можа прайграваць песні.</string>
-    <string name="allow_notifications_voice_recorder">Вы павінны дазволіць праграме паказ апавяшчэнняў, у адваротным выпадку яна не можа запісваць аўдыя.</string>
-    <string name="allow_notifications_incoming_calls">Вы павінны дазволіць праграме паказваць апавяшчэнні, інакш яна не зможа паказваць ўваходныя выклікі.</string>
     <string name="allow_notifications_incoming_messages">Вы павінны дазволіць праграме паказваць апавяшчэнні, у адваротным выпадку яна не можа паказваць ўваходныя паведамленні.</string>
     <string name="grant_permission">Даць дазвол</string>
     <string name="permission_required">Патрабуецца дазвол</string>
@@ -161,15 +154,11 @@
     <string name="rename_folder">Перайменаваць папку</string>
     <string name="rename_file_error">Не атрымалася перайменаваць файл</string>
     <string name="rename_folder_error">Не атрымалася перайменаваць папку</string>
-    <string name="rename_folder_empty">Назва папкі не можа быць пустой</string>
     <string name="rename_folder_exists">Папка з такой назвай ужо існуе</string>
     <string name="rename_folder_root">Немагчыма перайменаваць каранёвую папку</string>
     <string name="rename_folder_ok">Папка паспяхова перайменавана</string>
     <string name="renaming_folder">Перайменаванне папкі</string>
-    <string name="filename_cannot_be_empty">Назва файла не можа быць пустой</string>
-    <string name="filename_invalid_characters">Імя файла змяшчае недапушчальныя сімвалы</string>
     <string name="filename_invalid_characters_placeholder">Імя файла\'%s\' змяшчае недапушчальныя сімвалы</string>
-    <string name="extension_cannot_be_empty">Пашырэнне не можа быць пустым</string>
     <string name="source_file_doesnt_exist">Зыходны файл %s не існуе</string>
     <string name="prepend_filenames">Дадайце тэкст перад назвай файла</string>
     <string name="append_filenames">Дадайце тэкст пасля назвы файла</string>
@@ -189,7 +178,6 @@
     <string name="source">Крыніца</string>
     <string name="destination">Мэта</string>
     <string name="select_destination">Выберыце пункт прызначэння</string>
-    <string name="click_select_destination">Націсніце тут, каб выбраць пункт прызначэння</string>
     <string name="invalid_destination">Немагчыма запісаць у выбраны пункт прызначэння</string>
     <string name="please_select_destination">Выберыце пункт прызначэння</string>
     <string name="source_and_destination_same">Крыніца і пункт прызначэння не могуць быць аднолькавымі</string>
@@ -197,7 +185,6 @@
     <string name="copying">Капіяванне…</string>
     <string name="copying_success">Капіяванне файлаў паспяхова выканана</string>
     <string name="copying_success_one">Капіяванне файла паспяхова выканана</string>
-    <string name="copy_move_failed">Адбылася памылка</string>
     <string name="moving">Перамяшчэнне…</string>
     <string name="moving_success">Перамяшчэнне файлаў паспяхова выканана</string>
     <string name="moving_success_one">Перамяшчэнне файла паспяхова выканана</string>
@@ -243,7 +230,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Калі ласка, націсніце \'&lt;b&gt;Захаваць&lt;/b&gt;\' унізе наступнага экрана, каб стварыць новую тэчку.</string>
     <string name="confirm_selection">Пацвердзіце выбар</string>
     <string name="loading">Загрузка…</string>
-    <string name="access_storage_prompt">Дайце нашаму прылажэнню доступ да ўсіх вашых файлаў, без гэтага яно можа працаваць дрэнна.</string>
     <plurals name="items">
         <item quantity="one">%d элемент</item>
         <item quantity="few">%d элемента</item>
@@ -397,12 +383,6 @@
     <string name="yes">Так</string>
     <string name="no">Не</string>
     <string name="maybe">Магчыма</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ПАПЯРЭДЖАННЕ: Вы выдаляеце %d папку</item>
-        <item quantity="few">ПАПЯРЭДЖАННЕ: Вы выдаляеце %d папкі</item>
-        <item quantity="many">ПАПЯРЭДЖАННЕ: Вы выдаляеце %d папак</item>
-        <item quantity="other">ПАПЯРЭДЖАННЕ: Вы выдаляеце %d папак</item>
-    </plurals>
     <string name="pin">PIN-код</string>
     <string name="enter_pin">Увядзіце PIN-код</string>
     <string name="please_enter_pin">Увядзіце PIN-код</string>
@@ -612,7 +592,6 @@
     <string name="time_remaining">Пакінуты час:\n%s</string>
     <string name="alarm_warning">Пераканайцеся, што будзільнік працуе правільна, перш чым спадзявацца на яго. Ён можа не працаваць належным чынам з-за сістэмных абмежаванняў, звязаных з эканоміяй батарэі.</string>
     <string name="reminder_warning">Калі ласка, пераканайцеся, што напамінкі працуюць належным чынам, перш чым спадзявацца на іх. Праверце зарад батарэі вашага прылады і налады апавяшчэнняў, калі нішто не блакуе нагадванні ці не адключае прыкладанне ў фонавым рэжыме.</string>
-    <string name="notifications_disabled">Апавяшчэння гэтага прыкладання адключаныя. Калі ласка, зайдзіце ў Налады вашага прылады, каб уключыць іх.</string>
     <string name="alarm">Будзільнік</string>
     <string name="snooze">Адкласці</string>
     <string name="dismiss">Адхіліць</string>
@@ -796,7 +775,6 @@
     <string name="other">Іншае</string>
     <string name="privacy_policy">Палітыка прыватнасці</string>
     <string name="version_placeholder">Версія %s</string>
-    <string name="hello">Прывітанне :)</string>
     <string name="about_footer">Зроблена з ❤️ у Славакіі</string>
     <string name="additional_info">Дадатковая інфармацыя</string>
     <string name="app_version">Версія праграмы: %s</string>

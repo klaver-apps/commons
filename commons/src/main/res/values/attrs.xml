@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Ardoise : jetons sans rôle Material équivalent, résolus par le thème (standard ou contraste élevé) -->
+    <attr name="ardoiseSurfaceEdge" format="color" />
+    <attr name="ardoiseBar" format="color" />
+
     <attr name="applyWindowInsets" format="boolean" />
 
     <declare-styleable name="BottomActionMenuItem">

@@ -58,15 +58,11 @@
     <string name="rename_folder">Qovluğu yenidən adlandır</string>
     <string name="rename_file_error">Faylı adlandırmaq olmur</string>
     <string name="rename_folder_error">Qovluğu adlandırmaq olmur</string>
-    <string name="rename_folder_empty">Qovluq adı boş ola bilməz</string>
     <string name="rename_folder_exists">Bu adda qovluq artıq mövcuddur</string>
     <string name="rename_folder_root">Yaddaşın root qovluğunu adlandırmaq olmur</string>
     <string name="rename_folder_ok">Qovluq uğurla adlandırıldı</string>
     <string name="renaming_folder">Qovluq adlandırma</string>
-    <string name="filename_cannot_be_empty">Fayl adı boş ola bilməz</string>
-    <string name="filename_invalid_characters">Faylın adında etibarsız simvollar var</string>
     <string name="filename_invalid_characters_placeholder">Fayl adı \'%s\' etibarsız simvollar ehtiva edir</string>
-    <string name="extension_cannot_be_empty">Uzantı boş ola bilməz</string>
     <string name="source_file_doesnt_exist">Kök faylı %s yoxdur</string>
     <string name="copy">Kopyala</string>
     <string name="move">Yerini dəyiş</string>
@@ -76,14 +72,12 @@
     <string name="source">Kök</string>
     <string name="destination">Hədəf</string>
     <string name="select_destination">Hədəf seç</string>
-    <string name="click_select_destination">Hədəf seçmək üçün bura bas</string>
     <string name="invalid_destination">Seçilmiş hədəfə yazmaq olmur</string>
     <string name="please_select_destination">Xahiş olunur hədəf seçin</string>
     <string name="source_and_destination_same">Kök və hədəf eyni ola bilməz</string>
     <string name="copy_failed">Faylları kopyalamaq olmur</string>
     <string name="copying">Kopyalanır…</string>
     <string name="copying_success">Fayl uğurla kopyalandı</string>
-    <string name="copy_move_failed">Xəta baş verdi</string>
     <string name="moving">Yerini dəyişir…</string>
     <string name="moving_success">Faylın yeri uğurla dəyişdirildi</string>
     <string name="moving_success_partial">Bəzi faylların yeri dəyişdirilmir</string>
@@ -210,10 +204,6 @@
     <string name="do_not_ask_again">Bu oturumda birdə soruşma</string>
     <string name="yes">Bəli</string>
     <string name="no">Xeyr</string>
-    <plurals name="delete_warning">
-        <item quantity="one">WARNING: You are deleting %d folder</item>
-        <item quantity="other">XƏBƏRDARLIQ: %d sayda qovluğu silirsiniz</item>
-    </plurals>
     <string name="enter_pin">PIN\'i daxil edin</string>
     <string name="please_enter_pin">Xahiş olunur PIN\'i daxil edin</string>
     <string name="wrong_pin">PIN yanlışdır</string>

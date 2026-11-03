@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Nenalezeny žádné kontakty</string>
     <string name="request_the_required_permissions">Vyžádat potřebná oprávnění</string>
     <string name="no_access_to_contacts">Aplikace nemohla získat přístup k vašim kontaktům</string>
-    <string name="no_phone_call_permission">Aplikace nemá oprávnění pro zahájení telefonních hovorů. Prosím, poskytněte jej v nastavení zařízení</string>
     <string name="insert_text_here">Sem vložte text</string>
     <string name="call_person">Zavolat %s</string>
     <string name="confirm_calling_person">Potvrďte volání %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Osm</string>
     <string name="nine">Devět</string>
     <string name="value">Hodnota</string>
-    <string name="value_cannot_be_empty">Hodnota nesmí být prázdná</string>
     <string name="create_new_contact">Vytvořit nový kontakt</string>
     <string name="add_to_existing_contact">Přidat k existujícímu kontaktu</string>
     <string name="app_corrupt">Aplikace je poškozená</string>
@@ -159,31 +157,19 @@
     <string name="no_camera_permissions">Je vyžadováno oprávnění pro přístup k fotoaparátu</string>
     <string name="no_audio_permissions">Je vyžadováno oprávnění pro přístup ke zvuku</string>
     <string name="no_permission">Žádné oprávnění</string>
-    <string name="allow_notifications_reminders">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže zobrazovat připomenutí.</string>
-    <string name="allow_full_screen_notifications_reminders">Musíte aplikaci povolit zobrazování oznámení na celou obrazovku, jinak vám mohou uniknout některá připomenutí.</string>
-    <string name="allow_notifications_files">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže zobrazovat ukazatel průběhu.</string>
-    <string name="allow_notifications_music_player">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže přehrávat hudbu.</string>
-    <string name="allow_notifications_voice_recorder">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže nahrávat zvuk.</string>
-    <string name="allow_notifications_incoming_calls">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže zobrazovat příchozí hovory.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Musíte aplikaci povolit zobrazování oznámení na celou obrazovku, jinak můžete zmeškat některé příchozí hovory.</string>
     <string name="allow_notifications_incoming_messages">Musíte aplikaci povolit zobrazování upozornění, jinak nemůže zobrazovat příchozí zprávy.</string>
     <string name="allow_alarm_scheduled_messages">Musíte aplikaci povolit přístup k interním upozorněním, jinak nemůže odesílat naplánované zprávy.</string>
-    <string name="allow_location_permission">Musíte aplikaci povolit přístup k vaší poloze, jinak ji nemůže zjistit.</string>
     <string name="grant_permission">Povolit oprávnění</string>
     <string name="permission_required">Vyžadováno oprávnění</string>
     <string name="rename_file">Přejmenovat soubor</string>
     <string name="rename_folder">Přejmenovat složku</string>
     <string name="rename_file_error">Nepodařilo se přejmenovat soubor</string>
     <string name="rename_folder_error">Nepodařilo se přejmenovat složku</string>
-    <string name="rename_folder_empty">Název složky nesmí být prázdný</string>
     <string name="rename_folder_exists">Složka s tímto názvem již existuje</string>
     <string name="rename_folder_root">Nelze přejmenovat kořenovou složku úložiště</string>
     <string name="rename_folder_ok">Složka byla úspěšně přejmenována</string>
     <string name="renaming_folder">Přejmenování složky</string>
-    <string name="filename_cannot_be_empty">Název souboru nemůže být prázdný</string>
-    <string name="filename_invalid_characters">Název souboru obsahuje neplatné znaky</string>
     <string name="filename_invalid_characters_placeholder">Název souboru „%s“ obsahuje neplatné znaky</string>
-    <string name="extension_cannot_be_empty">Přípona nemůže být prázdná</string>
     <string name="source_file_doesnt_exist">Zdrojový soubor %s neexistuje</string>
     <string name="prepend_filenames">Přidat text před názvy souborů</string>
     <string name="append_filenames">Přidat text za názvy souborů</string>
@@ -203,7 +189,6 @@
     <string name="source">Zdroj</string>
     <string name="destination">Cíl</string>
     <string name="select_destination">Zvolit cílovou složku</string>
-    <string name="click_select_destination">Klikněte zde pro volbu cílové složky</string>
     <string name="invalid_destination">Nelze zapisovat do zvolené cílové složky</string>
     <string name="please_select_destination">Prosím, zvolte cílovou složku</string>
     <string name="source_and_destination_same">Zdrojová a cílová složka nemohou být stejné</string>
@@ -211,7 +196,6 @@
     <string name="copying">Kopírování…</string>
     <string name="copying_success">Soubory byly úspěšně zkopírovány</string>
     <string name="copying_success_one">Soubor byl úspěšně zkopírován</string>
-    <string name="copy_move_failed">Vyskytla se chyba</string>
     <string name="moving">Přesouvání…</string>
     <string name="moving_success">Soubory byly úspěšně přesunuty</string>
     <string name="moving_success_one">Soubor byl úspěšně přesunut</string>
@@ -257,7 +241,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Pro vytvoření nové složky stiskněte \'&lt;b&gt;Uložit&lt;/b&gt;\' na další obrazovce dole.</string>
     <string name="confirm_selection">Potvrdit výběr</string>
     <string name="loading">Načítání…</string>
-    <string name="access_storage_prompt">Prosím, poskytněte aplikaci přístup ke všem vašim souborům. Bez toho nemusí fungovat dobře.</string>
     <plurals name="items">
         <item quantity="one">%d položka</item>
         <item quantity="few">%d položky</item>
@@ -413,12 +396,6 @@
     <string name="yes">Ano</string>
     <string name="no">Ne</string>
     <string name="maybe">Možná</string>
-    <plurals name="delete_warning">
-        <item quantity="one">UPOZORNĚNÍ: Chystáte se smazat %d složku</item>
-        <item quantity="few">UPOZORNĚNÍ: Chystáte se smazat %d složky</item>
-        <item quantity="many">UPOZORNĚNÍ: Chystáte se smazat %d složek</item>
-        <item quantity="other">UPOZORNĚNÍ: Chystáte se smazat %d složek</item>
-    </plurals>
     <string name="enter_pin">Zadejte PIN</string>
     <string name="please_enter_pin">Prosím, zadejte PIN</string>
     <string name="wrong_pin">Nesprávný PIN</string>
@@ -629,7 +606,6 @@
     <string name="time_remaining">Zbývající čas: \n%s</string>
     <string name="alarm_warning">Před spoléháním se na budík se prosím ujistěte, že funguje správně. Některá systémová omezení spojená se zvýšením výdrže baterie mohou způsobovat problémy.</string>
     <string name="reminder_warning">Před spoléháním se na připomínky se prosím ujistěte, že fungují správně. Zkontrolujte na svém zařízení nastavení baterie a oznamování, zda tam není nic blokujícího připomínky nebo ukončujícího aplikace běžící na pozadí.</string>
-    <string name="notifications_disabled">Oznámení této aplikace jsou vypnuta. Pro jejich povolení prosím přejděte do nastavení svého zařízení.</string>
     <string name="alarm">Budík</string>
     <string name="snooze">Odložit</string>
     <string name="dismiss">Zavřít</string>
@@ -822,7 +798,6 @@
     <string name="other">Ostatní</string>
     <string name="privacy_policy">Zásady ochrany osobních údajů</string>
     <string name="version_placeholder">Verze %s</string>
-    <string name="hello">Ahoj :)</string>
     <string name="about_footer">Vyrobeno s ❤️ na Slovensku</string>
     <string name="additional_info">Dodatečné informace</string>
     <string name="app_version">Verze aplikace: %s</string>
@@ -1003,7 +978,6 @@
     <string name="ok">OK</string>
     <string name="pin">PIN</string>
     <string name="pin_must_be_4_digits_long">PIN musí být dlouhý alespoň 4 znaky</string>
-    <string name="allow_alarm_sleep_timer">Musíte aplikaci povolit přístup k interním budíkům, jinak nemůže vypnout aplikaci po časovači spánku.</string>
     <string name="website">Webové stránky</string>
     <string name="purchase_thank_you"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Pro použití této funkce si prosíme zakupte <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Poděkování Fossify</a> a podpořte vývoj. Děkujeme!\n \u0020 \u0020 \u0020 \u0020]]></string>
     <string name="contributors_label"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Tento seznam obsahuje všechny, kteří významněji pomohli u jakékoli aplikace ze sady Fossify, nejen u této. Překlady jsou spravovány dobrovolníky,\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020dejte nám vědět, pokud chcete také přispět. Návod k překladu se nachází na <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">tomto webu</a>. Pokud máte nějaké dotazy, můžete nás také kontaktovat na adrese <a href="mailto:hello@fossify.org">hello@fossify.org</a>.\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Děkujeme všem přispěvatelům a dalším podporovatelům!\n \u0020 \u0020 \u0020 \u0020]]></string>

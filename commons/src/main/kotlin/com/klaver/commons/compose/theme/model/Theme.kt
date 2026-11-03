@@ -3,15 +3,13 @@ package com.klaver.commons.compose.theme.model
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.colorResource
-import com.klaver.commons.R
 import com.klaver.commons.compose.extensions.config
-import com.klaver.commons.compose.theme.isInDarkThemeAndSurfaceIsNotLitWell
-import com.klaver.commons.helpers.isSPlus
 
+/**
+ * Ardoise : seul [SystemDefaultMaterialYou] est encore produit. Les autres variantes sont conservées pour la
+ * compatibilité des apps, mais ne sont plus jamais renvoyées.
+ */
 @Stable
 sealed class Theme : CommonTheme {
 
@@ -66,7 +64,7 @@ sealed class Theme : CommonTheme {
                 appIconColorInt = config.appIconColor,
                 primaryColorInt = config.primaryColor,
                 backgroundColorInt = config.backgroundColor,
-                textColorInt = if (isSPlus()) colorResource(R.color.you_neutral_text_color).toArgb() else (if (isInDarkThemeAndSurfaceIsNotLitWell()) Color.White else Color.Black).toArgb()
+                textColorInt = config.textColor
             )
         }
     }

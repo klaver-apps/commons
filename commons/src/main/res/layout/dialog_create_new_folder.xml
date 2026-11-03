@@ -4,9 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:paddingLeft="@dimen/activity_margin"
+    android:paddingStart="@dimen/activity_margin"
     android:paddingTop="@dimen/activity_margin"
-    android:paddingRight="@dimen/activity_margin">
+    android:paddingEnd="@dimen/activity_margin">
 
     <com.klaver.commons.views.MyTextInputLayout
         android:id="@+id/folder_path_hint"
@@ -36,7 +36,7 @@
             android:inputType="textCapSentences"
             android:singleLine="true"
             android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size" />
+            android:textAppearance="@style/TextAppearance.Ardoise.Body" />
 
     </com.klaver.commons.views.MyTextInputLayout>
 </LinearLayout>

@@ -1294,12 +1294,12 @@
     <ID>ModifierMissing:DonationScreen.kt$DonationListItem</ID>
     <ID>ModifierMissing:DonationScreen.kt$DonationPlatforms</ID>
     <ID>ModifierMissing:SimpleScaffoldTopBar.kt$SimpleBackIcon</ID>
-    <ID>ModifierNotUsedAtRoot:ChangeDateTimeFormatDialog.kt$modifier = modifier .padding(bottom = 64.dp) .verticalScroll(rememberScrollState())</ID>
-    <ID>ModifierNotUsedAtRoot:CustomIntervalPickerDialog.kt$modifier = modifier .padding(bottom = 64.dp) .verticalScroll(rememberScrollState())</ID>
-    <ID>ModifierNotUsedAtRoot:FileConflictDialog.kt$modifier = modifier .padding(bottom = 64.dp) .verticalScroll(rememberScrollState())</ID>
-    <ID>ModifierNotUsedAtRoot:RadioGroupDialog.kt$modifier = modifier .padding(bottom = if (shouldShowOkButton) 64.dp else 18.dp) .verticalScroll(rememberScrollState())</ID>
-    <ID>ModifierNotUsedAtRoot:SettingsTitleTextComponent.kt$modifier = modifier</ID>
-    <ID>ModifierNotUsedAtRoot:WritePermissionDialog.kt$modifier = modifier .padding(bottom = 64.dp) .verticalScroll(rememberScrollState())</ID>
+    <ID>ModifierNotUsedAtRoot:ChangeDateTimeFormatDialog.kt$modifier = modifier .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4) .verticalScroll(rememberScrollState())</ID>
+    <ID>ModifierNotUsedAtRoot:CustomIntervalPickerDialog.kt$modifier = modifier .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4) .verticalScroll(rememberScrollState())</ID>
+    <ID>ModifierNotUsedAtRoot:FileConflictDialog.kt$modifier = modifier .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4) .verticalScroll(rememberScrollState())</ID>
+    <ID>ModifierNotUsedAtRoot:RadioGroupDialog.kt$modifier = modifier .padding(bottom = bottomPadding) .verticalScroll(rememberScrollState())</ID>
+    <ID>ModifierNotUsedAtRoot:SettingsTitleTextComponent.kt$modifier = modifier.semantics { heading() }</ID>
+    <ID>ModifierNotUsedAtRoot:WritePermissionDialog.kt$modifier = modifier .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4) .verticalScroll(rememberScrollState())</ID>
     <ID>MultipleEmitters:ManageBlockedNumbersScreen.kt$BlockedNumberTrailingContent</ID>
     <ID>MultipleEmitters:WritePermissionDialog.kt$CreateDocumentSDK30</ID>
     <ID>MultipleEmitters:WritePermissionDialog.kt$OTG</ID>

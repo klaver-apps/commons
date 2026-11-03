@@ -1,27 +1,24 @@
 package com.klaver.commons.compose.lists
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import com.klaver.commons.R
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.extensions.rememberMutableInteractionSource
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
+import com.klaver.commons.compose.components.ardoise.ardoiseTopAppBarColors
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
 @Composable
 fun SimpleScaffoldTopBar(
@@ -41,6 +38,8 @@ fun SimpleScaffoldTopBar(
                 text = title,
                 modifier = Modifier.fillMaxWidth(),
                 color = scrolledColor,
+                // Ardoise : « title » (24sp, 650), le titre d'un écran secondaire
+                style = SimpleTheme.typography.headlineSmall,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -121,16 +120,14 @@ fun SimpleScaffoldTopBar(
     )
 }
 
+/** Ardoise : fond bg au repos, `bar` une fois défilé, titre et icônes en ink (jamais l'accent). */
+@Suppress("UNUSED_PARAMETER")
 @Composable
 fun simpleTopAppBarColors(
     statusBarColor: Int,
     colorTransitionFraction: Float,
     contrastColor: Color
-) = TopAppBarDefaults.topAppBarColors(
-    scrolledContainerColor = Color(statusBarColor),
-    containerColor = if (colorTransitionFraction == 1f) contrastColor else SimpleTheme.colorScheme.surface,
-    navigationIconContentColor = if (colorTransitionFraction == 1f) contrastColor else SimpleTheme.colorScheme.surface
-)
+) = ardoiseTopAppBarColors()
 
 @Composable
 fun topAppBarInsets() = TopAppBarDefaults.windowInsets.exclude(WindowInsets.navigationBars)
@@ -147,6 +144,7 @@ fun Modifier.topAppBarPaddings(
     )
 }
 
+/** Bouton retour : icône arrow_back d'Ardoise (retournée en droite-à-gauche), zone tactile de 48dp. */
 @Composable
 fun SimpleNavigationIcon(
     modifier: Modifier = Modifier,
@@ -154,20 +152,10 @@ fun SimpleNavigationIcon(
     goBack: () -> Unit,
     iconColor: Color? = null
 ) {
-    Box(
-        modifier = modifier
-            .size(48.dp)
-            .padding(SimpleTheme.dimens.padding.small)
-            .clip(RoundedCornerShape(50))
-            .clickable(
-                interactionSource = navigationIconInteractionSource,
-                indication = ripple(
-                    color = SimpleTheme.colorScheme.onSurface,
-                    bounded = true
-                ),
-                onClick = goBack
-            ),
-        contentAlignment = Alignment.Center
+    IconButton(
+        onClick = goBack,
+        modifier = modifier,
+        interactionSource = navigationIconInteractionSource,
     ) {
         SimpleBackIcon(iconColor)
     }
@@ -175,20 +163,13 @@ fun SimpleNavigationIcon(
 
 @Composable
 fun SimpleBackIcon(iconColor: Color?) {
-    if (iconColor == null) {
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.back),
-            modifier = Modifier.size(SimpleTheme.dimens.icon.extraSmall)
-        )
-    } else {
-        Icon(
-            imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(id = R.string.back),
-            tint = iconColor,
-            modifier = Modifier.size(SimpleTheme.dimens.icon.extraSmall)
-        )
-    }
+    Icon(
+        painter = painterResource(R.drawable.ardoise_ic_arrow_back),
+        contentDescription = stringResource(id = R.string.back),
+        tint = iconColor ?: ArdoiseTheme.colors.ink,
+        modifier = Modifier.size(ArdoiseSizes.icon)
+    )
 }
-
 
 @Composable
 @MyDevices

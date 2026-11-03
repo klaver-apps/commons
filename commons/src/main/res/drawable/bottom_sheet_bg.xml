@@ -1,8 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : sheet sur surface-raised, coins hauts radius-xl -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:id="@+id/bottom_sheet_background">
         <shape android:shape="rectangle">
-            <corners android:topLeftRadius="@dimen/bottom_sheet_corner_radius" android:topRightRadius="@dimen/bottom_sheet_corner_radius"/>
+            <solid android:color="?attr/colorSurfaceContainerHigh" />
+            <stroke
+                android:width="@dimen/ardoise_line_width"
+                android:color="?attr/ardoiseSurfaceEdge" />
+            <corners
+                android:topLeftRadius="@dimen/ardoise_radius_xl"
+                android:topRightRadius="@dimen/ardoise_radius_xl" />
         </shape>
     </item>
 </layer-list>

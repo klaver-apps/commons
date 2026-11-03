@@ -46,7 +46,6 @@
     <string name="no_contacts_found">Kişi bulunamadı</string>
     <string name="request_the_required_permissions">Gerekli izinleri iste</string>
     <string name="no_access_to_contacts">Uygulama, kişilerinize erişemedi</string>
-    <string name="no_phone_call_permission">Uygulamanın telefon görüşmesi başlatma izni yok, lütfen aygıt ayarlarında izin verin</string>
     <string name="insert_text_here">Metni buraya girin</string>
     <string name="call_person">%s kişisini ara</string>
     <string name="confirm_calling_person">%s kişisini aramayı onayla</string>
@@ -61,7 +60,6 @@
     <string name="eight">Sekiz</string>
     <string name="nine">Dokuz</string>
     <string name="value">Değer</string>
-    <string name="value_cannot_be_empty">Değer boş olamaz</string>
     <string name="create_new_contact">Yeni kişi oluştur</string>
     <string name="add_to_existing_contact">Mevcut bir kişiye ekle</string>
     <string name="app_corrupt">Uygulama Bozuk</string>
@@ -163,32 +161,19 @@
     <string name="no_camera_permissions">Kamera izni gerekiyor</string>
     <string name="no_audio_permissions">Ses izni gerekiyor</string>
     <string name="no_permission">İzin yok</string>
-    <string name="allow_notifications_reminders">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde hatırlatıcıları gösteremez.</string>
-    <string name="allow_full_screen_notifications_reminders">Uygulamanın tam ekran bildirimleri görüntülemesine izin vermelisiniz, aksi takdirde bazı hatırlatıcıları kaçırabilirsiniz.</string>
-    <string name="allow_notifications_files">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde ilerleme çubuğunu gösteremez.</string>
-    <string name="allow_notifications_music_player">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde şarkı çalamaz.</string>
-    <string name="allow_notifications_voice_recorder">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde ses kaydedemez.</string>
-    <string name="allow_notifications_incoming_calls">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde gelen aramaları gösteremez.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Uygulamanın tam ekran bildirimleri görüntülemesine izin vermelisiniz, aksi takdirde bazı gelen aramaları kaçırabilirsiniz.</string>
     <string name="allow_notifications_incoming_messages">Uygulamanın bildirimleri göstermesine izin vermelisiniz, aksi halde gelen mesajları gösteremez.</string>
     <string name="allow_alarm_scheduled_messages">Uygulamanın dahili alarmlara erişmesine izin vermelisiniz, aksi takdirde zamanlanan mesajlar gönderemez.</string>
-    <string name="allow_alarm_sleep_timer">Uygulamanın dahili alarmlara erişmesine izin vermelisiniz, yoksa uyku zamanlayıcısından sonra uygulamayı kapatamaz.</string>
-    <string name="allow_location_permission">Uygulamanın konumunuza erişmesine izin vermelisiniz, aksi takdirde bunu bilmeyecektir.</string>
     <string name="grant_permission">İzin Ver</string>
     <string name="permission_required">İzin Gerekli</string>
     <string name="rename_file">Dosyayı yeniden adlandır</string>
     <string name="rename_folder">Klasörü yeniden adlandır</string>
     <string name="rename_file_error">Dosya yeniden adlandırılamıyor</string>
     <string name="rename_folder_error">Klasör yeniden adlandırılamıyor</string>
-    <string name="rename_folder_empty">Klasör adı boş olamaz</string>
     <string name="rename_folder_exists">Bu ada sahip bir klasör zaten var</string>
     <string name="rename_folder_root">Depolama biriminin kök klasörü yeniden adlandıramaz</string>
     <string name="rename_folder_ok">Klasör başarıyla yeniden adlandırıldı</string>
     <string name="renaming_folder">Klasörü yeniden adlandırma</string>
-    <string name="filename_cannot_be_empty">Dosya adı boş olamaz</string>
-    <string name="filename_invalid_characters">Dosya adı geçersiz karakterler içeriyor</string>
     <string name="filename_invalid_characters_placeholder">Dosya adı \'%s\' geçersiz karakterler içeriyor</string>
-    <string name="extension_cannot_be_empty">Uzantı boş olamaz</string>
     <string name="source_file_doesnt_exist">%s kaynak dosyası mevcut değil</string>
     <string name="prepend_filenames">Dosya isimlerinden önce metin ekle</string>
     <string name="append_filenames">Dosya adlarından sonra metin ekle</string>
@@ -208,7 +193,6 @@
     <string name="source">Kaynak</string>
     <string name="destination">Hedef</string>
     <string name="select_destination">Hedef seç</string>
-    <string name="click_select_destination">Hedef seçmek için buraya tıklayın</string>
     <string name="invalid_destination">Seçilen hedefe yazılamadı</string>
     <string name="please_select_destination">Lütfen bir hedef seçin</string>
     <string name="source_and_destination_same">Kaynak ve hedef aynı olamaz</string>
@@ -216,7 +200,6 @@
     <string name="copying">Kopyalanıyor…</string>
     <string name="copying_success">Dosyalar başarıyla kopyalandı</string>
     <string name="copying_success_one">Dosya başarıyla kopyalandı</string>
-    <string name="copy_move_failed">Bir hata oluştu</string>
     <string name="moving">Taşınıyor…</string>
     <string name="moving_success">Dosyalar başarıyla taşındı</string>
     <string name="moving_success_one">Dosya başarıyla taşındı</string>
@@ -262,7 +245,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Yeni klasörü oluşturmak için lütfen sonraki ekranın altındaki \'&lt;b&gt;Kaydet&lt;/b&gt;\' düğmesine basın.</string>
     <string name="confirm_selection">Seçimi onayla</string>
     <string name="loading">Yükleniyor…</string>
-    <string name="access_storage_prompt">Lütfen uygulamamızın tüm dosyalarınıza erismesine izin verin, bu olmadan iyi çalışmayabilir.</string>
     <plurals name="items">
         <item quantity="one">%d öge</item>
         <item quantity="other">%d öge</item>
@@ -420,10 +402,6 @@
     <string name="yes">Evet</string>
     <string name="no">Hayır</string>
     <string name="maybe">Belki</string>
-    <plurals name="delete_warning">
-        <item quantity="one">UYARI: %d klasör siliyorsunuz</item>
-        <item quantity="other">UYARI: %d klasör siliyorsunuz</item>
-    </plurals>
     <string name="enter_pin">PIN\'i gir</string>
     <string name="please_enter_pin">Lütfen PIN\'i girin</string>
     <string name="wrong_pin">Yanlış PIN</string>
@@ -585,7 +563,6 @@
     <string name="time_remaining">Kalan süre:\n%s</string>
     <string name="alarm_warning">Lütfen alarma güvenmeden önce düzgün çalıştığından emin olun. Pil tasarrufu ile ilgili sistem kısıtlamaları nedeniyle yanlış davranabilir.</string>
     <string name="reminder_warning">Lütfen hatırlatıcılara güvenmeden önce düzgün çalıştıklarından emin olun. Pil tasarrufu ile ilgili sistem kısıtlamaları nedeniyle yanlış davranabilirler.</string>
-    <string name="notifications_disabled">Bu uygulamanın bildirimleri devre dışı. Lütfen bunları etkinleştirmek için aygıt ayarlarınıza gidin.</string>
     <string name="snooze">Ertele</string>
     <string name="dismiss">Kapat</string>
     <string name="no_reminder">Hatırlatma yok</string>
@@ -777,7 +754,6 @@
     <string name="other">Diğer</string>
     <string name="privacy_policy">Gizlilik politikası</string>
     <string name="version_placeholder">Sürüm %s</string>
-    <string name="hello">Merhaba :)</string>
     <string name="about_footer">❤️ ile Slovakya\'da yapıldı</string>
     <string name="additional_info">Ek bilgiler</string>
     <string name="app_version">Uygulama sürümü: %s</string>

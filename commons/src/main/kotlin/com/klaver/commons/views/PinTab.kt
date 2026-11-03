@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
 import android.widget.TextView
-import android.widget.Toast
 import androidx.biometric.auth.AuthPromptHost
 import androidx.core.widget.TextViewCompat
 import com.klaver.commons.R
@@ -68,6 +67,7 @@ class PinTab(context: Context, attrs: AttributeSet) : BaseSecurityTab(context, a
 
     private fun addNumber(number: String) {
         if (!isLockedOut()) {
+            clearError()
             if (pin.length < 10) {
                 pin += number
                 updatePinCode()
@@ -89,13 +89,14 @@ class PinTab(context: Context, attrs: AttributeSet) : BaseSecurityTab(context, a
         if (!isLockedOut()) {
             val newHash = getHashedPin()
             when {
+                // erreurs affichées à la place du titre, près du champ (plus de toast éphémère)
                 pin.isEmpty() -> {
-                    context.toast(id = R.string.please_enter_pin, length = Toast.LENGTH_LONG)
+                    showError(context.getString(R.string.please_enter_pin))
                 }
 
                 computedHash.isEmpty() && pin.length < MINIMUM_PIN_LENGTH -> {
                     resetPin()
-                    context.toast(id = R.string.pin_must_be_4_digits_long, length = Toast.LENGTH_LONG)
+                    showError(context.getString(R.string.pin_must_be_4_digits_long))
                 }
 
                 computedHash.isEmpty() -> {

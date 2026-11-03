@@ -45,7 +45,7 @@ class PurchaseThankYouItem @JvmOverloads constructor(
                 if (activity != null) {
                     activity.launchPurchaseThankYouIntent()
                 } else {
-                    context.toast(R.string.unknown_error_occurred)
+                    context.toast(R.string.error_try_again)
                 }
             }
         }

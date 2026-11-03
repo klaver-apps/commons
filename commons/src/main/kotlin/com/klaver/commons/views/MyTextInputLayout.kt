@@ -1,5 +1,7 @@
 package com.klaver.commons.views
 
+import com.klaver.commons.helpers.getArdoiseColor
+import com.klaver.commons.helpers.ArdoiseColor
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
@@ -25,8 +27,7 @@ open class MyTextInputLayout : TextInputLayout {
 
     private fun applyCustomFont() {
         if (isInEditMode) return
-        val customTypeface = FontHelper.getTypeface(context)
-        typeface = customTypeface
+        typeface = FontHelper.getTypeface(context)
     }
 
     // we need to use reflection to make some colors work well
@@ -35,7 +36,9 @@ open class MyTextInputLayout : TextInputLayout {
             editText!!.setTextColor(textColor)
             editText!!.backgroundTintList = ColorStateList.valueOf(accentColor)
 
-            val hintColor = if (editText!!.value.isEmpty()) textColor.adjustAlpha(HIGHER_ALPHA) else textColor
+            // Ardoise : texte indicatif en `placeholder`, contour au repos en line-strong, accent au focus
+            val placeholderColor = context.getArdoiseColor(ArdoiseColor.PLACEHOLDER)
+            val hintColor = if (editText!!.value.isEmpty()) placeholderColor else textColor
             val defaultTextColor = TextInputLayout::class.java.getDeclaredField("defaultHintTextColor")
             defaultTextColor.isAccessible = true
             defaultTextColor.set(this, ColorStateList(arrayOf(intArrayOf(0)), intArrayOf(hintColor)))
@@ -44,7 +47,7 @@ open class MyTextInputLayout : TextInputLayout {
             focusedTextColor.isAccessible = true
             focusedTextColor.set(this, ColorStateList(arrayOf(intArrayOf(0)), intArrayOf(accentColor)))
 
-            val defaultHintTextColor = textColor.adjustAlpha(MEDIUM_ALPHA)
+            val defaultHintTextColor = context.getArdoiseColor(ArdoiseColor.LINE_STRONG)
             val boxColorState = ColorStateList(
                 arrayOf(
                     intArrayOf(android.R.attr.state_active),
@@ -59,7 +62,7 @@ open class MyTextInputLayout : TextInputLayout {
             setEndIconTintList(ColorStateList(arrayOf(intArrayOf(0)), intArrayOf(hintColor)))
             setBoxStrokeColorStateList(boxColorState)
             defaultTextColor.set(this, ColorStateList(arrayOf(intArrayOf(0)), intArrayOf(defaultHintTextColor)))
-            setHelperTextColor(ColorStateList.valueOf(textColor))
+            setHelperTextColor(ColorStateList.valueOf(context.getArdoiseColor(ArdoiseColor.INK_SECONDARY)))
         } catch (e: Exception) {
         }
     }

@@ -60,7 +60,6 @@
     <string name="no_contacts_found">ไม่พบรายชื่อ</string>
     <string name="request_the_required_permissions">ขอสิทธิ์ที่จำเป็น</string>
     <string name="no_access_to_contacts">แอปไม่สามารถเข้าถึงรายชื่อของคุณได้</string>
-    <string name="no_phone_call_permission">แอปไม่มีสิทธิ์ในการโทรออก กรุณาอนุญาตในการตั้งค่าอุปกรณ์</string>
     <string name="insert_text_here">ใส่ข้อความที่นี่</string>
     <string name="call_person">โทรหา %s</string>
     <string name="confirm_calling_person">ยืนยันการโทรหา %s</string>
@@ -75,7 +74,6 @@
     <string name="eight">แปด</string>
     <string name="nine">เก้า</string>
     <string name="value">ค่า</string>
-    <string name="value_cannot_be_empty">ค่าต้องไม่ว่างเปล่า</string>
     <string name="create_new_contact">สร้างรายชื่อใหม่</string>
     <string name="add_to_existing_contact">เพิ่มในรายชื่อที่มีอยู่</string>
     <string name="app_corrupt">แอปเสียหาย</string>
@@ -170,32 +168,19 @@
     <string name="no_camera_permissions">ต้องการสิทธิ์เข้าถึงกล้อง</string>
     <string name="no_audio_permissions">ต้องการสิทธิ์เข้าถึงเสียง</string>
     <string name="no_permission">ไม่มีสิทธิ์</string>
-    <string name="allow_notifications_reminders">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถแสดงการเตือนความจำได้</string>
-    <string name="allow_full_screen_notifications_reminders">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือนแบบเต็มหน้าจอ มิฉะนั้นคุณอาจพลาดการเตือนความจำบางรายการ</string>
-    <string name="allow_notifications_files">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถแสดงแถบความคืบหน้าได้</string>
-    <string name="allow_notifications_music_player">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถเล่นเพลงได้</string>
-    <string name="allow_notifications_voice_recorder">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถบันทึกเสียงได้</string>
-    <string name="allow_notifications_incoming_calls">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถแสดงสายเรียกเข้าได้</string>
-    <string name="allow_full_screen_notifications_incoming_calls">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือนแบบเต็มหน้าจอ มิฉะนั้นคุณอาจพลาดสายเรียกเข้าบางสาย</string>
     <string name="allow_notifications_incoming_messages">คุณต้องอนุญาตให้แอปแสดงการแจ้งเตือน มิฉะนั้นจะไม่สามารถแสดงข้อความขาเข้าได้</string>
     <string name="allow_alarm_scheduled_messages">คุณต้องอนุญาตให้แอปเข้าถึงการปลุกภายใน มิฉะนั้นจะไม่สามารถส่งข้อความที่กำหนดเวลาได้</string>
-    <string name="allow_alarm_sleep_timer">คุณต้องอนุญาตให้แอปเข้าถึงการปลุกภายใน มิฉะนั้นจะไม่สามารถปิดแอปหลังหมดเวลาได้</string>
-    <string name="allow_location_permission">คุณต้องอนุญาตให้แอปเข้าถึงตำแหน่งของคุณ มิฉะนั้นแอปจะไม่ทราบตำแหน่ง</string>
     <string name="grant_permission">ให้สิทธิ์</string>
     <string name="permission_required">ต้องการสิทธิ์</string>
     <string name="rename_file">เปลี่ยนชื่อไฟล์</string>
     <string name="rename_folder">เปลี่ยนชื่อโฟลเดอร์</string>
     <string name="rename_file_error">ไม่สามารถเปลี่ยนชื่อไฟล์ได้</string>
     <string name="rename_folder_error">ไม่สามารถเปลี่ยนชื่อโฟลเดอร์ได้</string>
-    <string name="rename_folder_empty">ชื่อโฟลเดอร์ต้องไม่ว่างเปล่า</string>
     <string name="rename_folder_exists">มีโฟลเดอร์ที่ใช้ชื่อนั้นอยู่แล้ว</string>
     <string name="rename_folder_root">ไม่สามารถเปลี่ยนชื่อโฟลเดอร์รากของพื้นที่จัดเก็บได้</string>
     <string name="rename_folder_ok">เปลี่ยนชื่อโฟลเดอร์เรียบร้อยแล้ว</string>
     <string name="renaming_folder">กำลังเปลี่ยนชื่อโฟลเดอร์</string>
-    <string name="filename_cannot_be_empty">ชื่อไฟล์ต้องไม่ว่างเปล่า</string>
-    <string name="filename_invalid_characters">ชื่อไฟล์มีอักขระที่ไม่ถูกต้อง</string>
     <string name="filename_invalid_characters_placeholder">ชื่อไฟล์ \'%s\' มีอักขระที่ไม่ถูกต้อง</string>
-    <string name="extension_cannot_be_empty">นามสกุลไฟล์ต้องไม่ว่างเปล่า</string>
     <string name="source_file_doesnt_exist">ไฟล์ต้นทาง %s ไม่มีอยู่</string>
     <string name="prepend_filenames">เพิ่มข้อความก่อนชื่อไฟล์</string>
     <string name="append_filenames">เพิ่มข้อความหลังชื่อไฟล์</string>
@@ -215,7 +200,6 @@
     <string name="source">ต้นทาง</string>
     <string name="destination">ปลายทาง</string>
     <string name="select_destination">เลือกปลายทาง</string>
-    <string name="click_select_destination">คลิกที่นี่เพื่อเลือกปลายทาง</string>
     <string name="invalid_destination">ไม่สามารถเขียนไปยังปลายทางที่เลือกได้</string>
     <string name="please_select_destination">กรุณาเลือกปลายทาง</string>
     <string name="source_and_destination_same">ต้นทางและปลายทางต้องไม่เป็นที่เดียวกัน</string>
@@ -223,7 +207,6 @@
     <string name="copying">กำลังคัดลอก…</string>
     <string name="copying_success">คัดลอกไฟล์เรียบร้อยแล้ว</string>
     <string name="copying_success_one">คัดลอกไฟล์เรียบร้อยแล้ว</string>
-    <string name="copy_move_failed">เกิดข้อผิดพลาด</string>
     <string name="moving">กำลังย้าย…</string>
     <string name="moving_success">ย้ายไฟล์เรียบร้อยแล้ว</string>
     <string name="moving_success_one">ย้ายไฟล์เรียบร้อยแล้ว</string>
@@ -272,7 +255,6 @@
     <string name="confirm_create_doc_for_new_folder_text">กรุณากด \'&lt;b&gt;บันทึก&lt;/b&gt;\' ที่ด้านล่างของหน้าจอถัดไป เพื่อสร้างโฟลเดอร์ใหม่</string>
     <string name="confirm_selection">ยืนยันการเลือก</string>
     <string name="loading">กำลังโหลด…</string>
-    <string name="access_storage_prompt">กรุณาให้สิทธิ์แอปเข้าถึงไฟล์ทั้งหมด เพราะอาจทำงานได้ไม่ถูกต้องหากไม่มีสิทธิ์นี้</string>
     <plurals name="items">
         <item quantity="other">%d รายการ</item>
     </plurals>
@@ -430,9 +412,6 @@
     <string name="yes">ใช่</string>
     <string name="no">ไม่</string>
     <string name="maybe">อาจจะ</string>
-    <plurals name="delete_warning">
-        <item quantity="other">คำเตือน: คุณกำลังลบ %d โฟลเดอร์</item>
-    </plurals>
     <string name="pin">PIN</string>
     <string name="enter_pin">ใส่ PIN</string>
     <string name="please_enter_pin">กรุณาใส่ PIN</string>
@@ -568,7 +547,6 @@
     <string name="time_remaining">เวลาที่เหลือ:\n%s</string>
     <string name="alarm_warning">กรุณาตรวจสอบให้แน่ใจว่านาฬิกาปลุกทำงานได้ถูกต้องก่อนพึ่งพา อาจทำงานผิดพลาดได้เนื่องจากข้อจำกัดของระบบที่เกี่ยวกับการประหยัดแบตเตอรี่</string>
     <string name="reminder_warning">กรุณาตรวจสอบให้แน่ใจว่าการเตือนความจำทำงานได้ถูกต้องก่อนพึ่งพา ตรวจสอบการตั้งค่าแบตเตอรี่และการแจ้งเตือนของอุปกรณ์ หากมีสิ่งใดบล็อกการเตือนหรือปิดแอปในพื้นหลัง</string>
-    <string name="notifications_disabled">การแจ้งเตือนของแอปนี้ถูกปิดใช้งาน กรุณาไปที่การตั้งค่าอุปกรณ์เพื่อเปิดใช้งาน</string>
     <string name="alarm">นาฬิกาปลุก</string>
     <string name="snooze">เลื่อนปลุก</string>
     <string name="dismiss">ปิด</string>
@@ -777,7 +755,6 @@
     <string name="other">อื่นๆ</string>
     <string name="privacy_policy">นโยบายความเป็นส่วนตัว</string>
     <string name="version_placeholder">เวอร์ชัน %s</string>
-    <string name="hello">สวัสดี :)</string>
     <string name="about_footer">สร้างด้วย ❤️ ในสโลวาเกีย</string>
     <string name="additional_info">ข้อมูลเพิ่มเติม</string>
     <string name="app_version">เวอร์ชันแอป: %s</string>

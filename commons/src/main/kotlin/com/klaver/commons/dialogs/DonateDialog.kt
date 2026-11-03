@@ -4,14 +4,12 @@ import android.app.Activity
 import android.content.Intent
 import android.text.Html
 import android.text.method.LinkMovementMethod
+import android.view.View
 import android.widget.TextView
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -19,8 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.klaver.commons.R
 import com.klaver.commons.activities.DonationActivity
@@ -28,7 +26,6 @@ import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.components.LinkifyTextComponent
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.extensions.getActivity
-import com.klaver.commons.compose.extensions.rememberMutableInteractionSource
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.databinding.DialogDonateBinding
@@ -43,9 +40,7 @@ class DonateDialog(val activity: Activity, onShown: () -> Unit = {}) {
             val messageId = if (isGooglePlayBuild) R.string.donate_short else R.string.donation_prompt
             dialogDonateText.text = Html.fromHtml(activity.getString(messageId))
             dialogDonateText.movementMethod = LinkMovementMethod.getInstance()
-            dialogDonateImage.setOnClickListener {
-                activity.openDonationOptions()
-            }
+            dialogDonateImage.importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
 
         activity.getAlertDialogBuilder()
@@ -81,7 +76,7 @@ fun DonateAlertDialog(
         containerColor = dialogContainerColor,
         modifier = modifier
             .dialogBorder(),
-        properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = false),
+        properties = DialogProperties(),
         onDismissRequest = {},
         shape = dialogShape,
         tonalElevation = dialogElevation,
@@ -105,19 +100,11 @@ fun DonateAlertDialog(
                 Modifier.fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
+                // icône décorative : l'action existe dans le bouton du dialogue
                 Image(
-                    Icons.Filled.Favorite,
+                    painter = painterResource(R.drawable.ardoise_ic_favorite_fill),
                     contentDescription = null,
-                    modifier = Modifier
-                        .size(SimpleTheme.dimens.icon.large)
-                        .clickable(
-                            indication = null,
-                            interactionSource = rememberMutableInteractionSource(),
-                            onClick = {
-                                donateIntent()
-                                alertDialogState.hide()
-                            }
-                        ),
+                    modifier = Modifier.size(SimpleTheme.dimens.icon.large),
                     colorFilter = ColorFilter.tint(dialogTextColor)
                 )
             }
@@ -125,7 +112,7 @@ fun DonateAlertDialog(
         text = {
             val source = stringResource(id = if (isGooglePlayBuild) R.string.donate_short else R.string.donation_prompt)
             LinkifyTextComponent(
-                fontSize = 16.sp,
+                style = SimpleTheme.typography.bodyLarge,
                 removeUnderlines = false,
                 textAlignment = TextView.TEXT_ALIGNMENT_CENTER,
                 modifier = Modifier.fillMaxWidth()

@@ -44,7 +44,6 @@
     <string name="no_contacts_found">連絡先が見つかりません</string>
     <string name="request_the_required_permissions">要求された許可をリクエスト</string>
     <string name="no_access_to_contacts">連絡先情報にアクセスできませんでした</string>
-    <string name="no_phone_call_permission">アプリに電話をかける権限がありません。デバイス設定で許可してください</string>
     <string name="insert_text_here">ここにテキストを挿入</string>
     <string name="call_person">%sに発信</string>
     <string name="zero">0</string>
@@ -58,7 +57,6 @@
     <string name="eight">8</string>
     <string name="nine">9</string>
     <string name="value">値</string>
-    <string name="value_cannot_be_empty">値を空にすることはできません</string>
     <string name="create_new_contact">新しい連絡先を作成</string>
     <string name="add_to_existing_contact">既存の連絡先に追加</string>
     <string name="app_corrupt">アプリの破損</string>
@@ -147,15 +145,11 @@
     <string name="rename_folder">フォルダの名前を変更</string>
     <string name="rename_file_error">ファイルの名前を変更できませんでした</string>
     <string name="rename_folder_error">フォルダの名前を変更できませんでした</string>
-    <string name="rename_folder_empty">フォルダ名は空にできません</string>
     <string name="rename_folder_exists">その名前のフォルダは既に存在します</string>
     <string name="rename_folder_root">ストレージのルートフォルダの名前を変更できません</string>
     <string name="rename_folder_ok">フォルダの名前を正常に変更しました</string>
     <string name="renaming_folder">フォルダの名前を変更中</string>
-    <string name="filename_cannot_be_empty">ファイル名は空にできません</string>
-    <string name="filename_invalid_characters">ファイル名に無効な文字が含まれています</string>
     <string name="filename_invalid_characters_placeholder">ファイル名 \'%s\' に無効な文字が含まれています</string>
-    <string name="extension_cannot_be_empty">拡張子は省略できません</string>
     <string name="source_file_doesnt_exist">ソースファイル %s が存在しません</string>
     <string name="prepend_filenames">テキストをファイル名の前に追加</string>
     <string name="append_filenames">テキストをファイル名の後に追加</string>
@@ -175,7 +169,6 @@
     <string name="source">元</string>
     <string name="destination">先</string>
     <string name="select_destination">宛先を選択</string>
-    <string name="click_select_destination">タップして宛先を選択</string>
     <string name="invalid_destination">選択した宛先に書き込みできませんでした</string>
     <string name="please_select_destination">宛先を選択してください</string>
     <string name="source_and_destination_same">元と先を同じにすることはできません</string>
@@ -183,7 +176,6 @@
     <string name="copying">コピー中…</string>
     <string name="copying_success">ファイルを正常にコピーしました</string>
     <string name="copying_success_one">ファイルのコピーに成功しました</string>
-    <string name="copy_move_failed">エラーが発生しました</string>
     <string name="moving">移動中…</string>
     <string name="moving_success">ファイルを正常に移動しました</string>
     <string name="moving_success_one">ファイルの移動に成功しました</string>
@@ -229,7 +221,6 @@
     <string name="confirm_create_doc_for_new_folder_text">次の画面で、下部にある [&lt;b&gt;保存&lt;/b&gt;] を押して、新しいフォルダを作成してください。</string>
     <string name="confirm_selection">選択を確認</string>
     <string name="loading">読み込み中…</string>
-    <string name="access_storage_prompt">[すべてのファイルへのアクセス] をアプリに許可してください。許可をしないとうまく機能しない可能性があります。</string>
     <plurals name="items">
         <item quantity="other">%d アイテム</item>
     </plurals>
@@ -375,9 +366,6 @@
     <string name="yes">はい</string>
     <string name="no">いいえ</string>
     <string name="maybe">恐らく</string>
-    <plurals name="delete_warning">
-        <item quantity="other">警告: %d 個のフォルダを削除しようとしています</item>
-    </plurals>
     <string name="enter_pin">PINを入力</string>
     <string name="please_enter_pin">PINを入力してください</string>
     <string name="wrong_pin">PINに誤りがあります</string>
@@ -500,7 +488,6 @@
     <string name="time_remaining">残り時間: \n%s</string>
     <string name="alarm_warning">アラームの動作を確認して使用してください。バッテリー節約に関連したシステムの制限によって、誤動作が発生する場合があります。</string>
     <string name="reminder_warning">リマインダーの動作を確認して使用してください。リマインダーを妨げるものはないか、アプリがバックグラウンドで閉じられないか、デバイスの通知設定と電池設定を確認してください。</string>
-    <string name="notifications_disabled">アプリの通知が無効となっています。設定から有効に変更してください。</string>
     <string name="alarm">アラーム</string>
     <string name="snooze">スヌーズ</string>
     <string name="dismiss">閉じる</string>
@@ -834,17 +821,8 @@
     <string name="uneven_grid">非対称のグリッド</string>
     <string name="row_count">行の数</string>
     <string name="show_search">検索バーを表示</string>
-    <string name="allow_notifications_reminders">アプリに通知の表示を許可する必要があります。許可されていない場合、リマインダーは表示されません。</string>
-    <string name="allow_full_screen_notifications_reminders">アプリに全画面の通知の表示を許可する必要があります。許可されていない場合、一部のリマインダーを見逃してしまうおそれがあります。</string>
-    <string name="allow_notifications_files">進行バーを表示するには、アプリによる通知の表示を許可してください。</string>
-    <string name="allow_notifications_music_player">曲を再生するには、アプリによる通知の表示を許可してください。</string>
-    <string name="allow_notifications_voice_recorder">音声を録音するには、アプリによる通知の表示を許可してください。</string>
-    <string name="allow_notifications_incoming_calls">着信中の通話を表示するには、アプリによる通知の表示を許可してください。</string>
-    <string name="allow_full_screen_notifications_incoming_calls">着信中の通話を表示するには、アプリによる全画面の通知の表示を許可してください。</string>
     <string name="allow_notifications_incoming_messages">受信したメッセージを表示するには、アプリによる通知の表示を許可してください。</string>
     <string name="allow_alarm_scheduled_messages">事前に予定したメッセージを送信するには、アプリによる通知の表示を許可してください。</string>
-    <string name="allow_alarm_sleep_timer">スリープタイマーの後にアプリケーションを終了するには、アプリによる内部アラームへのアクセスを許可してください。</string>
-    <string name="allow_location_permission">位置情報にアクセスするには、これを許可してください。</string>
     <string name="grant_permission">権限を付与</string>
     <string name="permission_required">権限が必要です</string>
     <string name="internal_storage">内部ストレージ</string>
@@ -886,7 +864,6 @@
     <string name="app_icon_color_warning">注意：一部のランチャーでは、アプリのアイコンのカスタマイズを正しく認識しない場合があります。アイコンが消えた場合は、Google Play、または、利用可能な場合はウィジェットからアプリを起動してみてください。開始したら、既定の緑のアイコンの色 #106D1F を復元してください。ごくまれに、アプリの再インストールが必要になる場合があります。</string>
     <string name="translation_azerbaijani">アゼルバイジャン語</string>
     <string name="format_phone_numbers">電話番号の形式</string>
-    <string name="hello">こんにちは</string>
     <string name="about_footer">スロバキアより❤️を込めて</string>
     <string name="donate_to_fossify">Fossifyに寄付</string>
     <string name="platforms">プラットフォーム</string>

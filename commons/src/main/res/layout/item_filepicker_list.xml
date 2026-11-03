@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textSize="@dimen/bigger_text_size"
+            android:textAppearance="@style/TextAppearance.Ardoise.Body"
             tools:text="Directory" />
 
         <com.klaver.commons.views.MyTextView
@@ -44,7 +44,7 @@
             android:alpha="0.6"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textSize="@dimen/normal_text_size"
+            android:textAppearance="@style/TextAppearance.Ardoise.Body"
             tools:text="1 KB" />
 
     </RelativeLayout>

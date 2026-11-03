@@ -1,5 +1,6 @@
 package com.klaver.commons.compose.screens
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
@@ -30,7 +31,7 @@ import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.theme.textSubTitleColor
 import com.klaver.commons.models.Donation
 
-private val titleStartPadding = Modifier.padding(start = 48.dp)
+private val titleStartPadding = Modifier.padding(start = ArdoiseSpacing.s4)
 
 @Composable
 fun DonationScreen(
@@ -141,13 +142,13 @@ fun DonationListItem(
         },
         trailingContent = {
             Icon(
-                imageVector = Icons.Rounded.ContentCopy,
+                painter = painterResource(R.drawable.ardoise_ic_content_copy),
                 contentDescription = stringResource(id = R.string.copy_to_clipboard),
                 tint = SimpleTheme.colorScheme.primary,
                 modifier = Modifier
                     .clip(Shapes.extraLarge)
                     .clickable(onClick = onCopyClick)
-                    .padding(12.dp),
+                    .padding(ArdoiseSpacing.s3),
             )
         }
     )

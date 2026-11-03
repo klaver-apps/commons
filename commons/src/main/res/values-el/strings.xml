@@ -44,7 +44,6 @@
     <string name="no_contacts_found">Δεν βρέθηκαν Επαφές</string>
     <string name="request_the_required_permissions">Ζητούνται οι απαιτούμενες Άδειες</string>
     <string name="no_access_to_contacts">Η εφαρμογή δεν έχει πρόσβαση στις επαφές σας</string>
-    <string name="no_phone_call_permission">Η εφαρμογή δεν έχει άδεια πραγματοποίησης τηλεφωνικών κλήσεων, παρακαλούμε παραχωρήσετε την στις ρυθμίσεις της συσκευής</string>
     <string name="insert_text_here">Εισαγωγή κειμένου εδώ</string>
     <string name="call_person">Κλήση %s</string>
     <string name="confirm_calling_person">Επιβεβαίωση κλήσης %s</string>
@@ -58,7 +57,6 @@
     <string name="seven">Επτά</string>
     <string name="eight">Οκτώ</string>
     <string name="nine">Εννέα</string>
-    <string name="value_cannot_be_empty">Η τιμή δεν μπορεί να είναι κενή</string>
     <string name="create_new_contact">Δημιουργία νέας Επαφής</string>
     <string name="add_to_existing_contact">Προσθήκη σε μια υπάρχουσα Επαφή</string>
     <string name="app_corrupt">Κατεστραμμένη Εφαρμογή</string>
@@ -161,32 +159,19 @@
     <string name="no_camera_permissions">Απαιτείται άδεια Κάμερας</string>
     <string name="no_audio_permissions">Απαιτείται άδεια Ήχου</string>
     <string name="no_permission">Χωρίς άδεια</string>
-    <string name="allow_notifications_reminders">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει υπενθυμίσεις.</string>
-    <string name="allow_full_screen_notifications_reminders">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις σε πλήρη οθόνη, διαφορετικά μπορεί να χάσετε κάποιες υπενθυμίσεις.</string>
-    <string name="allow_notifications_files">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τη γραμμή προόδου..</string>
-    <string name="allow_notifications_music_player">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να αναπαράγει τραγούδια..</string>
-    <string name="allow_notifications_voice_recorder">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να καταγράψει ήχο.</string>
-    <string name="allow_notifications_incoming_calls">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τις εισερχόμενες κλήσεις.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις σε πλήρη οθόνη, διαφορετικά μπορεί να χάσετε κάποιες εισερχόμενες κλήσεις.</string>
     <string name="allow_notifications_incoming_messages">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τα εισερχόμενα μηνύματα.</string>
     <string name="allow_alarm_scheduled_messages">Πρέπει να επιτρέψετε στην εφαρμογή την πρόσβαση σε εσωτερικές ειδοποιήσεις, διαφορετικά δεν μπορεί να στείλει προγραμματισμένα μηνύματα.</string>
-    <string name="allow_alarm_sleep_timer">Πρέπει να επιτρέψετε στην εφαρμογή την πρόσβαση σε εσωτερικές ειδοποιήσεις, διαφορετικά δεν μπορεί να απενεργοποιήσει την εφαρμογή μετά τον χρονοδιακόπτη ύπνου..</string>
-    <string name="allow_location_permission">Πρέπει να επιτρέψετε στην εφαρμογή να έχει πρόσβαση στην τοποθεσία σας, διαφορετικά δεν θα την γνωρίζει.</string>
     <string name="grant_permission">Χορήγηση άδειας</string>
     <string name="permission_required">Απαιτείται άδεια</string>
     <string name="rename_file">Μετονομασία αρχείου</string>
     <string name="rename_folder">Μετονομασία φακέλου</string>
     <string name="rename_file_error">Αδύνατη η μετονομασία του αρχείου</string>
     <string name="rename_folder_error">Αδύνατη η μετονομασία του φακέλου</string>
-    <string name="rename_folder_empty">Το όνομα του φακέλου δεν πρέπει να είναι κενό</string>
     <string name="rename_folder_exists">Ένας φάκελος με αυτό το όνομα υπάρχει ήδη</string>
     <string name="rename_folder_root">Αδύνατη η μετονομασία του ριζικού φακέλου ενός χώρου αποθήκευσης</string>
     <string name="rename_folder_ok">Ο φάκελος μετονομάστηκε με επιτυχία</string>
     <string name="renaming_folder">Μετονομασία φακέλου</string>
-    <string name="filename_cannot_be_empty">Το όνομα αρχείου δεν μπορεί να είναι κενό</string>
-    <string name="filename_invalid_characters">Το όνομα περιέχει μη έγκυρους χαρακτήρες</string>
     <string name="filename_invalid_characters_placeholder">Το όνομα \'%s\' περιέχει μη έγκυρους χαρακτήρες</string>
-    <string name="extension_cannot_be_empty">Η επέκταση δεν μπορεί να είναι κενή</string>
     <string name="source_file_doesnt_exist">To αρχείο προέλευσης %s δεν υπάρχει</string>
     <string name="prepend_filenames">Προσθήκη κειμένου πριν τα ονόματα αρχείων</string>
     <string name="append_filenames">Προσθήκη κειμένου μετά τα ονόματα αρχείων</string>
@@ -206,7 +191,6 @@
     <string name="source">Προέλευση</string>
     <string name="destination">Προορισμός</string>
     <string name="select_destination">Επιλογή προορισμού</string>
-    <string name="click_select_destination">Κάντε κλικ εδώ για να επιλέξετε προορισμό</string>
     <string name="invalid_destination">Αδύνατη η εγγραφή στον επιλεγμένο προορισμό</string>
     <string name="please_select_destination">Επιλέξτε έναν προορισμό</string>
     <string name="source_and_destination_same">Η προέλευση και ο προορισμός δεν μπορούν να είναι ίδιες</string>
@@ -214,7 +198,6 @@
     <string name="copying">Αντιγράφονται…</string>
     <string name="copying_success">Τα αρχεία αντιγράφηκαν με επιτυχία</string>
     <string name="copying_success_one">Το αρχείο αντιγράφηκε με επιτυχία</string>
-    <string name="copy_move_failed">Ένα σφάλμα παρουσιάστηκε</string>
     <string name="moving">Μετακινούνται…</string>
     <string name="moving_success">Τα αρχεία μετακινήθηκαν με επιτυχία</string>
     <string name="moving_success_one">Το αρχείο μετακινήθηκε με επιτυχία</string>
@@ -260,7 +243,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Παρακαλώ πατήστε \'&lt;b&gt;Αποθήκευση&lt;/b&gt;\' στο κάτω μέρος της επόμενης οθόνης για να δημιουργήσετε το Νέο φάκελο.</string>
     <string name="confirm_selection">Επιβεβαίωση επιλογής</string>
     <string name="loading">Φόρτωση…</string>
-    <string name="access_storage_prompt">Παρακαλώ παραχωρήστε την πρόσβαση σε όλα τα αρχεία σας, γιατί χωρίς αυτή μπορεί να μην λειτουργεί σωστά.</string>
     <plurals name="items">
         <item quantity="one">%d στοιχείο</item>
         <item quantity="other">%d στοιχεία</item>
@@ -416,10 +398,6 @@
     <string name="yes">Ναί</string>
     <string name="no">Όχι</string>
     <string name="maybe">Ίσως</string>
-    <plurals name="delete_warning">
-        <item quantity="one">Προειδοποίηση: Διαγράφετε %d φάκελο</item>
-        <item quantity="other">Προειδοποίηση: Διαγράφετε %d φακέλους</item>
-    </plurals>
     <string name="enter_pin">Εισαγωγή PIN</string>
     <string name="please_enter_pin">Παρακαλώ εισάγετε ένα PIN</string>
     <string name="wrong_pin">Λάθος PIN</string>
@@ -581,7 +559,6 @@
     <string name="time_remaining">Απομένει:\n%s</string>
     <string name="alarm_warning">Βεβαιωθείτε ότι η ειδοποίηση λειτουργεί σωστά πριν βασιστείτε σε αυτήν. Θα μπορούσε να αποτύχει λόγω των περιορισμών του συστήματος που σχετίζονται με την εξοικονόμηση μπαταρίας.</string>
     <string name="reminder_warning">Βεβαιωθείτε ότι η υπενθύμιση λειτουργεί σωστά πριν βασιστείτε σε αυτήν. Θα μπορούσε να αποτύχει λόγω των περιορισμών του συστήματος που σχετίζονται με την εξοικονόμηση μπαταρίας.</string>
-    <string name="notifications_disabled">Οι ειδοποιήσεις αυτής της εφαρμογής είναι απενεργοποιημένες. Μεταβείτε στις ρυθμίσεις της συσκευής για να τις ενεργοποιήσετε.</string>
     <string name="alarm">Ειδοποιήσεις</string>
     <string name="snooze">Αναβολή</string>
     <string name="dismiss">Απόρριψη</string>
@@ -776,7 +753,6 @@
     <string name="other">Άλλα</string>
     <string name="privacy_policy">Πολιτική Απορρήτου</string>
     <string name="version_placeholder">Έκδοση %s</string>
-    <string name="hello">Γεια :)</string>
     <string name="about_footer">Φτιαγμένο με ❤️ στη Σλοβακία</string>
     <string name="additional_info">Πρόσθετες πληροφορίες</string>
     <string name="app_version">Έκδοση εφαρμογής: %s</string>

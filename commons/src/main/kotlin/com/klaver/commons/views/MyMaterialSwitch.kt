@@ -1,5 +1,11 @@
 package com.klaver.commons.views
 
+import com.klaver.commons.extensions.performToggleHaptic
+import android.graphics.Color
+import android.view.HapticFeedbackConstants
+import com.klaver.commons.helpers.getAccentRoles
+import com.klaver.commons.helpers.getArdoiseColor
+import com.klaver.commons.helpers.ArdoiseColor
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
@@ -19,28 +25,28 @@ open class MyMaterialSwitch : MaterialSwitch {
     constructor(context: Context, attrs: AttributeSet, defStyle: Int) : super(context, attrs, defStyle)
 
     init {
-        setShowCheckmark(context.baseConfig.showCheckmarksOnSwitches)
-        if (!isInEditMode) context.applyFontToTextView(this)
+        // Ardoise : la coche du pouce est toujours affichée quand l'interrupteur est activé
+        thumbIconDrawable = AppCompatResources.getDrawable(context, R.drawable.ardoise_ic_check)
     }
 
-    fun setShowCheckmark(showCheckmark: Boolean) {
-        if (showCheckmark) {
-            setOnCheckedChangeListener { _, isChecked ->
-                thumbIconDrawable = if (isChecked) {
-                    AppCompatResources.getDrawable(context, R.drawable.ic_check_vector)
-                } else {
-                    null
-                }
-            }
-        } else {
-            setOnCheckedChangeListener(null)
+    @Deprecated("Ardoise : la coche est toujours affichée quand l'interrupteur est activé.")
+    @Suppress("UNUSED_PARAMETER")
+    fun setShowCheckmark(showCheckmark: Boolean) = Unit
+
+    override fun setChecked(checked: Boolean) {
+        val changed = checked != isChecked
+        super.setChecked(checked)
+        // retour haptique TOGGLE_ON / TOGGLE_OFF (le réglage système « Retour tactile » s'applique)
+        if (changed && isAttachedToWindow) {
+            performToggleHaptic(checked)
         }
     }
 
+    /** Ardoise : éteint = piste surface-high, bord et pouce line-strong ; allumé = piste accent, pouce on-accent. */
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {
-        val onPrimary = accentColor.getContrastColor()
-        val outlineColor = textColor.adjustAlpha(0.4f)
-        val trackColor = textColor.adjustAlpha(0.2f)
+        val onPrimary = context.getAccentRoles().onAccent
+        val outlineColor = context.getArdoiseColor(ArdoiseColor.LINE_STRONG)
+        val trackColor = context.getArdoiseColor(ArdoiseColor.SURFACE_HIGH)
 
         setTextColor(textColor)
         trackTintList = ColorStateList(
@@ -64,7 +70,7 @@ open class MyMaterialSwitch : MaterialSwitch {
                 intArrayOf(-android.R.attr.state_checked),
                 intArrayOf(android.R.attr.state_checked)
             ),
-            intArrayOf(trackColor, accentColor)
+            intArrayOf(Color.TRANSPARENT, accentColor)
         )
 
         trackDecorationTintList = ColorStateList(

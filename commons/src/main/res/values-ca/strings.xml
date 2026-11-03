@@ -43,7 +43,6 @@
     <string name="no_contacts_found">No s\'ha trobat cap contacte</string>
     <string name="request_the_required_permissions">Sol·licita els permisos necessaris</string>
     <string name="no_access_to_contacts">L\'aplicació no ha pogut accedir als vostres contactes</string>
-    <string name="no_phone_call_permission">L\'aplicació no té permís per a iniciar telefonades, concediu-lo a la configuració del dispositiu</string>
     <string name="insert_text_here">Introduïu el text aquí</string>
     <string name="call_person">Truca a %s</string>
     <string name="confirm_calling_person">Confirmeu la trucada a %s</string>
@@ -57,7 +56,6 @@
     <string name="eight">Vuit</string>
     <string name="nine">Nou</string>
     <string name="value">Valor</string>
-    <string name="value_cannot_be_empty">El valor no pot estar buit</string>
     <string name="create_new_contact">Crea un contacte</string>
     <string name="add_to_existing_contact">Afegeix a un contacte existent</string>
     <string name="app_corrupt">Aplicació malmesa</string>
@@ -160,32 +158,19 @@
     <string name="no_camera_permissions">Es requereix permís d\'accés a la càmera</string>
     <string name="no_audio_permissions">Es requereix permís d\'accés a l\'àudio</string>
     <string name="no_permission">Cap permís</string>
-    <string name="allow_notifications_reminders">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà mostrar els recordatoris.</string>
-    <string name="allow_full_screen_notifications_reminders">Cal permetre que l\'aplicació mostri notificacions a pantalla completa, en cas contrari podeu perdre recordatoris.</string>
-    <string name="allow_notifications_files">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà mostrar la barra de progrés.</string>
-    <string name="allow_notifications_music_player">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà reproduir cançons.</string>
-    <string name="allow_notifications_voice_recorder">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà enregistrar àudio.</string>
-    <string name="allow_notifications_incoming_calls">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà mostrar les trucades entrants.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Cal permetre que l\'aplicació mostri notificacions a pantalla completa, en cas contrari podeu perdre trucades entrants.</string>
     <string name="allow_notifications_incoming_messages">Cal permetre que l\'aplicació mostri notificacions, en cas contrari no podrà mostrar els missatges entrants.</string>
     <string name="allow_alarm_scheduled_messages">Cal permetre que l\'aplicació accedeixi a alarmes internes, en cas contrari no pot enviar missatges programats.</string>
-    <string name="allow_alarm_sleep_timer">Cal permetre que l\'aplicació accedeixi a les alarmes internes, en cas contrari no podrà desactivar l\'aplicació després del temporitzador de son.</string>
-    <string name="allow_location_permission">Cal permetre que l\'aplicació accedeixi a la vostra ubicació, en cas contrari no la sabrà.</string>
     <string name="grant_permission">Atorga el permís</string>
     <string name="permission_required">Es requereix permís</string>
     <string name="rename_file">Canvia el nom del fitxer</string>
     <string name="rename_folder">Canvia el nom de la carpeta</string>
     <string name="rename_file_error">No s\'ha pogut canviar el nom del fitxer</string>
     <string name="rename_folder_error">No s\'ha pogut canviar el nom de la carpeta</string>
-    <string name="rename_folder_empty">El nom de la carpeta no pot estar buit</string>
     <string name="rename_folder_exists">Ja existeix una carpeta amb aquest nom</string>
     <string name="rename_folder_root">No es pot canviar el nom de la carpeta arrel d\'un emmagatzematge</string>
     <string name="rename_folder_ok">La carpeta s\'ha canviat de nom correctament</string>
     <string name="renaming_folder">S\'està canviant el nom de la carpeta</string>
-    <string name="filename_cannot_be_empty">El nom del fitxer no pot estar buit</string>
-    <string name="filename_invalid_characters">El nom del fitxer conté caràcters no vàlids</string>
     <string name="filename_invalid_characters_placeholder">El nom de fitxer «%s» conté caràcters no vàlids</string>
-    <string name="extension_cannot_be_empty">L\'extensió no pot estar buida</string>
     <string name="source_file_doesnt_exist">El fitxer d\'origen %s no existeix</string>
     <string name="prepend_filenames">Afegeix text abans dels noms de fitxers</string>
     <string name="append_filenames">Afegeix text després dels noms de fitxers</string>
@@ -205,7 +190,6 @@
     <string name="source">Origen</string>
     <string name="destination">Destinació</string>
     <string name="select_destination">Selecció de la destinació</string>
-    <string name="click_select_destination">Feu clic aquí per a seleccionar la destinació</string>
     <string name="invalid_destination">No s\'ha pogut escriure a la destinació seleccionada</string>
     <string name="please_select_destination">Seleccioneu una destinació</string>
     <string name="source_and_destination_same">L\'origen i la destinació no poden ser el mateix</string>
@@ -213,7 +197,6 @@
     <string name="copying">S\'està copiant…</string>
     <string name="copying_success">Els fitxers s\'han copiat correctament</string>
     <string name="copying_success_one">El fitxer s\'ha copiat correctament</string>
-    <string name="copy_move_failed">S\'ha produït un error</string>
     <string name="moving">S\'està movent…</string>
     <string name="moving_success">Els fitxers s\'han mogut correctament</string>
     <string name="moving_success_one">El fitxer s\'ha mogut correctament</string>
@@ -259,7 +242,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Premeu «&lt;b&gt;Desa&lt;/b&gt;» a la part inferior de la pantalla següent per a crear la carpeta nova.</string>
     <string name="confirm_selection">Confirmeu la selecció</string>
     <string name="loading">S\'està carregant…</string>
-    <string name="access_storage_prompt">Si no concediu accés de l\'aplicació a tots els fitxers és possible que no funcioni bé.</string>
     <plurals name="items">
         <item quantity="one">%d element</item>
         <item quantity="many">%d elements</item>
@@ -417,11 +399,6 @@
     <string name="do_not_show_again">No ho tornis a mostrar</string>
     <string name="yes">Sí</string>
     <string name="maybe">Potser</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ADVERTÈNCIA: Se suprimirà %d carpeta</item>
-        <item quantity="many">ADVERTÈNCIA: Se suprimiran %d carpetes</item>
-        <item quantity="other">ADVERTÈNCIA: Se suprimiran %d carpetes</item>
-    </plurals>
     <string name="enter_pin">Introduïu el PIN</string>
     <string name="please_enter_pin">Introduïu un PIN</string>
     <string name="wrong_pin">PIN incorrecte</string>
@@ -604,7 +581,6 @@
     <string name="time_remaining">Temps restant:\n%s</string>
     <string name="alarm_warning">Assegureu-vos que l\'alarma funcioni correctament abans de confiar-hi. Pot comportar-se malament per les restriccions del sistema relacionades amb l\'estalvi de bateria.</string>
     <string name="reminder_warning">Assegureu-vos que els recordatoris funcionin correctament abans de confiar-hi. Comproveu la configuració de la bateria i de les notificacions, que no hi hagi res que bloquegi els recordatoris o que mati l\'aplicació en el segon pla.</string>
-    <string name="notifications_disabled">Les notificacions d\'aquesta aplicació estan desactivades. Aneu a la configuració del dispositiu per a activar-les.</string>
     <string name="alarm">Alarma</string>
     <string name="snooze">Ajorna</string>
     <string name="dismiss">Descarta</string>
@@ -796,7 +772,6 @@
     <string name="other">Altres</string>
     <string name="privacy_policy">Política de privadesa</string>
     <string name="version_placeholder">Versió %s</string>
-    <string name="hello">Hola :)</string>
     <string name="about_footer">Fet amb ❤️ a Eslovàquia</string>
     <string name="additional_info">Informació addicional</string>
     <string name="app_version">Versió de l\'aplicació: %s</string>

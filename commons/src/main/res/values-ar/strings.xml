@@ -46,7 +46,6 @@
     <string name="no_contacts_found">لم يتم العثور على جهات اتصال</string>
     <string name="request_the_required_permissions">طلب الأذونات المطلوبة</string>
     <string name="no_access_to_contacts">يتعذر على التطبيق الوصول إلى جهات الاتصال الخاصة بك</string>
-    <string name="no_phone_call_permission">التطبيق ليس لديه إذن لبدء المكالمات الهاتفية، يرجى منحه في إعدادات الجهاز</string>
     <string name="insert_text_here">إدراج النص هنا</string>
     <string name="call_person">اتصال بـ%s</string>
     <string name="confirm_calling_person">تأكيد الاتصال بـ %s</string>
@@ -59,7 +58,6 @@
     <string name="eight">ثمانية</string>
     <string name="nine">تسعة</string>
     <string name="value">القيمة</string>
-    <string name="value_cannot_be_empty">لا يمكن أن تكون القيمة فارغة</string>
     <string name="create_new_contact">إنشاء جهة إتصال</string>
     <string name="add_to_existing_contact">أضف إلى جهة اتصال موجودة</string>
     <string name="app_corrupt">التطبيق تالف</string>
@@ -168,32 +166,19 @@
     <string name="no_camera_permissions">مطلوب إذن الكاميرا</string>
     <string name="no_audio_permissions">مطلوب إذن الصوت</string>
     <string name="no_permission">لاتوجد صلاحيات</string>
-    <string name="allow_notifications_reminders">يجب أن تسمح للتطبيقات لعرض الإخطارات ، أو أنها لن تكون قادرة على عرض تذكير .</string>
-    <string name="allow_full_screen_notifications_reminders">يجب أن تسمح للتطبيق بأن يظهر اشعارات الشاشة كاملة، وإلا قد تفوتك بعض التذكيرات.</string>
-    <string name="allow_notifications_files">يجب أن تسمح للتطبيق بعرض الإشعارات ، وإلا فلن يتمكن من إظهار شريط التقدم.</string>
-    <string name="allow_notifications_music_player">يجب أن تسمح للتطبيق بعرض الإخطارات ، أو أنه لن يكون قادرا على تشغيل الموسيقى.</string>
-    <string name="allow_notifications_voice_recorder">يجب أن تسمح للتطبيق بعرض الإشعارات ، وإلا فلن يتمكن من تسجيل الصوت.</string>
-    <string name="allow_notifications_incoming_calls">يجب أن تسمح للتطبيق بعرض الإشعارات ، وإلا فلن يتمكن من إظهار المكالمات الواردة.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">يجب أن تسمح للتطبيق بأن يظهر إخطارات الشاشة كاملة وإلا قد تفوتك بعض المكالمات الواردة.</string>
     <string name="allow_notifications_incoming_messages">يجب أن تسمح للتطبيق بعرض الإشعارات ، وإلا فلن يتمكن من إظهار الرسائل الواردة.</string>
     <string name="allow_alarm_scheduled_messages">يجب أن تسمح للتطبيق بالوصول إلى التنبيهات الداخلية ، وإلا فلن يتمكن من إرسال رسائل مجدولة.</string>
-    <string name="allow_alarm_sleep_timer">يجب عليك السماح للتطبيق بالوصول إلى المنبهات الداخلية، وإلا فلن يتمكن من إيقاف تشغيل التطبيق بعد مؤقت النوم.</string>
-    <string name="allow_location_permission">يجب أن تسمح للتطبيق بالوصول إلى موقعك ، وإلا فلن يعرفه.</string>
     <string name="grant_permission">منح الإذن</string>
     <string name="permission_required">الإذن مطلوب</string>
     <string name="rename_file">إعادة تسمية الملف</string>
     <string name="rename_folder">إعادة تسمية المجلد</string>
     <string name="rename_file_error">يتعذر إعادة تسمية الملف</string>
     <string name="rename_folder_error">يتعذر إعادة تسمية المجلد</string>
-    <string name="rename_folder_empty">يجب ألا يكون إسم المجلد فارغاً</string>
     <string name="rename_folder_exists">يوجد بالفعل مجلد بهذا الإسم</string>
     <string name="rename_folder_root">يتعذر إعادة تسمية المجلد الرئيسي للتخزين</string>
     <string name="rename_folder_ok">تمت إعادة تسمية المجلد بنجاح</string>
     <string name="renaming_folder">جارٍ إعادة تسمية المجلد</string>
-    <string name="filename_cannot_be_empty">يجب ألا يكون إسم الملف فارغاً</string>
-    <string name="filename_invalid_characters">إسم الملف يحتوي على أحرف غير صالحة</string>
     <string name="filename_invalid_characters_placeholder">إسم الملف \'%s\' يحتوي علي أحرف غير صالحة</string>
-    <string name="extension_cannot_be_empty">لا يمكن أن يكون الامتداد فارغاً</string>
     <string name="source_file_doesnt_exist">الملف الأصل %s غير موجود</string>
     <string name="prepend_filenames">أضف نص قبل اسماء الملفات</string>
     <string name="append_filenames">أضف نص بعد اسماء الملفات</string>
@@ -213,7 +198,6 @@
     <string name="source">المصدر</string>
     <string name="destination">الوجهة</string>
     <string name="select_destination">حدد الوجهة</string>
-    <string name="click_select_destination">أنقر هنا لتحديد الوجهة</string>
     <string name="invalid_destination">يتعذر الكتابة إلى الوجهة المحددة</string>
     <string name="please_select_destination">يرجى تحديد الوجهة</string>
     <string name="source_and_destination_same">لا يمكن أن يكون المصدر والواجهة متماثلين</string>
@@ -221,7 +205,6 @@
     <string name="copying">جارٍ النسخ …</string>
     <string name="copying_success">تم نسخ الملفات بنجاح</string>
     <string name="copying_success_one">تم نسخ الملف بنجاح</string>
-    <string name="copy_move_failed">حدث خطأ</string>
     <string name="moving">جارٍ النقل …</string>
     <string name="moving_success">تم نقل الملفات بنجاح</string>
     <string name="moving_success_one">تم نقل الملفات بنجاح</string>
@@ -267,7 +250,6 @@
     <string name="confirm_create_doc_for_new_folder_text">يُرجى الضغط على \'&lt;b&gt;احفظ&lt;/b&gt;\' في الجزء السفلي من الشاشة التالية لإنشاء المجلد الجديد.</string>
     <string name="confirm_selection">تأكيد التحديد</string>
     <string name="loading">تحميل…</string>
-    <string name="access_storage_prompt">يرجى منح التطبيق صلاحية الوصول إلى جميع الملفات الخاصة بك، فإنه قد لا يعمل بشكل جيد دون ذلك.</string>
     <plurals name="items">
         <item quantity="zero">%d عنصر</item>
         <item quantity="one">%d عنصر</item>
@@ -431,14 +413,6 @@
     <string name="yes">نعم</string>
     <string name="no">لا</string>
     <string name="maybe">أحياناً</string>
-    <plurals name="delete_warning">
-        <item quantity="zero">تحذير: أنت تحذف %d مجلد</item>
-        <item quantity="one">تحذير: أنت تحذف %d مجلد</item>
-        <item quantity="two">تحذير: أنت تحذف %d مجلدان</item>
-        <item quantity="few">تحذير: أنت تحذف %d مجلدات</item>
-        <item quantity="many">تحذير: أنت تحذف %d مجلد</item>
-        <item quantity="other">تحذير: أنت تحذف %d مجلد</item>
-    </plurals>
     <string name="pin">رمز الـ PIN</string>
     <string name="enter_pin">ادخل رمز الـ PIN</string>
     <string name="please_enter_pin">يرجى إدخال رمز الـ PIN</string>
@@ -706,7 +680,6 @@
     <string name="time_remaining">الوقت المتبقي: \n%s</string>
     <string name="alarm_warning">يرجى التأكد من أن المنبه يعمل بشكل صحيح قبل الإعتماد عليه. قد يسيء التصرف بسبب قيود النظام المتعلقة بتوفير البطارية.</string>
     <string name="reminder_warning">يرجى التأكد من أن التذكيرات تعمل بشكل صحيح قبل الإعتماد عليها قد يسيء التصرف بسبب قيود النظام المتعلقة بتوفير البطارية.</string>
-    <string name="notifications_disabled">تم تعطيل إشعارات هذا التطبيق. يرجى الإنتقال إلى إعدادات جهازك لتمكينها.</string>
     <string name="alarm">المنبه</string>
     <string name="snooze">الغفوة</string>
     <string name="dismiss">رفض</string>
@@ -884,7 +857,6 @@
     <string name="donate">تبرع</string>
     <string name="follow_us">تابعنا</string>
     <string name="privacy_policy">سياسة الخصوصية</string>
-    <string name="hello">مرحبًا :)</string>
     <string name="about_footer">صنع بـ ❤️ في سلوفاكيا</string>
     <string name="additional_info">معلومات إضافية</string>
     <string name="app_version">إصدار التطبيق: %s</string>

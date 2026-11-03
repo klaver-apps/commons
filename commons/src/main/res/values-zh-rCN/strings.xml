@@ -46,7 +46,6 @@
     <string name="no_contacts_found">未找到联系人</string>
     <string name="request_the_required_permissions">请求必要的权限</string>
     <string name="no_access_to_contacts">本应用无法访问您的联系人</string>
-    <string name="no_phone_call_permission">本应用没有发起呼叫的权限，请在本设备的设置中授予该权限</string>
     <string name="insert_text_here">请在此插入文字</string>
     <string name="call_person">打电话给 %s</string>
     <string name="confirm_calling_person">确认呼叫 %s</string>
@@ -61,7 +60,6 @@
     <string name="eight">八</string>
     <string name="nine">九</string>
     <string name="value">数值</string>
-    <string name="value_cannot_be_empty">数值不能为空</string>
     <string name="create_new_contact">新建联系人</string>
     <string name="add_to_existing_contact">添加到已有联系人</string>
     <string name="app_corrupt">应用损坏</string>
@@ -161,32 +159,19 @@
     <string name="no_camera_permissions">需要授予相机权限</string>
     <string name="no_audio_permissions">需要授予音频权限</string>
     <string name="no_permission">没有权限</string>
-    <string name="allow_notifications_reminders">你必须允许应用展示通知，否则它无法显示提醒。</string>
-    <string name="allow_full_screen_notifications_reminders">你必须允许应用展示全屏通知，不然你可能错失某些通知。</string>
-    <string name="allow_notifications_files">你必须允许应用展示通知，否则它无法显示进度条。</string>
-    <string name="allow_notifications_music_player">你必须允许应用展示通知，否则它无法播放歌曲。</string>
-    <string name="allow_notifications_voice_recorder">你必须允许应用展示通知，否则它无法录音。</string>
-    <string name="allow_notifications_incoming_calls">你必须允许应用展示通知，否则它无法显示来电。</string>
-    <string name="allow_full_screen_notifications_incoming_calls">你必须允许应用展示全屏通知，否则你可能错失某些来电。</string>
     <string name="allow_notifications_incoming_messages">你必须允许应用展示通知，否则它无法显示消息。</string>
     <string name="allow_alarm_scheduled_messages">你必须允许应用访问内部闹铃，否则它无法发送定时消息。</string>
-    <string name="allow_alarm_sleep_timer">你必须允许应用访问内部闹铃，否则它无法在睡眠定时器后关闭应用。</string>
-    <string name="allow_location_permission">你必须允许应用访问你的位置，否则它不能获取位置。</string>
     <string name="grant_permission">授予权限</string>
     <string name="permission_required">需要权限</string>
     <string name="rename_file">重命名文件</string>
     <string name="rename_folder">重命名文件夹</string>
     <string name="rename_file_error">无法重命名文件</string>
     <string name="rename_folder_error">无法重命名文件夹</string>
-    <string name="rename_folder_empty">文件夹名称不能为空</string>
     <string name="rename_folder_exists">文件夹名称已存在</string>
     <string name="rename_folder_root">无法重命名存储的根文件夹</string>
     <string name="rename_folder_ok">文件夹重命名成功</string>
     <string name="renaming_folder">重命名文件夹</string>
-    <string name="filename_cannot_be_empty">文件名不能为空</string>
-    <string name="filename_invalid_characters">文件名包含无效字符</string>
     <string name="filename_invalid_characters_placeholder">文件名“%s“包含无效字符</string>
-    <string name="extension_cannot_be_empty">扩展名不能为空</string>
     <string name="source_file_doesnt_exist">源文件 %s 不存在</string>
     <string name="prepend_filenames">文件名前添加文本</string>
     <string name="append_filenames">文件名后添加文本</string>
@@ -206,7 +191,6 @@
     <string name="source">来源</string>
     <string name="destination">目标</string>
     <string name="select_destination">选择目标</string>
-    <string name="click_select_destination">点击此处以设置目标</string>
     <string name="invalid_destination">无法写入到选中目标</string>
     <string name="please_select_destination">请选择目标</string>
     <string name="source_and_destination_same">来源和目标不能相同</string>
@@ -214,7 +198,6 @@
     <string name="copying">正在复制…</string>
     <string name="copying_success">文件复制成功</string>
     <string name="copying_success_one">文件复制成功</string>
-    <string name="copy_move_failed">发生错误</string>
     <string name="moving">正在移动…</string>
     <string name="moving_success">文件移动成功</string>
     <string name="moving_success_one">文件移动成功</string>
@@ -260,7 +243,6 @@
     <string name="confirm_create_doc_for_new_folder_text">请在下一个屏幕中按底部的“&lt;b&gt;保存&lt;/b&gt;”来新建文件夹。</string>
     <string name="confirm_selection">确认选择</string>
     <string name="loading">正在加载…</string>
-    <string name="access_storage_prompt">请授权本应用访问您的所有文件，没有此权限它可能无法正常工作。</string>
     <plurals name="items">
         <item quantity="other">%d 项</item>
     </plurals>
@@ -415,9 +397,6 @@
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="maybe">也许</string>
-    <plurals name="delete_warning">
-        <item quantity="other">警告：您正在删除 %d 个文件夹</item>
-    </plurals>
     <string name="pin">PIN 码</string>
     <string name="enter_pin">输入 PIN 码</string>
     <string name="please_enter_pin">请输入 PIN 码</string>
@@ -548,7 +527,6 @@
     <string name="time_remaining">剩余时间：\n%s</string>
     <string name="alarm_warning">请在使用闹钟之前确保它能够正常工作。由于系统的省电功能的影响，闹钟有时会失灵。</string>
     <string name="reminder_warning">请在使用提醒之前确保它能够正常工作。请检查本设备的电池和通知设置，确保没有任何选项会屏蔽通知，并避免相关应用在后台被系统清理。</string>
-    <string name="notifications_disabled">此应用程序的通知已被禁用。请在本设备的设置页面启用它们。</string>
     <string name="alarm">闹钟</string>
     <string name="snooze">延迟</string>
     <string name="dismiss">关闭</string>
@@ -732,7 +710,6 @@
     <string name="other">其他</string>
     <string name="privacy_policy">隐私政策</string>
     <string name="version_placeholder">版本 %s</string>
-    <string name="hello">您好</string>
     <string name="about_footer">这是一款来自斯洛伐克的自由开源软件</string>
     <string name="additional_info">额外信息</string>
     <string name="app_version">应用版本：%s</string>

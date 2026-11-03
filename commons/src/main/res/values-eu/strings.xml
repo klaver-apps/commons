@@ -44,7 +44,6 @@
     <string name="no_contacts_found">Ez da kontakturik aurkitu</string>
     <string name="request_the_required_permissions">Eskatu behar diren baimenak</string>
     <string name="no_access_to_contacts">Aplikazioak ezingo da kontaktuetan sartu</string>
-    <string name="no_phone_call_permission">Aplikazioak ez du telefono-deiak hasteko baimenik, eman ezazu gailuaren ezarpenetan</string>
     <string name="insert_text_here">Txertatu testua hemen</string>
     <string name="call_person">%s deitu</string>
     <string name="confirm_calling_person">Berretsi %s deitzea</string>
@@ -57,7 +56,6 @@
     <string name="eight">Zortzi</string>
     <string name="nine">Bederatzi</string>
     <string name="value">Balioa</string>
-    <string name="value_cannot_be_empty">Balioa ezin da hutsik egon</string>
     <string name="create_new_contact">Sortu kontaktu berria</string>
     <string name="add_to_existing_contact">Gehitu lehendik dagoen kontaktu bati</string>
     <string name="app_corrupt">Aplikazioa hondatuta</string>
@@ -157,32 +155,19 @@
     <string name="no_camera_permissions">Kamerarako baimena behar da</string>
     <string name="no_audio_permissions">Audiorako baimena behar da</string>
     <string name="no_permission">Baimenik ez</string>
-    <string name="allow_notifications_reminders">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela, ezin ditu abisuak erakutsi.</string>
-    <string name="allow_full_screen_notifications_reminders">Aplikazioari pantaila osoko jakinarazpenak bistaratzeko baimena eman behar diozu, bestela abisu batzuk galduko dituzu.</string>
-    <string name="allow_notifications_files">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela ezin izango du aurrerapen-barra erakutsi.</string>
-    <string name="allow_notifications_music_player">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela, ezin ditu abestiak erreproduzitu.</string>
-    <string name="allow_notifications_voice_recorder">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela ezin du audioa grabatu.</string>
-    <string name="allow_notifications_incoming_calls">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela, ezin ditu sarrerako deiak erakutsi.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Aplikazioari pantaila osoko jakinarazpenak bistaratzeko baimena eman behar diozu, bestela, sarrerako dei batzuk galduko dituzu.</string>
     <string name="allow_notifications_incoming_messages">Aplikazioari jakinarazpenak bistaratzeko baimena eman behar diozu, bestela, ezin ditu sarrerako mezuak erakutsi.</string>
     <string name="allow_alarm_scheduled_messages">Aplikazioari barruko alarmetara sartzeko baimena eman behar diozu, bestela, ezin izango ditu programatutako mezuak bidali.</string>
-    <string name="allow_alarm_sleep_timer">Aplikazioari barruko alarmetara sartzeko baimena eman behar diozu, bestela ezin izango du aplikazioa itzali lo tenporizadorearen ondoren.</string>
-    <string name="allow_location_permission">Aplikazioari zure kokapena sartzen utzi behar diozu, bestela ez du ezagutuko.</string>
     <string name="grant_permission">Baimena eman</string>
     <string name="permission_required">Baimena beharrezkoa</string>
     <string name="rename_file">Berrizendatu fitxategia</string>
     <string name="rename_folder">Berrizendatu karpeta</string>
     <string name="rename_file_error">Ezin izan da fitxategi hori berrizendatu</string>
     <string name="rename_folder_error">Ezin izan da karpeta hori berrizendatu</string>
-    <string name="rename_folder_empty">Karpetaren izenak ezin du hutsik egon</string>
     <string name="rename_folder_exists">Izen hori duen karpeta badago</string>
     <string name="rename_folder_root">Ezin da biltegiratzearen erro-karpeta berrizendatu</string>
     <string name="rename_folder_ok">Karpeta ondo berrizendatu da</string>
     <string name="renaming_folder">Karpeta berrizendatzen</string>
-    <string name="filename_cannot_be_empty">Fitxategi-izenak ezin du hutsik egon</string>
-    <string name="filename_invalid_characters">Fitxategi-izenak karaktere baliogabeak ditu</string>
     <string name="filename_invalid_characters_placeholder">\'%s\' fitxategi-izenak karaktere baliogabeak ditu</string>
-    <string name="extension_cannot_be_empty">Luzapenak ezin du hutsik egon</string>
     <string name="source_file_doesnt_exist">%s iturburu-fitxategia ez dago</string>
     <string name="prepend_filenames">Gehitu testua fitxategi-izenen aurretik</string>
     <string name="append_filenames">Gehitu testua fitxategi-izenen ondoren</string>
@@ -202,7 +187,6 @@
     <string name="source">Jatorria</string>
     <string name="destination">Helburua</string>
     <string name="select_destination">Hautatu helburua</string>
-    <string name="click_select_destination">Egin klik hemen helburua hautatzeko</string>
     <string name="invalid_destination">Ezin izan da hautatutako helburua idatzi</string>
     <string name="please_select_destination">Hautatu helburua</string>
     <string name="source_and_destination_same">Jatorria eta helburuak ezin dute berdina izan</string>
@@ -210,7 +194,6 @@
     <string name="copying">Kopiatu…</string>
     <string name="copying_success">Fitxategiak ondo kopiatu dira</string>
     <string name="copying_success_one">Fitxategia ongi kopiatu da</string>
-    <string name="copy_move_failed">Errorea gertatu da</string>
     <string name="moving">Mugitzen…</string>
     <string name="moving_success">Fitxategiak ondo mugitu dira</string>
     <string name="moving_success_one">Fitxategia ongi mugitu da</string>
@@ -256,7 +239,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Sakatu \'&lt;b&gt;Gorde&lt;/b&gt;\' hurrengo pantailaren behealdean karpeta berria sortzeko.</string>
     <string name="confirm_selection">Berretsi hautaketa</string>
     <string name="loading">Kargatzen…</string>
-    <string name="access_storage_prompt">Eman gure aplikazioari zure fitxategi guztietarako sarbidea, baliteke hura gabe ondo ez funtzionatzea.</string>
     <plurals name="items">
         <item quantity="one">Elementu %d</item>
         <item quantity="other">%d elementu</item>
@@ -405,10 +387,6 @@
     <string name="yes">Bai</string>
     <string name="no">Ez</string>
     <string name="maybe">Agian</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ABISUA: Karpeta %d ezabatuko duzu</item>
-        <item quantity="other">ABISUA: %d karpeta ezabatuko dituzu</item>
-    </plurals>
     <string name="pin">PINa</string>
     <string name="enter_pin">Sartu PINa</string>
     <string name="please_enter_pin">Sartu PINa, mesedez</string>
@@ -564,7 +542,6 @@
     <string name="time_remaining">Falta den denbora: \n%s</string>
     <string name="alarm_warning">Ziurtatu alarma ondo dabilela. Arazoak egon daitezke bateria aurreztearekin zerikusia duten sistemaren murrizketak direla-eta.</string>
     <string name="reminder_warning">Ziurtatu oroigarria ondo dabilela. Arazoak egon daitezke bateria aurreztearekin zerikusia duten sistemaren murrizketak direla-eta.</string>
-    <string name="notifications_disabled">Aplikazio honen jakinarazpenak desgaituta daude. Gailuko ezarpenetan gaitu ditzakezu.</string>
     <string name="alarm">Alarma</string>
     <string name="snooze">Atzeratu</string>
     <string name="dismiss">Baztertu</string>
@@ -740,7 +717,6 @@
     <string name="donate">Dohaintza egin</string>
     <string name="follow_us">Jarrai gaitzazu</string>
     <string name="privacy_policy">Pribatutasun politika</string>
-    <string name="hello">Kaixo :)</string>
     <string name="about_footer">❤️ ️rekin egina Eslovakian</string>
     <string name="additional_info">Informazio gehigarria</string>
     <string name="app_version">Aplikazioaren bertsioa: %s</string>

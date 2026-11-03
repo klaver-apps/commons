@@ -42,7 +42,6 @@
     <string name="no_contacts_found">Niciun contact găsit</string>
     <string name="request_the_required_permissions">Solicită permisiunile necesare</string>
     <string name="no_access_to_contacts">Aplicaţia nu a putut accesa contactele dumneavoastră</string>
-    <string name="no_phone_call_permission">Aplicația nu are permisiunea de a iniția apeluri telefonice, vă rugăm să o acordați în setările dispozitivului</string>
     <string name="insert_text_here">Introduceţi textul aici</string>
     <string name="call_person">Sună pe %s</string>
     <string name="one">Unu</string>
@@ -55,7 +54,6 @@
     <string name="eight">Opt</string>
     <string name="nine">Nouă</string>
     <string name="value">Valoare</string>
-    <string name="value_cannot_be_empty">Valoarea nu poate fi goală</string>
     <string name="create_new_contact">Creați un nou contact</string>
     <string name="add_to_existing_contact">Adăugaţi la un contact existent</string>
     <string name="app_corrupt">Aplicație coruptă</string>
@@ -116,15 +114,11 @@
     <string name="rename_folder">Redenumire dosar</string>
     <string name="rename_file_error">Nu s-a putut redenumi fişierul</string>
     <string name="rename_folder_error">Nu s-a putut redenumi dosarul</string>
-    <string name="rename_folder_empty">Numele dosarului nu trebuie să fie gol</string>
     <string name="rename_folder_exists">Există deja un dosar cu acest nume</string>
     <string name="rename_folder_root">Nu se poate redenumi dosarul rădăcină al spaţiului de stocare</string>
     <string name="rename_folder_ok">Dosar redenumit cu succes</string>
     <string name="renaming_folder">Redenumire dosar</string>
-    <string name="filename_cannot_be_empty">Numele fişierului nu poate fi gol</string>
-    <string name="filename_invalid_characters">Numele fişierului conţine caractere invalide</string>
     <string name="filename_invalid_characters_placeholder">Numele fişierului \'%s\' conţine caractere invalide</string>
-    <string name="extension_cannot_be_empty">Extensia nu poate fi goală</string>
     <string name="source_file_doesnt_exist">Fişierul sursă %s nu există</string>
     <string name="prepend_filenames">Adaugă înainte de numele fişierelor</string>
     <string name="append_filenames">Adaugă după finalul numelor fişierelor</string>
@@ -144,7 +138,6 @@
     <string name="source">Sursă</string>
     <string name="destination">Destinaţie</string>
     <string name="select_destination">Selectează destinaţia</string>
-    <string name="click_select_destination">Faceţi clic aici pentru a selecta destinaţia</string>
     <string name="invalid_destination">Nu s-a putut scrie la destinaţia selectată</string>
     <string name="please_select_destination">Selectaţi o destinaţie</string>
     <string name="source_and_destination_same">Sursa şi destinaţia nu pot fi identice</string>
@@ -152,7 +145,6 @@
     <string name="copying">Copiere…</string>
     <string name="copying_success">Fişiere copiate cu succes</string>
     <string name="copying_success_one">Fişier copiat cu succes</string>
-    <string name="copy_move_failed">S-a produs o eroare</string>
     <string name="moving">Mutare…</string>
     <string name="moving_success">Fișiere mutate cu succes</string>
     <string name="moving_success_one">Fișier mutat cu succes</string>
@@ -198,7 +190,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Vă rugăm să apăsați \' &lt;b&gt;Salvare&lt;/b&gt;\' în partea de jos a ecranului următor pentru a crea noul dosar.</string>
     <string name="confirm_selection">Confirmă selectarea</string>
     <string name="loading">Încărcare…</string>
-    <string name="access_storage_prompt">Vă rugăm să acordați aplicației noastre acces la toate fișierele dvs., deoarece s-ar putea să nu funcționeze bine fără acest lucru.</string>
     <plurals name="items">
         <item quantity="one">%d articol</item>
         <item quantity="few">%d articole</item>
@@ -347,11 +338,6 @@
     <string name="yes">Da</string>
     <string name="no">Nu</string>
     <string name="maybe">Poate</string>
-    <plurals name="delete_warning">
-        <item quantity="one">AVERTISMENT: Ștergeți dosarul %d</item>
-        <item quantity="few">AVERTISMENT: Ștergeți %d dosare</item>
-        <item quantity="other">AVERTISMENT: Ștergeți %d dosare</item>
-    </plurals>
     <string name="enter_pin">Introduceţi PIN-ul</string>
     <string name="please_enter_pin">Vă rugăm introduceți un PIN</string>
     <string name="wrong_pin">PIN Greşit</string>
@@ -529,7 +515,6 @@
     <string name="time_remaining">Timp rămas: \n%s</string>
     <string name="alarm_warning">Vă rugăm să vă asigurați că alarma funcționează corespunzător înainte de a vă baza pe ea. S-ar putea să se comporte necorespunzător din cauza restricțiilor de sistem legate de economisirea bateriei.</string>
     <string name="reminder_warning">Vă rugăm să vă asigurați că memento-urile funcționează corect înainte de a vă baza pe ele. Verificați setările bateriei dispozitivului, precum și setările de notificare. Unele telefoane au funcţii care pot bloca memento-urile sau pot să elimine procesul de fundal al aplicaţiei.</string>
-    <string name="notifications_disabled">Notificările privind această aplicație sunt dezactivate. Vă rugăm să accesați setările dispozitivului pentru a le activa.</string>
     <string name="alarm">Alarmă</string>
     <string name="snooze">Amânăţi</string>
     <string name="dismiss">Opriți</string>
@@ -693,7 +678,6 @@
     <string name="help_us">Ajutaţi-ne</string>
     <string name="other">Altele</string>
     <string name="privacy_policy">Politică de confidențialitate</string>
-    <string name="hello">Salut :)</string>
     <string name="about_footer">Realizat cu ❤️ în Slovacia</string>
     <string name="additional_info">Informații suplimentare</string>
     <string name="app_version">Versiunea aplicației: %s</string>
@@ -906,7 +890,6 @@
     <string name="purchase_simple_thank_you">Achiziționați Mulțumesc Fossify (Thank You)</string>
     <string name="general_settings">General</string>
     <string name="text">Text</string>
-    <string name="allow_notifications_reminders">Trebuie să permiți aplicației să afișeze notificări, altfel nu va putea afișa memento-uri.</string>
     <string name="transparent">Transparent</string>
     <string name="edit_contact">Editați contactul</string>
     <string name="on_contact_click">La apăsarea pe contact</string>

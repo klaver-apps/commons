@@ -53,6 +53,10 @@ naming:
     functionPattern: "[a-z][A-Za-z0-9]*"
 
 Compose: # io.nlopez.compose.rules
+  CompositionLocalAllowlist:
+    active: true
+    # Ardoise : couleurs étendues (README § Jetpack Compose mapping) et « Supprimer les animations »
+    allowedCompositionLocals: LocalArdoiseColors,LocalReduceMotion
   ComposableParametersOrdering:
     active: true
   ModifierDefaultValue:

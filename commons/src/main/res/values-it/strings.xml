@@ -44,7 +44,6 @@
     <string name="no_contacts_found">Nessun contatto trovato</string>
     <string name="request_the_required_permissions">Richiedi le autorizzazioni necessarie</string>
     <string name="no_access_to_contacts">L\'app non è riuscita ad accedere ai tuoi contatti</string>
-    <string name="no_phone_call_permission">L\'app non ha il permesso di avviare chiamate telefoniche, per favore concedilo nelle impostazioni del dispositivo</string>
     <string name="insert_text_here">Inserisci qui il testo</string>
     <string name="call_person">Chiama %s</string>
     <string name="confirm_calling_person">Conferma chiamata %s</string>
@@ -57,7 +56,6 @@
     <string name="eight">Otto</string>
     <string name="nine">Nove</string>
     <string name="value">Valore</string>
-    <string name="value_cannot_be_empty">Il valore non può essere vuoto</string>
     <string name="create_new_contact">Crea un nuovo contatto</string>
     <string name="add_to_existing_contact">Aggiungi a un contatto esistente</string>
     <string name="app_corrupt">App danneggiata</string>
@@ -160,32 +158,19 @@
     <string name="no_camera_permissions">L\'autorizzazione Fotocamera è necessaria</string>
     <string name="no_audio_permissions">L\'autorizzazione Microfono è necessaria</string>
     <string name="no_permission">Nessun permesso</string>
-    <string name="allow_notifications_reminders">È necessario consentire all\'app di visualizzare le notifiche, altrimenti non potrà mostrare i promemoria.</string>
-    <string name="allow_full_screen_notifications_reminders">Devi consentire all\'app di visualizzare le notifiche a schermo intero, altrimenti potresti perdere alcuni promemoria.</string>
-    <string name="allow_notifications_files">È necessario consentire all\'applicazione di visualizzare le notifiche, altrimenti non potrà mostrare la barra di avanzamento.</string>
-    <string name="allow_notifications_music_player">È necessario consentire all\'app di visualizzare le notifiche, altrimenti non potrà riprodurre i brani.</string>
-    <string name="allow_notifications_voice_recorder">È necessario consentire all\'app di visualizzare le notifiche, altrimenti non potrà registrare l\'audio.</string>
-    <string name="allow_notifications_incoming_calls">È necessario consentire all\'app di visualizzare le notifiche, altrimenti non potrà mostrare le chiamate in arrivo.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Devi consentire all\'app di visualizzare le notifiche a schermo intero, altrimenti potresti perdere alcune chiamate in arrivo.</string>
     <string name="allow_notifications_incoming_messages">È necessario consentire all\'app di visualizzare le notifiche, altrimenti non potrà mostrare i messaggi in arrivo.</string>
     <string name="allow_alarm_scheduled_messages">Devi consentire all\'app di accedere agli allarmi interni, altrimenti non potrà inviare messaggi programmati.</string>
-    <string name="allow_alarm_sleep_timer">È necessario consentire all\'app di accedere agli allarmi interni, altrimenti non può spegnere l\'applicazione dopo il contaminuti.</string>
-    <string name="allow_location_permission">Devi consentire all\'app di accedere alla tua posizione, altrimenti non lo saprà.</string>
     <string name="grant_permission">Concedi autorizzazione</string>
     <string name="permission_required">Autorizzazione richiesta</string>
     <string name="rename_file">Rinomina file</string>
     <string name="rename_folder">Rinomina cartella</string>
     <string name="rename_file_error">Impossibile rinominare il file</string>
     <string name="rename_folder_error">Impossibile rinominare la cartella</string>
-    <string name="rename_folder_empty">Il nome della cartella non deve essere vuoto</string>
     <string name="rename_folder_exists">È già esistente una cartella con questo nome</string>
     <string name="rename_folder_root">Non è possibile rinominare la cartella principale</string>
     <string name="rename_folder_ok">Cartella rinominata correttamente</string>
     <string name="renaming_folder">Rinominazione cartella in corso</string>
-    <string name="filename_cannot_be_empty">Il nome del file non deve essere vuoto</string>
-    <string name="filename_invalid_characters">Il nome contiene caratteri non validi</string>
     <string name="filename_invalid_characters_placeholder">Il nome del file \'%s\' contiene caratteri non validi</string>
-    <string name="extension_cannot_be_empty">L\'estensione non può essere vuota</string>
     <string name="source_file_doesnt_exist">Il file di origine %s non esiste</string>
     <string name="prepend_filenames">Aggiungi testo prima dei nomi dei file</string>
     <string name="append_filenames">Aggiungi testo dopo i nomi dei file</string>
@@ -205,7 +190,6 @@
     <string name="source">Origine</string>
     <string name="destination">Destinazione</string>
     <string name="select_destination">Seleziona destinazione</string>
-    <string name="click_select_destination">Premere qui per selezionare la destinazione</string>
     <string name="invalid_destination">Impossibile scrivere nella destinazione selezionata</string>
     <string name="please_select_destination">Selezionare una destinazione</string>
     <string name="source_and_destination_same">Origine e destinazione non possono essere uguali</string>
@@ -213,7 +197,6 @@
     <string name="copying">Copia in corso…</string>
     <string name="copying_success">File copiati correttamente</string>
     <string name="copying_success_one">File copiato con successo</string>
-    <string name="copy_move_failed">Si è verificato un errore</string>
     <string name="moving">Spostamento in corso…</string>
     <string name="moving_success">File spostati correttamente</string>
     <string name="moving_success_one">File spostato con successo</string>
@@ -258,7 +241,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Premi «&lt;b&gt;Salva&lt;/b&gt;» in fondo alla prossima schermata per creare la nuova cartella.</string>
     <string name="confirm_selection">Conferma selezione</string>
     <string name="loading">Caricamento…</string>
-    <string name="access_storage_prompt">Per favore, concedi alla nostra app l\'accesso a tutti i tuoi file, potrebbe non funzionare bene senza.</string>
     <plurals name="items">
         <item quantity="one">%d elemento</item>
         <item quantity="many">%d elementi</item>
@@ -413,11 +395,6 @@
     <string name="do_not_show_again">Non mostrare più</string>
     <string name="yes">Sì</string>
     <string name="maybe">Forse</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ATTENZIONE: si sta per eliminare %d cartella</item>
-        <item quantity="many">ATTENZIONE: si stanno per eliminare %d cartelle</item>
-        <item quantity="other">ATTENZIONE: si stanno per eliminare %d cartelle</item>
-    </plurals>
     <string name="enter_pin">Inserisci un PIN</string>
     <string name="please_enter_pin">Per favore inserisci un PIN</string>
     <string name="wrong_pin">PIN errato</string>
@@ -602,7 +579,6 @@
     <string name="time_remaining">Tempo rimanente: \n%s</string>
     <string name="alarm_warning">Assicurarsi che la sveglia funzioni correttamente prima di fare affidamento su di essa. Potrebbe comportarsi in modo anomalo a causa di restrizioni di sistema relative al risparmio della batteria.</string>
     <string name="reminder_warning">Assicurarsi che i promemoria funzionino correttamente prima di fare affidamento su di essi. Potrebbero comportarsi in modo anomalo a causa di restrizioni di sistema relative al risparmio della batteria.</string>
-    <string name="notifications_disabled">Le notifiche di questa applicazione sono disattivate. Andare nelle impostazioni del dispositivo per attivarle.</string>
     <string name="alarm">Sveglia</string>
     <string name="snooze">Posponi</string>
     <string name="dismiss">Ignora</string>
@@ -786,7 +762,6 @@
     <string name="other">Altro</string>
     <string name="privacy_policy">Informativa sulla riservatezza</string>
     <string name="version_placeholder">Versione %s</string>
-    <string name="hello">Ciao :)</string>
     <string name="about_footer">Fatto con ❤️ in Slovacchia</string>
     <string name="additional_info">Informazioni aggiuntive</string>
     <string name="app_version">Versione app: %s</string>

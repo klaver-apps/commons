@@ -50,10 +50,8 @@ fun View.isInvisible() = visibility == View.INVISIBLE
 
 fun View.isGone() = visibility == View.GONE
 
-fun View.performHapticFeedback() = performHapticFeedback(
-    HapticFeedbackConstants.VIRTUAL_KEY,
-    HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
-)
+/** Retour haptique d'une touche (pavé PIN, schéma) ; le réglage système « Retour tactile » s'applique. */
+fun View.performHapticFeedback() = performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
 
 fun View.fadeIn(duration: Long = SHORT_ANIMATION_DURATION) {
     animate().alpha(1f).setDuration(duration).withStartAction { beVisible() }.start()
@@ -138,3 +136,8 @@ fun View.updateMarginWithBase(
     } catch (_: ClassCastException) {
     }
 }
+
+/** Ardoise : retour haptique d'un interrupteur, TOGGLE_ON ou TOGGLE_OFF selon le nouvel état. */
+fun View.performToggleHaptic(checked: Boolean) = performHapticFeedback(
+    if (checked) HapticFeedbackConstants.TOGGLE_ON else HapticFeedbackConstants.TOGGLE_OFF
+)

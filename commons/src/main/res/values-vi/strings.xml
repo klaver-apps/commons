@@ -40,7 +40,6 @@
     <string name="no_contacts_found">Không tìm thấy liên hệ</string>
     <string name="request_the_required_permissions">Yêu cầu các quyền cần thiết</string>
     <string name="no_access_to_contacts">Ứng dụng không thể truy cập vào danh bạ của bạn</string>
-    <string name="no_phone_call_permission">Ứng dụng không có quyền thực hiện cuộc gọi, vui lòng cấp quyền đó trong cài đặt thiết bị</string>
     <string name="insert_text_here">Nhập văn bản vào đây</string>
     <string name="call_person">Gọi %s</string>
     <string name="confirm_calling_person">Xác nhận gọi %s</string>
@@ -53,7 +52,6 @@
     <string name="eight">Tám</string>
     <string name="nine">Chín</string>
     <string name="value">Giá trị</string>
-    <string name="value_cannot_be_empty">Không thể để trống giá trị</string>
     <string name="create_new_contact">Tạo liên hệ mới</string>
     <string name="add_to_existing_contact">Thêm vào một liên hệ hiện có</string>
     <string name="app_corrupt">Ứng dụng bị gián đoạn</string>
@@ -141,32 +139,19 @@
     <string name="no_camera_permissions">Cần quyền truy cập máy ảnh</string>
     <string name="no_audio_permissions">Cần quyền truy cập âm thanh</string>
     <string name="no_permission">Không có quyền</string>
-    <string name="allow_notifications_reminders">Bạn cần phải cấp quyền Chuông báo và lời nhắc để có thể hiển thị hiển thị lời nhắc.</string>
-    <string name="allow_full_screen_notifications_reminders">Bạn cần phải cấp quyền hiển thị thông báo toàn màn hình. Nếu không, bạn có thể bỏ lỡ một vài lời nhắc.</string>
-    <string name="allow_notifications_files">Bạn cần phải cấp quyền hiển thị thông báo. Nếu không, app không thể hiển thị thanh tiến trình.</string>
-    <string name="allow_notifications_music_player">Bạn cần phải cấp quyền hiển thị thông báo. Nếu không, ứng dụng không thể phát nhạc.</string>
-    <string name="allow_notifications_voice_recorder">Bạn cần phải cấp quyền hiển thị thông báo. Nếu không, ứng dụng không thể ghi âm.</string>
-    <string name="allow_notifications_incoming_calls">Bạn cần phải cấp quyền hiển thị thông báo. Nếu không, ứng dụng không thể hiển thị cuộc gọi đến.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Bạn cần phải cấp quyền hiển thị thông báo toàn màn hình. Nếu không, bạn có thể sẽ bỏ lỡ một vài cuộc gọi đến.</string>
     <string name="allow_notifications_incoming_messages">Bạn cần phải cấp quyền hiển thị thông báo. Nếu không, ứng dụng không thể hiển thị tin nhắn đến.</string>
     <string name="allow_alarm_scheduled_messages">Bạn cần phải cấp quyền Chuông báo và lời nhắc để có thể gửi tin nhắn đã lên lịch.</string>
-    <string name="allow_alarm_sleep_timer">Bạn cần phải cấp quyền Chuông báo và lời nhắc để có thể tắt ứng dụng khi đến giờ ngủ.</string>
-    <string name="allow_location_permission">Bạn cần phải cấp quyền truy cập vị trí. Nếu không, ứng dụng sẽ không biết được vị trí của bạn.</string>
     <string name="grant_permission">Cấp quyền</string>
     <string name="permission_required">Yêu cầu quyền</string>
     <string name="rename_file">Đổi tên tệp</string>
     <string name="rename_folder">Đổi tên thư mục</string>
     <string name="rename_file_error">Không thể đổi tên tệp</string>
     <string name="rename_folder_error">Không thể đổi tên thư mục</string>
-    <string name="rename_folder_empty">Tên thư mục không được để trống</string>
     <string name="rename_folder_exists">Trùng tên thư mục khác</string>
     <string name="rename_folder_root">Không thể đổi tên thư mục thiết bị</string>
     <string name="rename_folder_ok">Đổi tên thư mục thành công</string>
     <string name="renaming_folder">Đổi tên thư mục</string>
-    <string name="filename_cannot_be_empty">Tên tệp không thể để trống</string>
-    <string name="filename_invalid_characters">Tên tệp chứa các ký tự không hợp lệ</string>
     <string name="filename_invalid_characters_placeholder">Tên tệp \'%s\' chứa các ký tự không hợp lệ</string>
-    <string name="extension_cannot_be_empty">Không thể để trống định dạng</string>
     <string name="source_file_doesnt_exist">Tệp gốc %s không tồn tại</string>
     <string name="prepend_filenames">Thêm vào đầu tên tệp</string>
     <string name="append_filenames">Thêm vào cuối tên tệp</string>
@@ -186,7 +171,6 @@
     <string name="source">Nguồn</string>
     <string name="destination">Nơi lưu</string>
     <string name="select_destination">Chọn nơi lưu</string>
-    <string name="click_select_destination">Nhấn vào đây để chọn</string>
     <string name="invalid_destination">Không thể ghi vào nơi đã chọn</string>
     <string name="please_select_destination">Hãy chọn một nơi lưu</string>
     <string name="source_and_destination_same">Nguồn và đích không thể trùng nhau</string>
@@ -194,7 +178,6 @@
     <string name="copying">Đang sao chép…</string>
     <string name="copying_success">Sao chép tệp thành công</string>
     <string name="copying_success_one">Sao chép tệp thành công</string>
-    <string name="copy_move_failed">Đã xảy ra lỗi</string>
     <string name="moving">Đang chuyển…</string>
     <string name="moving_success">Chuyển tệp thành công</string>
     <string name="moving_success_one">Di chuyển tệp thành công</string>
@@ -240,7 +223,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Vui lòng nhấn \'&lt;b&gt;Lưu&lt;/b&gt;\' ở dưới cùng của màn hình tiếp theo để tạo thư mục mới.</string>
     <string name="confirm_selection">Xác nhận lựa chọn</string>
     <string name="loading">Đang tải…</string>
-    <string name="access_storage_prompt">Hãy cấp quyền để ứng dụng có thể truy cập mọi tệp của bạn.</string>
     <string name="select_storage">Chọn nơi lưu trữ</string>
     <string name="storage">Bộ nhớ</string>
     <string name="internal">Bộ nhớ trong</string>
@@ -409,7 +391,6 @@
     <string name="time_remaining">Thời gian còn lại: \n%s</string>
     <string name="alarm_warning">Hãy chắc chắn rằng báo thức hoạt động đúng trước khi dựa vào nó. Nó có thể hoạt động sai do hạn chế hệ thống liên quan đến tiết kiệm pin.</string>
     <string name="reminder_warning">Hãy chắc chắn rằng các lời nhắc hoạt động đúng trước khi dựa vào chúng. Chúng có thể hoạt động sai do hạn chế hệ thống liên quan đến tiết kiệm pin.</string>
-    <string name="notifications_disabled">Ứng dụng này đã bị vô hiệu hóa thông báo. Vui lòng vào cài đặt thiết bị của bạn để mở lại.</string>
     <string name="alarm">Báo thức</string>
     <string name="snooze">Báo lại</string>
     <string name="dismiss">Bỏ qua</string>
@@ -698,9 +679,6 @@
     <string name="auto_theme">Tự động</string>
     <string name="white">Trắng</string>
     <string name="deletion_confirmation_short">Xóa %s?</string>
-    <plurals name="delete_warning">
-        <item quantity="other">CẢNH BÁO: Bạn sắp xóa %d thư mục</item>
-    </plurals>
     <string name="enter_password">Nhập mật khẩu</string>
     <string name="password">Mật khẩu</string>
     <string name="add_password">Thêm mật khẩu</string>
@@ -751,7 +729,6 @@
     <string name="other">Khác</string>
     <string name="privacy_policy">Chính sách bảo mật</string>
     <string name="version_placeholder">Phiên bản %s</string>
-    <string name="hello">Xin chào :)</string>
     <string name="about_footer">Lập trình bằng ❤️ từ Slovakia</string>
     <string name="all_fossify_apps">Bộ ứng dụng Fossify</string>
     <string name="translation_vietnamese">Tiếng Việt</string>

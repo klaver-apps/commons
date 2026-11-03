@@ -7,10 +7,21 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.klaver.commons.R
+import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
+import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.theme.SimpleTheme
 
+/**
+ * Groupe de réglages Ardoise (ListGroup) : en-tête en capitales `caption` ink-secondary au-dessus, lignes
+ * dans une surface `surface` aux coins radius-lg, marges d'écran space-4, space-6 entre deux groupes.
+ */
 @Composable
 fun SettingsGroup(
     modifier: Modifier = Modifier,
@@ -18,15 +29,27 @@ fun SettingsGroup(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = ArdoiseSpacing.screen)
+            .padding(bottom = ArdoiseSpacing.betweenGroups),
     ) {
         if (title != null) {
             SettingsGroupTitle(title = title)
         }
-        content()
+        Surface(
+            shape = ArdoiseShapes.large,
+            color = SimpleTheme.colorScheme.surfaceContainer,
+            modifier = Modifier
+                .fillMaxWidth()
+                .ardoiseSurfaceEdge(ArdoiseShapes.large),
+        ) {
+            Column(content = content)
+        }
     }
 }
 
+/** En-tête de section : caption en capitales, ink-secondary (jamais l'accent), annoncé comme titre. */
 @Composable
 fun SettingsGroupTitle(
     modifier: Modifier = Modifier,
@@ -35,11 +58,12 @@ fun SettingsGroupTitle(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = SimpleTheme.dimens.padding.extraLarge),
+            .padding(horizontal = ArdoiseSpacing.s4)
+            .padding(bottom = ArdoiseSpacing.s2)
+            .semantics(mergeDescendants = true) { heading() },
         contentAlignment = Alignment.CenterStart
     ) {
-        val primary = SimpleTheme.colorScheme.primary
-        val titleStyle = SimpleTheme.typography.headlineMedium.copy(color = primary)
+        val titleStyle = SimpleTheme.typography.labelSmall.copy(color = SimpleTheme.colorScheme.onSurfaceVariant)
         ProvideTextStyle(value = titleStyle) { title() }
     }
 }
@@ -54,7 +78,7 @@ private fun SettingsGroupPreview() {
             ListItem(
                 leadingContent = {
                     Icon(
-                        imageVector = Icons.Rounded.Settings,
+                        painter = painterResource(R.drawable.ardoise_ic_settings),
                         contentDescription = null
                     )
                 },

@@ -43,7 +43,6 @@
     <string name="no_contacts_found">Nerasta jokių adresatų</string>
     <string name="request_the_required_permissions">Prašyti reikalingų leidimų</string>
     <string name="no_access_to_contacts">Programėlei nepavyko gauti prieigą prie jūsų adresatų</string>
-    <string name="no_phone_call_permission">Programėlė neturi leidimo inicijuoti telefono skambučių, suteikite šį leidimą įrenginio nustatymuose</string>
     <string name="insert_text_here">Įterpkite tekstą čia</string>
     <string name="call_person">Skambinti %s</string>
     <string name="confirm_calling_person">Patvirtinti skambutį %us</string>
@@ -58,7 +57,6 @@
     <string name="eight">Aštuoni</string>
     <string name="nine">Devyni</string>
     <string name="value">Reikšmė</string>
-    <string name="value_cannot_be_empty">Reikšmė negali būti tuščia</string>
     <string name="create_new_contact">Sukurti naują adresatą</string>
     <string name="add_to_existing_contact">Pridėti prie esamo adresato</string>
     <string name="app_corrupt">Programėlė pažeista</string>
@@ -151,15 +149,11 @@
     <string name="rename_folder">Pervadinti aplanką</string>
     <string name="rename_file_error">Nepavyko pervadinti failo</string>
     <string name="rename_folder_error">Nepavyko pervadinti aplanko</string>
-    <string name="rename_folder_empty">Aplanko pavadinimas negali būti tuščias</string>
     <string name="rename_folder_exists">Aplankas tokiu pavadinimu jau yra</string>
     <string name="rename_folder_root">Negalima pervadinti šakninio saugyklos aplanko</string>
     <string name="rename_folder_ok">Aplankas sėkmingai pervadintas</string>
     <string name="renaming_folder">Pervadinamas aplankas</string>
-    <string name="filename_cannot_be_empty">Failo pavadinimas negali būti tuščias</string>
-    <string name="filename_invalid_characters">Failo pavadinime yra negalimų simbolių</string>
     <string name="filename_invalid_characters_placeholder">Failo pavadinime „%s“ yra negalimų simbolių</string>
-    <string name="extension_cannot_be_empty">Prievardis negali būti tuščias</string>
     <string name="source_file_doesnt_exist">Pradinio failo %s nėra</string>
     <string name="prepend_filenames">Prieš failo pavadinimą</string>
     <string name="append_filenames">Po failo pavadinimo</string>
@@ -178,7 +172,6 @@
     <string name="source">Šaltinis</string>
     <string name="destination">Paskirtis</string>
     <string name="select_destination">Pasirinkite paskirties vietą</string>
-    <string name="click_select_destination">Spustelėkite čia, norėdami pasirinkti paskirties vietą</string>
     <string name="invalid_destination">Nepavyko rašyti į pasirinktą paskirties vietą</string>
     <string name="please_select_destination">Pasirinkite paskirties vietą</string>
     <string name="source_and_destination_same">Pradinė ir paskirties vieta negali būti tokios pačios</string>
@@ -186,7 +179,6 @@
     <string name="copying">Kopijuojama…</string>
     <string name="copying_success">Failai sėkmingai nukopijuoti</string>
     <string name="copying_success_one">Failas sėkmingai nukopijuotas</string>
-    <string name="copy_move_failed">Įvyko klaida</string>
     <string name="moving">Perkeliama…</string>
     <string name="moving_success">Failai sėkmingai perkelti</string>
     <string name="moving_success_one">Failas sėkmingai perkeltas</string>
@@ -222,7 +214,6 @@
     <string name="confirm_storage_access_text_sd">Jei nematote SD kortelės, pabandykite štai ką</string>
     <string name="confirm_storage_access_android_text">Leiskite programėlei gauti prieigą prie pasirinktos saugyklos, kitame ekrane, apačioje paspausdami „Naudoti šį aplanką“.</string>
     <string name="confirm_selection">Patvirtinti žymėjimą</string>
-    <string name="access_storage_prompt">Suteikite programėlei prieigą prie visų failų. Be jos, programėlė gali tinkamai neveikti.</string>
     <plurals name="items">
         <item quantity="one">%d elementas</item>
         <item quantity="few">%d elementai</item>
@@ -360,12 +351,6 @@
     <string name="yes">Taip</string>
     <string name="no">Ne</string>
     <string name="maybe">Galbūt</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ĮSPĖJIMAS: Jūs ištrinate %d aplanką</item>
-        <item quantity="few">ĮSPĖJIMAS: Jūs ištrinate %d aplankus</item>
-        <item quantity="many">ĮSPĖJIMAS: Jūs ištrinate %d aplankų</item>
-        <item quantity="other">ĮSPĖJIMAS: Jūs ištrinate %d aplankų</item>
-    </plurals>
     <string name="pin">PIN kodas</string>
     <string name="enter_pin">Įvesti PIN kodą</string>
     <string name="please_enter_pin">Įveskite PIN kodą</string>
@@ -573,7 +558,6 @@
     <string name="reminder_triggers_in">Liko laiko iki tol, kol suveiks priminimas:\n%s</string>
     <string name="alarm_warning">Prieš pasitikėdami žadintuvu, įsitikinkite, kad jis tinkamai veikia. Jis gali tinkamai neveikti dėl sisteminių apribojimų, susijusių su akumuliatoriaus energijos taupymu.</string>
     <string name="reminder_warning">Prieš pasitikėdami priminimais, įsitikinkite, kad jie tinkamai veikia. Patikrinkite savo įrenginio akumuliatoriaus ir pranešimų nustatymus, ar nėra jokių veiksnių, kurie blokuoja priminimus ar nutraukia programėlės darbą fone.</string>
-    <string name="notifications_disabled">Šios programėlės pranešimai yra išjungti. Norėdami juos įjungti, pereikite į savo įrenginio nustatymus.</string>
     <string name="alarm">Žadintuvas</string>
     <string name="snooze">Snausti</string>
     <string name="dismiss">Atmesti</string>
@@ -743,7 +727,6 @@
     <string name="social">Socialiniai tinklai</string>
     <string name="other">Kita</string>
     <string name="version_placeholder">Versija %s</string>
-    <string name="hello">Sveiki :)</string>
     <string name="about_footer">Sukurta su ❤️ Slovakijoje</string>
     <string name="additional_info">Papildoma informacija</string>
     <string name="app_version">Programėlės versija: %s</string>

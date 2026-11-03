@@ -11,12 +11,15 @@ import com.klaver.commons.R
 import com.klaver.commons.extensions.getInternalStoragePath
 import com.klaver.commons.extensions.getSDCardPath
 import com.klaver.commons.extensions.getSharedPrefs
+import com.klaver.commons.extensions.getSystemDateFormat
 import com.klaver.commons.extensions.sharedPreferencesCallback
-import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.LinkedList
 import java.util.Locale
 import kotlin.reflect.KProperty0
+
+private const val LEGACY_COLOR_DEPRECATION =
+    "Ardoise : surfaces, textes et accent ne sont plus personnalisables. Lecture = jeton Ardoise, écriture ignorée."
 
 open class BaseConfig(val context: Context) {
     protected val prefs = context.getSharedPrefs()
@@ -97,21 +100,37 @@ open class BaseConfig(val context: Context) {
 
     private fun getDefaultInternalPath() = if (prefs.contains(INTERNAL_STORAGE_PATH)) "" else context.getInternalStoragePath()
 
+    // Ardoise : ces couleurs suivent les jetons du design system (clair/sombre, contraste élevé)
+    // et le choix d'accent ; elles ne sont plus enregistrées.
+    @Deprecated(LEGACY_COLOR_DEPRECATION)
     var textColor: Int
-        get() = prefs.getInt(TEXT_COLOR, ContextCompat.getColor(context, R.color.default_text_color))
-        set(textColor) = prefs.edit().putInt(TEXT_COLOR, textColor).apply()
+        get() = context.getArdoiseColor(ArdoiseColor.INK)
+        set(@Suppress("UNUSED_PARAMETER") textColor) = Unit
 
+    @Deprecated(LEGACY_COLOR_DEPRECATION)
     var backgroundColor: Int
-        get() = prefs.getInt(BACKGROUND_COLOR, ContextCompat.getColor(context, R.color.default_background_color))
-        set(backgroundColor) = prefs.edit().putInt(BACKGROUND_COLOR, backgroundColor).apply()
+        get() = context.getArdoiseColor(ArdoiseColor.BG)
+        set(@Suppress("UNUSED_PARAMETER") backgroundColor) = Unit
 
+    @Deprecated(LEGACY_COLOR_DEPRECATION)
     var primaryColor: Int
-        get() = prefs.getInt(PRIMARY_COLOR, ContextCompat.getColor(context, R.color.default_primary_color))
-        set(primaryColor) = prefs.edit().putInt(PRIMARY_COLOR, primaryColor).apply()
+        get() = context.getAccentRoles().accent
+        set(@Suppress("UNUSED_PARAMETER") primaryColor) = Unit
 
+    @Deprecated(LEGACY_COLOR_DEPRECATION)
     var accentColor: Int
-        get() = prefs.getInt(ACCENT_COLOR, ContextCompat.getColor(context, R.color.default_accent_color))
-        set(accentColor) = prefs.edit().putInt(ACCENT_COLOR, accentColor).apply()
+        get() = context.getAccentRoles().accent
+        set(@Suppress("UNUSED_PARAMETER") accentColor) = Unit
+
+    /** Ardoise : couleur d'accent choisie dans Réglages › Apparence ([AccentChoice], « Fond d'écran » par défaut). */
+    var accentChoice: Int
+        get() = prefs.getInt(ACCENT_CHOICE, ACCENT_SYSTEM)
+        set(accentChoice) = prefs.edit().putInt(ACCENT_CHOICE, accentChoice).apply()
+
+    /** Ardoise : thème de l'app (Automatique, Sombre, Clair), appliqué par [applyArdoiseThemeMode]. */
+    var themeMode: Int
+        get() = prefs.getInt(THEME_MODE, THEME_MODE_AUTO)
+        set(themeMode) = prefs.edit().putInt(THEME_MODE, themeMode).apply()
 
     var lastHandledShortcutColor: Int
         get() = prefs.getInt(LAST_HANDLED_SHORTCUT_COLOR, 1)
@@ -232,28 +251,30 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getBoolean(KEEP_LAST_MODIFIED, true)
         set(keepLastModified) = prefs.edit().putBoolean(KEEP_LAST_MODIFIED, keepLastModified).apply()
 
+    // Ardoise : la langue de l'app se choisit dans les réglages système (langue par app), jamais dans l'app
+    @Deprecated("Ardoise : utiliser la langue par app du système (BaseSimpleActivity.launchChangeAppLanguageIntent).")
     var useEnglish: Boolean
-        get() = prefs.getBoolean(USE_ENGLISH, false)
-        set(useEnglish) {
-            wasUseEnglishToggled = true
-            prefs.edit().putBoolean(USE_ENGLISH, useEnglish).commit()
-        }
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") useEnglish) = Unit
 
     val useEnglishFlow = ::useEnglish.asFlowNonNull()
 
+    @Deprecated("Ardoise : le réglage « Utiliser l'anglais » n'existe plus.")
     var wasUseEnglishToggled: Boolean
-        get() = prefs.getBoolean(WAS_USE_ENGLISH_TOGGLED, false)
-        set(wasUseEnglishToggled) = prefs.edit().putBoolean(WAS_USE_ENGLISH_TOGGLED, wasUseEnglishToggled).apply()
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") wasUseEnglishToggled) = Unit
 
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
+    @Deprecated("Ardoise : le thème global de l'app Fossify Thank You n'est plus appliqué.")
     var isGlobalThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_GLOBAL_THEME_ENABLED, false)
-        set(isGlobalThemeEnabled) = prefs.edit().putBoolean(IS_GLOBAL_THEME_ENABLED, isGlobalThemeEnabled).apply()
+        get() = false
+        set(@Suppress("UNUSED_PARAMETER") isGlobalThemeEnabled) = Unit
 
+    @Deprecated("Ardoise : un seul thème, qui suit toujours le téléphone (accent compris).")
     var isSystemThemeEnabled: Boolean
-        get() = prefs.getBoolean(IS_SYSTEM_THEME_ENABLED, isSPlus())
-        set(isSystemThemeEnabled) = prefs.edit().putBoolean(IS_SYSTEM_THEME_ENABLED, isSystemThemeEnabled).apply()
+        get() = true
+        set(@Suppress("UNUSED_PARAMETER") isSystemThemeEnabled) = Unit
 
     var wasCustomThemeSwitchDescriptionShown: Boolean
         get() = prefs.getBoolean(WAS_CUSTOM_THEME_SWITCH_DESCRIPTION_SHOWN, false)
@@ -316,9 +337,11 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(LAST_USED_VIEW_PAGER_PAGE, context.resources.getInteger(R.integer.default_viewpager_page))
         set(lastUsedViewPagerPage) = prefs.edit().putInt(LAST_USED_VIEW_PAGER_PAGE, lastUsedViewPagerPage).apply()
 
+    // Ardoise : l'heure suit le réglage 12 h / 24 h du téléphone ; l'app n'a plus de réglage
+    @Deprecated("Ardoise : l'heure suit le réglage 12 h / 24 h du téléphone (DateFormat.is24HourFormat).")
     var use24HourFormat: Boolean
-        get() = prefs.getBoolean(USE_24_HOUR_FORMAT, DateFormat.is24HourFormat(context))
-        set(use24HourFormat) = prefs.edit().putBoolean(USE_24_HOUR_FORMAT, use24HourFormat).apply()
+        get() = DateFormat.is24HourFormat(context)
+        set(@Suppress("UNUSED_PARAMETER") use24HourFormat) = Unit
 
     var isSundayFirst: Boolean
         get() {
@@ -388,25 +411,11 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(APP_SIDELOADING_STATUS, SIDELOADING_UNCHECKED)
         set(appSideloadingStatus) = prefs.edit().putInt(APP_SIDELOADING_STATUS, appSideloadingStatus).apply()
 
+    // Ardoise : la date suit le format du téléphone (locale de l'app) ; l'app n'a plus de réglage
+    @Deprecated("Ardoise : la date suit le format du téléphone (Context.getSystemDateFormat).")
     var dateFormat: String
-        get() = prefs.getString(DATE_FORMAT, getDefaultDateFormat())!!
-        set(dateFormat) = prefs.edit().putString(DATE_FORMAT, dateFormat).apply()
-
-    private fun getDefaultDateFormat(): String {
-        val format = DateFormat.getDateFormat(context)
-        val pattern = (format as SimpleDateFormat).toLocalizedPattern()
-        return when (pattern.lowercase().replace(" ", "")) {
-            "d.M.y" -> DATE_FORMAT_ONE
-            "dd/mm/y" -> DATE_FORMAT_TWO
-            "mm/dd/y" -> DATE_FORMAT_THREE
-            "y-mm-dd" -> DATE_FORMAT_FOUR
-            "dmmmmy" -> DATE_FORMAT_FIVE
-            "mmmmdy" -> DATE_FORMAT_SIX
-            "mm-dd-y" -> DATE_FORMAT_SEVEN
-            "dd-mm-y" -> DATE_FORMAT_EIGHT
-            else -> DATE_FORMAT_FIVE
-        }
-    }
+        get() = context.getSystemDateFormat()
+        set(@Suppress("UNUSED_PARAMETER") dateFormat) = Unit
 
     var wasOTGHandled: Boolean
         get() = prefs.getBoolean(WAS_OTG_HANDLED, false)
@@ -448,9 +457,10 @@ open class BaseConfig(val context: Context) {
 
     val isBlockingHiddenNumbers: Flow<Boolean> = ::blockHiddenNumbers.asFlowNonNull()
 
+    @Deprecated("Ardoise : la taille du texte est celle du réglage système, plus de réglage dans l'app.")
     var fontSize: Int
-        get() = prefs.getInt(FONT_SIZE, context.resources.getInteger(R.integer.default_font_size))
-        set(size) = prefs.edit().putInt(FONT_SIZE, size).apply()
+        get() = FONT_SIZE_MEDIUM
+        set(@Suppress("UNUSED_PARAMETER") size) = Unit
 
     // notify the users about new SMS Messenger and Voice Recorder released
     var wasMessengerRecorderShown: Boolean
@@ -606,9 +616,10 @@ open class BaseConfig(val context: Context) {
         set(firstDayOfWeek) = prefs.edit().putInt(FIRST_DAY_OF_WEEK, firstDayOfWeek).apply()
 
     // Accessibility
+    @Deprecated("Ardoise : un interrupteur activé affiche toujours sa coche.")
     var showCheckmarksOnSwitches: Boolean
-        get() = prefs.getBoolean(SHOW_CHECKMARKS_ON_SWITCHES, false)
-        set(showCheckmarksOnSwitches) = prefs.edit().putBoolean(SHOW_CHECKMARKS_ON_SWITCHES, showCheckmarksOnSwitches).apply()
+        get() = true
+        set(@Suppress("UNUSED_PARAMETER") showCheckmarksOnSwitches) = Unit
 
     var showCheckmarksOnSwitchesFlow = ::showCheckmarksOnSwitches.asFlowNonNull()
 
@@ -619,13 +630,15 @@ open class BaseConfig(val context: Context) {
     val useBinaryStorageUnitsFlow = ::useBinaryStorageUnits.asFlowNonNull()
 
     // Font customization
+    @Deprecated("Ardoise : une seule police, Figtree.")
     var fontType: Int
-        get() = prefs.getInt(CUSTOM_FONT_TYPE, FONT_TYPE_SYSTEM_DEFAULT)
-        set(customFontType) = prefs.edit().putInt(CUSTOM_FONT_TYPE, customFontType).apply()
+        get() = FONT_TYPE_SYSTEM_DEFAULT
+        set(@Suppress("UNUSED_PARAMETER") customFontType) = Unit
 
+    @Deprecated("Ardoise : une seule police, Figtree.")
     var fontName: String
-        get() = prefs.getString(CUSTOM_FONT_FILE_NAME, "") ?: ""
-        set(customFontFileName) = prefs.edit().putString(CUSTOM_FONT_FILE_NAME, customFontFileName).apply()
+        get() = ""
+        set(@Suppress("UNUSED_PARAMETER") customFontFileName) = Unit
 
     protected fun <T> KProperty0<T>.asFlow(emitOnCollect: Boolean = false): Flow<T?> =
         prefs.run { sharedPreferencesCallback(sendOnCollect = emitOnCollect) { this@asFlow.get() } }

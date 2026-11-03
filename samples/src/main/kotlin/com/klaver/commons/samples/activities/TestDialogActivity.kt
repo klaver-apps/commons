@@ -31,7 +31,6 @@ import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.dialogs.AddOrEditBlockedNumberAlertDialog
 import com.klaver.commons.dialogs.AppSideLoadedAlertDialog
 import com.klaver.commons.dialogs.CallConfirmationAlertDialog
-import com.klaver.commons.dialogs.ChangeDateTimeFormatAlertDialog
 import com.klaver.commons.dialogs.ChangeViewTypeAlertDialog
 import com.klaver.commons.dialogs.ChooserBottomSheetDialog
 import com.klaver.commons.dialogs.ColorPickerAlertDialog
@@ -85,7 +84,6 @@ class TestDialogActivity : ComponentActivity() {
                     ShowButton(getOpenDeviceSettingsAlertDialogState(), text = "Open device settings")
                     ShowButton(getColorPickerAlertDialogState(), text = "Color picker")
                     ShowButton(getCallConfirmationAlertDialogState(), text = "Call confirmation")
-                    ShowButton(getChangeDateTimeFormatAlertDialogState(), text = "Change date time")
                     ShowButton(getRadioGroupDialogAlertDialogState(), text = "Radio group")
                     ShowButton(getWhatsNewAlertDialogState(), text = "What's new")
                     ShowButton(getChangeViewTypeAlertDialogState(), text = "Change view type")
@@ -231,16 +229,6 @@ class TestDialogActivity : ComponentActivity() {
                 }
             ) {
                 Log.d("getRadioGroupDialogAlertDialogState", "Selected $it")
-            }
-        }
-    }
-
-    @Composable
-    private fun getChangeDateTimeFormatAlertDialogState() = rememberAlertDialogState().apply {
-        DialogMember {
-            ChangeDateTimeFormatAlertDialog(this, is24HourChecked = baseConfig.use24HourFormat) { selectedFormat, is24HourChecked ->
-                baseConfig.dateFormat = selectedFormat
-                baseConfig.use24HourFormat = is24HourChecked
             }
         }
     }

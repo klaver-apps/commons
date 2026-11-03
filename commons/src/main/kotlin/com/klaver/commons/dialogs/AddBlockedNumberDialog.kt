@@ -59,7 +59,7 @@ fun AddOrEditBlockedNumberAlertDialog(
                 }
                 alertDialogState.hide()
             }) {
-                Text(text = stringResource(id = R.string.ok))
+                Text(text = stringResource(id = R.string.save))
             }
         },
         dismissButton = {
@@ -88,7 +88,7 @@ fun AddOrEditBlockedNumberAlertDialog(
                 label = {
                     Text(text = stringResource(id = R.string.number))
                 },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
                 visualTransformation = VisualTransformation.None
             )
         },

@@ -1,5 +1,9 @@
+@file:Suppress("DEPRECATION") // réglages neutralisés par Ardoise, conservés pour compatibilité
+
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import android.app.Activity
 import android.text.format.DateFormat
 import androidx.compose.foundation.LocalIndication
@@ -39,6 +43,7 @@ import com.klaver.commons.helpers.*
 import java.util.Calendar
 import java.util.Locale
 
+@Deprecated("Ardoise : les dates et les heures suivent le format du téléphone ; ne plus proposer ce réglage.")
 class ChangeDateTimeFormatDialog(val activity: Activity, val callback: () -> Unit) {
     private val view = DialogChangeDateTimeFormatBinding.inflate(activity.layoutInflater, null, false)
 
@@ -69,7 +74,7 @@ class ChangeDateTimeFormatDialog(val activity: Activity, val callback: () -> Uni
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { dialog, which -> dialogConfirmed() }
+            .setPositiveButton(R.string.apply) { dialog, which -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this)
@@ -100,6 +105,7 @@ class ChangeDateTimeFormatDialog(val activity: Activity, val callback: () -> Uni
 }
 
 
+@Deprecated("Ardoise : les dates et les heures suivent le format du téléphone ; ne plus proposer ce réglage.")
 @Composable
 fun ChangeDateTimeFormatAlertDialog(
     alertDialogState: AlertDialogState,
@@ -124,9 +130,8 @@ fun ChangeDateTimeFormatAlertDialog(
         selections.values.toImmutableList()
     }
     val initiallySelected = remember {
-        requireNotNull(selections[context.baseConfig.dateFormat]) {
-            "Incorrect format, please check selections"
-        }
+        // le format du téléphone n'est en général pas un des choix proposés
+        selections[context.baseConfig.dateFormat] ?: kinds.first()
     }
     val (selected, setSelected) = remember { mutableStateOf(initiallySelected) }
 
@@ -137,7 +142,7 @@ fun ChangeDateTimeFormatAlertDialog(
             Box {
                 Column(
                     modifier = modifier
-                        .padding(bottom = 64.dp)
+                        .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4)
                         .verticalScroll(rememberScrollState())
                 ) {
                     RadioGroupDialogComponent(
@@ -181,7 +186,7 @@ fun ChangeDateTimeFormatAlertDialog(
                         alertDialogState.hide()
                         callback(selections.filterValues { it == selected }.keys.first(), is24HoursSelected)
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }

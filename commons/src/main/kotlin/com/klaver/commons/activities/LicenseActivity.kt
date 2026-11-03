@@ -23,6 +23,7 @@ import com.klaver.commons.helpers.LICENSE_ESPRESSO
 import com.klaver.commons.helpers.LICENSE_EVALEX
 import com.klaver.commons.helpers.LICENSE_EVENT_BUS
 import com.klaver.commons.helpers.LICENSE_EXOPLAYER
+import com.klaver.commons.helpers.LICENSE_FIGTREE
 import com.klaver.commons.helpers.LICENSE_FILTERS
 import com.klaver.commons.helpers.LICENSE_GESTURE_VIEWS
 import com.klaver.commons.helpers.LICENSE_GIF_DRAWABLE
@@ -57,7 +58,7 @@ class LicenseActivity : BaseComposeActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdgeSimple()
         setContent {
-            val licenseMask = remember { intent.getLongExtra(APP_LICENSES, 0) or LICENSE_KOTLIN }
+            val licenseMask = remember { intent.getLongExtra(APP_LICENSES, 0) or LICENSE_KOTLIN or LICENSE_FIGTREE }
             val thirdPartyLicenses by remember {
                 derivedStateOf {
                     initLicenses().filter { licenseMask and it.id != 0L }.toImmutableList()
@@ -151,6 +152,7 @@ class LicenseActivity : BaseComposeActivity() {
         License(LICENSE_MAMMOTH, R.string.mammoth_title, R.string.mammoth_text, R.string.mammoth_url),
         License(LICENSE_COMMONMARK, R.string.commonmark_title, R.string.commonmark_text, R.string.commonmark_url),
         License(LICENSE_JSOUP, R.string.jsoup_title, R.string.jsoup_text, R.string.jsoup_url),
-        License(LICENSE_COMMONS_CSV, R.string.commons_csv_title, R.string.commons_csv_text, R.string.commons_csv_url)
+        License(LICENSE_COMMONS_CSV, R.string.commons_csv_title, R.string.commons_csv_text, R.string.commons_csv_url),
+        License(LICENSE_FIGTREE, R.string.figtree_title, R.string.figtree_text, R.string.figtree_url)
     )
 }

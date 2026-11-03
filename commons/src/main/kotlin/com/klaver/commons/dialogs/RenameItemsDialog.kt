@@ -13,7 +13,7 @@ class RenameItemsDialog(val activity: BaseSimpleActivity, val paths: ArrayList<S
         val view = DialogRenameItemsBinding.inflate(activity.layoutInflater, null, false)
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.rename, null)
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.rename) { alertDialog ->
@@ -33,14 +33,14 @@ class RenameItemsDialog(val activity: BaseSimpleActivity, val paths: ArrayList<S
                         }
 
                         if (!valueToAdd.isAValidFilename()) {
-                            activity.toast(R.string.invalid_name)
+                            activity.toast(R.string.error_remove_invalid_characters)
                             return@setOnClickListener
                         }
 
                         val validPaths = paths.filter { activity.getDoesFilePathExist(it) }
                         val sdFilePath = validPaths.firstOrNull { activity.isPathOnSD(it) } ?: validPaths.firstOrNull()
                         if (sdFilePath == null) {
-                            activity.toast(R.string.unknown_error_occurred)
+                            activity.toast(R.string.error_try_again)
                             alertDialog.dismiss()
                             return@setOnClickListener
                         }

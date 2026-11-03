@@ -1,8 +1,8 @@
 package com.klaver.commons.compose.screens
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
-import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -23,26 +23,34 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.onLongClick
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.res.painterResource
+import com.klaver.commons.compose.theme.ardoise.ArdoiseMotion
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTextStyles
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.components.SimpleDropDownMenuItem
 import com.klaver.commons.compose.extensions.*
 import com.klaver.commons.compose.lists.*
@@ -55,14 +63,15 @@ import com.klaver.commons.compose.system_ui_controller.rememberSystemUiControlle
 import com.klaver.commons.compose.theme.*
 import com.klaver.commons.compose.theme.model.Theme
 import com.klaver.commons.extensions.darkenColor
-import com.klaver.commons.extensions.getContrastColor
 import com.klaver.commons.models.BlockedNumber
 
 private const val CLICK_RESET_TIME = 250L
 private const val RESET_IMMEDIATELY = 1L
 private const val RESET_IDLE = -1L
 private const val BETWEEN_CLICKS_TIME = 200 //time between a click which is slightly lower than the reset time
-private const val ON_LONG_CLICK_LABEL = "select"
+
+// Ardoise : étendre une sélection par plage = cran fréquent, pas un appui long
+private val RANGE_HAPTIC = HapticFeedbackType.SegmentFrequentTick
 
 @Composable
 internal fun ManageBlockedNumbersScreen(
@@ -107,7 +116,7 @@ internal fun ManageBlockedNumbersScreen(
                 Crossfade(
                     targetState = isInActionMode,
                     label = "toolbar-anim",
-                    animationSpec = tween(easing = FastOutLinearInEasing)
+                    animationSpec = tween(durationMillis = ArdoiseMotion.SCREEN_MS, easing = ArdoiseMotion.Standard)
                 ) { actionMode ->
                     if (actionMode && blockedNumbers != null) {
                         ActionModeToolbar(
@@ -189,7 +198,7 @@ internal fun ManageBlockedNumbersScreen(
                     haptics = hapticFeedback,
                     selectedIds = selectedIds,
                     autoScrollSpeed = autoScrollSpeed,
-                    autoScrollThreshold = with(LocalDensity.current) { 40.dp.toPx() },
+                    autoScrollThreshold = with(LocalDensity.current) { ArdoiseSpacing.s10.toPx() },
                     dragUpdate = { isDraggingStarted ->
                         hasDraggingStarted = isDraggingStarted
                         triggerReset = RESET_IMMEDIATELY
@@ -214,12 +223,15 @@ internal fun ManageBlockedNumbersScreen(
                 hasGivenPermissionToBlock && blockedNumbers.isNotEmpty() -> {
                     itemsIndexed(blockedNumbers, key = { _, blockedNumber -> blockedNumber.id }) { index, blockedNumber ->
                         val isSelected = selectedIds.value.contains(blockedNumber.id)
+                        val selectLabel = stringResource(R.string.select_item)
                         BlockedNumber(
                             modifier = Modifier
                                 .animateItem()
                                 .semantics {
+                                    // l'état de sélection est annoncé (pas seulement la couleur)
+                                    if (isInActionMode) selected = isSelected
                                     if (!isInActionMode) {
-                                        onLongClick(ON_LONG_CLICK_LABEL) {
+                                        onLongClick(selectLabel) {
                                             selectedIds.value += blockedNumber.id
                                             true
                                         }
@@ -246,14 +258,14 @@ internal fun ManageBlockedNumbersScreen(
                                             when {
                                                 indexOfLastValueInSelection == index -> {}
                                                 indexOfLastValueInSelection < index -> {
-                                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                    hapticFeedback.performHapticFeedback(RANGE_HAPTIC)
                                                     selectedIds.value += blockedNumbers
                                                         .subList(indexOfLastValueInSelection, index)
                                                         .map { number -> number.id }
                                                 }
 
                                                 else -> {
-                                                    hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
+                                                    hapticFeedback.performHapticFeedback(RANGE_HAPTIC)
                                                     selectedIds.value += blockedNumbers
                                                         .subList(index, indexOfLastValueInSelection)
                                                         .map { number -> number.id }
@@ -337,6 +349,18 @@ private fun BlockedNumber(
     }
     ListItem(
         modifier = modifier,
+        leadingContent = if (isSelected) {
+            {
+                // coche visible : la sélection ne repose pas sur la seule couleur
+                Icon(
+                    painter = painterResource(R.drawable.ardoise_ic_check_circle),
+                    contentDescription = null,
+                    tint = SimpleTheme.colorScheme.primary,
+                )
+            }
+        } else {
+            null
+        },
         headlineContent = {
             if (hasContactName) {
                 contactNameContent()
@@ -366,25 +390,17 @@ private fun BlockedNumber(
 private fun blockedNumberListItemColors(
     isSelected: Boolean,
 ) = ListItemDefaults.colors(
-    containerColor = if (isSelected) {
-        if (LocalTheme.current is Theme.SystemDefaultMaterialYou) {
-            Color(SimpleTheme.colorScheme.primaryContainer.toArgb().darkenColor()).copy(alpha = 0.8f)
-        } else {
-            SimpleTheme.colorScheme.primary.copy(alpha = 0.3f)
-        }
-    } else {
-        SimpleTheme.colorScheme.surface
-    },
+    // Ardoise : sélection en `selection` (accent-soft)
+    containerColor = if (isSelected) ArdoiseTheme.colors.selection else SimpleTheme.colorScheme.surface,
     trailingIconColor = iconsColor
 )
-
 
 @Composable
 private fun BlockedNumberHeadlineContent(modifier: Modifier = Modifier, blockedNumber: BlockedNumber, hasContactName: Boolean) {
     Text(
         text = blockedNumber.number,
         modifier = modifier,
-        color = if (hasContactName) LocalContentColor.current.copy(alpha = 0.7f) else LocalContentColor.current
+        color = if (hasContactName) ArdoiseTheme.colors.inkSecondary else LocalContentColor.current
     )
 }
 
@@ -409,8 +425,7 @@ private fun BlockedNumberTrailingContent(modifier: Modifier = Modifier, onDelete
             Text(
                 text = stringResource(id = R.string.copy_number_to_clipboard),
                 modifier = Modifier.fillMaxWidth(),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal
+                style = SimpleTheme.typography.bodyLarge
             )
         })
         SimpleDropDownMenuItem(onClick = {
@@ -420,15 +435,18 @@ private fun BlockedNumberTrailingContent(modifier: Modifier = Modifier, onDelete
             Text(
                 text = stringResource(id = R.string.unblock),
                 modifier = Modifier.fillMaxWidth(),
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Normal
+                style = SimpleTheme.typography.bodyLarge
             )
         })
     }
     IconButton(onClick = {
         isMenuVisible = true
     }) {
-        Icon(Icons.Default.MoreVert, contentDescription = stringResource(id = R.string.more_options), tint = iconsColor)
+        Icon(
+            painterResource(R.drawable.ardoise_ic_more_vert),
+            contentDescription = stringResource(id = R.string.more_options),
+            tint = iconsColor,
+        )
     }
 }
 
@@ -445,9 +463,8 @@ private fun ActionModeToolbar(
     val systemUiController = rememberSystemUiController()
     val navigationIconInteractionSource = rememberMutableInteractionSource()
     val bgColor = actionModeBgColor()
-    val textColor by remember {
-        derivedStateOf { Color(bgColor.toArgb().getContrastColor()) }
-    }
+    val textColor = ArdoiseTheme.colors.ink
+    val surfaceEdge = ArdoiseTheme.colors.surfaceEdge
     DisposableEffect(systemUiController, bgColor) {
         systemUiController.setStatusBarColor(color = Color.Transparent, darkIcons = bgColor.isLitWell())
         onDispose {}
@@ -456,7 +473,10 @@ private fun ActionModeToolbar(
         title = {
             Box(
                 modifier = Modifier
-                    .clickable {
+                    .clickable(
+                        onClickLabel = stringResource(R.string.select_all),
+                        role = Role.Button,
+                    ) {
                         if (selectedIdsCount == blockedNumbersCount) {
                             onBackClick()
                         } else {
@@ -469,6 +489,7 @@ private fun ActionModeToolbar(
                     Text(
                         text = "$selectedIdsCount / $blockedNumbersCount",
                         color = textColor,
+                        style = ArdoiseTextStyles.title,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -477,38 +498,58 @@ private fun ActionModeToolbar(
 
         },
         navigationIcon = {
-            SimpleNavigationIcon(navigationIconInteractionSource = navigationIconInteractionSource, goBack = onBackClick, iconColor = textColor)
+            // Ardoise : on quitte le mode sélection par « Fermer » (close), comme la barre XML
+            IconButton(onClick = onBackClick, interactionSource = navigationIconInteractionSource) {
+                Icon(
+                    painter = painterResource(R.drawable.ardoise_ic_close),
+                    contentDescription = stringResource(id = R.string.close),
+                    tint = textColor,
+                    modifier = Modifier.size(ArdoiseSizes.icon)
+                )
+            }
         },
         actions = {
-            BlockedNumberActionMenu(selectedIdsCount = selectedIdsCount, onDelete = onDelete, onCopy = onCopy, iconColor = textColor)
+            BlockedNumberActionMenu(
+                selectedIdsCount = selectedIdsCount,
+                onDelete = onDelete,
+                onCopy = onCopy,
+                onSelectAll = onSelectAll,
+                iconColor = textColor
+            )
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = bgColor
         ),
-        modifier = modifier.topAppBarPaddings(),
+        modifier = modifier
+            .topAppBarPaddings()
+            .drawBehind {
+                // bord surface-edge : invisible en standard, ≥ 3:1 en contraste élevé
+                val edge = ArdoiseSizes.line.toPx()
+                drawRect(color = surfaceEdge, topLeft = Offset(0f, size.height - edge), size = Size(size.width, edge))
+            },
         windowInsets = topAppBarInsets()
     )
 }
 
 
+/** Ardoise : la barre de sélection prend `surface` (niveau 1), jamais un aplat d'accent. */
 @Composable
 @ReadOnlyComposable
-private fun actionModeBgColor(): Color =
-    if (LocalTheme.current is Theme.SystemDefaultMaterialYou) {
-        SimpleTheme.colorScheme.primaryContainer
-    } else {
-        actionModeColor
-    }
-
+private fun actionModeBgColor(): Color = ArdoiseTheme.colors.surface
 
 @Composable
 private fun BlockedNumberActionMenu(
     selectedIdsCount: Int,
     onDelete: () -> Unit,
     onCopy: () -> Unit,
+    onSelectAll: () -> Unit,
     iconColor: Color? = null,
 ) {
     val actionMenus = remember(selectedIdsCount) {
+        // « Tout sélectionner » existe aussi dans le menu (le toucher du compteur est un raccourci caché)
+        val selectAll = ActionItem(
+            nameRes = R.string.select_all, doAction = onSelectAll, overflowMode = OverflowMode.ALWAYS_OVERFLOW,
+        )
         val delete =
             ActionItem(
                 nameRes = R.string.unblock,
@@ -520,15 +561,16 @@ private fun BlockedNumberActionMenu(
             listOf(
                 ActionItem(
                     nameRes = R.string.copy,
-                    icon = Icons.Default.ContentCopy,
+                    iconRes = R.drawable.ardoise_ic_content_copy,
                     doAction = onCopy,
                     overflowMode = OverflowMode.NEVER_OVERFLOW,
                     iconColor = iconColor
                 ),
+                selectAll,
                 delete
             )
         } else {
-            listOf(delete)
+            listOf(selectAll, delete)
         }
         list.toImmutableList()
     }
@@ -574,7 +616,12 @@ private fun NonActionModeToolbar(
         actions = {
             val actionMenus = remember {
                 listOf(
-                    ActionItem(R.string.add_a_blocked_number, icon = Icons.Filled.Add, doAction = onAdd, overflowMode = OverflowMode.ALWAYS_OVERFLOW),
+                    ActionItem(
+                        R.string.add_a_blocked_number,
+                        iconRes = R.drawable.ardoise_ic_add,
+                        doAction = onAdd,
+                        overflowMode = OverflowMode.ALWAYS_OVERFLOW,
+                    ),
                     ActionItem(R.string.import_blocked_numbers, doAction = onImportBlockedNumbers, overflowMode = OverflowMode.ALWAYS_OVERFLOW),
                     ActionItem(R.string.export_blocked_numbers, doAction = onExportBlockedNumbers, overflowMode = OverflowMode.ALWAYS_OVERFLOW),
                 ).toImmutableList()

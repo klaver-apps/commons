@@ -3,22 +3,22 @@ package com.klaver.commons.dialogs
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.autofill.ContentType
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
@@ -38,12 +38,15 @@ class EnterPasswordDialog(
 
     init {
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.continue_action, null)
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.enter_password) { alertDialog ->
                     dialog = alertDialog
                     alertDialog.showKeyboard(view.password)
+                    view.password.onImeDone {
+                        alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                    }
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                         val password = view.password.value
 
@@ -107,7 +110,7 @@ fun EnterPasswordAlertDialog(
                     }
                 }
             ) {
-                Text(text = stringResource(id = R.string.ok))
+                Text(text = stringResource(id = R.string.continue_action))
             }
         },
         dismissButton = {
@@ -121,8 +124,7 @@ fun EnterPasswordAlertDialog(
             Text(
                 text = stringResource(id = R.string.enter_password),
                 color = dialogTextColor,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold,
+                style = SimpleTheme.typography.headlineSmall,
             )
         },
         text = {
@@ -132,12 +134,18 @@ fun EnterPasswordAlertDialog(
                 trailingIcon = {
                     val image = passwordImageVector(passwordVisible)
                     IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(imageVector = image, null)
+                        Icon(
+                            painter = image,
+                            contentDescription = stringResource(
+                                if (passwordVisible) R.string.hide_password else R.string.show_password
+                            )
+                        )
                     }
                 },
                 modifier = Modifier
                     .fillMaxWidth()
-                    .focusRequester(focusRequester),
+                    .focusRequester(focusRequester)
+                    .semantics { contentType = ContentType.Password },
                 value = password,
                 onValueChange = {
                     password = it
@@ -152,10 +160,11 @@ fun EnterPasswordAlertDialog(
     ShowKeyboardWhenDialogIsOpenedAndRequestFocus(focusRequester = focusRequester)
 }
 
+@Composable
 private fun passwordImageVector(passwordVisible: Boolean) = if (passwordVisible) {
-    Icons.Filled.Visibility
+    painterResource(R.drawable.ardoise_ic_visibility_off)
 } else {
-    Icons.Filled.VisibilityOff
+    painterResource(R.drawable.ardoise_ic_visibility)
 }
 
 @MyDevices

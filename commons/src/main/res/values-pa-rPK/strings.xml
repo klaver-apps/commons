@@ -45,7 +45,6 @@
     <string name="no_contacts_found">کوئی رابطے نہیں لبھے</string>
     <string name="request_the_required_permissions">اِجازتاں لئی بینتی کرو</string>
     <string name="no_access_to_contacts">پہنچ وچ تہاڈے رابطے نہیں اے</string>
-    <string name="no_phone_call_permission">فون کال بݨاؤݨ لئی اَیپ دی اِجازت نہیں اے، سیٹنگاں وچ جاکے دیو</string>
     <string name="insert_text_here">اِتھے لکھو</string>
     <string name="call_person">%s کال کرو</string>
     <string name="zero">صفر</string>
@@ -59,7 +58,6 @@
     <string name="eight">اٹھ</string>
     <string name="nine">نوں</string>
     <string name="value">مُل</string>
-    <string name="value_cannot_be_empty">مُل خالی نہیں ہو سکدا</string>
     <string name="create_new_contact">نواں رابطہ بݨاؤ</string>
     <string name="add_to_existing_contact">اِک رابطہ وچ ویروے سودھو</string>
     <string name="app_corrupt">اَیپ خراب ہوگی اے</string>
@@ -118,14 +116,10 @@
     <string name="rename_folder">فولڈر دا ناں بدلو</string>
     <string name="rename_file_error">غلطی آئی اے، فائل دا ناں بدل نہیں سکدی</string>
     <string name="rename_folder_error">غلطی آئی اے، فولڈر دا ناں بدل نہیں سکدی</string>
-    <string name="rename_folder_empty">فولڈر دا ناں وچ کجھ لکھت چاہدی اے</string>
     <string name="rename_folder_exists">ایس ناں نال اِک فولڈر پہلاں ہی موجودہ اے</string>
     <string name="rename_folder_root">روٹ فولڈ دا ناں بدل نہیں سکدا</string>
     <string name="rename_folder_ok">فولڈر دا ناں بدلیا گیا</string>
     <string name="renaming_folder">فولڈر دا ناں بدلیا جا رہا اے</string>
-    <string name="filename_cannot_be_empty">فائل دا ناں وچ کجھ لکھت چاہدی اے</string>
-    <string name="filename_invalid_characters">فائل دا ناں وچ منع اکھر لبھیا</string>
-    <string name="extension_cannot_be_empty">ایکسٹینشن خالی نہیں ہو چاہیدی اے</string>
     <string name="prepend_filenames">پہلے بھاگ وچ فائلاں دے ناؤں پایو</string>
     <string name="append_filenames">لکھت بعد فائلاں دے ناؤں شامل کرو</string>
     <string name="simple_renaming">سادے ناؤں بدلدے</string>
@@ -143,7 +137,6 @@
     <string name="source">سروت</string>
     <string name="destination">منزل</string>
     <string name="select_destination">منزل چݨو</string>
-    <string name="click_select_destination">منزل چوݨ لئی اِتھے چھوہو</string>
     <string name="invalid_destination">غلطے آئی اے، چݨیا منزل وچ سامبھ نہیں سکدا</string>
     <string name="please_select_destination">منزل چݨیو</string>
     <string name="source_and_destination_same">سروت تے منزل وکھرے ضروری اے</string>
@@ -151,7 +144,6 @@
     <string name="copying">کاپی کیتا جا رہا اے…</string>
     <string name="copying_success">فائلاں کاپی کیتیاں گیاں</string>
     <string name="copying_success_one">فائل کاپی کیتی گئی</string>
-    <string name="copy_move_failed">افسوس، غلطی آئی اے</string>
     <string name="moving">تبدیل کیتا جا رہا اے…</string>
     <string name="moving_success">فائلاں چالیاں گیاں</string>
     <string name="moving_success_one">فائل چالی گئی اے</string>
@@ -614,7 +606,6 @@
     <string name="other">ہور</string>
     <string name="privacy_policy">پردیداری پالیسی</string>
     <string name="version_placeholder">ورژن %s</string>
-    <string name="hello">سالام علیکم جی 🙂</string>
     <string name="about_footer">سلوویکیہ وچ دل نال اَئپ بنائی</string>
     <string name="additional_info">ہور جاݨکاری</string>
     <string name="app_version">‫اَیپ ورژن:؜ ‏%s‬؜</string>

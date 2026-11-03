@@ -73,15 +73,11 @@
     <string name="rename_folder">கோப்புறையை மறுபெயரிடு</string>
     <string name="rename_file_error">கோப்பின் மறுபெயரிட முடியவில்லை</string>
     <string name="rename_folder_error">கோப்புறையின் மறுபெயரிட முடியவில்லை</string>
-    <string name="rename_folder_empty">கோப்புறையின் பெயர் காலியாக இருக்கக்கூடாது</string>
     <string name="rename_folder_exists">அந்த பெயருடன் ஒரு கோப்புறை ஏற்கனவே உள்ளது</string>
     <string name="rename_folder_root">சேமிப்பகத்தின் ரூட் கோப்புறையை மறுபெயரிட முடியாது</string>
     <string name="rename_folder_ok">கோப்புறை வெற்றிகரமாக மறுபெயரிடப்பட்டது</string>
     <string name="renaming_folder">கோப்புறையை மறுபெயரிடுகிறது</string>
-    <string name="filename_cannot_be_empty">கோப்பு பெயர் காலியாக இருக்க முடியாது</string>
-    <string name="filename_invalid_characters">கோப்பு பெயரில் தவறான எழுத்துக்கள் உள்ளன</string>
     <string name="filename_invalid_characters_placeholder">கோப்பு பெயர் \'%s\' தவறான எழுத்துக்களைக் கொண்டுள்ளது</string>
-    <string name="extension_cannot_be_empty">நீட்டிப்பு காலியாக இருக்க முடியாது</string>
     <string name="source_file_doesnt_exist">மூல கோப்பு %s இல்லை</string>
     <string name="prepend_filenames">கோப்பு பெயர்களைத் முன்சேர்க்கவும்</string>
     <string name="append_filenames">கோப்பு பெயர்களைச் பின்சேர்க்கவும்</string>
@@ -97,11 +93,9 @@
     <string name="source">மூலம்</string>
     <string name="destination">இலக்கு</string>
     <string name="select_destination">இலக்கைத் தேர்ந்தெடு</string>
-    <string name="click_select_destination">இலக்கைத் தேர்ந்தெடுக்க இங்கே அழுத்து</string>
     <string name="invalid_destination">தேர்ந்தெடுக்கப்பட்ட இலக்குக்கு எழுத முடியவில்லை</string>
     <string name="copying">நகலெடுக்கிறது…</string>
     <string name="copying_success">கோப்புகள் வெற்றிகரமாக நகலெடுக்கப்பட்டது</string>
-    <string name="copy_move_failed">ஒரு பிழை ஏற்பட்டது</string>
     <string name="moving">நகர்த்துகிறது…</string>
     <string name="moving_success">கோப்புகள் வெற்றிகரமாக நகர்த்தப்பட்டது</string>
     <string name="saving">சேமிக்கிறது…</string>
@@ -120,7 +114,6 @@
     <string name="select_folder">கோப்புறையை தேர்ந்தெடு</string>
     <string name="select_file">கோப்பை தேர்ந்தெடு</string>
     <string name="confirm_selection">தேர்வை உறுதிசெய்</string>
-    <string name="access_storage_prompt">உங்கள் எல்லா கோப்புகளுக்கும் எங்கள் பயன்பாட்டு அணுகலை வழங்கவும், அது இல்லாமல் அது சரியாக இயங்காது.</string>
     <plurals name="items">
         <item quantity="one">%d உருப்படி</item>
         <item quantity="other">%d உருப்படிகள்</item>
@@ -200,10 +193,6 @@
     <string name="yes">ஆம்</string>
     <string name="no">இல்லை</string>
     <string name="maybe">ஒருவேலை</string>
-    <plurals name="delete_warning">
-        <item quantity="one">எச்சரிக்கை: %d கோப்புறையை அழிக்கிறீர்கள்</item>
-        <item quantity="other">எச்சரிக்கை: %d கோப்புறைகளை அழிக்கிறீர்கள்</item>
-    </plurals>
     <string name="pin">குறியீட்டெண்</string>
     <string name="enter_pin">குறியீட்டெண்ணை உள்ளிடு</string>
     <string name="please_enter_pin">ஒரு குறியீட்டெண்ணை உள்ளிடவும்</string>

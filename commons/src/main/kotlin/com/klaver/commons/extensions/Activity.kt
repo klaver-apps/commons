@@ -24,6 +24,7 @@ import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
@@ -160,7 +161,7 @@ fun BaseSimpleActivity.isShowingSAFDialog(path: String): Boolean {
                         } catch (e: ActivityNotFoundException) {
                             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                         } catch (e: Exception) {
-                            toast(R.string.unknown_error_occurred)
+                            toast(R.string.error_try_again)
                         }
                     }
                 }
@@ -213,7 +214,7 @@ private fun BaseSimpleActivity.openDocumentTreeSdk30(path: String) {
         } catch (e: ActivityNotFoundException) {
             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
         } catch (e: Exception) {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
         }
     }
 }
@@ -244,7 +245,7 @@ fun BaseSimpleActivity.isShowingSAFCreateDocumentDialogSdk30(path: String): Bool
                         } catch (e: ActivityNotFoundException) {
                             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                         } catch (e: Exception) {
-                            toast(R.string.unknown_error_occurred)
+                            toast(R.string.error_try_again)
                         }
                     }
                 }
@@ -265,7 +266,7 @@ fun BaseSimpleActivity.isShowingAndroidSAFDialog(path: String, openInSystemAppAl
                         this,
                         "",
                         R.string.confirm_storage_access_restricted_text,
-                        positive = android.R.string.ok,
+                        positive = R.string.close,
                         negative = 0
                     ) {}
                 } else {
@@ -375,7 +376,7 @@ fun BaseSimpleActivity.showOTGPermissionDialog(path: String) {
                     } catch (e: ActivityNotFoundException) {
                         toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                     } catch (e: Exception) {
-                        toast(R.string.unknown_error_occurred)
+                        toast(R.string.error_try_again)
                     }
                 }
             }
@@ -433,7 +434,7 @@ fun Activity.sharePathIntent(path: String, applicationId: String) {
             try {
                 startActivity(Intent.createChooser(this, getString(R.string.share_via)))
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: RuntimeException) {
                 if (e.cause is TransactionTooLargeException) {
                     toast(R.string.maximum_share_reached)
@@ -475,7 +476,7 @@ fun Activity.sharePathsIntent(paths: List<String>, applicationId: String) {
                 try {
                     startActivity(Intent.createChooser(this, getString(R.string.share_via)))
                 } catch (e: ActivityNotFoundException) {
-                    toast(R.string.no_app_found)
+                    toast(R.string.error_no_app_to_open)
                 } catch (e: RuntimeException) {
                     if (e.cause is TransactionTooLargeException) {
                         toast(R.string.maximum_share_reached)
@@ -503,7 +504,7 @@ fun Activity.setAsIntent(path: String, applicationId: String) {
             try {
                 startActivityForResult(chooser, REQUEST_SET_AS)
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: Exception) {
                 showErrorToast(e)
             }
@@ -522,7 +523,7 @@ fun Activity.shareTextIntent(text: String) {
             try {
                 startActivity(Intent.createChooser(this, getString(R.string.share_via)))
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: RuntimeException) {
                 if (e.cause is TransactionTooLargeException) {
                     toast(R.string.maximum_share_reached)
@@ -572,7 +573,7 @@ fun Activity.openEditorIntent(path: String, forceChooser: Boolean, applicationId
                 val chooser = Intent.createChooser(this, getString(R.string.edit_with))
                 startActivityForResult(if (forceChooser) chooser else this, REQUEST_EDIT_IMAGE)
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: Exception) {
                 showErrorToast(e)
             }
@@ -610,7 +611,7 @@ fun Activity.openPathIntent(
                 startActivity(if (forceChooser) chooser else this)
             } catch (e: ActivityNotFoundException) {
                 if (!tryGenericMimeType(this, mimeType, newUri)) {
-                    toast(R.string.no_app_found)
+                    toast(R.string.error_no_app_to_open)
                 }
             } catch (e: Exception) {
                 showErrorToast(e)
@@ -672,7 +673,7 @@ fun Activity.getFinalUriFromPath(path: String, applicationId: String): Uri? {
     }
 
     if (uri == null) {
-        toast(R.string.unknown_error_occurred)
+        toast(R.string.error_try_again)
         return null
     }
 
@@ -1054,7 +1055,7 @@ fun BaseSimpleActivity.renameFile(
             val document = getSomeDocumentFile(oldPath)
             if (document == null || (File(oldPath).isDirectory != document.isDirectory)) {
                 runOnUiThread {
-                    toast(R.string.unknown_error_occurred)
+                    toast(R.string.error_try_again)
                     callback?.invoke(false, Android30RenameFormat.NONE)
                 }
                 return@handleSAFDialog
@@ -1231,7 +1232,7 @@ private fun BaseSimpleActivity.renameCasually(
                                     }
                                 }
                             } else {
-                                toast(R.string.unknown_error_occurred)
+                                toast(R.string.error_try_again)
                                 callback?.invoke(false, Android30RenameFormat.NONE)
                             }
                         }
@@ -1243,7 +1244,7 @@ private fun BaseSimpleActivity.renameCasually(
                 }
             }
         } else {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
             callback?.invoke(false, Android30RenameFormat.NONE)
         }
     }
@@ -1676,7 +1677,7 @@ fun Activity.showPickSecondsDialog(
                 TimePickerDialog(
                     this, getTimePickerDialogTheme(),
                     { view, hourOfDay, minute -> callback(hourOfDay * -3600 + minute * -60) },
-                    curSeconds / 3600, curSeconds % 3600, baseConfig.use24HourFormat
+                    curSeconds / 3600, curSeconds % 3600, DateFormat.is24HourFormat(this)
                 ).show()
             }
 
@@ -1730,21 +1731,12 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
     }
 }
 
-fun BaseSimpleActivity.showModdedAppWarning() {
-    val label =
-        "You are using a fake version of the app. For your own safety " +
-                "download the original one from www.fossify.org. Thanks"
-    ConfirmationDialog(
-        activity = this,
-        message = label,
-        positive = R.string.ok,
-        negative = 0
-    ) {
-        launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-    }
-}
+@Deprecated("Klaver : contrôle anti-« version modifiée » de Fossify supprimé, ne fait plus rien.")
+@Suppress("UnusedReceiverParameter")
+fun BaseSimpleActivity.showModdedAppWarning() = Unit
 
-// Vérification anti-sideloading désactivée (build Klaver)
+// Vérification anti-sideloading supprimée (build Klaver) : le reset efface le statut d'une installation précédente
+@Deprecated("Klaver : contrôle anti-sideloading de Fossify supprimé, renvoie toujours false.")
 fun Activity.checkAppSideloading(): Boolean {
     baseConfig.appSideloadingStatus = SIDELOADING_FALSE
     return false

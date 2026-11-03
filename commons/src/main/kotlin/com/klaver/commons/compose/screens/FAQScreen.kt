@@ -8,7 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
@@ -40,9 +40,9 @@ internal fun FAQScreen(
                             text = text,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(bottom = 6.dp),
-                            color = SimpleTheme.colorScheme.primary,
-                            lineHeight = 16.sp,
+                                .padding(bottom = ArdoiseSpacing.s1),
+                            color = SimpleTheme.colorScheme.onSurface,
+                            style = SimpleTheme.typography.titleMedium,
                         )
                     },
                     supportingContent = {
@@ -51,13 +51,13 @@ internal fun FAQScreen(
                             LinkifyTextComponent(
                                 text = { text },
                                 modifier = Modifier.fillMaxWidth(),
-                                fontSize = 14.sp
+                                style = SimpleTheme.typography.bodyMedium
                             )
                         } else {
                             Text(
                                 text = faqItem.text as String,
                                 modifier = Modifier.fillMaxWidth(),
-                                fontSize = 14.sp
+                                style = SimpleTheme.typography.bodyMedium
                             )
                         }
                     },

@@ -2,6 +2,10 @@ package com.klaver.commons.activities
 
 import android.annotation.SuppressLint
 import android.app.ActivityManager
+import android.view.KeyboardShortcutInfo
+import android.view.KeyboardShortcutGroup
+import android.view.KeyEvent
+import android.app.UiModeManager
 import android.app.RecoverableSecurityException
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
@@ -33,15 +37,15 @@ import androidx.annotation.RequiresApi
 import androidx.core.app.ActivityCompat
 import androidx.core.net.toUri
 import androidx.core.util.Pair
-import androidx.core.view.LayoutInflaterCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.get
 import androidx.core.view.size
 import com.klaver.commons.R
+import com.klaver.commons.extensions.applyArdoiseThemeOverlays
+import com.klaver.commons.helpers.isHighContrastEnabled
 import com.klaver.commons.asynctasks.CopyMoveTask
 import com.klaver.commons.dialogs.ConfirmationDialog
-import com.klaver.commons.dialogs.ExportSettingsDialog
 import com.klaver.commons.dialogs.FileConflictDialog
 import com.klaver.commons.dialogs.PermissionRequiredDialog
 import com.klaver.commons.dialogs.WritePermissionDialog
@@ -89,7 +93,6 @@ import com.klaver.commons.extensions.openDeviceSettings
 import com.klaver.commons.extensions.openNotificationSettings
 import com.klaver.commons.extensions.random
 import com.klaver.commons.extensions.showErrorToast
-import com.klaver.commons.extensions.showModdedAppWarning
 import com.klaver.commons.extensions.storeAndroidTreeUri
 import com.klaver.commons.extensions.toast
 import com.klaver.commons.extensions.updateOTGPathFromPartition
@@ -146,6 +149,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     private lateinit var backCallback: OnBackPressedCallback
     private var useBinaryStorageUnits = false
+    private var appliedAccentChoice = 0
+    private var appliedHighContrast = false
 
     companion object {
         private const val GENERIC_PERM_HANDLER = 100
@@ -185,50 +190,38 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Ardoise : thème unique, puis contraste élevé et couleur d'accent avant que la vue ne soit créée
         if (useDynamicTheme) {
-            setTheme(getThemeId(showTransparentTop = true))
+            setTheme(getThemeId())
         }
+        applyArdoiseThemeOverlays()
+        appliedAccentChoice = baseConfig.accentChoice
+        appliedHighContrast = isHighContrastEnabled()
 
-        installFontInflaterFactory()
         super.onCreate(savedInstanceState)
         useBinaryStorageUnits = baseConfig.useBinaryStorageUnits
         WindowCompat.enableEdgeToEdge(window)
         registerBackPressedCallback()
-
-        if (!packageName.startsWith("org.fossify.", true)) {
-            if ((0..50).random() == 10 || baseConfig.appRunCount % 100 == 0) {
-                showModdedAppWarning()
-            }
-        }
+        getSystemService(UiModeManager::class.java)?.addContrastChangeListener(mainExecutor, contrastChangeListener)
     }
 
-    private fun installFontInflaterFactory() {
-        val inflater = layoutInflater
-        if (inflater.factory2 != null) return
-
-        val appCompatDelegate = delegate
-        LayoutInflaterCompat.setFactory2(inflater, object : LayoutInflater.Factory2 {
-            override fun onCreateView(parent: View?, name: String, context: Context, attrs: AttributeSet): View? {
-                val view = appCompatDelegate.createView(parent, name, context, attrs)
-                val textView = view as? TextView ?: return view
-                applyFontToTextView(textView)
-                return view
-            }
-
-            override fun onCreateView(name: String, context: Context, attrs: AttributeSet): View? {
-                return onCreateView(null, name, context, attrs)
-            }
-        })
+    // le changement du niveau de contraste du téléphone bascule entre les thèmes standard et contrastés
+    private val contrastChangeListener = UiModeManager.ContrastChangeListener {
+        if (isHighContrastEnabled() != appliedHighContrast) {
+            recreate()
+        }
     }
 
     override fun onResume() {
         super.onResume()
-        if (useBinaryStorageUnits != baseConfig.useBinaryStorageUnits) {
+        if (useBinaryStorageUnits != baseConfig.useBinaryStorageUnits ||
+            appliedAccentChoice != baseConfig.accentChoice ||
+            appliedHighContrast != isHighContrastEnabled()
+        ) {
             recreate()
             return
         }
         if (useDynamicTheme) {
-            setTheme(getThemeId(showTransparentTop = true))
             updateBackgroundColor(getProperBackgroundColor())
         }
 
@@ -237,6 +230,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     override fun onDestroy() {
+        getSystemService(UiModeManager::class.java)?.removeContrastChangeListener(contrastChangeListener)
         super.onDestroy()
         funAfterSAFPermission = null
         actionOnPermission = null
@@ -245,6 +239,33 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         ViewCompat.requestApplyInsets(findViewById(android.R.id.content))
+    }
+
+    /**
+     * Raccourci clavier Ctrl+F : les écrans qui ont une recherche le surchargent (par exemple en appelant
+     * MySearchMenu.focusView()) et renvoient true.
+     */
+    protected open fun onSearchShortcut(): Boolean = false
+
+    /** Vrai pour les écrans qui gèrent Ctrl+F : le raccourci est alors listé dans l'aide clavier du système. */
+    protected open val hasSearchShortcut: Boolean = false
+
+    override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {
+        if (keyCode == KeyEvent.KEYCODE_F && event.isCtrlPressed && onSearchShortcut()) {
+            return true
+        }
+        return super.onKeyShortcut(keyCode, event)
+    }
+
+    override fun onProvideKeyboardShortcuts(data: MutableList<KeyboardShortcutGroup>, menu: Menu?, deviceId: Int) {
+        super.onProvideKeyboardShortcuts(data, menu, deviceId)
+        if (!hasSearchShortcut) return
+        data.add(
+            KeyboardShortcutGroup(
+                getString(R.string.app_shortcuts),
+                listOf(KeyboardShortcutInfo(getString(R.string.search), KeyEvent.KEYCODE_F, KeyEvent.META_CTRL_ON))
+            )
+        )
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
@@ -257,14 +278,6 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
             else -> return super.onOptionsItemSelected(item)
         }
         return true
-    }
-
-    override fun attachBaseContext(newBase: Context) {
-        if (newBase.baseConfig.useEnglish && !isTiramisuPlus()) {
-            super.attachBaseContext(MyContextWrapper(newBase).wrap(newBase, "en"))
-        } else {
-            super.attachBaseContext(newBase)
-        }
     }
 
     fun registerBackPressedCallback() {
@@ -648,17 +661,9 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
+    /** Ardoise : ouvre Réglages › Apparence (thème et couleur d'accent). */
     fun startCustomizationActivity() {
-        if (!packageName.contains("yfissof".reversed(), true)) {
-            if (baseConfig.appRunCount > 100) {
-                showModdedAppWarning()
-                return
-            }
-        }
-
-        Intent(applicationContext, CustomizationActivity::class.java).apply {
-            putExtra(APP_ICON_IDS, getAppIconIDs())
-            putExtra(APP_LAUNCHER_NAME, getAppLauncherName())
+        Intent(applicationContext, AppearanceActivity::class.java).apply {
             startActivity(this)
         }
     }
@@ -685,10 +690,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     // synchronous return value determines only if we are showing the SAF dialog, callback result tells if the SD or OTG permission has been granted
     fun handleSAFDialog(path: String, callback: (success: Boolean) -> Unit): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFDialog(path) || isShowingOTGDialog(path)) {
+        return if (isShowingSAFDialog(path) || isShowingOTGDialog(path)) {
             funAfterSAFPermission = callback
             true
         } else {
@@ -703,10 +705,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFDialogSdk30(path, showRationale)) {
+        return if (isShowingSAFDialogSdk30(path, showRationale)) {
             funAfterSdk30Action = callback
             true
         } else {
@@ -733,10 +732,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingSAFCreateDocumentDialogSdk30(path)) {
+        return if (isShowingSAFCreateDocumentDialogSdk30(path)) {
             funAfterSdk30Action = callback
             true
         } else {
@@ -751,10 +747,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback: (success: Boolean) -> Unit
     ): Boolean {
         hideKeyboard()
-        return if (!packageName.startsWith("org.fossify")) {
-            callback(true)
-            false
-        } else if (isShowingAndroidSAFDialog(path, openInSystemAppAllowed)) {
+        return if (isShowingAndroidSAFDialog(path, openInSystemAppAllowed)) {
             funAfterSAFPermission = callback
             true
         } else {
@@ -785,7 +778,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
                 } catch (e: ActivityNotFoundException) {
                     toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                 } catch (e: Exception) {
-                    toast(R.string.unknown_error_occurred)
+                    toast(R.string.error_try_again)
                 }
             }
         }
@@ -1072,7 +1065,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
                     } else {
                         PermissionRequiredDialog(
                             activity = this,
-                            textId = R.string.allow_notifications_files,
+                            textId = R.string.permission_notifications_files,
                             positiveActionCallback = { openNotificationSettings() })
                     }
                 }
@@ -1149,23 +1142,47 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
+    /**
+     * Demande une permission au moment où la fonction sert. Ardoise : avec [rationale], une phrase dit d'abord
+     * pourquoi (« Continuer » / « Plus tard ») avant la demande système, quand Android le recommande.
+     */
     fun handlePermission(
         permissionId: Int,
+        rationale: Int? = null,
         callback: (granted: Boolean) -> Unit
     ) {
         actionOnPermission = null
         if (hasPermission(permissionId)) {
             callback(true)
-        } else {
+            return
+        }
+
+        val permission = getPermissionString(permissionId)
+        val requestPermission = {
             isAskingPermissions = true
             actionOnPermission = callback
-            ActivityCompat.requestPermissions(
-                this,
-                arrayOf(getPermissionString(permissionId)),
-                GENERIC_PERM_HANDLER
+            ActivityCompat.requestPermissions(this, arrayOf(permission), GENERIC_PERM_HANDLER)
+        }
+
+        if (rationale != null && shouldShowRequestPermissionRationale(permission)) {
+            ConfirmationDialog(
+                activity = this,
+                messageId = rationale,
+                positive = R.string.continue_action,
+                negative = R.string.not_now,
+                onCancel = { callback(false) },
+                callback = requestPermission
             )
+        } else {
+            requestPermission()
         }
     }
+
+    /** Conservée pour la compatibilité binaire des appels sans justification. */
+    fun handlePermission(
+        permissionId: Int,
+        callback: (granted: Boolean) -> Unit
+    ) = handlePermission(permissionId, null, callback)
 
     fun handlePartialMediaPermissions(
         permissionIds: Collection<Int>,
@@ -1260,7 +1277,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
 
         override fun copyFailed() {
-            toast(R.string.copy_move_failed)
+            toast(R.string.error_copy_files)
             copyMoveCallback = null
         }
     }
@@ -1272,7 +1289,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
                 activity = this,
                 message = "",
                 messageId = R.string.app_on_sd_card,
-                positive = R.string.ok,
+                positive = R.string.close,
                 negative = 0
             ) {}
         }
@@ -1280,23 +1297,18 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     fun exportSettings(configItems: LinkedHashMap<String, Any>) {
         configItemsToExport = configItems
-        ExportSettingsDialog(
-            activity = this,
-            defaultFilename = getExportSettingsFilename(),
-            hidePath = true
-        ) { path, filename ->
-            Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
-                type = "text/plain"
-                putExtra(Intent.EXTRA_TITLE, filename)
-                addCategory(Intent.CATEGORY_OPENABLE)
+        // Ardoise : directement le sélecteur système (nom proposé, emplacement au choix), sans dialogue intermédiaire
+        Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_TITLE, "${getExportSettingsFilename()}.txt")
+            addCategory(Intent.CATEGORY_OPENABLE)
 
-                try {
-                    startActivityForResult(this, SELECT_EXPORT_SETTINGS_FILE_INTENT)
-                } catch (e: ActivityNotFoundException) {
-                    toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
-                } catch (e: Exception) {
-                    showErrorToast(e)
-                }
+            try {
+                startActivityForResult(this, SELECT_EXPORT_SETTINGS_FILE_INTENT)
+            } catch (e: ActivityNotFoundException) {
+                toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
+            } catch (e: Exception) {
+                showErrorToast(e)
             }
         }
     }
@@ -1306,7 +1318,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         configItems: LinkedHashMap<String, Any>
     ) {
         if (outputStream == null) {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
             return
         }
 
@@ -1323,7 +1335,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     private fun getExportSettingsFilename(): String {
         val appName = baseConfig.appId.removeSuffix(".debug")
-            .removePrefix("org.fossify.")
+            .substringAfterLast(".")
         return "$appName-settings_${getCurrentFormattedDateTime()}"
     }
 
@@ -1345,7 +1357,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
                     try {
                         startActivityForResult(this, REQUEST_CODE_SET_DEFAULT_DIALER)
                     } catch (e: ActivityNotFoundException) {
-                        toast(R.string.no_app_found)
+                        toast(R.string.error_no_app_to_open)
                     } catch (e: Exception) {
                         showErrorToast(e)
                     }

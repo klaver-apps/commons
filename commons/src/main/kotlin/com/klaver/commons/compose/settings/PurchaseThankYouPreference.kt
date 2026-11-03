@@ -38,7 +38,7 @@ fun PurchaseThankYouPreference(modifier: Modifier = Modifier) {
                 if (activity != null) {
                     activity.launchPurchaseThankYouIntent()
                 } else {
-                    context.toast(R.string.unknown_error_occurred)
+                    context.toast(R.string.error_try_again)
                 }
             }
         },

@@ -307,8 +307,8 @@ class AboutActivity : BaseComposeActivity() {
         }
 
         clicksSinceFirstClick++
+        // Ardoise : plus d'interjection ni d'émoticône (« Hello :) ») en œuf de Pâques
         if (clicksSinceFirstClick >= EASTER_EGG_REQUIRED_CLICKS) {
-            toast(R.string.hello)
             firstVersionClickTS = 0L
             clicksSinceFirstClick = 0
         }

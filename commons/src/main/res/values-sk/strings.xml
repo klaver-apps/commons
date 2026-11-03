@@ -44,7 +44,6 @@
     <string name="no_contacts_found">Nenašli sa žiadne kontakty</string>
     <string name="request_the_required_permissions">Vyžiadať potrebné oprávnenia</string>
     <string name="no_access_to_contacts">Nepodarilo sa získať zoznam kontaktov</string>
-    <string name="no_phone_call_permission">Apka nemá oprávnenie na iniciovanie hovorov, prosím udeľte ho v nastaveniach zariadenia</string>
     <string name="insert_text_here">Zadajte text sem</string>
     <string name="call_person">Zavolať %s</string>
     <string name="confirm_calling_person">Potvrďte volanie %s</string>
@@ -59,7 +58,6 @@
     <string name="eight">Osem</string>
     <string name="nine">Deväť</string>
     <string name="value">Hodnota</string>
-    <string name="value_cannot_be_empty">Hodnota nesmie byť prázdna</string>
     <string name="create_new_contact">Vytvoriť nový kontakt</string>
     <string name="add_to_existing_contact">Pridať k existujúcemu kontaktu</string>
     <string name="app_corrupt">Apka je poškodená</string>
@@ -164,32 +162,19 @@
     <string name="no_camera_permissions">Je potrebné povolenie pre prístup ku kamere</string>
     <string name="no_audio_permissions">Je potrebné povolenie pre prístup ku zvuku</string>
     <string name="no_permission">Chýba oprávnenie</string>
-    <string name="allow_notifications_reminders">Musíte apke povoliť zobrazovanie upozornení, ináč nevie zobrazovať pripomienky.</string>
-    <string name="allow_full_screen_notifications_reminders">Musíte apke povoliť zobrazovanie upozornení na celú obrazovku, ináč nebude vedieť zobraziť niektoré pripomienky.</string>
-    <string name="allow_notifications_files">Musíte apke povoliť zobrazovanie upozornení, ináč nevie zobraziť stav kopírovania.</string>
-    <string name="allow_notifications_music_player">Musíte apke povoliť zobrazovanie upozornení, ináč nevie prehrávať pesničky.</string>
-    <string name="allow_notifications_voice_recorder">Musíte apke povoliť zobrazovanie upozornení, ináč nevie nahrať audio.</string>
-    <string name="allow_notifications_incoming_calls">Musíte apke povoliť zobrazovanie upozornení, ináč nevie zobraziť prichádzajúce hovory.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Musíte apke povoliť zobrazovaníe upozornení na celú obrazovku, ináč zmeškáte niektoré hovory.</string>
     <string name="allow_notifications_incoming_messages">Musíte apke povoliť zobrazovanie upozornení, ináč nevie zobraziť prichádzajúce správy.</string>
     <string name="allow_alarm_scheduled_messages">Musíte apke povoliť prístup ku interným budíkom, ináč nevie odosielať naplánované správy.</string>
-    <string name="allow_alarm_sleep_timer">Musíte apke povoliť prístup ku interým budíkom, ináč nevie vypnúť apku po časovači vypnutia.</string>
-    <string name="allow_location_permission">Musíte apke povoliť prístup k vašej polohe, ináč ju nebude poznať.</string>
     <string name="grant_permission">Udeliť povolenie</string>
     <string name="permission_required">Chýba povolenie</string>
     <string name="rename_file">Premenovať súbor</string>
     <string name="rename_folder">Premenovať priečinok</string>
     <string name="rename_file_error">Nepodarilo sa premenovať súbor</string>
     <string name="rename_folder_error">Nepodarilo sa premenovať priečinok</string>
-    <string name="rename_folder_empty">Názov priečinka nemôže byť prázdny</string>
     <string name="rename_folder_exists">Priečinok s daným názvom už existuje</string>
     <string name="rename_folder_root">Nepodarilo sa premenovať základný priečinok úložiska</string>
     <string name="rename_folder_ok">Priečinok bol úspešne premenovaný</string>
     <string name="renaming_folder">Premenúva sa priečinok</string>
-    <string name="filename_cannot_be_empty">Názov súboru nemôže byť prázdny</string>
-    <string name="filename_invalid_characters">Názov súboru obsahuje neplatné znaky</string>
     <string name="filename_invalid_characters_placeholder">Názov súboru \'%s\' obsahuje neplatné znaky</string>
-    <string name="extension_cannot_be_empty">Prípona nesmie byť prázdna</string>
     <string name="source_file_doesnt_exist">Zdrojový súbor %s neexistuje</string>
     <string name="prepend_filenames">Pridať pred názvy súborov</string>
     <string name="append_filenames">Pridať text po názvoch súborov</string>
@@ -209,7 +194,6 @@
     <string name="source">Zdroj</string>
     <string name="destination">Cieľ</string>
     <string name="select_destination">Vyberte cieľovú cestu</string>
-    <string name="click_select_destination">Kliknite sem pre zvolenie cieľovej cesty</string>
     <string name="invalid_destination">Nepodarilo sa písať na cieľovú polohu</string>
     <string name="please_select_destination">Prosím zvoľte cieľ</string>
     <string name="source_and_destination_same">Zdroj a cieľ sa nemôžu zhodovať</string>
@@ -217,7 +201,6 @@
     <string name="copying">Kopírovanie…</string>
     <string name="copying_success">Súbory boli úspešne skopírované</string>
     <string name="copying_success_one">Súbor bol úspešne skopírovaný</string>
-    <string name="copy_move_failed">Došlo k chybe</string>
     <string name="moving">Presúvanie…</string>
     <string name="moving_success">Súbory boli úspešne presunuté</string>
     <string name="moving_success_one">Súbor bol úspešne presunutý</string>
@@ -263,7 +246,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Pre vytvorenie nového priečinka prosím stlačte \'&lt;b&gt;Uložiť&lt;/b&gt;\' na spodku nasledujúcej obrazovky.</string>
     <string name="confirm_selection">Potvrdiť výber</string>
     <string name="loading">Načítavanie…</string>
-    <string name="access_storage_prompt">Prosím povoľte našej apke prístup ku všetkým vašim súborom. Bez neho nebude fungovať správne.</string>
     <plurals name="items">
         <item quantity="one">%d položka</item>
         <item quantity="few">%d položky</item>
@@ -428,12 +410,6 @@
     <string name="yes">Áno</string>
     <string name="no">Nie</string>
     <string name="maybe">Možno</string>
-    <plurals name="delete_warning">
-        <item quantity="one">UPOZORNENIE: Chystáte sa vymazať %d priečinok</item>
-        <item quantity="few">UPOZORNENIE: Chystáte sa vymazať %d priečinky</item>
-        <item quantity="many">UPOZORNENIE: Chystáte sa vymazať %d priečinkov</item>
-        <item quantity="other">UPOZORNENIE: Chystáte sa vymazať %d priečinkov</item>
-    </plurals>
     <string name="enter_pin">Zadajte PIN</string>
     <string name="please_enter_pin">Prosím zadajte PIN</string>
     <string name="wrong_pin">Nesprávny PIN</string>
@@ -647,7 +623,6 @@
     <string name="time_remaining">Zostávajúci čas:\n%s</string>
     <string name="alarm_warning">Pred tým, ako by ste sa na budík spoliehali, sa prosím uistite, že funguje správne. Niektoré systémové obmedzenia spojené so zlepšením výdrže batérie môžu spôsobiť problémy.</string>
     <string name="reminder_warning">Pred tým, ako by ste sa na upozornenia spoliehali, sa prosím uistite, že fungujú správne. Pozrite sa do nastavení batérie a upozornení vášho zariadenia, či nič neblokuje upozornenia, alebo nevypína na pozadí apku.</string>
-    <string name="notifications_disabled">Pripomienky tejto aplikácie sú vypnuté. Pre ich zapnutie prosím choďte do nastavení zariadenia.</string>
     <string name="alarm">Budík</string>
     <string name="snooze">Odložiť</string>
     <string name="dismiss">Odstrániť</string>
@@ -830,7 +805,6 @@
     <string name="other">Iné</string>
     <string name="privacy_policy">Ochrana osobných údajov</string>
     <string name="version_placeholder">Verzia %s</string>
-    <string name="hello">Ahoj :)</string>
     <string name="about_footer">Vyrobené zo ❤️ na Slovensku</string>
     <string name="additional_info">Dodatočné informácie</string>
     <string name="app_version">Verzia aplikácie: %s</string>

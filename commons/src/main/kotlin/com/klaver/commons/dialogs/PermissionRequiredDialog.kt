@@ -8,9 +8,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.theme.AppThemeSurface
@@ -31,7 +30,7 @@ class PermissionRequiredDialog(
         view.message.text = activity.getString(textId)
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.grant_permission) { _, _ -> positiveActionCallback() }
+            .setPositiveButton(R.string.open_settings) { _, _ -> positiveActionCallback() }
             .setNegativeButton(R.string.cancel) { _, _ -> negativeActionCallback?.invoke() }.apply {
                 val title = activity.getString(R.string.permission_required)
                 activity.setupDialogStuff(view.root, this, titleText = title) { alertDialog ->
@@ -69,19 +68,18 @@ fun PermissionRequiredAlertDialog(
                 alertDialogState.hide()
                 positiveActionCallback()
             }) {
-                Text(text = stringResource(id = R.string.grant_permission))
+                Text(text = stringResource(id = R.string.open_settings))
             }
         },
         title = {
             Text(
                 text = stringResource(id = R.string.permission_required),
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold
+                style = SimpleTheme.typography.headlineSmall
             )
         },
         text = {
             Text(
-                fontSize = 16.sp,
+                style = SimpleTheme.typography.bodyLarge,
                 text = text
             )
         }

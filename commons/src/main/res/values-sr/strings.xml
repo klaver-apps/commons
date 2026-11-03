@@ -42,7 +42,6 @@
     <string name="no_contacts_found">Није пронађен ниједан контакт</string>
     <string name="request_the_required_permissions">Затражите потребне дозволе</string>
     <string name="no_access_to_contacts">Апликација није могла да приступи вашим контактима</string>
-    <string name="no_phone_call_permission">Апликација нема дозволу за иницирање телефонских позива, одобрите је у подешавањима уређаја</string>
     <string name="insert_text_here">Уметните текст овде</string>
     <string name="call_person">Позив %s</string>
     <string name="zero">Нула</string>
@@ -56,7 +55,6 @@
     <string name="eight">Осам</string>
     <string name="nine">Девет</string>
     <string name="value">Вредност</string>
-    <string name="value_cannot_be_empty">Вредност не може бити празна</string>
     <string name="create_new_contact">Креирајте нови контакт</string>
     <string name="add_to_existing_contact">Додајте постојећем контакту</string>
     <string name="app_corrupt">Апликација је оштећена</string>
@@ -137,15 +135,11 @@
     <string name="rename_folder">Преименуј фасциклу</string>
     <string name="rename_file_error">Не могу да преименујем датотеку</string>
     <string name="rename_folder_error">Не могу да преименујем фасциклу</string>
-    <string name="rename_folder_empty">Име фасцикле не сме да буде празно</string>
     <string name="rename_folder_exists">Фасцикла са тим именом већ постоји</string>
     <string name="rename_folder_root">Није могуће преименовати почетну фасциклу складишта</string>
     <string name="rename_folder_ok">Фасцикла је успешно преименована</string>
     <string name="renaming_folder">Мења се име фасцикле</string>
-    <string name="filename_cannot_be_empty">Име датотеке не може бити празно</string>
-    <string name="filename_invalid_characters">Име датотеке садржи недозвољене карактере</string>
     <string name="filename_invalid_characters_placeholder">Име датотеке \'%s\' садржи недозвољене карактере</string>
-    <string name="extension_cannot_be_empty">Тип датотеке не може бити празан</string>
     <string name="source_file_doesnt_exist">Изворни код датотеке %s не постоји</string>
     <string name="prepend_filenames">Додај текст пре имена датотека</string>
     <string name="append_filenames">Додај текст након имена датотека</string>
@@ -165,7 +159,6 @@
     <string name="source">Извор</string>
     <string name="destination">Одредиште</string>
     <string name="select_destination">Изабери одредиште</string>
-    <string name="click_select_destination">Кликни да изабереш одредиште</string>
     <string name="invalid_destination">Не могу да пишем у изабрано одредиште</string>
     <string name="please_select_destination">Изабери одредиште</string>
     <string name="source_and_destination_same">Извор и одредиште не могу бити исти</string>
@@ -173,7 +166,6 @@
     <string name="copying">Копирам…</string>
     <string name="copying_success">Датотеке успешно ископиране</string>
     <string name="copying_success_one">Датотека је успешно копирана</string>
-    <string name="copy_move_failed">Дошло је до грешке</string>
     <string name="moving">Премештам…</string>
     <string name="moving_success">Датотеке успешно премештене</string>
     <string name="moving_success_one">Датотека је успешно премештена</string>
@@ -219,7 +211,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Молимо притисните\'&lt;b&gt;Уштедјети &lt;/b&gt;\' на дну следећег екрана да бисте креирали нову фасциклу.</string>
     <string name="confirm_selection">Потврдите одабир</string>
     <string name="loading">Учитавање…</string>
-    <string name="access_storage_prompt">Дозволите нашој апликацији приступ свим вашим датотекама, без тога можда неће добро функционисати.</string>
     <plurals name="items">
         <item quantity="one">%d ставка</item>
         <item quantity="few">%d ставки</item>
@@ -361,11 +352,6 @@
     <string name="yes">Да</string>
     <string name="no">Не</string>
     <string name="maybe">Можда</string>
-    <plurals name="delete_warning">
-        <item quantity="one">УПОЗОРЕЊЕ: Бришете %d фасциклу</item>
-        <item quantity="few">УПОЗОРЕЊЕ: Бришете %d фасцикли</item>
-        <item quantity="other">УПОЗОРЕЊЕ: Бришете %d фасциклe</item>
-    </plurals>
     <string name="pin">ПИН</string>
     <string name="enter_pin">Унесите ПИН</string>
     <string name="please_enter_pin">Молимо вас унесите ПИН</string>
@@ -550,7 +536,6 @@
     <string name="time_remaining">Преостало време: \n%s</string>
     <string name="alarm_warning">Проверите да ли аларм ради како треба пре него што кренете да се ослањате на њега. Дешава се да не ради како треба због ограничења у систему која се односе на уштеду батерије.</string>
     <string name="reminder_warning">Уверите се да подсетник ради како треба пре него што кренете да се ослањате на њега. Дешава се да не ради како треба због ограничења у систему која се односе на уштеду батерије.</string>
-    <string name="notifications_disabled">Обавештења ове апликације су онемогућена. У подешавањима уређаја их можете укључити.</string>
     <string name="alarm">Аларм</string>
     <string name="snooze">Успавај</string>
     <string name="dismiss">Вољно</string>
@@ -716,7 +701,6 @@
     <string name="donate">Донирај</string>
     <string name="follow_us">Запратите нас</string>
     <string name="privacy_policy">Правила о приватности</string>
-    <string name="hello">Здраво :)</string>
     <string name="about_footer">Произведено са ❤️ у Словачкој</string>
     <string name="additional_info">Додатне информације</string>
     <string name="app_version">Верзија апликације: %s</string>

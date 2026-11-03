@@ -35,7 +35,6 @@
     <string name="playpause">Spill / Pause</string>
     <string name="next">Neste</string>
     <string name="value">Verdi</string>
-    <string name="value_cannot_be_empty">Verdien kan ikke være tom</string>
     <string name="create_new_contact">Opprett ny kontakt</string>
     <string name="add_to_existing_contact">Legg til i eksisterende kontakt</string>
     <string name="take_photo">Ta bilde</string>
@@ -89,14 +88,12 @@
     <string name="source">Kilde</string>
     <string name="destination">Mål</string>
     <string name="select_destination">Velg mål</string>
-    <string name="click_select_destination">Trykk her for å velge mål</string>
     <string name="invalid_destination">Kunne ikke skrive til det valgte målet</string>
     <string name="please_select_destination">Velg et mål</string>
     <string name="source_and_destination_same">Kilde og mål kan ikke være det samme</string>
     <string name="copy_failed">Kunne ikke kopiere filene</string>
     <string name="copying">Kopierer…</string>
     <string name="copying_success">Filer ble kopiert vellykket</string>
-    <string name="copy_move_failed">En feil oppstod</string>
     <string name="moving">Flytter…</string>
     <string name="moving_success">Filer ble flyttet vellykket</string>
     <string name="moving_success_partial">Noen filer kunne ikke flyttes</string>
@@ -245,10 +242,6 @@
     <string name="yes">Ja</string>
     <string name="no">Nei</string>
     <string name="maybe">Kanskje</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ADVARSEL: Du sletter %d mappe</item>
-        <item quantity="other">ADVARSEL: Du sletter %d mapper</item>
-    </plurals>
     <string name="pin">PIN-kode</string>
     <string name="enter_pin">Oppfør PIN-kode</string>
     <string name="please_enter_pin">Oppfør en PIN-kode</string>

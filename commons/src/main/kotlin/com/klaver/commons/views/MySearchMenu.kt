@@ -1,5 +1,10 @@
 package com.klaver.commons.views
 
+import android.view.inputmethod.EditorInfo
+import com.klaver.commons.extensions.beVisibleIf
+import com.klaver.commons.extensions.getProperTextColor
+import com.klaver.commons.helpers.getArdoiseColor
+import com.klaver.commons.helpers.ArdoiseColor
 import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
@@ -54,7 +59,23 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
         binding.topToolbarSearch.onTextChangeListener { text ->
+            // Ardoise : bouton pour effacer, visible dès qu'il y a du texte
+            binding.topToolbarSearchClear.beVisibleIf(text.isNotEmpty())
             onSearchTextChangedListener?.invoke(text)
+        }
+
+        binding.topToolbarSearchClear.setOnClickListener {
+            binding.topToolbarSearch.setText("")
+            binding.topToolbarSearch.requestFocus()
+        }
+
+        binding.topToolbarSearch.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                (context as? Activity)?.hideKeyboard()
+                true
+            } else {
+                false
+            }
         }
     }
 
@@ -102,17 +123,19 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         binding.topToolbarSearchIcon.contentDescription = resources.getString(accessibilityString)
     }
 
+    /** Ardoise (SearchField) : pilule surface-high, loupe ink-secondary, texte ink, indicatif `placeholder`. */
     fun updateColors() {
         val backgroundColor = context.getProperBackgroundColor()
-        val contrastColor = backgroundColor.getContrastColor()
+        val inkSecondary = context.getArdoiseColor(ArdoiseColor.INK_SECONDARY)
 
         setBackgroundColor(backgroundColor)
-        binding.topToolbarSearchIcon.applyColorFilter(contrastColor)
+        binding.topToolbarSearchIcon.applyColorFilter(inkSecondary)
+        binding.topToolbarSearchClear.applyColorFilter(inkSecondary)
         binding.toolbarContainer.background?.applyColorFilter(
-            color = context.getProperPrimaryColor().adjustAlpha(LOWER_ALPHA)
+            color = context.getArdoiseColor(ArdoiseColor.SURFACE_HIGH)
         )
-        binding.topToolbarSearch.setTextColor(contrastColor)
-        binding.topToolbarSearch.setHintTextColor(contrastColor.adjustAlpha(MEDIUM_ALPHA))
+        binding.topToolbarSearch.setTextColor(context.getProperTextColor())
+        binding.topToolbarSearch.setHintTextColor(context.getArdoiseColor(ArdoiseColor.PLACEHOLDER))
         (context as? BaseSimpleActivity)?.updateTopBarColors(this, backgroundColor)
     }
 }

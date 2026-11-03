@@ -1,5 +1,7 @@
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import android.app.Activity
 import android.content.Context
 import android.content.DialogInterface
@@ -48,7 +50,7 @@ class CustomIntervalPickerDialog(val activity: Activity, val selectedSeconds: In
 
     init {
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> confirmReminder() }
+            .setPositiveButton(R.string.apply) { _, _ -> confirmReminder() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this) { alertDialog ->
@@ -144,7 +146,7 @@ fun CustomIntervalPickerAlertDialog(
             Box {
                 Column(
                     modifier = modifier
-                        .padding(bottom = 64.dp)
+                        .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4)
                         .verticalScroll(rememberScrollState())
                 ) {
                     OutlinedTextField(
@@ -199,7 +201,7 @@ fun CustomIntervalPickerAlertDialog(
                         callback(minutes * multiplier)
                         alertDialogState.hide()
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }

@@ -13,9 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.components.LinkifyTextComponent
 import com.klaver.commons.compose.extensions.MyDevices
@@ -91,7 +90,7 @@ fun AppSideLoadedAlertDialog(
         shape = dialogShape,
         text = {
             val source = stringResource(id = R.string.sideloaded_app, url)
-            LinkifyTextComponent(fontSize = 16.sp, removeUnderlines = false) {
+            LinkifyTextComponent(style = SimpleTheme.typography.bodyLarge, removeUnderlines = false) {
                 source.fromHtml()
             }
         },
@@ -100,8 +99,7 @@ fun AppSideLoadedAlertDialog(
                 modifier = Modifier.fillMaxWidth(),
                 text = stringResource(id = R.string.app_corrupt),
                 color = dialogTextColor,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold,
+                style = SimpleTheme.typography.headlineSmall,
             )
         },
         tonalElevation = dialogElevation

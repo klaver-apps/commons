@@ -32,7 +32,7 @@ class FilepickerItemsAdapter(
     private val hasOTGConnected = activity.hasOTGConnected()
     private var fontSize = 0f
     private val cornerRadius = resources.getDimension(R.dimen.rounded_corner_radius_small).toInt()
-    private val dateFormat = activity.baseConfig.dateFormat
+    private val dateFormat = activity.getSystemDateFormat()
     private val timeFormat = activity.getTimeFormat()
 
     init {

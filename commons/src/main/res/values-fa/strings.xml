@@ -72,15 +72,11 @@
     <string name="rename_folder">تغییرنام پوشه</string>
     <string name="rename_file_error">نمی‌توان پرونده را تغییرنام داد</string>
     <string name="rename_folder_error">نمی‌توان پوشه را تغییرنام داد</string>
-    <string name="rename_folder_empty">نام پوشه نمی‌تواند خالی باشد</string>
     <string name="rename_folder_exists">یک پوشه با همین نام هم‌اکنون وجود دارد</string>
     <string name="rename_folder_root">نمی‌توان پوشهٔ ریشه یک انبار را تغییرنام داد</string>
     <string name="rename_folder_ok">پوشه با موفقیت تغییرنام یافت</string>
     <string name="renaming_folder">درحال تغییرنام پوشه</string>
-    <string name="filename_cannot_be_empty">نام پرونده نمیتواند خالی باشد</string>
-    <string name="filename_invalid_characters">نام پرونده دارای نویسه‌های نامعتبر است</string>
     <string name="filename_invalid_characters_placeholder">نام پرونده \'%s\' دارای نویسه‌های نامعتبر است</string>
-    <string name="extension_cannot_be_empty">پسوند نمیتواند خالی باشد</string>
     <string name="source_file_doesnt_exist">پروندهٔ منبع %s وجود ندارد</string>
     <string name="prepend_filenames">افزودن به ابتدای نام پرونده</string>
     <string name="append_filenames">افزودن به انتهای نام پرونده</string>
@@ -465,7 +461,6 @@
     <string name="other">سایر</string>
     <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
     <string name="version_placeholder">نسخهٔ %s</string>
-    <string name="hello">سلام :)</string>
     <string name="about_footer">ساخته‌شده با ❤️ در اسلواکی</string>
     <string name="additional_info">اطلاعات اضافی</string>
     <string name="app_version">نسخهٔ برنامه: %s</string>

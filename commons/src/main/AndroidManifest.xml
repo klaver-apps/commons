@@ -75,6 +75,11 @@
             android:label="@string/donate_to_fossify" />
 
         <activity
+            android:name=".activities.AppearanceActivity"
+            android:exported="false"
+            android:label="@string/appearance" />
+
+        <activity
             android:name=".activities.AppLockActivity"
             android:exported="false" />
 

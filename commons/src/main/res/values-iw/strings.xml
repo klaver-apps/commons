@@ -71,15 +71,11 @@
     <string name="rename_folder">שינוי שם התיקייה</string>
     <string name="rename_file_error">לא ניתן לשנות את שם הקובץ</string>
     <string name="rename_folder_error">לא ניתן לשנות את שם התיקייה</string>
-    <string name="rename_folder_empty">שם התיקייה לא יכול להיות ריק</string>
     <string name="rename_folder_exists">קיימת תיקייה עם שם זה</string>
     <string name="rename_folder_root">לא ניתן לשנות את תיקיית האב של האחסון</string>
     <string name="rename_folder_ok">שם תיקייה עודכן</string>
     <string name="renaming_folder">מעדכן שם תיקייה</string>
-    <string name="filename_cannot_be_empty">שם קובץ לא יכול להיות ריק</string>
-    <string name="filename_invalid_characters">שם קובץ כולל תווים לא חוקיים</string>
     <string name="filename_invalid_characters_placeholder">שם קובץ \'%s\' מכיל תווים לא חוקיים</string>
-    <string name="extension_cannot_be_empty">חובה להקליד סיומת</string>
     <string name="source_file_doesnt_exist">קובץ מקור %s לא קיים</string>
     <string name="pattern_renaming">דפוס</string>
     <string name="string_to_add">מלל להוספה</string>
@@ -91,14 +87,12 @@
     <string name="source">מקור</string>
     <string name="destination">יעד</string>
     <string name="select_destination">בחירת יעד</string>
-    <string name="click_select_destination">לחיצה לבחירת יעד</string>
     <string name="invalid_destination">לא ניתן לכתוב אל היעד הנבחר</string>
     <string name="please_select_destination">נא לבחור יעד</string>
     <string name="source_and_destination_same">מקור ויעד לא יכולים להיות זהים</string>
     <string name="copy_failed">לא ניתן להעתיק את הקבצים</string>
     <string name="copying">מתבצעת העתקה…</string>
     <string name="copying_success">הקבצים הועתקו בהצלחה</string>
-    <string name="copy_move_failed">אירעה שגיאה</string>
     <string name="moving">מתבצעת העברה…</string>
     <string name="moving_success">הקבצים הועברו בהצלחה</string>
     <string name="moving_success_partial">חלק מהקבצים לא הועברו</string>
@@ -373,7 +367,6 @@
     <string name="back">חזור</string>
     <string name="error">שגיאה: %s</string>
     <string name="no_browser_found">לא נמצא דפדפן</string>
-    <string name="no_phone_call_permission">האפליקציה אינה מורשית לבצע שיחות, בבקשה הענק לה גישה דרך הגדרות המכשיר</string>
     <string name="notifications">התראות</string>
     <string name="notification">התראה</string>
     <string name="transparent_color">צבע שקוף</string>
@@ -443,11 +436,6 @@
         <item quantity="two">%d שנים</item>
         <item quantity="other">%d שנים</item>
     </plurals>
-    <plurals name="delete_warning">
-        <item quantity="one">אזהרה: אתה מוחק את תיקיית%d</item>
-        <item quantity="two">אזהרה: אתה מוחק את תיקיות%d</item>
-        <item quantity="other">אזהרה: אתה מוחק את תיקיות%d</item>
-    </plurals>
     <plurals name="seconds">
         <item quantity="one">שנייה</item>
         <item quantity="two">%d שניות</item>
@@ -493,7 +481,6 @@
     <string name="zero">אפס</string>
     <string name="confirm_calling_person">אשר שיחה ל-%s</string>
     <string name="value">ערך</string>
-    <string name="value_cannot_be_empty">ערך לא יכול להיות ריק</string>
     <string name="eight">שמונה</string>
     <string name="six">שש</string>
     <string name="four">ארבע</string>
@@ -552,7 +539,6 @@
     <string name="search_conversations">חיפוש שיחות</string>
     <string name="search_recordings">חיפוש הקלטות</string>
     <string name="no_permission">אין הרשאות</string>
-    <string name="allow_notifications_incoming_calls">עליך לאפשר לאפליקציה להציג התראות, אחרת היא לא תוכל להציג שיחות נכנסות.</string>
     <string name="grant_permission">הענקת הרשאה</string>
     <string name="permission_required">נדרשת הרשאה</string>
     <string name="simple_renaming">שינוי שם פשוט</string>
@@ -703,7 +689,6 @@
     <string name="translation_swedish">שוודית</string>
     <string name="translation_russian">רוסית</string>
     <string name="fee_up_to_pct">עמלה של עד %1$d%%</string>
-    <string name="notifications_disabled">ההתראות מיישום זה אינן מופעלות. אנא עבור להגדרות המכשיר שלך כדי להפעיל אותן.</string>
     <plurals name="in_months">
         <item quantity="one">חודש %d</item>
         <item quantity="two">%d חודשים</item>
@@ -714,7 +699,6 @@
     <string name="faq_10_title_commons">רכשתי את האפליקציה, אבל אני לא מצליח להוריד אותה למכשיר אחר.</string>
     <string name="translation_gujarati">גוג\'ראטי</string>
     <string name="send_sms">שלח סמס</string>
-    <string name="allow_alarm_sleep_timer">עליך לאפשר לאפליקציה גישה להתראות פנימיות, אחרת היא לא תוכל לכבות את האפליקציה לאחר טיימר השינה.</string>
     <string name="read_faq">שאלות נפוצות</string>
     <string name="autofittextview_title">AutoFitTextView (שינוי גודל טקסט)</string>
     <string name="cannot_rename_folder">לא ניתן לשנות את שם התיקייה הזו</string>
@@ -753,10 +737,6 @@
     <string name="block_contact_fail">לא ניתן היה לחסום את איש הקשר</string>
     <string name="unblock_contact">בטל חסימת איש הקשר</string>
     <string name="search_in_placeholder">חיפוש ב-%s</string>
-    <string name="allow_notifications_reminders">עליך לאפשר לאפליקציה לשלוח התראות, אחרת היא לא תוכל לשלוח לך תזכורות.</string>
-    <string name="allow_notifications_music_player">עליך לאפשר לאפליקציה לשלוח התראות, אחרת היא לא תוכל להשמיע שירים.</string>
-    <string name="allow_notifications_voice_recorder">עליך לאפשר לאפליקציה לשלוח התראות, אחרת היא לא תוכל להקליט שמע.</string>
-    <string name="allow_location_permission">עליך לאפשר לאפליקציה גישה למיקומך, אחרת היא לא תדע זאת.</string>
     <string name="prepend_filenames">הוספת מלל לפני שמות קבצים</string>
     <string name="append_filenames">הוספת מלל אחרי שמות קבצים</string>
     <string name="rename_date_time_pattern">* %Y - שנה\n * %M - חודש\n * %D - יום\n * %h - שעה\n * %m - דקה\n * %s - שנייה\n * %i - מספר עולה מ-1</string>
@@ -806,7 +786,6 @@
     <string name="usb_detected">נראה שהתקן USB מחובר למכשיר שלך. כדי לוודא שהקבצים שבו מוצגים כראוי, עליך להעניק לו הרשאות נוספות.</string>
     <string name="december_short">דצמבר</string>
     <string name="october_short">אוקטובר</string>
-    <string name="hello">שלום :)</string>
     <string name="read_it">קרא את זה</string>
     <string name="thank_you">תודה רבה</string>
     <string name="app_launcher_short">משגר אפלקציות</string>
@@ -979,16 +958,12 @@
         <item quantity="other">לפני %d שעות</item>
     </plurals>
     <string name="before_asking_question">לפני שאתם שואלים שאלה, אנא קראו קודם כל את</string>
-    <string name="allow_notifications_files">עליך לאפשר לאפליקציה לשלוח התראות, אחרת היא לא תוכל להציג את סרגל ההתקדמות.</string>
     <string name="direct_children_count">מספר פריטים ישירים</string>
     <string name="fingerprint_setup_successfully">ההגנה הוגדרה בהצלחה. במקרה של בעיות באיפוס, אנא התקן מחדש את האפליקציה.</string>
     <string name="allow_alarm_scheduled_messages">עליך לאפשר לאפליקציה גישה להתראות פנימיות, אחרת היא לא תוכל לשלוח הודעות מתוזמנות.</string>
-    <string name="allow_full_screen_notifications_reminders">עליך לאפשר לאפליקציה להציג התראות במסך מלא, אחרת אתה עלול לפספס תזכורות מסוימות.</string>
     <string name="app_on_sd_card">נראה שהאפליקציה מותקנת על כרטיס SD, מה שהופך את הווידג\'טים של האפליקציה ללא זמינים. לא תוכל לראות אותם ברשימת הווידג\'טים הזמינים. זוהי מגבלה של המערכת, כך שאם אתה רוצה להשתמש בווידג\'טים, עליך להעביר את האפליקציה בחזרה לאחסון הפנימי.</string>
     <string name="allow_notifications_incoming_messages">עליך לאפשר לאפליקציה לשלוח התראות, אחרת היא לא תוכל להציג הודעות נכנסות.</string>
-    <string name="access_storage_prompt">אנא הענק לאפליקציה גישה לכל הקבצים שלך, ייתכן שהיישום לא יעבוד תקין בלי זה.</string>
     <string name="all_fossify_apps">כל אפליקציות Fossify</string>
-    <string name="allow_full_screen_notifications_incoming_calls">עליך לאפשר לאפליקציה לשלוח התראות במסך מלא, אחרת אתה עלול לפספס שיחות נכנסות.</string>
     <string name="app_icon_color_warning">זהירות: ייתכן שחלק מהמשגרים לא יטפלו בהתאמה אישית של סמלי אפליקציה בצורה נכונה. אם הסמל נעלם, נסו להפעיל את האפליקציה דרך Google Play או ווידג\'ט, אם זמין. לאחר ההפעלה, שחזרו את צבע הסמל הירוק המוגדר כברירת מחדל #106D1F. במקרים קיצוניים, ייתכן שיהיה צורך להתקין מחדש את האפליקציה.</string>
     <string name="wrong_root_selected_usb">נבחרה תיקייה שגויה, אנא בחר את התיקייה הראשית של התקן ה-USB שלך</string>
     <string name="faq_6_text_commons">בעיה זו קורה כאשר המשגר שלך אינו תומך באופן מלא בהתאמה אישית של סמלים. נסה להפעיל את האפליקציה דרך Google Play או ווידג\'ט, אם זמין. לאחר ההפעלה, שחזר את צבע הסמל הירוק המוגדר כברירת מחדל #106D1F. במקרים קיצוניים, ייתכן שיהיה צורך להתקין מחדש את האפליקציה.</string>

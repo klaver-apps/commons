@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Контактів не знайдено</string>
     <string name="request_the_required_permissions">Запит на необхідні дозволи</string>
     <string name="no_access_to_contacts">Застосунок не має доступу до контактів</string>
-    <string name="no_phone_call_permission">Застосунок не має дозволу ініціювати телефонні дзвінки, будь ласка, надайте його в налаштуваннях пристрою</string>
     <string name="insert_text_here">Вставте текст сюди</string>
     <string name="call_person">Телефонувати %s</string>
     <string name="confirm_calling_person">Підтвердити виклик %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Вісім</string>
     <string name="nine">Дев’ять</string>
     <string name="value">Значення</string>
-    <string name="value_cannot_be_empty">Значення не може бути порожнім</string>
     <string name="create_new_contact">Створити новий контакт</string>
     <string name="add_to_existing_contact">Додати до існуючого контакту</string>
     <string name="app_corrupt">Застосунок пошкоджено</string>
@@ -167,32 +165,19 @@
     <string name="no_camera_permissions">Необхідний дозвіл на доступ до камери</string>
     <string name="no_audio_permissions">Необхідний дозвіл на доступ до аудіо</string>
     <string name="no_permission">Без дозволу</string>
-    <string name="allow_notifications_reminders">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе показувати нагадування.</string>
-    <string name="allow_full_screen_notifications_reminders">Ви повинні дозволити застосунку відображати повноекранні сповіщення, інакше вона не зможе показувати нагадування.</string>
-    <string name="allow_notifications_files">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе показувати індикатор виконання.</string>
-    <string name="allow_notifications_music_player">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе відтворювати пісні.</string>
-    <string name="allow_notifications_voice_recorder">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе записувати аудіо.</string>
-    <string name="allow_notifications_incoming_calls">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе показувати вхідні дзвінки.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Ви повинні дозволити застосунку відображати повноекранні сповіщення, інакше вона не зможе показувати вхідні дзвінки.</string>
     <string name="allow_notifications_incoming_messages">Ви повинні дозволити застосунку відображати сповіщення, інакше вона не зможе показувати вхідні повідомлення.</string>
     <string name="allow_alarm_scheduled_messages">Ви повинні надати доступ застосунку до внутрішніх будильниів, інакше вона не зможе показувати вхідні повідомлення.</string>
-    <string name="allow_alarm_sleep_timer">Ви повинні надати доступ застосунку до внутрішніх будильників, інакше вона не зможе вимкнути застосунку після таймеру сну.</string>
-    <string name="allow_location_permission">&gt;Ви повинні надати доступ застосунку до вашого місцезнаходження, інакше вона не зможе показувати вхідні повідомлення.</string>
     <string name="grant_permission">Надати дозвіл</string>
     <string name="permission_required">Потрібен дозвіл</string>
     <string name="rename_file">Перейменувати файл</string>
     <string name="rename_folder">Перейменувати теку</string>
     <string name="rename_file_error">Не вдалося перейментувати файл</string>
     <string name="rename_folder_error">Не вдалося перейментувати теку</string>
-    <string name="rename_folder_empty">Ім\'я теки не може бути порожнім</string>
     <string name="rename_folder_exists">Тека з таким іменем вже існує</string>
     <string name="rename_folder_root">Не можна перейменувати кореневу теку внутрішньої пам\'яті</string>
     <string name="rename_folder_ok">Теку успішно перейменовано</string>
     <string name="renaming_folder">Перейменування теки</string>
-    <string name="filename_cannot_be_empty">Ім\'я файлу не може бути порожнім</string>
-    <string name="filename_invalid_characters">Ім\'я файлу містить недопустимі символи</string>
     <string name="filename_invalid_characters_placeholder">Ім\'я файлу \'%s\' містить недопустимі символи</string>
-    <string name="extension_cannot_be_empty">Розширення не може бути порожнім</string>
     <string name="source_file_doesnt_exist">Вихідний файл %s не існує</string>
     <string name="prepend_filenames">Додати текст перед іменами файлів</string>
     <string name="append_filenames">Додати текст після назв файлів</string>
@@ -212,7 +197,6 @@
     <string name="source">Джерело</string>
     <string name="destination">Місце призначення</string>
     <string name="select_destination">Обрати місце призначення</string>
-    <string name="click_select_destination">Натисніть тут, щоб обрати місце призначення</string>
     <string name="invalid_destination">Не вдалося записати в обране місце призначення</string>
     <string name="please_select_destination">Оберіть місце призначення</string>
     <string name="source_and_destination_same">Джерело та місце призначення не можуть співпадати</string>
@@ -220,7 +204,6 @@
     <string name="copying">Триває копіювання…</string>
     <string name="copying_success">Файли успішно скопійовано</string>
     <string name="copying_success_one">Файл успішно скопійовано</string>
-    <string name="copy_move_failed">Сталася помилка</string>
     <string name="moving">Триває переміщення…</string>
     <string name="moving_success">Файли успішно переміщено</string>
     <string name="moving_success_one">Файл успішно переміщено</string>
@@ -266,7 +249,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Будь ласка, натисніть \'&lt;b&gt;Зберегти&lt;/b&gt;\' внизу наступного екрана, щоб створити нову теку.</string>
     <string name="confirm_selection">Підтвердіть вибір</string>
     <string name="loading">Завантаження…</string>
-    <string name="access_storage_prompt">Будь ласка, надайте даному застосунку доступ до ваших файлів, без цього він може несправно працювати.</string>
     <plurals name="items">
         <item quantity="one">%d елемент</item>
         <item quantity="few">%d елемента</item>
@@ -431,12 +413,6 @@
     <string name="yes">Так</string>
     <string name="no">Ні</string>
     <string name="maybe">Можливо</string>
-    <plurals name="delete_warning">
-        <item quantity="one">УВАГА: Ви видаляєте %d теку</item>
-        <item quantity="few">УВАГА: Ви видаляєте %d теки</item>
-        <item quantity="many">УВАГА: Ви видаляєте %d тек</item>
-        <item quantity="other">УВАГА: Ви видаляєте %d тек</item>
-    </plurals>
     <string name="enter_pin">Введіть PIN</string>
     <string name="please_enter_pin">Будь ласка, введіть PIN</string>
     <string name="wrong_pin">Невірний PIN</string>
@@ -653,7 +629,6 @@
     <string name="time_remaining">Час, що залишився: \n%s</string>
     <string name="alarm_warning">Переконайтеся, що будильник працює коректно, перед тим, як на нього покладатися. Він може не спрацювати через системні обмеження, пов\'язані з економією заряду батареї.</string>
     <string name="reminder_warning">Переконайтеся, що нагадування працюють коректно, перед тим, як на них покладатися. Вони можуть не спрацювати через системні обмеження, пов\'язані з економією заряду батареї.</string>
-    <string name="notifications_disabled">Сповіщення від цього застосунку заборонені. Перейдіть до налаштувань пристрою, щоб їх увімкнути.</string>
     <string name="alarm">Будильник</string>
     <string name="snooze">Відкласти</string>
     <string name="dismiss">Відхилити</string>
@@ -850,7 +825,6 @@
     <string name="other">Інше</string>
     <string name="privacy_policy">Політика конфіденційності</string>
     <string name="version_placeholder">Версія %s</string>
-    <string name="hello">Привіт :)</string>
     <string name="about_footer">Зроблено з ❤️ у Словаччині</string>
     <string name="additional_info">Додаткова інформація</string>
     <string name="app_version">Версія застосунка: %s</string>

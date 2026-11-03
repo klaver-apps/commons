@@ -49,7 +49,9 @@ const val FIRST_GROUP_ID = 10000L
 const val MD5 = "MD5"
 const val SHA1 = "SHA-1"
 const val SHA256 = "SHA-256"
+// Ardoise : durées de mouvement (state 150 ms, control 250 ms, sheet/écran 300 ms, rien au-delà)
 const val SHORT_ANIMATION_DURATION = 150L
+const val CONTROL_ANIMATION_DURATION = 250L
 const val DEFAULT_ANIMATION_DURATION = 300L
 val DARK_GREY = 0xFF333333.toInt()
 
@@ -169,6 +171,8 @@ const val LAST_BLOCKED_NUMBERS_EXPORT_PATH = "last_blocked_numbers_export_path"
 const val BLOCK_UNKNOWN_NUMBERS = "block_unknown_numbers"
 const val BLOCK_HIDDEN_NUMBERS = "block_hidden_numbers"
 const val FONT_SIZE = "font_size"
+const val ACCENT_CHOICE = "ardoise_accent_choice"
+const val THEME_MODE = "ardoise_theme_mode"
 const val WAS_MESSENGER_RECORDER_SHOWN = "was_messenger_recorder_shown"
 const val DEFAULT_TAB = "default_tab"
 const val START_NAME_WITH_SURNAME = "start_name_with_surname"
@@ -275,6 +279,9 @@ const val LICENSE_COMMONMARK = 68719476736L
 const val LICENSE_JSOUP = 137438953472L
 const val LICENSE_COMMONS_CSV = 274877906944L
 
+// Ardoise : police Figtree embarquée dans Commons, sa licence est toujours affichée
+internal const val LICENSE_FIGTREE = 549755813888L
+
 // global intents
 const val OPEN_DOCUMENT_TREE_FOR_ANDROID_DATA_OR_OBB = 1000
 const val OPEN_DOCUMENT_TREE_OTG = 1001
@@ -367,6 +374,19 @@ const val FONT_SIZE_LARGE = 2
 const val FONT_SIZE_EXTRA_LARGE = 3
 
 // font types
+// Ardoise : choix de la couleur d'accent (Réglages › Apparence)
+const val ACCENT_SYSTEM = 0
+const val ACCENT_MINT = 1
+const val ACCENT_OCEAN = 2
+const val ACCENT_LAVENDER = 3
+const val ACCENT_CORAL = 4
+const val ACCENT_AMBER = 5
+
+// Ardoise : thème de l'app (Réglages › Apparence), Automatique par défaut
+const val THEME_MODE_AUTO = 0
+const val THEME_MODE_DARK = 1
+const val THEME_MODE_LIGHT = 2
+
 const val FONT_TYPE_SYSTEM_DEFAULT = 0
 const val FONT_TYPE_MONOSPACE = 1
 const val FONT_TYPE_CUSTOM = 2
@@ -476,6 +496,14 @@ const val TIME_FORMAT_24 = "HH:mm"
 
 const val TIME_FORMAT_12_WITH_SECS = "hh:mm:ss a"
 const val TIME_FORMAT_24_WITH_SECS = "HH:mm:ss"
+
+// Ardoise : squelettes passés à DateFormat.getBestDateTimePattern, qui en tire le format de la locale du téléphone
+const val DATE_SKELETON = "yMMMd"
+const val DATE_SKELETON_NO_YEAR = "MMMd"
+const val TIME_SKELETON_24 = "Hm"
+const val TIME_SKELETON_12 = "hma"
+const val TIME_SKELETON_24_WITH_SECS = "Hms"
+const val TIME_SKELETON_12_WITH_SECS = "hmsa"
 
 // possible icons at the top left corner
 enum class NavigationIcon(@StringRes val accessibilityResId: Int) {

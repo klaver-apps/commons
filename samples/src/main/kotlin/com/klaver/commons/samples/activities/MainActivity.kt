@@ -5,15 +5,13 @@ import android.os.Bundle
 import androidx.activity.compose.setContent
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.activities.ManageBlockedNumbersActivity
-import com.klaver.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
-import com.klaver.commons.compose.extensions.FAKE_VERSION_APP_LABEL
 import com.klaver.commons.compose.extensions.appLaunchedCompose
 import com.klaver.commons.compose.extensions.enableEdgeToEdgeSimple
 import com.klaver.commons.compose.extensions.onEventValue
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.dialogs.ConfirmationDialog
 import com.klaver.commons.extensions.launchMoreAppsFromUsIntent
-import com.klaver.commons.extensions.launchViewIntent
+import com.klaver.commons.extensions.toast
 import com.klaver.commons.helpers.LICENSE_AUTOFITTEXTVIEW
 import com.klaver.commons.models.FAQItem
 import com.klaver.commons.samples.BuildConfig
@@ -41,13 +39,15 @@ class MainActivity : BaseSimpleActivity() {
                         startActivity(Intent(this@MainActivity, TestDialogActivity::class.java))
                     },
                     openTestButton = {
+                        // confirmation destructive Ardoise : seul « Supprimer » appelle le callback
                         ConfirmationDialog(
-                            this@MainActivity,
-                            FAKE_VERSION_APP_LABEL,
-                            positive = com.klaver.commons.R.string.ok,
-                            negative = 0
+                            activity = this@MainActivity,
+                            messageId = com.klaver.commons.R.string.delete_consequence,
+                            positive = com.klaver.commons.R.string.delete,
+                            dialogTitle = getString(com.klaver.commons.R.string.delete_this_item_question),
+                            destructive = true
                         ) {
-                            launchViewIntent(DEVELOPER_PLAY_STORE_URL)
+                            toast(com.klaver.commons.R.string.status_success)
                         }
                     },
                     showMoreApps = showMoreApps,

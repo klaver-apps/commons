@@ -9,9 +9,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.components.LinkifyTextComponent
 import com.klaver.commons.compose.extensions.MyDevices
@@ -32,7 +32,7 @@ class PurchaseThankYouDialog(val activity: Activity) {
             .setPositiveButton(R.string.purchase) { _, _ -> activity.launchPurchaseThankYouIntent() }
             .setNegativeButton(R.string.later, null)
             .apply {
-                activity.setupDialogStuff(view.root, this, cancelOnTouchOutside = false)
+                activity.setupDialogStuff(view.root, this)
             }
     }
 }
@@ -47,7 +47,7 @@ fun PurchaseThankYouAlertDialog(
         containerColor = dialogContainerColor,
         modifier = modifier
             .dialogBorder(),
-        properties = DialogProperties(dismissOnClickOutside = false, dismissOnBackPress = false),
+        properties = DialogProperties(),
         onDismissRequest = {},
         shape = dialogShape,
         tonalElevation = dialogElevation,
@@ -69,7 +69,7 @@ fun PurchaseThankYouAlertDialog(
         text = {
             val text = stringResource(R.string.purchase_thank_you)
             LinkifyTextComponent(
-                fontSize = 16.sp,
+                style = SimpleTheme.typography.bodyLarge,
                 removeUnderlines = false,
                 modifier = Modifier.fillMaxWidth()
             ) {

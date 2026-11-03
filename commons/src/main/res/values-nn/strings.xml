@@ -88,7 +88,6 @@
     <string name="eight">Åtte</string>
     <string name="nine">Ni</string>
     <string name="value">Verdi</string>
-    <string name="value_cannot_be_empty">Verdien kan ikkje vera tom</string>
     <string name="create_new_contact">Oppretta ein ny kontakt</string>
     <string name="add_to_existing_contact">Legg til ein kontakt som alt finst</string>
     <string name="take_photo">Tak eit bilete</string>

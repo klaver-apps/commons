@@ -1,12 +1,16 @@
 package com.klaver.commons.compose.settings
 
+import com.klaver.commons.extensions.performToggleHaptic
+import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
+import com.klaver.commons.compose.components.ardoise.ardoiseSwitchColors
+import com.klaver.commons.compose.components.ardoise.ardoiseSwitchThumb
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -26,23 +30,32 @@ fun SettingsSwitchComponent(
     value: String? = null,
     initialValue: Boolean = false,
     isPreferenceEnabled: Boolean = true,
-    showCheckmark: Boolean,
+    @Suppress("UNUSED_PARAMETER") showCheckmark: Boolean = true,
     onChange: ((Boolean) -> Unit)? = null,
-    switchColors: SwitchColors = SwitchDefaults.colors()
+    switchColors: SwitchColors = ardoiseSwitchColors()
 ) {
     val interactionSource = rememberMutableInteractionSource()
     val indication = LocalIndication.current
+    val view = LocalView.current
 
+    // Ardoise : toute la ligne bascule l'interrupteur, annoncé comme tel par TalkBack ; la coche est toujours
+    // affichée quand c'est activé (le réglage d'accessibilité showCheckmarksOnSwitches n'a plus d'effet).
     ListItem(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
+            .toggleable(
+                value = initialValue,
                 enabled = isPreferenceEnabled,
-                onClick = { onChange?.invoke(!initialValue) },
+                role = Role.Switch,
                 interactionSource = interactionSource,
-                indication = indication
+                indication = indication,
+                onValueChange = {
+                    view.performToggleHaptic(it)
+                    onChange?.invoke(it)
+                }
             ),
         colors = ListItemDefaults.colors(
+            containerColor = Color.Transparent,
             headlineColor = preferenceLabelColor(isEnabled = isPreferenceEnabled),
             supportingColor = preferenceValueColor(isEnabled = isPreferenceEnabled)
         ),
@@ -55,25 +68,13 @@ fun SettingsSwitchComponent(
             }
         },
         trailingContent = {
-            CompositionLocalProvider(LocalRippleConfiguration provides null) {
-                Switch(
-                    checked = initialValue,
-                    onCheckedChange = { onChange?.invoke(it) },
-                    thumbContent = if (showCheckmark && initialValue) {
-                        {
-                            Icon(
-                                modifier = Modifier.size(SwitchDefaults.IconSize),
-                                imageVector = Icons.Default.Check,
-                                contentDescription = null,
-                                tint = SimpleTheme.colorScheme.primary
-                            )
-                        }
-                    } else null,
-                    enabled = isPreferenceEnabled,
-                    colors = switchColors,
-                    interactionSource = interactionSource,
-                )
-            }
+            Switch(
+                checked = initialValue,
+                onCheckedChange = null,
+                thumbContent = ardoiseSwitchThumb(initialValue),
+                enabled = isPreferenceEnabled,
+                colors = switchColors,
+            )
         }
     )
 }

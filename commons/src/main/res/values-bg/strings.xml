@@ -46,7 +46,6 @@
     <string name="no_contacts_found">Не са намерени контакти</string>
     <string name="request_the_required_permissions">Искане на необходимите разрешения</string>
     <string name="no_access_to_contacts">Приложението няма достъп до контактите</string>
-    <string name="no_phone_call_permission">Приложението няма разрешение за извършване на телефонни обаждания, дайте го от настройките на устройството</string>
     <string name="insert_text_here">Вмъкване на текст тук</string>
     <string name="call_person">Позвъняване на %s</string>
     <string name="confirm_calling_person">Потвърдете разговор с\n%s</string>
@@ -61,7 +60,6 @@
     <string name="eight">Осем</string>
     <string name="nine">Девет</string>
     <string name="value">Стойност</string>
-    <string name="value_cannot_be_empty">Стойността не може да е празна</string>
     <string name="create_new_contact">Създаване на контакт</string>
     <string name="add_to_existing_contact">Добавяне към съществуващ контакт</string>
     <string name="app_corrupt">Развалено приложение</string>
@@ -157,31 +155,19 @@
     <string name="no_camera_permissions">Необходимо е разрешение за достъп до камерата</string>
     <string name="no_audio_permissions">Необходимо е разрешение за достъп до аудио</string>
     <string name="no_permission">Няма разрешение</string>
-    <string name="allow_notifications_reminders">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да показва напомняния.</string>
-    <string name="allow_full_screen_notifications_reminders">Трябва да дадете разрешение на приложението да показва известия на цял екран, в противен случай може да пропуснете някои напомняния.</string>
-    <string name="allow_notifications_files">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да показва индикатор за напредъка.</string>
-    <string name="allow_notifications_music_player">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да възпроизвежда музикални произведения.</string>
-    <string name="allow_notifications_voice_recorder">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да записва аудио.</string>
-    <string name="allow_notifications_incoming_calls">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да показва входящите повиквания.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Трябва да дадете разрешение на приложението да показва известия, в противен случай може да пропуснете обаждания.</string>
     <string name="allow_notifications_incoming_messages">Трябва да дадете разрешение на приложението да показва известия, в противен случай няма да показва входящите съобщения.</string>
     <string name="allow_alarm_scheduled_messages">Трябва да дадете разрешение на приложението достъп до вътрешните будилници, в противен случай няма да изпраща планирани съобщения.</string>
-    <string name="allow_location_permission">Трябва да дадете разрешение на приложението достъп до местоположението, в противен случай няма да го знае.</string>
     <string name="grant_permission">Разрешаване</string>
     <string name="permission_required">Изисква се разрешение</string>
     <string name="rename_file">Преименуване на файл</string>
     <string name="rename_folder">Преименуване на папка</string>
     <string name="rename_file_error">Файлът не може да бъде преименуван</string>
     <string name="rename_folder_error">Папката не може да бъде преименувана</string>
-    <string name="rename_folder_empty">Името на папката не трябва да е празно</string>
     <string name="rename_folder_exists">Вече съществува папка с това име</string>
     <string name="rename_folder_root">Кореновата папка на хранилището не може да бъде преименувана</string>
     <string name="rename_folder_ok">Папката е преименувана</string>
     <string name="renaming_folder">Преименуване на папка</string>
-    <string name="filename_cannot_be_empty">Името на файла не може да бъде празно</string>
-    <string name="filename_invalid_characters">Името на файла съдържа непозволени знаци</string>
     <string name="filename_invalid_characters_placeholder">Името на файла „%s“ съдържа непозволени знаци</string>
-    <string name="extension_cannot_be_empty">Разширението не може да бъде празно</string>
     <string name="source_file_doesnt_exist">Изходният файл „%s“ не съществува</string>
     <string name="prepend_filenames">Добавяне на низ преди името на файла</string>
     <string name="append_filenames">Добавяне на низ след името на файла</string>
@@ -201,7 +187,6 @@
     <string name="source">Изходна папка</string>
     <string name="destination">Целева папка</string>
     <string name="select_destination">Избор на целева папка</string>
-    <string name="click_select_destination">Докоснете, за избор на целева папка</string>
     <string name="invalid_destination">Записът в избраната целева папка е невъзможен</string>
     <string name="please_select_destination">Изберете целева папка</string>
     <string name="source_and_destination_same">Изходната и целевата папка не трябва да съвпадат</string>
@@ -209,7 +194,6 @@
     <string name="copying">Копиране…</string>
     <string name="copying_success">Файловете са копирани</string>
     <string name="copying_success_one">Файлът е копиран</string>
-    <string name="copy_move_failed">Възникнала е грешка</string>
     <string name="moving">Преместване…</string>
     <string name="moving_success">Файловете са преместени</string>
     <string name="moving_success_one">Файлът е преместен</string>
@@ -255,7 +239,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Моля, натиснете \'&lt;b&gt;Запазване&lt;/b&gt;\' в долната част на следващия екран, за да създадете новата папка.</string>
     <string name="confirm_selection">Потвърждаване на избора</string>
     <string name="loading">Зареждане…</string>
-    <string name="access_storage_prompt">Моля, предоставете достъп на нашето приложение до всички ваши файлове, то може да не работи добре без него.</string>
     <plurals name="items">
         <item quantity="one">%d елемент</item>
         <item quantity="other">%d елемента</item>
@@ -402,10 +385,6 @@
     <string name="yes">Да</string>
     <string name="no">Не</string>
     <string name="maybe">Може би</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ВНИМАНИЕ: Премахване на %d папка</item>
-        <item quantity="other">ВНИМАНИЕ: Премахване на %d папки</item>
-    </plurals>
     <string name="pin">ПИН</string>
     <string name="enter_pin">Въвеждане на ПИН</string>
     <string name="please_enter_pin">Въведете ПИН</string>
@@ -562,7 +541,6 @@
     <string name="time_remaining">Оставащо време: \n%s</string>
     <string name="alarm_warning">Преди да започнете да разчитате на будилника се уверете, че той работи добре. Причина за неправилна работа може да бъдат системните ограничения, свързани със запазването на батерията.</string>
     <string name="reminder_warning">Преди да започнете да разчитате на напомнянията се уверете, че работят добре. Проверете настройките на батерията и известията дали нещо не забранява напомнянията или би попречило на работата на приложението във фонов режим.</string>
-    <string name="notifications_disabled">Известията на приложението са изключени. Отворете настройките на устройството и ги включете.</string>
     <string name="alarm">Будилник</string>
     <string name="snooze">Отлагане</string>
     <string name="dismiss">Затваряне</string>
@@ -756,7 +734,6 @@
     <string name="social">Общност</string>
     <string name="other">Други</string>
     <string name="privacy_policy">Политика за поверителност</string>
-    <string name="hello">Здравейте :)</string>
     <string name="about_footer">Направено с ❤️ в Словакия</string>
     <string name="additional_info">Допълнителна информация</string>
     <string name="app_version">Издание на приложението: %s</string>
@@ -870,7 +847,6 @@
     <string name="unblock_contact">Премахване на контакта от блокираните</string>
     <string name="unblock_contact_success">Контактът е премахнат от блокираните</string>
     <string name="unblock_contact_fail">Контактът не може да бъде премахнат от блокираните</string>
-    <string name="allow_alarm_sleep_timer">Трябва да дадете разрешение на приложението достъп до вътрешните будилници, в противен случай няма да изключва приложението при време за сън.</string>
     <string name="allow_access_more_media">Разрешаване достъп до повече медия</string>
     <string name="contact_details">Подробности за контакта</string>
     <string name="add_contact">Добавяне на контакт</string>

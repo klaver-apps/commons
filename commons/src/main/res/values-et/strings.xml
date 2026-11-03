@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Kontakte ei leidu</string>
     <string name="request_the_required_permissions">Taotle vajalikke õigusi</string>
     <string name="no_access_to_contacts">Rakendusel puudub ligipääs sinu telefoniraamatule</string>
-    <string name="no_phone_call_permission">Rakendusel puuduvad õigused kõnede alustamiseks, palun määra seadistustes vastavad õigused</string>
     <string name="insert_text_here">Sisesta tekst siia</string>
     <string name="call_person">Helista %s</string>
     <string name="confirm_calling_person">Kinnita kõne: %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Kaheksa</string>
     <string name="nine">Üheksa</string>
     <string name="value">Väärtus</string>
-    <string name="value_cannot_be_empty">Väärtus ei saa tühi olla</string>
     <string name="create_new_contact">Lisa uus kontakt</string>
     <string name="add_to_existing_contact">Lisa olemasolevale kontaktile</string>
     <string name="app_corrupt">Rakendus on rikutud</string>
@@ -161,32 +159,19 @@
     <string name="no_camera_permissions">Vajalik on õigus kasutada kaamerat</string>
     <string name="no_audio_permissions">Vajalik on õigus kasutada helisüsteemi</string>
     <string name="no_permission">Õigused puuduvad</string>
-    <string name="allow_notifications_reminders">Selleks et rakendus saaks näidata meeldetuletusi, pead lubama tal kuvada teavitusi.</string>
-    <string name="allow_full_screen_notifications_reminders">Selleks, et mitte ükski teavitus ei läheks kaotsi, palun luba rakendusel kuvada täisekraanivaates teavitusi.</string>
-    <string name="allow_notifications_files">Selleks et rakendus saaks näidata edenemisriba, pead lubama tal kuvada teavitusi.</string>
-    <string name="allow_notifications_music_player">Selleks et rakendus saaks esitada muusikat, pead lubama tal kuvada teavitusi.</string>
-    <string name="allow_notifications_voice_recorder">Selleks et rakendus saaks salvestada heli, pead lubama tal kuvada teavitusi.</string>
-    <string name="allow_notifications_incoming_calls">Selleks et rakendus saaks näidata kõnesid, pead lubama tal kuvada teavitusi.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Selleks, et mitte ükski saabuv kõne ei jääks märkamata, palun luba rakendusel kuvada täisekraanivaates teavitusi.</string>
     <string name="allow_notifications_incoming_messages">Selleks et rakendus saaks näidata saabunud sõnumeid, pead lubama tal kuvada teavitusi.</string>
     <string name="allow_alarm_scheduled_messages">Selleks et rakendus saaks plaanitud ajal sõnumeid saata, pead lubama tal kasutada süsteemseid äratusi.</string>
-    <string name="allow_alarm_sleep_timer">Sa pead lubama rakendusel tuvastada ja kasutada süsteemiseid äratusi. Vastasel juhul ta ei saa peale äratuse kõlamist rakendust välja lülitada.</string>
-    <string name="allow_location_permission">Selleks et rakendus saaks asukohateavet kasutada, palun luba tal sinu asukohta tuvastada.</string>
     <string name="grant_permission">Anna vastavad õigused</string>
     <string name="permission_required">Luba on nõutav</string>
     <string name="rename_file">Muuda faili nime</string>
     <string name="rename_folder">Muuda kausta nime</string>
     <string name="rename_file_error">Faili nime muutmine ei õnnestunud</string>
     <string name="rename_folder_error">Kausta nime muutmine ei õnnestunud</string>
-    <string name="rename_folder_empty">Kaustal peab olema nimi</string>
     <string name="rename_folder_exists">Sellise nimega kaust on juba olemas</string>
     <string name="rename_folder_root">Andmekogu juurkausta nime ei saa muuta</string>
     <string name="rename_folder_ok">Kausta nime muutmine õnnestus</string>
     <string name="renaming_folder">Muudame kausta nime</string>
-    <string name="filename_cannot_be_empty">Failil peab olema nimi</string>
-    <string name="filename_invalid_characters">Faili nimes on valesid tähemärke</string>
     <string name="filename_invalid_characters_placeholder">„%s“ faili nimes on valesid tähemärke</string>
-    <string name="extension_cannot_be_empty">Faililaiend ei tohi olla puudu</string>
     <string name="source_file_doesnt_exist">Lähtefaili %s pole olemas</string>
     <string name="prepend_filenames">Lisa tekst enne failinime</string>
     <string name="append_filenames">Lisa tekst peale failinime</string>
@@ -206,7 +191,6 @@
     <string name="source">Allikas</string>
     <string name="destination">Sihtkoht</string>
     <string name="select_destination">Vali sihtkaust</string>
-    <string name="click_select_destination">Sihtkausta valimiseks klõpsa siin</string>
     <string name="invalid_destination">Valitud sihtkausta ei saanud kirjutada</string>
     <string name="please_select_destination">Palun vali sihtkaust</string>
     <string name="source_and_destination_same">Lähtekaust ja sihtkaust ei saa olla samad</string>
@@ -214,7 +198,6 @@
     <string name="copying">Kopeerime…</string>
     <string name="copying_success">Failide kopeerimine õnnestus</string>
     <string name="copying_success_one">Faili kopeerimine õnnestus</string>
-    <string name="copy_move_failed">Tekkis viga</string>
     <string name="moving">Teisaldame…</string>
     <string name="moving_success">Failide teisaldamine õnnestus</string>
     <string name="moving_success_one">Faili teisaldamine õnnestus</string>
@@ -260,7 +243,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Uue kausta loomiseks palun klõpsi järgmise vaata all ääres olevat „&lt;b&gt;Salvesta&lt;/b&gt;“ nuppu.</string>
     <string name="confirm_selection">Kinnita valik</string>
     <string name="loading">Laadin…</string>
-    <string name="access_storage_prompt">Palun anna rakendusele õigused lugeda kõiki sinu faile, vastasel juhul ta ei toimi eriti hästi.</string>
     <plurals name="items">
         <item quantity="one">%d kirje</item>
         <item quantity="other">%d kirjet</item>
@@ -413,10 +395,6 @@
     <string name="yes">Jah</string>
     <string name="no">Ei</string>
     <string name="maybe">Võib-olla</string>
-    <plurals name="delete_warning">
-        <item quantity="one">Hoiatus: Oled kustutamas %d kausta</item>
-        <item quantity="other">Hoiatus: Oled kustutamas %d kausta</item>
-    </plurals>
     <string name="enter_pin">Sisesta PIN</string>
     <string name="please_enter_pin">Palun sisesta PIN-kood</string>
     <string name="wrong_pin">Vale PIN-kood</string>
@@ -571,7 +549,6 @@
     <string name="time_remaining">Järelejäänud aeg: \n%s</string>
     <string name="alarm_warning">Palun veendu, et alarm töötab korralikult, enne kui sa sellega arvestad. Alarm võib aku säästmisega seotud süsteemipiirangute tõttu valesti käituda.</string>
     <string name="reminder_warning">Palun veendu, et meeldetuletused töötavad korralikult, enne kui sa sellega arvestad. Kontrolli oma nutiseadme aku ja teavituse seadistusi, kas midagi ei blokeeri meeldetuletusi ega sulge taustal töötavat rakendust.</string>
-    <string name="notifications_disabled">Selle rakenduse teavitused on välja lülitatud. Nende lubamiseks ava oma nutiseadme seadistused.</string>
     <string name="alarm">Äratus</string>
     <string name="snooze">Tukasta</string>
     <string name="dismiss">Lõpeta</string>
@@ -739,7 +716,6 @@
     <string name="other">Muud</string>
     <string name="privacy_policy">Andmekaitsepõhimõtted</string>
     <string name="version_placeholder">Versioon %s</string>
-    <string name="hello">Hei :)</string>
     <string name="about_footer">Tehtud Slovakkias suure ❤️\'ga</string>
     <string name="additional_info">Lisateave</string>
     <string name="app_version">Rakenduse versioon: %s</string>

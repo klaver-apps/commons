@@ -51,6 +51,7 @@ fun SettingsPreferenceComponent(
             }
         },
         colors = ListItemDefaults.colors(
+            containerColor = Color.Transparent,
             headlineColor = preferenceLabelColor,
             supportingColor = preferenceValueColor
         )

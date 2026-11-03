@@ -43,7 +43,6 @@
     <string name="no_contacts_found">Ingen kontakter fundet</string>
     <string name="request_the_required_permissions">Anmod om de krævede tilladelser</string>
     <string name="no_access_to_contacts">Appen kunne ikke tilgå dine kontakter</string>
-    <string name="no_phone_call_permission">Appen mangler tilladelse til at foretage opkald. Giv tilladelsen i enhedens indstillinger</string>
     <string name="insert_text_here">Indsæt tekst her</string>
     <string name="call_person">Ring til %s</string>
     <string name="confirm_calling_person">Bekræft opkald til %s</string>
@@ -58,7 +57,6 @@
     <string name="eight">Otte</string>
     <string name="nine">Ni</string>
     <string name="value">Værdi</string>
-    <string name="value_cannot_be_empty">Værdien kan ikke være tom</string>
     <string name="create_new_contact">Opret ny kontakt</string>
     <string name="add_to_existing_contact">Føj til en eksisterende kontakt</string>
     <string name="app_corrupt">App defekt</string>
@@ -158,32 +156,19 @@
     <string name="no_camera_permissions">Adgang til kamera påkrævet</string>
     <string name="no_audio_permissions">Adgang til lyd påkrævet</string>
     <string name="no_permission">Ingen tilladelse</string>
-    <string name="allow_notifications_reminders">Appen skal have tilladelse til at vise notifikationer, ellers virker påmindelser ikke.</string>
-    <string name="allow_full_screen_notifications_reminders">Appen skal have tilladelse til at vise fuldskærmsnotifikationer, ellers risikerer du at misse påmindelser.</string>
-    <string name="allow_notifications_files">Appen skal have tilladelse til at vise notifikationer, ellers kan den ikke vise statuslinjen.</string>
-    <string name="allow_notifications_music_player">Appen skal have tilladelse til at vise notifikationer, ellers kan den ikke afspille sange.</string>
-    <string name="allow_notifications_voice_recorder">Appen skal have tilladelse til at vise notifikationer, ellers kan den ikke optage lyd.</string>
-    <string name="allow_notifications_incoming_calls">Appen skal have tilladelse til at vise notifikationer, ellers kan den ikke vise indgående opkald.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Appen skal have tilladelse til at vise fuldskærmsnotifikationer, ellers risikerer du at misse indgående opkald.</string>
     <string name="allow_notifications_incoming_messages">Appen skal have tilladelse til at vise notifikationer, ellers kan den ikke vise indgående beskeder.</string>
     <string name="allow_alarm_scheduled_messages">Appen skal have adgang til interne alarmer, ellers kan den ikke sende planlagte beskeder.</string>
-    <string name="allow_alarm_sleep_timer">Appen skal have adgang til interne alarmer, ellers kan den ikke slukke for applikationen efter søvntimeren.</string>
-    <string name="allow_location_permission">Appen skal have adgang til din placering, ellers kan den ikke kende den.</string>
     <string name="grant_permission">Giv tilladelse</string>
     <string name="permission_required">Tilladelse påkrævet</string>
     <string name="rename_file">Omdøb fil</string>
     <string name="rename_folder">Omdøb mappe</string>
     <string name="rename_file_error">Kunne ikke omdøbe filen</string>
     <string name="rename_folder_error">Kunne ikke omdøbe mappen</string>
-    <string name="rename_folder_empty">Mappen skal have et navn</string>
     <string name="rename_folder_exists">En mappe med det navn findes allerede</string>
     <string name="rename_folder_root">Kan ikke omdøbe lagerets rodmappe</string>
     <string name="rename_folder_ok">Mappen blev omdøbt</string>
     <string name="renaming_folder">Omdøber mappe</string>
-    <string name="filename_cannot_be_empty">Filen skal have et navn</string>
-    <string name="filename_invalid_characters">Filnavnet indeholder ugyldige tegn</string>
     <string name="filename_invalid_characters_placeholder">Filnavnet \"%s\" indeholder ugyldige tegn</string>
-    <string name="extension_cannot_be_empty">Filtypen kan ikke være tom</string>
     <string name="source_file_doesnt_exist">Kildefilen %s findes ikke</string>
     <string name="prepend_filenames">Tilføj tekst før filnavne</string>
     <string name="append_filenames">Tilføj tekst efter filnavne</string>
@@ -202,7 +187,6 @@
     <string name="move_to">Flyt til</string>
     <string name="source">Kilde</string>
     <string name="select_destination">Vælg destination</string>
-    <string name="click_select_destination">Klik her for at vælge destination</string>
     <string name="invalid_destination">Kunne ikke skrive til den valgte destination</string>
     <string name="please_select_destination">Vælg en destination</string>
     <string name="source_and_destination_same">Kilde og destination kan ikke være ens</string>
@@ -210,7 +194,6 @@
     <string name="copying">Kopierer…</string>
     <string name="copying_success">Filerne blev kopieret</string>
     <string name="copying_success_one">Filen blev kopieret</string>
-    <string name="copy_move_failed">Der opstod en fejl</string>
     <string name="moving">Flytter…</string>
     <string name="moving_success">Filerne blev flyttet</string>
     <string name="moving_success_one">Filen blev flyttet</string>
@@ -255,7 +238,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Tryk på \'&lt;b&gt;Save&lt;/b&gt;\' nederst på det næste skærmbillede for at oprette den nye mappe.</string>
     <string name="confirm_selection">Bekræft valg</string>
     <string name="loading">Indlæser…</string>
-    <string name="access_storage_prompt">Giv venligst vores app adgang til alle dine filer, den fungerer muligvis ikke godt uden.</string>
     <plurals name="items">
         <item quantity="one">%d element</item>
         <item quantity="other">%d elementer</item>
@@ -404,10 +386,6 @@
     <string name="yes">Ja</string>
     <string name="no">Nej</string>
     <string name="maybe">Måske</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ADVARSEL: Du sletter en mappe</item>
-        <item quantity="other">ADVARSEL: Du sletter %d mapper</item>
-    </plurals>
     <string name="enter_pin">Indtast PIN</string>
     <string name="please_enter_pin">Indtast en PIN</string>
     <string name="wrong_pin">Forkert PIN</string>
@@ -559,7 +537,6 @@
     <string name="time_remaining">Resterende tid:\n%s</string>
     <string name="alarm_warning">Du anbefales sikre dig at alarmen virker som den skal inden du stoler på den. Den kan drille som følge af strømbesparende begrænsninger på systemet.</string>
     <string name="reminder_warning">Du anbefales sikre dig at påmindelser virker som de skal inden du stoler på dem. De kan drille som følge af strømbesparende begrænsninger på systemet.</string>
-    <string name="notifications_disabled">Notifikationer for denne app er deaktiveret. Gå til enhedens indstillinger for at aktivere dem.</string>
     <string name="snooze">Udsæt</string>
     <string name="dismiss">Slå fra</string>
     <string name="no_reminder">Ingen påmindelse</string>
@@ -728,7 +705,6 @@
     <string name="help_us">Hjælp os</string>
     <string name="other">Andet</string>
     <string name="privacy_policy">Politik om beskyttelse af personlige oplysninger</string>
-    <string name="hello">Hej :)</string>
     <string name="about_footer">Udviklet med ❤️ i Slovakiet</string>
     <string name="additional_info">Yderligere info</string>
     <string name="app_version">Appversion: %s</string>

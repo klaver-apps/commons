@@ -1,5 +1,7 @@
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import android.app.Activity
 import android.content.Context
 import androidx.compose.foundation.layout.*
@@ -16,7 +18,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
 import com.klaver.commons.compose.alert_dialog.AlertDialogState
@@ -65,7 +66,7 @@ class FileConflictDialog(
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setPositiveButton(R.string.apply) { _, _ -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this)
@@ -121,7 +122,7 @@ fun FileConflictAlertDialog(
             Box {
                 Column(
                     modifier = modifier
-                        .padding(bottom = 64.dp)
+                        .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4)
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
@@ -131,10 +132,10 @@ fun FileConflictAlertDialog(
                         ),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 24.dp, bottom = SimpleTheme.dimens.padding.medium)
-                            .padding(horizontal = 24.dp),
+                            .padding(top = ArdoiseSpacing.s6, bottom = SimpleTheme.dimens.padding.medium)
+                            .padding(horizontal = ArdoiseSpacing.s6),
                         color = dialogTextColor,
-                        fontSize = 21.sp
+                        style = SimpleTheme.typography.headlineSmall
                     )
 
                     RadioGroupDialogComponent(
@@ -181,7 +182,7 @@ fun FileConflictAlertDialog(
                         alertDialogState.hide()
                         callback(selections.filterValues { it == selected }.keys.first(), isShowApplyForAllChecked)
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }

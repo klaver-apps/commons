@@ -44,7 +44,6 @@
     <string name="no_contacts_found">Non se atoparon contactos</string>
     <string name="request_the_required_permissions">Solicitar os permisos necesarios</string>
     <string name="no_access_to_contacts">O aplicativo non puido acceder aos teus contactos</string>
-    <string name="no_phone_call_permission">A aplicación non ten permiso para iniciar chamadas telefónicas. Concédeo na configuración do dispositivo</string>
     <string name="insert_text_here">Introduce o texto aquí</string>
     <string name="call_person">Chamar a %s</string>
     <string name="confirm_calling_person">Confirmala chamada de %s</string>
@@ -59,7 +58,6 @@
     <string name="eight">Oito</string>
     <string name="nine">Nove</string>
     <string name="value">Valor</string>
-    <string name="value_cannot_be_empty">O valor non pode atoparse baleiro</string>
     <string name="create_new_contact">Crear un novo contacto</string>
     <string name="add_to_existing_contact">Engadir a un contacto existente</string>
     <string name="app_corrupt">Aplicación corrupta</string>
@@ -151,15 +149,11 @@
     <string name="rename_folder">Renomear cartafol</string>
     <string name="rename_file_error">No se puido renomear o ficheiro</string>
     <string name="rename_folder_error">No se puido renomear o cartafol</string>
-    <string name="rename_folder_empty">O nome do cartafol non pode estar baleiro</string>
     <string name="rename_folder_exists">Xa existe un cartafol con ese nome</string>
     <string name="rename_folder_root">Non se pode cambiar o nome do cartafol raíz do almacenamento</string>
     <string name="rename_folder_ok">Cartafol renomeado correctamente</string>
     <string name="renaming_folder">Renomeando cartafol</string>
-    <string name="filename_cannot_be_empty">O nome do ficheiro non pode estar baleiro</string>
-    <string name="filename_invalid_characters">O nome do ficheiro contén caracteres non válidos</string>
     <string name="filename_invalid_characters_placeholder">O nome do ficheiro \'%s\' contén caracteres non válidos</string>
-    <string name="extension_cannot_be_empty">A extensión non pode estar baleira</string>
     <string name="source_file_doesnt_exist">O ficheiro %s non existe</string>
     <string name="prepend_filenames">Engadir prefixo ao nome dos ficheiros</string>
     <string name="append_filenames">Engadir sufixo ao nome de ficheiros</string>
@@ -179,7 +173,6 @@
     <string name="source">Orixe</string>
     <string name="destination">Destino</string>
     <string name="select_destination">Seleccionar destino</string>
-    <string name="click_select_destination">Prema aquí para escoller o destino</string>
     <string name="invalid_destination">Non se puido escribir no destino escollido</string>
     <string name="please_select_destination">Escolle un destino</string>
     <string name="source_and_destination_same">A orixe e o destino non poden coincidir</string>
@@ -187,7 +180,6 @@
     <string name="copying">Copiando…</string>
     <string name="copying_success">Ficheiros copiados correctamente</string>
     <string name="copying_success_one">O ficheiro copiouse correctamente</string>
-    <string name="copy_move_failed">Ocorreu un erro</string>
     <string name="moving">Movendo…</string>
     <string name="moving_success">Ficheiros movidos correctamente</string>
     <string name="moving_success_one">O ficheiro moveuse correctamente</string>
@@ -233,7 +225,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Preme \"&lt;b&gt;Gardar&lt;/b&gt;\" na parte inferior da seguinte pantalla para crear o novo cartafol.</string>
     <string name="confirm_selection">Confirmar a selección</string>
     <string name="loading">Cargando…</string>
-    <string name="access_storage_prompt">Concédelle á nosa aplicación acceso a todolos teus ficheiros, porque sen ela pode que non funcione ben.</string>
     <plurals name="items">
         <item quantity="one">%d elemento</item>
         <item quantity="other">%d elementos</item>
@@ -372,10 +363,6 @@
     <string name="yes">Si</string>
     <string name="no">Non</string>
     <string name="maybe">Pode ser</string>
-    <plurals name="delete_warning">
-        <item quantity="one">AVISO: vas eliminar %d cartafol</item>
-        <item quantity="other">AVISO: vas eliminar %d cartafois</item>
-    </plurals>
     <string name="enter_pin">Introduce PIN</string>
     <string name="please_enter_pin">Por favor, introduce un PIN</string>
     <string name="wrong_pin">PIN erróneo</string>
@@ -525,7 +512,6 @@
     <string name="time_remaining">Tempo restante: \n%s</string>
     <string name="alarm_warning">Por favor, asegúrate de que a alarma funciona correctamente antes de confiares nela. Pode non funcionar ben debido a restricións do sistema relacionadas co aforro de batería.</string>
     <string name="reminder_warning">Por favor, asegúrate de que os recordatorios funcionan correctamente antes de confiares neles. Poden non funcionar ben debido a restricións do sistema relacionadas co aforro de batería.</string>
-    <string name="notifications_disabled">As notificacións desta aplicación están desactivadas. Accede á configuración do teu dispositivo para activalos.</string>
     <string name="alarm">Alarma</string>
     <string name="snooze">Pospoñer</string>
     <string name="dismiss">Descartar</string>
@@ -696,7 +682,6 @@
     <string name="help_us">Axúdanos</string>
     <string name="other">Outro</string>
     <string name="privacy_policy">Política da Privacidade</string>
-    <string name="hello">Ola :)</string>
     <string name="about_footer">Feito con ❤️ en Eslovaquia</string>
     <string name="additional_info">Información adicional</string>
     <string name="app_version">Versión do app: %s</string>
@@ -864,12 +849,6 @@
     <string name="unblock_contact_success">Contacto desbloqueado</string>
     <string name="unblock_contact_fail">Non se puido desbloquear o contacto</string>
     <string name="show_search">Mostrar unha barra de busca</string>
-    <string name="allow_notifications_reminders">Tes que permitir que a app mostre notificacións, pola contra non poderá amosar recordatorios.</string>
-    <string name="allow_full_screen_notifications_reminders">Tes que permitir que a app mostre notificacións a pantalla completa, se non poderías perder algúns recordatorios.</string>
-    <string name="allow_notifications_files">Tes que permitir que a app mostre notificacións, pola contra non pode mostrar a barra de progreso.</string>
-    <string name="allow_notifications_music_player">Tes que permitir que a app mostre notificación, pola contra non poderá reproducir cancións.</string>
-    <string name="allow_notifications_voice_recorder">Tes que permitir que a app mostre notificacións, pola contra non pode gravar audio.</string>
-    <string name="allow_notifications_incoming_calls">Tes que permitir que a app mostre notificacións, pola contra non pode amosar chamadas entrantes.</string>
     <string name="grant_permission">Conceder permiso</string>
     <string name="permission_required">Requírese o permiso</string>
     <string name="confirm_storage_access_restricted_text">Debido a restricións do sistema, este cartafol non é accesible.</string>
@@ -918,11 +897,8 @@
     <string name="zip4j_title">Zip4j (compresión e descompresión ZIP)</string>
     <string name="evalex_title">EvalEx (evaluación de expresións matemáticas)</string>
     <string name="unlock_for_one_final_day">Desbloquear a app por último día</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Tes que permitir que a app mostre notificacións a pantalla completa, se non poderías perder algunhas chamadas.</string>
     <string name="allow_notifications_incoming_messages">Tes que permitir que a app mostre notificacións, pola contra non pode amosar as mensaxes recibidas.</string>
     <string name="allow_alarm_scheduled_messages">Tes que permitir que a app acceda ás alarmas internas, pola contra non pode enviar as mensaxes programadas.</string>
-    <string name="allow_alarm_sleep_timer">Tes que permitir que a app acceda ás alarmas internas, pola contra non pode apagar a aplicación co temporizador.</string>
-    <string name="allow_location_permission">Tes que permitir que a app acceda á localización, pola contra non pode coñecela.</string>
     <string name="hide_line_numbers">Ocultar números de liña</string>
     <string name="unblock">Desbloquear</string>
     <string name="number_of_items">Número de elementos</string>

@@ -1,5 +1,6 @@
 package com.klaver.commons.compose.screens
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,7 +15,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
@@ -30,7 +30,7 @@ import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.extensions.fromHtml
 import com.klaver.commons.models.LanguageContributor
 
-private val titleStartPadding = Modifier.padding(start = 40.dp)
+private val titleStartPadding = Modifier.padding(start = ArdoiseSpacing.s4)
 
 @Composable
 internal fun ContributorsScreen(
@@ -61,8 +61,7 @@ internal fun ContributorsScreen(
             SettingsListItem(
                 text = stringResource(id = R.string.contributors_developers),
                 icon = R.drawable.ic_code_vector,
-                tint = SimpleTheme.colorScheme.onSurface,
-                fontSize = 14.sp
+                tint = SimpleTheme.colorScheme.onSurfaceVariant,
             )
         }
         item {

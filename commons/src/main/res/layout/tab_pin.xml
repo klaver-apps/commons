@@ -14,13 +14,13 @@
         android:drawableTop="@drawable/ic_lock_outlined_vector"
         android:drawablePadding="@dimen/activity_margin"
         android:minLines="2"
-        android:paddingLeft="@dimen/activity_margin"
+        android:paddingStart="@dimen/activity_margin"
         android:paddingTop="@dimen/activity_margin"
-        android:paddingRight="@dimen/activity_margin"
+        android:paddingEnd="@dimen/activity_margin"
         android:paddingBottom="@dimen/small_margin"
         android:text="@string/enter_pin"
         android:textAlignment="center"
-        android:textSize="@dimen/bigger_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Body"
         app:layout_constraintBottom_toTopOf="@id/pin_lock_current_pin"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -36,7 +36,7 @@
         android:paddingTop="@dimen/small_margin"
         android:paddingBottom="@dimen/small_margin"
         android:textAlignment="center"
-        android:textSize="@dimen/big_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Headline"
         app:layout_constraintBottom_toTopOf="@id/pin_flow"
         app:layout_constraintTop_toBottomOf="@id/pin_lock_title"
         tools:text="****" />
@@ -137,6 +137,7 @@
         style="@style/PinNumberStyle"
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:contentDescription="@string/pin_clear"
         android:text="C"
         tools:ignore="HardcodedText" />
 
@@ -154,6 +155,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:padding="@dimen/activity_margin"
+        android:contentDescription="@string/pin_confirm"
         android:scaleType="center"
         android:src="@drawable/ic_check_vector" />
 

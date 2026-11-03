@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Контакты не найдены</string>
     <string name="request_the_required_permissions">Запрос необходимых разрешений</string>
     <string name="no_access_to_contacts">Приложение не может получить доступ к вашим контактам</string>
-    <string name="no_phone_call_permission">У приложения нет разрешения на совершение телефонных вызовов. Пожалуйста, предоставьте его в настройках устройства</string>
     <string name="insert_text_here">Введите текст здесь</string>
     <string name="call_person">Вызов %s</string>
     <string name="confirm_calling_person">Подтверждение вызова %s</string>
@@ -60,7 +59,6 @@
     <string name="eight">Восемь</string>
     <string name="nine">Девять</string>
     <string name="value">Значение</string>
-    <string name="value_cannot_be_empty">Значение не может быть пустым</string>
     <string name="create_new_contact">Создать новый контакт</string>
     <string name="add_to_existing_contact">Добавить к существующему контакту</string>
     <string name="app_corrupt">Приложение повреждено</string>
@@ -166,32 +164,19 @@
     <string name="no_camera_permissions">Требуется разрешение для доступа к камере</string>
     <string name="no_audio_permissions">Требуется разрешение для доступа к аудиосистеме</string>
     <string name="no_permission">Отсутствует разрешение</string>
-    <string name="allow_notifications_reminders">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет показывать напоминания.</string>
-    <string name="allow_full_screen_notifications_reminders">Необходимо разрешить приложению отображать полноэкранные уведомления, иначе вы можете пропустить какое-нибудь напоминание.</string>
-    <string name="allow_notifications_files">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет показывать индикатор выполнения.</string>
-    <string name="allow_notifications_music_player">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет воспроизводить композиции.</string>
-    <string name="allow_notifications_voice_recorder">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет записывать аудио.</string>
-    <string name="allow_notifications_incoming_calls">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет показывать входящие вызовы.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Необходимо разрешить приложению отображать полноэкранные уведомления, иначе вы можете пропустить входящий вызов.</string>
     <string name="allow_notifications_incoming_messages">Необходимо разрешить приложению отображать уведомления, иначе оно не сможет показывать входящие сообщения.</string>
     <string name="allow_alarm_scheduled_messages">Необходимо разрешить приложению доступ к внутренним будильникам, иначе оно не сможет отправлять запланированные сообщения.</string>
-    <string name="allow_alarm_sleep_timer">Необходимо разрешить приложению доступ к внутренним будильникам, иначе оно не сможет отключить приложение после таймера сна.</string>
-    <string name="allow_location_permission">Необходимо разрешить приложению доступ к вашему местоположению, иначе оно не будет его знать.</string>
     <string name="grant_permission">Разрешить</string>
     <string name="permission_required">Требуется разрешение</string>
     <string name="rename_file">Переименовать файл</string>
     <string name="rename_folder">Переименовать папку</string>
     <string name="rename_file_error">Невозможно переименовать файл</string>
     <string name="rename_folder_error">Невозможно переименовать папку</string>
-    <string name="rename_folder_empty">Имя папки не должно быть пустым</string>
     <string name="rename_folder_exists">Папка с таким именем уже существует</string>
     <string name="rename_folder_root">Нельзя переименовать корневую папку</string>
     <string name="rename_folder_ok">Папка переименована</string>
     <string name="renaming_folder">Изменение имени папки</string>
-    <string name="filename_cannot_be_empty">Имя файла не может быть пустым</string>
-    <string name="filename_invalid_characters">Имя файла содержит недопустимые символы</string>
     <string name="filename_invalid_characters_placeholder">Имя файла \"%s\" содержит недопустимые символы</string>
-    <string name="extension_cannot_be_empty">Расширение не может быть пустым</string>
     <string name="source_file_doesnt_exist">Исходный файл \"%s\" не существует</string>
     <string name="prepend_filenames">Добавить текст перед именем файла</string>
     <string name="append_filenames">Добавить текст после имени файла</string>
@@ -211,7 +196,6 @@
     <string name="source">Путь источника</string>
     <string name="destination">Путь назначения</string>
     <string name="select_destination">Выберите путь назначения</string>
-    <string name="click_select_destination">Нажмите здесь, чтобы выбрать расположение</string>
     <string name="invalid_destination">Невозможно записать в выбранное расположение</string>
     <string name="please_select_destination">Пожалуйста, выберите путь назначения</string>
     <string name="source_and_destination_same">Исходный и конечный пути не могут совпадать</string>
@@ -219,7 +203,6 @@
     <string name="copying">Копирование…</string>
     <string name="copying_success">Копирование файлов завершено</string>
     <string name="copying_success_one">Копирование файла завершено</string>
-    <string name="copy_move_failed">Произошла ошибка</string>
     <string name="moving">Перемещение…</string>
     <string name="moving_success">Перемещение файлов завершено</string>
     <string name="moving_success_one">Перемещение файла завершено</string>
@@ -265,7 +248,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Нажмите \"&lt;b&gt;Сохранить&lt;/b&gt;\" внизу на следующем экране, чтобы создать новую папку.</string>
     <string name="confirm_selection">Подтвердить выделение</string>
     <string name="loading">Загрузка…</string>
-    <string name="access_storage_prompt">Предоставьте приложению доступ ко всем вашим файлам, без него оно может работать некорректно.</string>
     <plurals name="items">
         <item quantity="one">%d элемент</item>
         <item quantity="few">%d элемента</item>
@@ -430,12 +412,6 @@
     <string name="yes">Да</string>
     <string name="no">Нет</string>
     <string name="maybe">Возможно</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ПРЕДУПРЕЖДЕНИЕ: вы удаляете %d папку</item>
-        <item quantity="few">ПРЕДУПРЕЖДЕНИЕ: вы удаляете %d папки</item>
-        <item quantity="many">ПРЕДУПРЕЖДЕНИЕ: вы удаляете %d папок</item>
-        <item quantity="other">ПРЕДУПРЕЖДЕНИЕ: вы удаляете %d папок</item>
-    </plurals>
     <string name="pin">PIN-код</string>
     <string name="enter_pin">Ввод PIN-кода</string>
     <string name="please_enter_pin">Введите PIN-код</string>
@@ -654,7 +630,6 @@
     <string name="time_remaining">Оставшееся время:\n%s</string>
     <string name="alarm_warning">Убедитесь, что будильник работает правильно, прежде чем полагаться на него. Он может не работать должным образом из-за системных ограничений, связанных с экономией аккумулятора.</string>
     <string name="reminder_warning">Убедитесь, что напоминания работают правильно, прежде чем полагаться на них. Проверьте настройки аккумулятора устройства и уведомлений на предмет блокировки напоминаний или закрытия приложения в фоновом режиме.</string>
-    <string name="notifications_disabled">Уведомления этого приложения отключены. Перейдите в настройки устройства и включите их.</string>
     <string name="alarm">Будильник</string>
     <string name="snooze">Отложить</string>
     <string name="dismiss">Закрыть</string>
@@ -852,7 +827,6 @@
     <string name="other">Другое</string>
     <string name="privacy_policy">Политика конфиденциальности</string>
     <string name="version_placeholder">Версия %s</string>
-    <string name="hello">Привет :)</string>
     <string name="about_footer">Сделано с ❤️ в Словакии</string>
     <string name="additional_info">Дополнительная информация</string>
     <string name="app_version">Версия приложения: %s</string>

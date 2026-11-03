@@ -1,5 +1,7 @@
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import android.app.Activity
 import android.view.View
 import android.view.ViewGroup
@@ -21,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
@@ -71,7 +72,7 @@ class RadioGroupDialog(
             .setOnCancelListener { cancelCallback?.invoke() }
 
         if (selectedItemId != -1 && showOKButton) {
-            builder.setPositiveButton(R.string.ok) { dialog, which -> itemSelected(selectedItemId) }
+            builder.setPositiveButton(R.string.choose) { dialog, which -> itemSelected(selectedItemId) }
         }
 
         builder.apply {
@@ -122,11 +123,13 @@ fun RadioGroupAlertDialog(
             alertDialogState.hide()
         },
     ) {
+        // place réservée sous le contenu pour la rangée de boutons
+        val bottomPadding = if (shouldShowOkButton) ArdoiseSizes.touchMin + ArdoiseSpacing.s4 else ArdoiseSpacing.s4
         DialogSurface {
             Box {
                 Column(
                     modifier = modifier
-                        .padding(bottom = if (shouldShowOkButton) 64.dp else 18.dp)
+                        .padding(bottom = bottomPadding)
                         .verticalScroll(rememberScrollState())
                 ) {
                     if (titleId != 0) {
@@ -134,10 +137,10 @@ fun RadioGroupAlertDialog(
                             text = stringResource(id = titleId),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(top = 24.dp, bottom = SimpleTheme.dimens.padding.medium)
-                                .padding(horizontal = 24.dp),
+                                .padding(top = ArdoiseSpacing.s6, bottom = SimpleTheme.dimens.padding.medium)
+                                .padding(horizontal = ArdoiseSpacing.s6),
                             color = dialogTextColor,
-                            fontSize = 21.sp
+                            style = SimpleTheme.typography.headlineSmall
                         )
                     }
                     RadioGroupDialogComponent(
@@ -167,7 +170,7 @@ fun RadioGroupAlertDialog(
                                 end = SimpleTheme.dimens.padding.extraLarge
                             )
                     ) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.choose))
                     }
                 }
             }

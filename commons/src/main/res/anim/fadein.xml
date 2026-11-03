@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <alpha xmlns:android="http://schemas.android.com/apk/res/android"
-    android:duration="250"
+    android:duration="@integer/ardoise_duration_control"
     android:fromAlpha="0.0"
-    android:interpolator="@android:anim/accelerate_interpolator"
+    android:interpolator="@interpolator/ardoise_decelerate"
     android:toAlpha="1.0" />

@@ -1,24 +1,33 @@
 package com.klaver.commons.compose.theme
 
-import android.content.Context
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.material3.LocalRippleConfiguration
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidableCompositionLocal
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.Typeface
 import com.klaver.commons.compose.extensions.config
+import com.klaver.commons.compose.theme.ardoise.ArdoiseColors
+import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTypography
+import com.klaver.commons.compose.theme.ardoise.LocalArdoiseColors
+import com.klaver.commons.compose.theme.ardoise.LocalReduceMotion
+import com.klaver.commons.compose.theme.ardoise.ardoiseColorScheme
+import com.klaver.commons.compose.theme.ardoise.rememberHighContrast
+import com.klaver.commons.compose.theme.ardoise.rememberReduceMotion
 import com.klaver.commons.compose.theme.model.Theme
 import com.klaver.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
-import com.klaver.commons.extensions.getContrastColor
-import com.klaver.commons.helpers.FONT_TYPE_CUSTOM
-import com.klaver.commons.helpers.FONT_TYPE_MONOSPACE
-import com.klaver.commons.helpers.FontHelper
-import com.klaver.commons.helpers.isSPlus
+import com.klaver.commons.helpers.AccentChoice
 
+/**
+ * Thème Compose Ardoise : quatre schémas (sombre, clair et leurs versions contrastées), surfaces, textes et
+ * statuts fixes ; seuls les rôles d'accent suivent le téléphone ou le choix fait dans Réglages › Apparence.
+ */
 @Composable
 internal fun Theme(
     theme: Theme = systemDefaultMaterialYou(),
@@ -26,86 +35,34 @@ internal fun Theme(
 ) {
     val view = LocalView.current
     val context = LocalContext.current
-    val configuration = LocalConfiguration.current
     val baseConfig = remember { context.config }
-    val isSystemInDarkTheme = isSystemInDarkTheme()
+    val isDark = isSystemInDarkTheme()
+    val highContrast = rememberHighContrast()
+    val reduceMotion = rememberReduceMotion()
+    // la clé « theme » est renouvelée à chaque ON_START (AppTheme) : un changement d'accent est donc relu au retour
+    val accentChoice = remember(theme) { AccentChoice.fromId(if (view.isInEditMode) 0 else baseConfig.accentChoice) }
 
-    val colorScheme = if (!view.isInEditMode) {
-        when {
-            theme is Theme.SystemDefaultMaterialYou && isSPlus() -> {
-                if (isSystemInDarkTheme) {
-                    dynamicDarkColorScheme(context)
-                } else {
-                    dynamicLightColorScheme(context)
-                }
-            }
-
-            theme is Theme.Custom && theme.backgroundColor.isLitWell() -> lightColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor,
-                surfaceVariant = theme.backgroundColor
-            )
-
-            theme is Theme.Custom -> darkColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor,
-                surfaceVariant = theme.backgroundColor
-            )
-
-            theme is Theme.Dark -> darkColorScheme(
-                primary = theme.primaryColor,
-                onPrimary = Color(theme.primaryColorInt.getContrastColor()),
-                surface = theme.backgroundColor,
-                onSurface = theme.textColor
-            )
-
-            theme is Theme.White -> lightColorScheme(
-                primary = Color(theme.accentColor),
-                onPrimary = Color(theme.accentColor.getContrastColor()),
-                surface = theme.backgroundColor,
-                tertiary = theme.primaryColor,
-                onSurface = theme.textColor
-            )
-
-            theme is Theme.BlackAndWhite -> darkColorScheme(
-                primary = Color(theme.accentColor),
-                onPrimary = Color(theme.accentColor.getContrastColor()),
-                surface = theme.backgroundColor,
-                tertiary = theme.primaryColor,
-                onSurface = theme.textColor
-            )
-
-            else -> darkColorScheme
-        }
-    } else {
-        previewColorScheme()
+    val colors = remember(isDark, highContrast, accentChoice, context) {
+        ArdoiseColors.from(context, isDark, highContrast, accentChoice.roles(context, highContrast))
     }
 
     SideEffect {
-        updateRecentsAppIcon(baseConfig, context)
-    }
-
-    val dimensions = CommonDimensions
-    
-    val customTypography = if (!view.isInEditMode) {
-        getCustomTypography(context)
-    } else {
-        Typography()
+        if (!view.isInEditMode) {
+            updateRecentsAppIcon(baseConfig, context)
+        }
     }
 
     MaterialTheme(
-        colorScheme = colorScheme,
-        typography = customTypography,
-        shapes = Shapes,
+        colorScheme = ardoiseColorScheme(colors),
+        typography = ArdoiseTypography,
+        shapes = ArdoiseShapes,
         content = {
             CompositionLocalProvider(
+                LocalArdoiseColors provides colors,
+                LocalReduceMotion provides reduceMotion,
                 LocalRippleConfiguration provides dynamicRippleConfiguration(),
                 LocalTheme provides theme,
-                LocalDimensions provides dimensions
+                LocalDimensions provides CommonDimensions
             ) {
                 content()
             }
@@ -113,47 +70,5 @@ internal fun Theme(
     )
 }
 
-@Composable
-private fun getCustomTypography(context: Context): Typography {
-    val baseConfig = context.config
-    val fontType = baseConfig.fontType
-    
-    val fontFamily = when (fontType) {
-        FONT_TYPE_MONOSPACE -> FontFamily.Monospace
-        FONT_TYPE_CUSTOM -> {
-            val typeface = FontHelper.getTypeface(context)
-            FontFamily(Typeface(typeface))
-        }
-        else -> FontFamily.Default
-    }
-    
-    val defaultTypography = Typography()
-    return Typography(
-        displayLarge = defaultTypography.displayLarge.copy(fontFamily = fontFamily),
-        displayMedium = defaultTypography.displayMedium.copy(fontFamily = fontFamily),
-        displaySmall = defaultTypography.displaySmall.copy(fontFamily = fontFamily),
-        headlineLarge = defaultTypography.headlineLarge.copy(fontFamily = fontFamily),
-        headlineMedium = defaultTypography.headlineMedium.copy(fontFamily = fontFamily),
-        headlineSmall = defaultTypography.headlineSmall.copy(fontFamily = fontFamily),
-        titleLarge = defaultTypography.titleLarge.copy(fontFamily = fontFamily),
-        titleMedium = defaultTypography.titleMedium.copy(fontFamily = fontFamily),
-        titleSmall = defaultTypography.titleSmall.copy(fontFamily = fontFamily),
-        bodyLarge = defaultTypography.bodyLarge.copy(fontFamily = fontFamily),
-        bodyMedium = defaultTypography.bodyMedium.copy(fontFamily = fontFamily),
-        bodySmall = defaultTypography.bodySmall.copy(fontFamily = fontFamily),
-        labelLarge = defaultTypography.labelLarge.copy(fontFamily = fontFamily),
-        labelMedium = defaultTypography.labelMedium.copy(fontFamily = fontFamily),
-        labelSmall = defaultTypography.labelSmall.copy(fontFamily = fontFamily),
-    )
-}
-
 val LocalTheme: ProvidableCompositionLocal<Theme> =
     staticCompositionLocalOf { Theme.Custom(1, 1, 1, 1) }
-
-@Composable
-private fun previewColorScheme() = if (isSystemInDarkTheme()) {
-    darkColorScheme
-} else {
-    lightColorScheme
-}
-

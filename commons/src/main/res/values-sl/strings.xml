@@ -43,7 +43,6 @@
     <string name="no_contacts_found">Ni najdenih stikov</string>
     <string name="request_the_required_permissions">Zahtevajte potrebna dovoljenja</string>
     <string name="no_access_to_contacts">Aplikacija ne more dostopati do vaših stikov</string>
-    <string name="no_phone_call_permission">Aplikacija nima dovoljenja za opravljanje telefonskih klicev. Odobrite v nastavitvah naprave</string>
     <string name="insert_text_here">Vstavi besedilo tukaj</string>
     <string name="call_person">Pokliči %s</string>
     <string name="confirm_calling_person">Potrdi klicanje %s</string>
@@ -58,7 +57,6 @@
     <string name="eight">Osem</string>
     <string name="nine">Devet</string>
     <string name="value">Vrednost</string>
-    <string name="value_cannot_be_empty">Vrednost ne more biti prazna</string>
     <string name="create_new_contact">Ustvari nov stik</string>
     <string name="add_to_existing_contact">Dodaj k obstoječemu stiku</string>
     <string name="app_corrupt">Aplikacija je poškodovana</string>
@@ -150,15 +148,11 @@
     <string name="rename_folder">Preimenuj mapo</string>
     <string name="rename_file_error">Datoteke ni bilo mogoče preimenovati</string>
     <string name="rename_folder_error">Mape ni bilo mogoče preimenovati</string>
-    <string name="rename_folder_empty">Ime mape ne sme biti prazno</string>
     <string name="rename_folder_exists">Mapa s tem imenom že obstaja</string>
     <string name="rename_folder_root">Ne morete preimenovati korenske mape</string>
     <string name="rename_folder_ok">Mapa uspešno preimenovana</string>
     <string name="renaming_folder">Preimenovanje mape</string>
-    <string name="filename_cannot_be_empty">Ime datoteke ne more biti prazno</string>
-    <string name="filename_invalid_characters">Ime datoteke vsebuje neveljavne znake</string>
     <string name="filename_invalid_characters_placeholder">Ime \'%s\' vsebuje neveljavne znake</string>
-    <string name="extension_cannot_be_empty">Končnica ne more biti prazna</string>
     <string name="source_file_doesnt_exist">Datoteka %s ne obstaja</string>
     <string name="prepend_filenames">Dodaj besedilo pred imena datotek</string>
     <string name="append_filenames">Dodaj besedilo za imena datotek</string>
@@ -178,7 +172,6 @@
     <string name="source">Izvor</string>
     <string name="destination">Cilj</string>
     <string name="select_destination">Izberi cilj</string>
-    <string name="click_select_destination">Klinite, da izberete cilj</string>
     <string name="invalid_destination">Na izbrano mesto ni bilo mogoče pisati</string>
     <string name="please_select_destination">Izberi cilj</string>
     <string name="source_and_destination_same">Izvor in cilj ne moreta biti enaka</string>
@@ -186,7 +179,6 @@
     <string name="copying">Kopiranje…</string>
     <string name="copying_success">Datoteke uspešno kopirane</string>
     <string name="copying_success_one">Datoteka uspešno kopirana</string>
-    <string name="copy_move_failed">Prišlo je do napake</string>
     <string name="moving">Premikanje…</string>
     <string name="moving_success">Datoteke uspešno premaknjene</string>
     <string name="moving_success_one">Datoteka uspešno premaknjena</string>
@@ -232,7 +224,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Pritisnite \'&lt;b&gt;Shrani&lt;/b&gt;\' na dnu naslednjega zaslona, da ustvarite novo mapo.</string>
     <string name="confirm_selection">Potrdi izbor</string>
     <string name="loading">Nalaganje…</string>
-    <string name="access_storage_prompt">Naši aplikaciji omogočite dostop do vseh datotek, saj sicer ne bo delovala dobro.</string>
     <plurals name="items">
         <item quantity="one">%d element</item>
         <item quantity="two">%d elementa</item>
@@ -388,12 +379,6 @@
     <string name="yes">Da</string>
     <string name="no">Ne</string>
     <string name="maybe">Mogoče</string>
-    <plurals name="delete_warning">
-        <item quantity="one">OPOZORILO: Brišete %d mapo</item>
-        <item quantity="two">OPOZORILO: Brišete %d mapi</item>
-        <item quantity="few">OPOZORILO: Brišete %d mape</item>
-        <item quantity="other">OPOZORILO: Brišete %d map</item>
-    </plurals>
     <string name="enter_pin">Vpišite PIN</string>
     <string name="please_enter_pin">Prosimo vpišite PIN</string>
     <string name="wrong_pin">Napačen PIN</string>
@@ -599,7 +584,6 @@
     <string name="time_remaining">Preostali čas: \n%s</string>
     <string name="alarm_warning">Predlagamo, da alarm preizkusite, preden se nanj zanesete. Alarm lahko zataji zaradi sistemskih omejitev, povezanih z varčevanjem baterije.</string>
     <string name="reminder_warning">Predlagamo, da opomnike preizkusite, preden se na njih zanesete. Opomniki lahko zatajijo zaradi sistemskih omejitev, povezanih z varčevanjem baterije.</string>
-    <string name="notifications_disabled">Obvestila so za to aplikacijo onemogočena. Vklopite jih lahko v nastavitvah naprave.</string>
     <string name="snooze">Dremež</string>
     <string name="dismiss">Ustavi</string>
     <string name="no_reminder">Brez opomnika</string>
@@ -775,7 +759,6 @@
     <string name="donate">Donirajte</string>
     <string name="follow_us">Sledite nam</string>
     <string name="privacy_policy">Politika zasebnosti</string>
-    <string name="hello">Pozdravljeni :)</string>
     <string name="about_footer">Izdelano s ❤️ na Slovaškem</string>
     <string name="additional_info">Dodatne informacije</string>
     <string name="app_version">Različica aplikacije: %s</string>
@@ -917,17 +900,8 @@
     <string name="unblock_contact_fail">Stika ni bilo mogoče odblokirati</string>
     <string name="show_search">Pokaži iskalno vrstico</string>
     <string name="filter">Filter</string>
-    <string name="allow_notifications_reminders">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more prikazovati opomnikov.</string>
-    <string name="allow_full_screen_notifications_reminders">Aplikaciji morate dovoliti prikazovanje obvestil na celotnem zaslonu, sicer lahko zamudite nekatere opomnike.</string>
-    <string name="allow_notifications_files">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more prikazati vrstice napredka.</string>
-    <string name="allow_notifications_music_player">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more predvajati pesmi.</string>
-    <string name="allow_notifications_voice_recorder">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more snemati zvoka.</string>
-    <string name="allow_notifications_incoming_calls">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more prikazati dohodnih klicev.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Aplikaciji morate dovoliti prikazovanje obvestil na celotnem zaslonu, sicer lahko zamudite nekatere dohodne klice.</string>
     <string name="allow_notifications_incoming_messages">Aplikaciji morate dovoliti prikazovanje obvestil, sicer ne more prikazati dohodnih sporočil.</string>
     <string name="allow_alarm_scheduled_messages">Aplikaciji morate dovoliti dostop do notranjih alarmov, sicer ne more pošiljati načrtovanih sporočil.</string>
-    <string name="allow_alarm_sleep_timer">Aplikaciji morate dovoliti dostop do notranjih alarmov, sicer aplikacije ne more izklopiti po preteku časovnika za spanje.</string>
-    <string name="allow_location_permission">Aplikaciji morate dovoliti dostop do vaše lokacije, sicer je ne bo poznala.</string>
     <string name="grant_permission">Podeli dovoljenje</string>
     <string name="permission_required">Potrebno dovoljenje</string>
     <string name="confirm_storage_access_restricted_text">Zaradi sistemskih omejitev ta mapa ni na voljo.</string>

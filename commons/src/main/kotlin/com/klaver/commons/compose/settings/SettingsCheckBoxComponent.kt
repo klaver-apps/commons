@@ -2,7 +2,10 @@ package com.klaver.commons.compose.settings
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import com.klaver.commons.compose.components.ardoise.ardoiseCheckboxColors
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -24,24 +27,25 @@ fun SettingsCheckBoxComponent(
     initialValue: Boolean = false,
     isPreferenceEnabled: Boolean = true,
     onChange: ((Boolean) -> Unit)? = null,
-    checkboxColors: CheckboxColors = CheckboxDefaults.colors(
-        checkedColor = SimpleTheme.colorScheme.primary,
-        checkmarkColor = SimpleTheme.colorScheme.surface,
-    )
+    checkboxColors: CheckboxColors = ardoiseCheckboxColors()
 ) {
     val interactionSource = rememberMutableInteractionSource()
     val indication = LocalIndication.current
 
+    // Ardoise : toute la ligne coche la case, annoncée comme case à cocher par TalkBack
     ListItem(
         modifier = modifier
             .fillMaxWidth()
-            .clickable(
+            .toggleable(
+                value = initialValue,
                 enabled = isPreferenceEnabled,
-                onClick = { onChange?.invoke(!initialValue) },
+                role = Role.Checkbox,
                 interactionSource = interactionSource,
-                indication = indication
+                indication = indication,
+                onValueChange = { onChange?.invoke(it) }
             ),
         colors = ListItemDefaults.colors(
+            containerColor = Color.Transparent,
             headlineColor = preferenceLabelColor(isEnabled = isPreferenceEnabled),
             supportingColor = preferenceValueColor(isEnabled = isPreferenceEnabled)
         ),
@@ -54,15 +58,12 @@ fun SettingsCheckBoxComponent(
             }
         },
         trailingContent = {
-            CompositionLocalProvider(LocalRippleConfiguration provides null) {
-                Checkbox(
-                    checked = initialValue,
-                    onCheckedChange = { onChange?.invoke(it) },
-                    enabled = isPreferenceEnabled,
-                    colors = checkboxColors,
-                    interactionSource = interactionSource
-                )
-            }
+            Checkbox(
+                checked = initialValue,
+                onCheckedChange = null,
+                enabled = isPreferenceEnabled,
+                colors = checkboxColors,
+            )
         }
     )
 }

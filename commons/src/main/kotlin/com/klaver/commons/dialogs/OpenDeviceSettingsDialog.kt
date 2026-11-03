@@ -7,8 +7,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
@@ -52,7 +52,7 @@ fun OpenDeviceSettingsAlertDialog(
         tonalElevation = dialogElevation,
         text = {
             Text(
-                fontSize = 16.sp,
+                style = SimpleTheme.typography.bodyLarge,
                 text = message,
                 color = dialogTextColor
             )

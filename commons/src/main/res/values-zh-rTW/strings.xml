@@ -83,15 +83,11 @@
     <string name="rename_folder">重新命名資料夾</string>
     <string name="rename_file_error">無法重新命名檔案</string>
     <string name="rename_folder_error">無法重新命名資料夾</string>
-    <string name="rename_folder_empty">資料夾名稱不得空白</string>
     <string name="rename_folder_exists">已經存在這名稱的資料夾</string>
     <string name="rename_folder_root">無法重新命名根目錄</string>
     <string name="rename_folder_ok">成功重新命名資料夾</string>
     <string name="renaming_folder">資料夾重新命名中</string>
-    <string name="filename_cannot_be_empty">檔名不得空白</string>
-    <string name="filename_invalid_characters">檔名包含無效字元</string>
     <string name="filename_invalid_characters_placeholder">檔名「%s」包含無效字元</string>
-    <string name="extension_cannot_be_empty">副檔名不得空白</string>
     <string name="source_file_doesnt_exist">原始檔案 %s 不存在</string>
     <string name="prepend_filenames">在檔案名稱前新增文字</string>
     <string name="append_filenames">在檔案名稱後新增文字</string>
@@ -107,14 +103,12 @@
     <string name="source">來源</string>
     <string name="destination">目標</string>
     <string name="select_destination">選擇目標</string>
-    <string name="click_select_destination">點此選擇目標</string>
     <string name="invalid_destination">無法寫入選擇的目標</string>
     <string name="please_select_destination">請選擇目標</string>
     <string name="source_and_destination_same">目標跟來源不能相同</string>
     <string name="copy_failed">無法複製檔案</string>
     <string name="copying">複製中…</string>
     <string name="copying_success">成功複製檔案</string>
-    <string name="copy_move_failed">發生錯誤</string>
     <string name="moving">移動中…</string>
     <string name="moving_success">成功移動檔案</string>
     <string name="moving_success_partial">部分檔案無法被移動</string>
@@ -148,7 +142,6 @@
     <string name="confirm_storage_access_text">請在下個畫面選擇 SD 卡的根目錄，以授予寫入存取權限</string>
     <string name="confirm_storage_access_text_sd">如果看不到 SD 卡，試試這個</string>
     <string name="confirm_selection">確認選擇</string>
-    <string name="access_storage_prompt">請授予我們的 app 對所有檔案的存取權，否則其可能無法正常運作。</string>
     <plurals name="items">
         <item quantity="other">%d個項目</item>
     </plurals>
@@ -261,9 +254,6 @@
     <string name="yes">是</string>
     <string name="no">否</string>
     <string name="maybe">或許</string>
-    <plurals name="delete_warning">
-        <item quantity="other">注意: 你正在刪除%d個資料夾</item>
-    </plurals>
     <string name="pin">PIN碼</string>
     <string name="enter_pin">輸入PIN碼</string>
     <string name="please_enter_pin">請輸入PIN碼</string>
@@ -380,7 +370,6 @@
     <string name="reminder_triggers_in">提醒觸發剩餘時間:\n%s</string>
     <string name="alarm_warning">依靠鬧鐘功能之前，請先確認是否正常運作，有可能因為省電相關的系統限制而導致失靈。</string>
     <string name="reminder_warning">依靠提醒功能之前，請先確認是否正常運作，有可能因為省電相關的系統限制而導致失靈。</string>
-    <string name="notifications_disabled">這應用程式的通知被停用了。請到你的裝置設定中去啟用。</string>
     <string name="alarm">鬧鐘</string>
     <string name="snooze">延遲</string>
     <string name="dismiss">關閉</string>
@@ -603,7 +592,6 @@
     <string name="dial_number">撥打電話號碼</string>
     <string name="notifications">通知</string>
     <string name="no_access_to_contacts">此應用程式無法存取您的聯絡人</string>
-    <string name="no_phone_call_permission">尚未授予通話權限，請至裝置設定啟用</string>
     <string name="zero">零</string>
     <string name="one">一</string>
     <string name="two">二</string>
@@ -613,7 +601,6 @@
     <string name="six">六</string>
     <string name="seven">七</string>
     <string name="value">數值</string>
-    <string name="value_cannot_be_empty">數值無法為空</string>
     <string name="app_corrupt">應用程式已損毀</string>
     <string name="disclaimer">免責聲明</string>
     <string name="choose_video">選擇影片</string>
@@ -725,9 +712,6 @@
     <string name="translation_central_kurdish">中庫德語</string>
     <string name="search_tracks">搜尋曲目</string>
     <string name="search_text">搜尋文字</string>
-    <string name="allow_notifications_reminders">您必須允許應用程式顯示通知，否則無法顯示提醒。</string>
-    <string name="allow_full_screen_notifications_reminders">您必須允許應用程式顯示全螢幕通知，否則可能會錯過一些提醒。</string>
-    <string name="allow_notifications_voice_recorder">您必須允許應用程式顯示通知，否則無法錄製音訊。</string>
     <string name="grant_permission">授予權限</string>
     <string name="confirm_create_doc_for_new_folder_text">請在下一頁點選下方的「&lt;b&gt;儲存&lt;/b&gt;」以建立新的資料夾。</string>
     <string name="solarized">Solarized</string>
@@ -755,15 +739,9 @@
     <string name="translation_korean">韓文</string>
     <string name="search_conversations">搜尋對話</string>
     <string name="search_recordings">搜尋錄音</string>
-    <string name="allow_notifications_files">您必須允許應用程式顯示通知，否則無法顯示進度條。</string>
-    <string name="allow_notifications_music_player">您必須允許應用程式顯示通知，否則無法播放歌曲。</string>
-    <string name="allow_notifications_incoming_calls">您必須允許應用程式顯示通知，否則無法顯示來電。</string>
-    <string name="allow_full_screen_notifications_incoming_calls">您必須允許應用程式顯示全螢幕通知，否則可能會錯過一些來電。</string>
     <string name="allow_notifications_incoming_messages">您必須允許應用程式顯示通知，否則無法顯示收到的訊息。</string>
     <string name="allow_alarm_scheduled_messages">您必須允許應用程式存取內部鬧鐘，否則無法傳送排程訊息。</string>
-    <string name="allow_alarm_sleep_timer">您必須允許應用程式存取內部鬧鐘，否則在睡眠計時器結束後無法關閉應用程式。</string>
     <string name="call_from_sim_2">使用 SIM 卡 2 撥號</string>
-    <string name="allow_location_permission">您必須允許應用程式存取您的位置資訊，否則將無法得知您的位置。</string>
     <string name="permission_required">需要權限</string>
     <string name="cannot_rename_folder">無法重新命名這個資料夾</string>
     <string name="app_icon_color_warning">注意：某些啟動器可能無法正確處理應用程式自訂圖示。如果圖示消失，請嘗試透過 Google Play 或小工具（如果有的話）來啟動應用程式。啟動後，請將應用程式圖示顏色還原為預設的綠色 #106D1F。在極少數情況下，可能會需要重新安裝應用程式。</string>
@@ -862,7 +840,6 @@
     <string name="december_short">12月</string>
     <string name="website">網站</string>
     <string name="version_placeholder">版本 %s</string>
-    <string name="hello">哈囉 :)</string>
     <string name="about_footer">在斯洛伐克用 ❤️ 製作</string>
     <string name="app_launcher_short">應用程式啟動器</string>
     <string name="translation_arabic">阿拉伯文</string>

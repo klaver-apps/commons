@@ -68,15 +68,11 @@
     <string name="rename_folder">폴더명 변경</string>
     <string name="rename_file_error">파일 이름을 변경할 수 없습니다</string>
     <string name="rename_folder_error">폴더 이름을 변경할 수 없습니다</string>
-    <string name="rename_folder_empty">폴더 이름은 비워 둘 수 없습니다</string>
     <string name="rename_folder_exists">같은 이름의 폴더가 이미 존재합니다</string>
     <string name="rename_folder_root">저장공간의 루트 폴더 이름은 변경할 수 없습니다</string>
     <string name="rename_folder_ok">폴더 이름을 변경했습니다</string>
     <string name="renaming_folder">폴더 이름 변경 중</string>
-    <string name="filename_cannot_be_empty">파일 이름은 비워 둘 수 없습니다</string>
-    <string name="filename_invalid_characters">파일 이름에 사용할 수 없는 문자가 포함되어 있습니다</string>
     <string name="filename_invalid_characters_placeholder">파일 이름 \'%s\'에 사용할 수 없는 문자가 포함되어 있습니다</string>
-    <string name="extension_cannot_be_empty">확장자는 비워 둘 수 없습니다</string>
     <string name="source_file_doesnt_exist">원본 파일 %s이(가) 존재하지 않습니다</string>
     <string name="prepend_filenames">파일 이름 앞에 텍스트 추가</string>
     <string name="append_filenames">파일 이름 뒤에 텍스트 추가</string>
@@ -92,14 +88,12 @@
     <string name="source">원본</string>
     <string name="destination">대상</string>
     <string name="select_destination">대상 선택</string>
-    <string name="click_select_destination">대상을 선택하려면 여기를 탭하세요</string>
     <string name="invalid_destination">선택한 대상에 쓸 수 없습니다</string>
     <string name="please_select_destination">대상 경로를 선택하세요</string>
     <string name="source_and_destination_same">원본과 대상은 같을 수 없습니다</string>
     <string name="copy_failed">파일을 복사할 수 없습니다</string>
     <string name="copying">복사 중…</string>
     <string name="copying_success">파일을 복사했습니다</string>
-    <string name="copy_move_failed">오류가 발생했습니다</string>
     <string name="moving">이동 중…</string>
     <string name="moving_success">파일을 이동했습니다</string>
     <string name="moving_success_partial">일부 파일을 이동할 수 없습니다</string>
@@ -235,9 +229,6 @@
     <string name="yes">네</string>
     <string name="no">아니요</string>
     <string name="maybe">아마도</string>
-    <plurals name="delete_warning">
-        <item quantity="other">경고 : %d개 폴더를 삭제합니다</item>
-    </plurals>
     <string name="enter_pin">PIN 번호 입력</string>
     <string name="please_enter_pin">PIN 번호를 입력하세요</string>
     <string name="wrong_pin">PIN 번호가 일치하지 않습니다</string>
@@ -353,7 +344,6 @@
     <string name="reminder_triggers_in">알림이 작동하기까지 남은 시간:\n%s</string>
     <string name="alarm_warning">알람을 사용하기 전 제대로 작동하는지 먼저 확인하시기 바랍니다. 배터리 절약과 관련된 시스템 제한으로 오작동 할 가능성이 있습니다.</string>
     <string name="reminder_warning">알림을 사용하기 전에 제대로 작동하는지 확인하세요. 기기의 배터리 및 알림 설정에서 알림을 차단하거나 백그라운드에서 앱을 종료하는 항목이 없는지 확인하세요.</string>
-    <string name="notifications_disabled">이 앱의 알림이 비활성화되어 있습니다. 기기 설정에서 활성화하세요.</string>
     <string name="alarm">알람</string>
     <string name="snooze">스누즈</string>
     <string name="dismiss">취소</string>
@@ -556,7 +546,6 @@
     <string name="seven">칠</string>
     <string name="eight">팔</string>
     <string name="nine">구</string>
-    <string name="value_cannot_be_empty">값은 비워둘 수 없습니다</string>
     <string name="app_corrupt">앱 손상</string>
     <string name="choose_video">동영상 선택</string>
     <string name="choose_contact">연락처 선택</string>
@@ -616,7 +605,6 @@
     <string name="copy_to_clipboard">클립보드에 복사</string>
     <string name="request_the_required_permissions">필요한 권한 요청</string>
     <string name="notifications">알림</string>
-    <string name="no_phone_call_permission">앱에 전화를 걸 수 있는 권한이 없으므로 기기 설정에서 권한을 부여하세요</string>
     <string name="four">사</string>
     <string name="five">오</string>
     <string name="six">육</string>
@@ -656,10 +644,8 @@
     <string name="search_history">기록 검색</string>
     <string name="search_artists">가수 검색</string>
     <string name="search_albums">앨범 검색</string>
-    <string name="allow_notifications_reminders">앱 알림 표시를 허용하지 않으면 알림을 표시할 수 없습니다.</string>
     <string name="search_tracks">트랙 검색</string>
     <string name="search_recordings">녹음 검색</string>
-    <string name="allow_full_screen_notifications_reminders">앱에 전체 화면 알림 표시를 허용하지 않으면 일부 알림을 놓칠 수 있습니다.</string>
     <string name="remove_exif_confirmation">GPS 좌표, 카메라 모델 등과 같은 EXIF 값을 제거하시겠습니까?</string>
     <string name="app_icon_color_warning">주의: 특정 런처는 사용자 지정 앱 아이콘을 올바르게 처리하지 못할 수 있습니다. 만약 아이콘이 사라지면 Google Play 또는 위젯을 통해 앱을 실행해 보세요(액세스할 수 있는 경우). 앱 실행 후 기본 녹색 아이콘 색상인 #106D1F로 복원하세요. 극단적인 경우 앱을 다시 설치해야 할 수도 있습니다.</string>
     <string name="system_default">시스템 기본값</string>
@@ -706,15 +692,8 @@
     <string name="must_make_default_caller_id_app">발신자 ID 권한 없이는 알 수 없는 번호를 차단할 수 없습니다.</string>
     <string name="unblock_contact_success">연락처 차단이 해제되었습니다</string>
     <string name="unblock_contact_fail">연락처 차단을 해제할 수 없습니다</string>
-    <string name="allow_notifications_files">앱의 알림 표시를 허용해야 진행률 표시줄을 표시할 수 있습니다.</string>
-    <string name="allow_notifications_music_player">앱의 알림 표시를 허용해야 음악을 재생할 수 있습니다.</string>
-    <string name="allow_notifications_voice_recorder">앱의 알림 표시를 허용해야 오디오를 녹음할 수 있습니다.</string>
-    <string name="allow_notifications_incoming_calls">앱의 알림 표시를 허용해야 수신 전화를 표시할 수 있습니다.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">앱의 전체 화면 알림 표시를 허용하지 않으면 일부 수신 전화를 놓칠 수 있습니다.</string>
     <string name="allow_notifications_incoming_messages">앱의 알림 표시를 허용해야 수신 메시지를 표시할 수 있습니다.</string>
     <string name="allow_alarm_scheduled_messages">앱의 알람 접근을 허용해야 예약 메시지를 보낼 수 있습니다.</string>
-    <string name="allow_alarm_sleep_timer">앱의 알람 접근을 허용해야 취침 타이머가 끝난 뒤 앱을 종료할 수 있습니다.</string>
-    <string name="allow_location_permission">앱의 위치 접근을 허용해야 현재 위치를 확인할 수 있습니다.</string>
     <string name="grant_permission">권한 허용</string>
     <string name="permission_required">권한 필요</string>
     <string name="filename_without_txt">파일 이름(.txt 제외)</string>
@@ -733,7 +712,6 @@
     <string name="confirm_storage_access_restricted_text_open_system">시스템 앱에서 열기</string>
     <string name="confirm_storage_access_restricted_text_not_found">시스템 파일 관리자 앱을 찾을 수 없습니다.</string>
     <string name="confirm_create_doc_for_new_folder_text">새 폴더를 만들려면 다음 화면 하단의 \'&lt;b&gt;저장&lt;/b&gt;\'을 누르세요.</string>
-    <string name="access_storage_prompt">앱이 제대로 작동할 수 있도록 모든 파일에 대한 접근 권한을 허용해 주세요.</string>
     <string name="wrong_folder_selected">잘못된 폴더를 선택했습니다. \'%s\' 경로를 선택하세요</string>
     <string name="f_number">F값</string>
     <string name="exif">EXIF</string>
@@ -823,7 +801,6 @@
     <string name="other">기타</string>
     <string name="privacy_policy">개인정보처리방침</string>
     <string name="version_placeholder">버전 %s</string>
-    <string name="hello">안녕하세요 :)</string>
     <string name="about_footer">슬로바키아에서 ❤️을 담아 만들었습니다</string>
     <string name="donate_short">개발을 지원하려면 &lt;a href=https://play.google.com/store/apps/details?id=org.fossify.thankyou&gt;Fossify Thank You&lt;/a&gt;를 구매해 주세요. 색상 사용자 지정을 포함한 모든 앱 기능도 잠금 해제됩니다.</string>
     <string name="update_thank_you">Fossify Thank You를 최신 버전으로 업데이트하세요</string>

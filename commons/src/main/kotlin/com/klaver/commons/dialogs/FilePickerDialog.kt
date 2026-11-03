@@ -1,5 +1,6 @@
 package com.klaver.commons.dialogs
 
+import androidx.appcompat.widget.TooltipCompat
 import android.os.Environment
 import android.os.Parcelable
 import android.widget.Toast
@@ -60,7 +61,11 @@ import java.io.File
  * @param showHidden toggle for showing hidden items, whose name starts with a dot
  * @param showFAB toggle the displaying of a Floating Action Button for creating new folders
  * @param callback the callback used for returning the selected file/folder
+ *
+ * Ardoise : préférer le sélecteur système (ActivityResultContracts.OpenDocument / OpenDocumentTree /
+ * CreateDocument), qui ne demande pas l'accès à tout le stockage.
  */
+@Deprecated("Ardoise : utiliser le sélecteur système (ActivityResultContracts OpenDocument, OpenDocumentTree).")
 class FilePickerDialog(
     private val activity: BaseSimpleActivity,
     private var currPath: String = Environment.getExternalStorageDirectory().toString(),
@@ -109,7 +114,7 @@ class FilePickerDialog(
             .setNegativeButton(R.string.cancel, null)
 
         if (!pickFile) {
-            builder.setPositiveButton(R.string.ok, null)
+            builder.setPositiveButton(R.string.choose, null)
         }
 
         if (showFAB) {
@@ -117,6 +122,14 @@ class FilePickerDialog(
                 beVisible()
                 setOnClickListener { createNewFolder() }
             }
+        }
+
+        // boutons icône : infobulle (clavier, souris) en plus du libellé accessible
+        val iconButtons = listOf(
+            mDialogView.filepickerFab, mDialogView.filepickerFabShowHidden, mDialogView.filepickerFabShowFavorites
+        )
+        iconButtons.forEach {
+            TooltipCompat.setTooltipText(it, it.contentDescription)
         }
 
         val secondaryFabBottomMargin = activity.resources.getDimension(if (showFAB) R.dimen.secondary_fab_bottom_margin else R.dimen.activity_margin).toInt()

@@ -2,96 +2,67 @@ package com.klaver.commons.helpers
 
 import android.content.Context
 import android.graphics.Typeface
-import com.klaver.commons.extensions.baseConfig
-import com.klaver.commons.extensions.ensureFontPresentLocally
-import com.klaver.commons.extensions.isCredentialStorageAvailable
+import androidx.annotation.IntegerRes
+import androidx.core.content.res.ResourcesCompat
+import com.klaver.commons.R
 import java.io.File
 
 /**
- * Helper for loading and caching custom fonts.
+ * Ardoise : une seule famille, Figtree (res/font/figtree.xml, police variable). Les thèmes XML et Compose
+ * l'appliquent déjà ; cet utilitaire sert aux vues créées dans le code et aux dessins sur Canvas.
+ * L'ancienne police personnalisée de Fossify (import d'un fichier, monospace) n'existe plus.
  */
 object FontHelper {
+    private const val REGULAR_WEIGHT = 400
     private var cachedTypeface: Typeface? = null
-    private var cachedFontType: Int = -1
-    private var cachedFontFileName: String = ""
+    private val weightedTypefaces = mutableMapOf<Int, Typeface>()
 
+    /** Figtree en graisse 400. Les paramètres sont conservés pour compatibilité et ignorés. */
+    @Suppress("UNUSED_PARAMETER")
     fun getTypeface(
         context: Context,
         fontType: Int? = null,
         fontFileName: String? = null
     ): Typeface {
-        if (!context.isCredentialStorageAvailable) return Typeface.DEFAULT
-        val actualFontType = fontType ?: context.baseConfig.fontType
-        val actualFontFileName = fontFileName ?: context.baseConfig.fontName
-        if (actualFontType == cachedFontType && actualFontFileName == cachedFontFileName && cachedTypeface != null) {
-            return cachedTypeface!!
-        }
-
-        cachedFontType = actualFontType
-        cachedFontFileName = actualFontFileName
-        cachedTypeface = when (actualFontType) {
-            FONT_TYPE_MONOSPACE -> Typeface.MONOSPACE
-            FONT_TYPE_CUSTOM -> loadCustomFont(context, actualFontFileName)
-            else -> Typeface.DEFAULT
-        }
-        return cachedTypeface!!
+        cachedTypeface?.let { return it }
+        val family = ResourcesCompat.getFont(context, R.font.figtree) ?: return Typeface.DEFAULT
+        return Typeface.create(family, REGULAR_WEIGHT, false).also { cachedTypeface = it }
     }
 
-    private fun loadCustomFont(context: Context, fileName: String): Typeface {
-        if (fileName.isEmpty()) return Typeface.DEFAULT
-        val fontFile = File(getFontsDir(context), fileName)
-        if (!fontFile.exists()) {
-            context.ensureFontPresentLocally(fileName)
-        }
-
-        return try {
-            if (fontFile.exists()) Typeface.createFromFile(fontFile) else Typeface.DEFAULT
-        } catch (_: Exception) {
-            Typeface.DEFAULT
+    /**
+     * Figtree dans une graisse Ardoise, pour les vues dont la graisse change selon l'état (une conversation non lue,
+     * par exemple). [weightRes] est un des jetons `R.integer.ardoise_weight_*` (400 à 700).
+     */
+    fun getWeightedTypeface(context: Context, @IntegerRes weightRes: Int, italic: Boolean = false): Typeface {
+        val weight = context.resources.getInteger(weightRes)
+        val key = if (italic) -weight else weight
+        return weightedTypefaces.getOrPut(key) {
+            val family = ResourcesCompat.getFont(context, R.font.figtree) ?: Typeface.DEFAULT
+            Typeface.create(family, weight, italic)
         }
     }
 
     fun clearCache() {
         cachedTypeface = null
-        cachedFontType = -1
-        cachedFontFileName = ""
+        weightedTypefaces.clear()
     }
 
+    @Deprecated("Ardoise : plus de police importée.")
     fun getFontsDir(context: Context): File {
         return File(context.filesDir, "fonts").apply {
             if (!exists()) mkdirs()
         }
     }
 
-    fun saveFontData(context: Context, fontData: ByteArray, fileName: String): Boolean {
-        return try {
-            val fontFile = File(getFontsDir(context), fileName)
-            fontFile.writeBytes(fontData)
-            true
-        } catch (_: Exception) {
-            false
-        }
-    }
+    @Deprecated("Ardoise : plus de police importée.")
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    fun saveFontData(context: Context, fontData: ByteArray, fileName: String): Boolean = false
 
-    fun getFontData(context: Context, fileName: String): ByteArray? {
-        if (fileName.isEmpty()) {
-            return null
-        }
+    @Deprecated("Ardoise : plus de police importée.")
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    fun getFontData(context: Context, fileName: String): ByteArray? = null
 
-        return try {
-            val fontFile = File(getFontsDir(context), fileName)
-            if (fontFile.exists()) fontFile.readBytes() else null
-        } catch (_: Exception) {
-            null
-        }
-    }
-
-    fun deleteFont(context: Context, fileName: String): Boolean {
-        return try {
-            val fontFile = File(getFontsDir(context), fileName)
-            if (fontFile.exists()) fontFile.delete() else true
-        } catch (_: Exception) {
-            false
-        }
-    }
+    @Deprecated("Ardoise : plus de police importée.")
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    fun deleteFont(context: Context, fileName: String): Boolean = true
 }

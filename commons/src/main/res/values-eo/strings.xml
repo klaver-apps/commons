@@ -77,7 +77,6 @@
     <string name="help_us">Helpi nin</string>
     <string name="other">Alia</string>
     <string name="version_placeholder">Versio %s</string>
-    <string name="hello">Saluton :)</string>
     <string name="about_footer">Farita per ❤️ en Slovakio</string>
     <string name="additional_info">Pliaj informoj</string>
     <string name="app_version">Versio de programo: %s</string>
@@ -144,7 +143,6 @@
         <item quantity="one">%d vico</item>
         <item quantity="other">%d vicoj</item>
     </plurals>
-    <string name="value_cannot_be_empty">La valoro ne povas esti malplena</string>
     <string name="create_new_contact">Krei novan kontakton</string>
     <string name="phone_storage_hidden">Telefonmemoro (nevidebla por aliaj aplikaĵoj)</string>
     <string name="audio">Sono</string>
@@ -181,7 +179,6 @@
     <string name="playpause">Legi/Paŭzi</string>
     <string name="request_the_required_permissions">Peti bezonatajn permesojn</string>
     <string name="no_access_to_contacts">La aplikaĵo ne povis atingi viajn kontaktojn</string>
-    <string name="no_phone_call_permission">La aplikaĵo ne havas permeson komenci telefonvokojn. Bonvolu permesi ĝin en la aparataj agordoj</string>
     <string name="insert_text_here">Enigu tekston ĉi tie</string>
     <string name="confirm_calling_person">Konfirmi vokon al %s</string>
     <string name="value">Valoro</string>
@@ -267,28 +264,17 @@
     <string name="unknown_error_occurred">Okazis nekonata eraro</string>
     <string name="folder_already_exists">La dosierujo \"%s\" jam ekzistas</string>
     <string name="moving">Movado…</string>
-    <string name="allow_notifications_files">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos montri la progresbreton.</string>
     <string name="move">Movi</string>
     <string name="merge">Kunfandi</string>
     <string name="could_not_create_folder">Ne povis krei la dosierujon \"%s\"</string>
     <string name="append_filenames">Aldoni tekston post dosiernomoj</string>
-    <string name="filename_invalid_characters">Dosiernomo enhavas nevalidajn karakterojn</string>
     <string name="moving_success_one">Dosiero sukcese movita</string>
-    <string name="filename_cannot_be_empty">Dosiernomo ne devas esti malplena</string>
     <string name="invalid_destination">Ne povis skribi al la elektita celloko</string>
     <string name="keep_both">Gardi ambaŭ</string>
     <string name="simple_renaming">Simpla renomado</string>
     <string name="copy_to">Kopii al</string>
-    <string name="allow_notifications_reminders">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos montri memorigojn.</string>
-    <string name="allow_full_screen_notifications_reminders">Necesas permesi al la aplikaĵo montri plenekranajn sciigojn, alie vi eble perdos kelkajn memorigojn.</string>
-    <string name="allow_notifications_music_player">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos legi kantojn.</string>
-    <string name="allow_notifications_voice_recorder">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos registri sonon.</string>
-    <string name="allow_notifications_incoming_calls">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos montri ricevatajn vokojn.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Necesas permesi al la aplikaĵo montri plenekranajn sciigojn, alie vi eble perdos kelkajn ricevatajn vokojn.</string>
     <string name="allow_notifications_incoming_messages">Necesas permesi al la aplikaĵo montri sciigojn, alie ĝi ne povos montri ricevatajn mesaĝojn.</string>
     <string name="allow_alarm_scheduled_messages">Necesas permesi al la aplikaĵo atingi internajn alarmojn, alie ĝi ne povos sendi planitajn mesaĝojn.</string>
-    <string name="allow_alarm_sleep_timer">Necesas permesi al la aplikaĵo atingi internajn alarmojn, alie ĝi ne povos fermi la aplikaĵon post la dorma tempomezurilo.</string>
-    <string name="allow_location_permission">Necesas permesi al la aplikaĵo atingi vian lokon, alie ĝi ne tion scios.</string>
     <string name="grant_permission">Koncedi permeson</string>
     <string name="permission_required">Permeso bezonata</string>
     <string name="rename_file">Renomi dosieron</string>
@@ -298,9 +284,7 @@
     <string name="rename_folder_exists">Jam ekzistas dosierujo kun tiu nomo</string>
     <string name="rename_folder_root">Ne eblas renomi radikan dosierujon de memoro</string>
     <string name="renaming_folder">Renomado de dosierujo</string>
-    <string name="rename_folder_empty">La nomo de dosierujo ne devas esti malplena</string>
     <string name="filename_invalid_characters_placeholder">La dosiernomo \"%s\" enhavas nevalidajn karakterojn</string>
-    <string name="extension_cannot_be_empty">Dosiersufikso ne devas esti malplena</string>
     <string name="source_file_doesnt_exist">La fonta dosiero \"%s\" ne ekzistas</string>
     <string name="prepend_filenames">Aldoni tekston antaŭ dosiernomoj</string>
     <string name="pattern_renaming">Ŝablono</string>
@@ -314,7 +298,6 @@
     <string name="move_to">Movi al</string>
     <string name="source">Fonto</string>
     <string name="copy">Kopii</string>
-    <string name="click_select_destination">Klaku por elekti cellokon</string>
     <string name="destination">Celloko</string>
     <string name="select_destination">Elekti cellokon</string>
     <string name="copy_failed">Ne povis kopii dosierojn</string>
@@ -324,7 +307,6 @@
     <string name="source_and_destination_same">La fontloko kaj celloko ne devas esti samaj</string>
     <string name="copying_success_one">Dosiero sukcese kopiita</string>
     <string name="moving_success">Dosieroj sukcese movitaj</string>
-    <string name="copy_move_failed">Okazis eraro</string>
     <string name="moving_success_partial">Ne eblis movi kelkajn dosierojn</string>
     <string name="copying_success_partial">Ne eblis kopii kelkajn dosierojn</string>
     <string name="no_files_selected">Neniu dosiero elektita</string>
@@ -381,7 +363,6 @@
     <string name="select_storage">Elekti memorilon</string>
     <string name="sd_card_usb_same">SD-karta kaj USB-aparata vojoj ne devas esti samaj</string>
     <string name="files_count">Tuta kvanto de dosieroj</string>
-    <string name="access_storage_prompt">Bonvolu koncedi al nia aplikaĵo atingon al ĉiuj viaj dosieroj. Alie, ĝi eble ne ĝuste funkcios.</string>
     <string name="storage">Memoro</string>
     <string name="internal">Interna</string>
     <string name="sd_card">SD-karto</string>
@@ -519,10 +500,6 @@
     <string name="do_not_ask_again">Ne montri denove ĉi tiun seancon</string>
     <string name="do_not_show_again">Ne montri denove</string>
     <string name="maybe">Eble</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ATENTU: Vi forigas %d dosierujon</item>
-        <item quantity="other">ATENTU: Vi forigas %d dosierujojn</item>
-    </plurals>
     <string name="repeat_pin">Ripeti PIN</string>
     <string name="wrong_pin">PIN malpravas</string>
     <string name="pin">PIN</string>
@@ -684,7 +661,6 @@
         <item quantity="other">%d horoj</item>
     </plurals>
     <string name="reminder_warning">Bonvolu certigi, ke la memorigiloj ĝuste funkcias antaŭ dependi de ili. Kontrolu viajn agordojn de baterio kaj de sciigoj, kaj ĉu io ajn blokas la memorigilojn aŭ ĉesigas la aplikaĵon en la fono.</string>
-    <string name="notifications_disabled">Sciigoj de tiu ĉi aplikaĵo estas malŝaltataj. Bonvolu ŝalti ilin en la aparataj agordoj.</string>
     <string name="add_new_sound">Aldoni novan sonon</string>
     <string name="small">Malgranda</string>
     <string name="show_hidden_items">Montri kaŝitajn elementojn</string>

@@ -8,9 +8,9 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.theme.AppThemeSurface
@@ -20,8 +20,8 @@ import com.klaver.commons.extensions.setupDialogStuff
 
 // similar fo ConfirmationDialog, but has a callback for negative button too
 class ConfirmationAdvancedDialog(
-    activity: Activity, message: String = "", messageId: Int = R.string.proceed_with_deletion, positive: Int = R.string.yes,
-    negative: Int = R.string.no, val cancelOnTouchOutside: Boolean = true, val callback: (result: Boolean) -> Unit
+    activity: Activity, message: String = "", messageId: Int = R.string.proceed_with_deletion, positive: Int = R.string.confirm,
+    negative: Int = R.string.cancel, val cancelOnTouchOutside: Boolean = true, val callback: (result: Boolean) -> Unit
 ) {
     private var dialog: AlertDialog? = null
 
@@ -64,8 +64,8 @@ fun ConfirmationAdvancedAlertDialog(
     modifier: Modifier = Modifier,
     message: String = "",
     messageId: Int? = R.string.proceed_with_deletion,
-    positive: Int? = R.string.yes,
-    negative: Int? = R.string.no,
+    positive: Int? = R.string.confirm,
+    negative: Int? = R.string.cancel,
     cancelOnTouchOutside: Boolean = true,
     callback: (result: Boolean) -> Unit
 ) {
@@ -105,7 +105,7 @@ fun ConfirmationAdvancedAlertDialog(
             Text(
                 modifier = Modifier.fillMaxWidth(),
                 text = message.ifEmpty { messageId?.let { stringResource(id = it) }.orEmpty() },
-                fontSize = 16.sp,
+                style = SimpleTheme.typography.bodyLarge,
                 color = dialogTextColor,
             )
         }

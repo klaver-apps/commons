@@ -43,7 +43,6 @@
     <string name="no_contacts_found">Nenhum contato encontrado</string>
     <string name="request_the_required_permissions">Pedir as permissões necessárias</string>
     <string name="no_access_to_contacts">O aplicativo não pode acessar seus contatos</string>
-    <string name="no_phone_call_permission">O aplicativo não tem permissão para iniciar chamadas telefônicas, por favor, conceda-a nas configurações do dispositivo</string>
     <string name="insert_text_here">Insira o texto aqui</string>
     <string name="call_person">Ligar para %s</string>
     <string name="confirm_calling_person">Confirmar chamada %s</string>
@@ -57,7 +56,6 @@
     <string name="eight">Oito</string>
     <string name="nine">Nove</string>
     <string name="value">Valor</string>
-    <string name="value_cannot_be_empty">O valor não pode ficar vazio</string>
     <string name="create_new_contact">Criar novo contato</string>
     <string name="add_to_existing_contact">Adicionar um contato existente</string>
     <string name="app_corrupt">App Corrompido</string>
@@ -148,15 +146,11 @@
     <string name="rename_folder">Renomear pasta</string>
     <string name="rename_file_error">Não foi possível renomear o arquivo</string>
     <string name="rename_folder_error">Não foi possível renomear a pasta</string>
-    <string name="rename_folder_empty">O nome da pasta não pode estar vazio</string>
     <string name="rename_folder_exists">Já existe uma pasta com este nome</string>
     <string name="rename_folder_root">Não é possível renomear a pasta raiz de um armazenamento</string>
     <string name="rename_folder_ok">A pasta foi renomeada com sucesso</string>
     <string name="renaming_folder">Renomeando a pasta</string>
-    <string name="filename_cannot_be_empty">O nome do arquivo não pode ficar em branco</string>
-    <string name="filename_invalid_characters">O nome do arquivo contém caracteres inválidos</string>
     <string name="filename_invalid_characters_placeholder">O nome do arquivo \'%s\' contém caracteres inválidos</string>
-    <string name="extension_cannot_be_empty">A extensão não pode ficar em branco</string>
     <string name="source_file_doesnt_exist">Arquivo de origem %s não existe</string>
     <string name="prepend_filenames">Adicionar texto antes dos nomes dos arquivos</string>
     <string name="append_filenames">Adicionar texto após os nomes dos arquivos</string>
@@ -176,7 +170,6 @@
     <string name="source">Origem</string>
     <string name="destination">Destino</string>
     <string name="select_destination">Selecione o destino</string>
-    <string name="click_select_destination">Clique aqui para escolher o destino</string>
     <string name="invalid_destination">Não foi possível escrever no destino selecionado</string>
     <string name="please_select_destination">Por favor selecione um destino</string>
     <string name="source_and_destination_same">A origem e o destino não podem ser iguais</string>
@@ -184,7 +177,6 @@
     <string name="copying">Copiando…</string>
     <string name="copying_success">Arquivos copiados com sucesso</string>
     <string name="copying_success_one">Arquivo copiado com sucesso</string>
-    <string name="copy_move_failed">Ocorreu um erro ao copiar</string>
     <string name="moving">Movendo…</string>
     <string name="moving_success">Arquivos movidos com sucesso</string>
     <string name="moving_success_one">Arquivo movido com sucesso</string>
@@ -230,7 +222,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Por favor, pressione \'&lt;b&gt;Save&lt;/b&gt;\' no canto inferior da próxima nela para criar uma nova pasta.</string>
     <string name="confirm_selection">Confirmar seleção</string>
     <string name="loading">Carregando…</string>
-    <string name="access_storage_prompt">Conceda ao nosso aplicativo acesso a todos os seus arquivos, ele pode não funcionar bem sem ele.</string>
     <plurals name="items">
         <item quantity="one">%d item</item>
         <item quantity="many">%d itens</item>
@@ -379,11 +370,6 @@
     <string name="yes">Sim</string>
     <string name="no">Não</string>
     <string name="maybe">Talvez</string>
-    <plurals name="delete_warning">
-        <item quantity="one">AVISO: Você está excluindo %d pasta</item>
-        <item quantity="many">AVISO: Você está excluindo %d pastas</item>
-        <item quantity="other">AVISO: Você está excluindo %d pastas</item>
-    </plurals>
     <string name="enter_pin">Digite o PIN</string>
     <string name="please_enter_pin">Favor digitar o PIN</string>
     <string name="wrong_pin">PIN incorreto</string>
@@ -561,7 +547,6 @@
     <string name="time_remaining">Tempo restante: \n%s</string>
     <string name="alarm_warning">Por favor, verifique se o alarme funciona corretamente antes de confiar nele. Ele pode não funcionar direito devido a restrições de sistema relacionadas à economia de bateria.</string>
     <string name="reminder_warning">Certifique-se de que os lembretes funcionam corretamente antes de confiar neles. Eles podem não funcionar direito devido a restrições de sistema relacionadas à economia de bateria.</string>
-    <string name="notifications_disabled">As notificações deste aplicativo foram desativadas pelo sistema. Por favor, reative-as através nas configurações do seu aparelho.</string>
     <string name="alarm">Alarme</string>
     <string name="snooze">Soneca</string>
     <string name="dismiss">Dispensar</string>
@@ -733,7 +718,6 @@
     <string name="other">Outros</string>
     <string name="privacy_policy">Política de Privacidade</string>
     <string name="version_placeholder">Versão %s</string>
-    <string name="hello">Olá :)</string>
     <string name="about_footer">Feito com ❤️ na Eslováquia</string>
     <string name="additional_info">Informações adicionais</string>
     <string name="app_version">Versão do app: %s</string>
@@ -860,8 +844,6 @@
     <string name="unblock_contact_success">Contato desbloqueado</string>
     <string name="unblock_contact_fail">Contato não pôde ser desbloqueado</string>
     <string name="show_search">Mostrar como barra de pesquisa</string>
-    <string name="allow_notifications_reminders">Você deve permitir que o app exiba notificações, caso contrário, os lembretes não serão exibidos.</string>
-    <string name="allow_full_screen_notifications_reminders">Você deve permitir o aplicativo de mostrar notificações de tela cheia, caso contrário, você pode perder alguns lembretes.</string>
     <string name="theme_and_colors">Tema e cores</string>
     <string name="enable_automatic_backups">Ativar backups automáticos</string>
     <string name="backups">Cópias de segurança</string>
@@ -899,14 +881,7 @@
     <string name="october_short">Out</string>
     <string name="november_short">Nov</string>
     <string name="december_short">Dez</string>
-    <string name="allow_location_permission">Você deve permitir que o aplicativo acesse sua localização, caso contrário ele não saberá.</string>
-    <string name="allow_notifications_music_player">Você deve permitir que o aplicativo exiba notificações, caso contrário ele não poderá reproduzir músicas.</string>
-    <string name="allow_notifications_files">Você deve permitir que o aplicativo exiba notificações, caso contrário, ele não poderá mostrar a barra de progresso.</string>
-    <string name="allow_alarm_sleep_timer">Você deve permitir que o aplicativo acesse os alarmes internos, caso contrário, ele não poderá desligar o aplicativo após o temporizador de suspensão.</string>
-    <string name="allow_notifications_voice_recorder">Você deve permitir que o aplicativo exiba notificações, caso contrário ele não poderá gravar áudio.</string>
     <string name="allow_alarm_scheduled_messages">Você deve permitir que o aplicativo acesse alarmes internos, caso contrário ele não poderá enviar mensagens programadas.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Você deve permitir que o aplicativo exiba notificações em tela cheia, caso contrário você poderá perder algumas chamadas recebidas.</string>
-    <string name="allow_notifications_incoming_calls">Você deve permitir que o aplicativo exiba notificações, caso contrário ele não poderá mostrar chamadas recebidas.</string>
     <string name="allow_notifications_incoming_messages">Você deve permitir que o aplicativo exiba notificações, caso contrário ele não poderá mostrar mensagens recebidas.</string>
     <string name="translation_belarusian">Bielorrusso</string>
     <string name="translation_portuguese">Português</string>

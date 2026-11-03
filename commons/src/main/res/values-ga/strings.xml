@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="reminder_warning">Cinntigh go n-oibríonn na meabhrúcháin i gceart sula mbraitheann tú orthu. Seiceáil socruithe ceallraí agus fógra do ghléis, mura bhfuil aon rud ag cur bac ar na meabhrúcháin, nó ag marú an fheidhmchláir sa chúlra.</string>
-    <string name="notifications_disabled">Tá fógraí an iarratais seo díchumasaithe. Téigh i socruithe do ghléis chun iad a chumasú.</string>
     <string name="dismiss">Ruaig</string>
     <string name="no_reminder">Gan meabhrúchán</string>
     <string name="at_start">Ag tús</string>
@@ -220,7 +219,6 @@
     <string name="faq_7_text_commons">Láimhseálann Google íocaíochtaí go hiomlán, glitches a gcóras ó am go ham. Glan do thaisce app Google Play agus atosaigh do ghléas, ansin déan iarracht é a íoslódáil.</string>
     <string name="faq_9_title_commons">Conas is féidir liom míreanna éagsúla a roghnú ag an am céanna?</string>
     <string name="value">Luach</string>
-    <string name="value_cannot_be_empty">Ní féidir luach a bheith folamh</string>
     <string name="phone_storage">Stóráil fón</string>
     <string name="phone_storage_hidden">Stóras gutháin (níl aipeanna eile le feiceáil)</string>
     <string name="scanning">Á scanadh…</string>
@@ -293,13 +291,6 @@
     <string name="are_you_sure_recycle_bin">An bhfuil tú cinnte gur mhaith leat an mhír seo a bhogadh isteach sa bhosca athchúrsála?</string>
     <string name="do_not_ask_again">Ná fiafraigh arís sa seisiún seo</string>
     <string name="do_not_show_again">Ná taispeáin arís</string>
-    <plurals name="delete_warning">
-        <item quantity="one">RABHADH: Tá fillteán %d á scriosadh agat</item>
-        <item quantity="two">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="few">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="many">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="other">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-    </plurals>
     <string name="repeat_pin">Athdhéan UAP</string>
     <string name="pattern">Patrún</string>
     <string name="insert_pattern">Ionsáigh patrún</string>
@@ -501,7 +492,6 @@
     <string name="more_info">Tuilleadh eolais</string>
     <string name="invite_via">Tabhair cuireadh trí</string>
     <string name="other">Eile</string>
-    <string name="hello">Dia duit :)</string>
     <string name="about_footer">Déanta leis ❤️ sa tSlóvaic</string>
     <string name="additional_info">Eolas breise</string>
     <string name="purchase">Ceannach</string>
@@ -578,7 +568,6 @@
     <string name="no_contacts_found">Níor aimsíodh teagmhálacha ar bith</string>
     <string name="request_the_required_permissions">Iarr na ceadanna riachtanacha</string>
     <string name="no_access_to_contacts">Níorbh fhéidir leis an aip rochtain a fháil ar do theagmhálaithe</string>
-    <string name="no_phone_call_permission">Níl cead ag an bhfeidhmchlár glaonna gutháin a thionscnamh, tabhair é i socruithe an ghléis</string>
     <string name="insert_text_here">Ionsáigh téacs anseo</string>
     <string name="call_person">Glaoigh ar %s</string>
     <string name="confirm_calling_person">Deimhnigh go bhfuil %s á ghlaoch</string>
@@ -679,31 +668,18 @@
     <string name="no_contacts_permission">Tá cead teagmhála ag teastáil</string>
     <string name="no_camera_permissions">Tá cead ceamara ag teastáil</string>
     <string name="no_audio_permissions">Tá cead fuaime ag teastáil</string>
-    <string name="allow_notifications_reminders">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis meabhrúcháin a thaispeáint.</string>
-    <string name="allow_notifications_files">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, rud eile nach féidir leis an mbarra dul chun cinn a thaispeáint.</string>
-    <string name="allow_full_screen_notifications_reminders">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí lánscáileáin, nó b\'fhéidir go gcaillfidh tú roinnt meabhrúchán.</string>
-    <string name="allow_notifications_music_player">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis amhráin a sheinm.</string>
-    <string name="allow_notifications_voice_recorder">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí, nó ní féidir leis fuaim a thaifeadadh.</string>
-    <string name="allow_notifications_incoming_calls">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, rud eile nach féidir leis glaonna isteach a thaispeáint.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí scáileáin iomlána, nó b\'fhéidir go gcaillfidh tú roinnt glaonna isteach.</string>
     <string name="allow_notifications_incoming_messages">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis teachtaireachtaí isteach a thaispeáint.</string>
     <string name="allow_alarm_scheduled_messages">Ní mór duit ligean don aip rochtain a fháil ar aláraim inmheánacha, nó ní féidir leis teachtaireachtaí sceidealta a sheoladh.</string>
-    <string name="allow_alarm_sleep_timer">Ní mór duit ligean don aip rochtain a fháil ar aláraim inmheánacha, nó ní féidir leis an bhfeidhmchlár a mhúchadh tar éis amadóir codlata.</string>
-    <string name="allow_location_permission">Ní mór duit ligean don aip rochtain a fháil ar do shuíomh, nó ní bheidh a fhios agat é.</string>
     <string name="permission_required">Cead ag teastáil</string>
     <string name="rename_file">Athainmnigh comhad</string>
     <string name="rename_folder">Athainmnigh fillteán</string>
     <string name="rename_file_error">Níorbh fhéidir an comhad a athainmniú</string>
     <string name="rename_folder_error">Níorbh fhéidir an fillteán a athainmniú</string>
-    <string name="rename_folder_empty">Ní féidir ainm an fhillteáin a bheith folamh</string>
     <string name="rename_folder_exists">Tá fillteán leis an ainm sin ann cheana</string>
     <string name="rename_folder_root">Ní féidir fréamhfhillteán stórála a athainmniú</string>
     <string name="rename_folder_ok">D\' éirigh leis an bhfillteán</string>
     <string name="renaming_folder">Fillteán á athainmniú</string>
-    <string name="filename_cannot_be_empty">Ní féidir ainm comhaid a bheith folamh</string>
-    <string name="filename_invalid_characters">Tá carachtair neamhbhailí in ainm comhaid</string>
     <string name="filename_invalid_characters_placeholder">Tá carachtair neamhbhailí in ainm comhaid \'%s\'</string>
-    <string name="extension_cannot_be_empty">Ní féidir leis an síneadh a bheith folamh</string>
     <string name="source_file_doesnt_exist">Níl comhad foinseach %s ann</string>
     <string name="prepend_filenames">Cuir téacs roimh ainmneacha comhad</string>
     <string name="append_filenames">Cuir téacs i ndiaidh ainmneacha comhad</string>
@@ -718,13 +694,11 @@
     <string name="move">Bog</string>
     <string name="destination">Ceann Scríbe</string>
     <string name="select_destination">Roghnaigh ceann scríbe</string>
-    <string name="click_select_destination">Cliceáil anseo chun an ceann scríbe a roghnú</string>
     <string name="invalid_destination">Níorbh fhéidir scríobh chuig an gceann scríbe roghnaithe</string>
     <string name="copy_failed">Níorbh fhéidir na comhaid a chóipeáil</string>
     <string name="copying">Á chóipeáil…</string>
     <string name="copying_success">D\' éirigh le cóipeáil na gcomhad</string>
     <string name="copying_success_one">D\' éirigh le cóipeáil an chomhaid</string>
-    <string name="copy_move_failed">Tharla earráid</string>
     <string name="moving">Ag bogadh…</string>
     <string name="moving_success">D\' éirigh le comhaid a bhogadh</string>
     <string name="moving_success_one">D\' éirigh le bogadh an chomhaid</string>
@@ -767,7 +741,6 @@
     <string name="confirm_storage_access_android_text">Lig don aip rochtain a fháil ar an stóráil roghnaithe ar an gcéad scáileán eile trí \'Úsáid an fillteán seo\' a bhrú ag bun an leathanaigh.</string>
     <string name="confirm_selection">Deimhnigh an roghnúchán</string>
     <string name="loading">Á lódáil…</string>
-    <string name="access_storage_prompt">Tabhair rochtain dár n-aip ar do chuid comhad go léir, b\'fhéidir nach n-oibreoidh sé go maith gan é.</string>
     <string name="select_storage">Roghnaigh stóráil</string>
     <string name="storage">Stóráil</string>
     <string name="internal">Inmheánach</string>

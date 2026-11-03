@@ -1,5 +1,6 @@
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -45,7 +46,7 @@ class ChangeViewTypeDialog(val activity: BaseSimpleActivity, val callback: () ->
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setPositiveButton(R.string.apply) { _, _ -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this)
@@ -89,7 +90,7 @@ fun ChangeViewTypeAlertDialog(
         DialogSurface {
             Column(
                 modifier = modifier
-                    .padding(bottom = 18.dp)
+                    .padding(bottom = ArdoiseSpacing.s4)
                     .verticalScroll(rememberScrollState())
             ) {
                 RadioGroupDialogComponent(
@@ -120,7 +121,7 @@ fun ChangeViewTypeAlertDialog(
                         alertDialogState.hide()
                         onTypeChosen(getSelectedValue(items, selected))
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }

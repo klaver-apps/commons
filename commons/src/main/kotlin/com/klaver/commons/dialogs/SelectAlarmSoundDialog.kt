@@ -45,7 +45,7 @@ class SelectAlarmSoundDialog(
 
         activity.getAlertDialogBuilder()
             .setOnDismissListener { mediaPlayer?.stop() }
-            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setPositiveButton(R.string.choose) { _, _ -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this) { alertDialog ->
@@ -115,7 +115,7 @@ class SelectAlarmSoundDialog(
                 try {
                     activity.startActivityForResult(intent, pickAudioIntentId)
                 } catch (e: ActivityNotFoundException) {
-                    activity.toast(R.string.no_app_found)
+                    activity.toast(R.string.error_no_app_to_open)
                 }
                 dialog?.dismiss()
             }

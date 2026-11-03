@@ -52,7 +52,6 @@
     <string name="no_contacts_found">No se encontraron contactos</string>
     <string name="request_the_required_permissions">Solicitar los permisos necesarios</string>
     <string name="no_access_to_contacts">La aplicación no pudo acceder a tus contactos</string>
-    <string name="no_phone_call_permission">La aplicación no tiene el permiso para iniciar llamadas telefónicas, por favor actívalo en la configuración del dispositivo</string>
     <string name="insert_text_here">Insertar texto aquí</string>
     <string name="call_person">Llamar a %s</string>
     <string name="confirm_calling_person">Confirmar llamar a %s</string>
@@ -67,7 +66,6 @@
     <string name="eight">Ocho</string>
     <string name="nine">Nueve</string>
     <string name="value">Valor</string>
-    <string name="value_cannot_be_empty">El valor no puede estar vacío</string>
     <string name="create_new_contact">Crear nuevo contacto</string>
     <string name="add_to_existing_contact">Añadir a contacto existente</string>
     <string name="app_corrupt">Aplicación Corrompida</string>
@@ -172,32 +170,19 @@
     <string name="no_camera_permissions">Se requiere permiso a la cámara</string>
     <string name="no_audio_permissions">Se requiere permiso al audio</string>
     <string name="no_permission">Sin permiso</string>
-    <string name="allow_notifications_reminders">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá mostrar recordatorios.</string>
-    <string name="allow_full_screen_notifications_reminders">Debes permitirle a la aplicación que pueda mostrar notificaciones de pantalla completa, o si no podrías perder algunos recordatorios.</string>
-    <string name="allow_notifications_files">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá mostrar la barra de progreso.</string>
     <string name="rename_file">Renombrar archivo</string>
     <string name="rename_folder">Renombrar carpeta</string>
     <string name="rename_file_error">No se pudo renombrar el archivo</string>
-    <string name="allow_notifications_music_player">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá reproducir canciones.</string>
-    <string name="allow_notifications_voice_recorder">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá grabar audio.</string>
-    <string name="allow_notifications_incoming_calls">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá mostrar llamadas entrantes.</string>
     <string name="grant_permission">Dar permiso</string>
     <string name="permission_required">Permiso Requerido</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Debes permitirle a la aplicación que muestre notificaciones de pantalla completa, ya que podrías perderte de algunas llamadas entrantes.</string>
     <string name="allow_notifications_incoming_messages">Debes permitirle a la aplicación que muestre notificaciones, ya que no podrá mostrar mensajes entrantes.</string>
     <string name="allow_alarm_scheduled_messages">Debes permitirle a la aplicación que acceda a alarmas internas, ya que no podrá mandar mensajes programados.</string>
-    <string name="allow_alarm_sleep_timer">Debes permitirle a la aplicación que acceda a alarmas internas, ya que no podrá apagar la aplicación después de que suene el temporizador de sueño.</string>
-    <string name="allow_location_permission">Debes permitirle a la aplicación que acceda a tu ubicación actual, ya que no podrá saber cuál es.</string>
     <string name="rename_folder_error">No se pudo renombrar la carpeta</string>
-    <string name="rename_folder_empty">El nombre de la carpeta no puede estar vacío</string>
     <string name="rename_folder_exists">Ya existe una carpeta con este nombre</string>
     <string name="rename_folder_root">No se puede renombrar la carpeta raíz del almacenamiento</string>
     <string name="rename_folder_ok">Se renombró la carpeta con éxito</string>
     <string name="renaming_folder">Renombrando carpeta</string>
-    <string name="filename_cannot_be_empty">El nombre del archivo no puede estar vacío</string>
-    <string name="filename_invalid_characters">El nombre del archivo contiene caracteres inválidos</string>
     <string name="filename_invalid_characters_placeholder">Nombre del archivo \"%s\" contiene caracteres inválidos</string>
-    <string name="extension_cannot_be_empty">La extensión no puede estar vacía</string>
     <string name="source_file_doesnt_exist">El archivo fuente %s no existe</string>
     <string name="prepend_filenames">Agregar texto antes del nombre de archivos</string>
     <string name="append_filenames">Agregar texto después del nombre de archivos</string>
@@ -217,7 +202,6 @@
     <string name="source">Fuente</string>
     <string name="destination">Destinación</string>
     <string name="select_destination">Seleccionar destinación</string>
-    <string name="click_select_destination">Toca aquí para seleccionar destinación</string>
     <string name="invalid_destination">No se pudo escribir a la destinación seleccionada</string>
     <string name="please_select_destination">Por favor seleccione una destinación</string>
     <string name="source_and_destination_same">La fuente y destinación no pueden ser las mismas</string>
@@ -225,7 +209,6 @@
     <string name="copying">Copiando…</string>
     <string name="copying_success">Archivos copiados con éxito</string>
     <string name="copying_success_one">Archivo copiado con éxito</string>
-    <string name="copy_move_failed">Ha ocurrido un error</string>
     <string name="moving">Moviendo…</string>
     <string name="moving_success">Archivos movidos con éxito</string>
     <string name="moving_success_one">Archivo movido con éxito</string>
@@ -279,7 +262,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Por favor presione \"&lt;b&gt;Guardar&lt;/b&gt;\" en la parte de abajo de la siguiente pantalla para crear la nueva carpeta.</string>
     <string name="confirm_selection">Confirmar selección</string>
     <string name="loading">Cargando…</string>
-    <string name="access_storage_prompt">Por favor permítale a la aplicación acceder a todos tus archivos, ya que no funcionará bien sin ello.</string>
     <plurals name="items">
         <item quantity="one">%d ítem</item>
         <item quantity="many">%d ítems</item>
@@ -457,11 +439,6 @@
     <string name="yes">Sí</string>
     <string name="no">No</string>
     <string name="maybe">Quizás</string>
-    <plurals name="delete_warning">
-        <item quantity="one">AVISO: Está borrando %d carpeta</item>
-        <item quantity="many">AVISO: Está borrando %d carpetas</item>
-        <item quantity="other">AVISO: Está borrando %d carpetas</item>
-    </plurals>
     <string name="pin">PIN</string>
     <string name="enter_pin">Ingresar PIN</string>
     <string name="please_enter_pin">Por favor ingrese un PIN</string>
@@ -690,7 +667,6 @@
     <string name="password_protect_hidden_items">Proteger con contraseña la visibilidad de ítems ocultos</string>
     <string name="password_protect_whole_app">Proteger con contraseña la app entera</string>
     <string name="reminder_warning">Por favor verifique que los recordatorios funcionen antes de utilizarlos. Chequee la configuración de la batería del dispositivo y de las notificaciones, si no hay nada bloqueando los recordatorios, o cerrando la aplicación mientras no se usa.</string>
-    <string name="notifications_disabled">Notificaciones de esta aplicación están deshabilitadas. Por favor vaya a la configuración de su dispositivo para activarlas.</string>
     <string name="alarm">Alarma</string>
     <string name="password_protect_file_deletion">Proteger con contraseña la eliminación y movimiento de archivos</string>
     <string name="keep_last_modified">Mantener el último valor modificado viejo en las operaciones de archivo</string>
@@ -865,7 +841,6 @@
     <string name="other">Otros</string>
     <string name="privacy_policy">Política de privacidad</string>
     <string name="version_placeholder">Versión %s</string>
-    <string name="hello">Hola :)</string>
     <string name="about_footer">Hecho con ❤️ en Eslovaquia</string>
     <string name="additional_info">Info adicional</string>
     <string name="app_version">Versión de app: %s</string>

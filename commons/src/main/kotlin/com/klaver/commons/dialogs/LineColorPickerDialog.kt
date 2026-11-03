@@ -88,7 +88,7 @@ class LineColorPickerDialog(
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { dialog, which -> dialogConfirmed() }
+            .setPositiveButton(R.string.apply) { dialog, which -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel) { dialog, which -> dialogDismissed() }
             .setOnCancelListener { dialogDismissed() }
             .apply {
@@ -275,7 +275,7 @@ fun LineColorPickerAlertDialog(
                         alertDialogState.hide()
 
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }

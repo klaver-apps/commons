@@ -9,10 +9,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:lineSpacingExtra="@dimen/small_margin"
-        android:paddingLeft="@dimen/big_margin"
+        android:paddingStart="@dimen/big_margin"
         android:paddingTop="@dimen/big_margin"
-        android:paddingRight="@dimen/big_margin"
+        android:paddingEnd="@dimen/big_margin"
         android:paddingBottom="@dimen/activity_margin"
-        android:textSize="@dimen/bigger_text_size" />
+        android:textAppearance="@style/TextAppearance.Ardoise.Body" />
 
 </ScrollView>

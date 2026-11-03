@@ -29,7 +29,6 @@ import com.klaver.commons.compose.extensions.onEventValue
 import com.klaver.commons.compose.screens.ManageBlockedNumbersScreen
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.dialogs.AddOrEditBlockedNumberAlertDialog
-import com.klaver.commons.dialogs.ExportBlockedNumbersDialog
 import com.klaver.commons.extensions.*
 import com.klaver.commons.helpers.*
 import com.klaver.commons.models.BlockedNumber
@@ -178,7 +177,7 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
             "content" -> {
                 val tempFile = getTempFile("blocked", "blocked_numbers.txt")
                 if (tempFile == null) {
-                    toast(R.string.unknown_error_occurred)
+                    toast(R.string.error_try_again)
                     return
                 }
 
@@ -192,7 +191,7 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
                 }
             }
 
-            else -> toast(R.string.invalid_file_format)
+            else -> toast(R.string.error_unsupported_file_format)
         }
     }
 
@@ -253,7 +252,7 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
                     toast(
                         when (it) {
                             ExportResult.EXPORT_OK -> R.string.exporting_successful
-                            else -> R.string.exporting_failed
+                            else -> R.string.error_export
                         }
                     )
                 }
@@ -261,19 +260,15 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
         }
     }
 
+    // Ardoise : directement le sélecteur système, avec un nom proposé, sans dialogue intermédiaire
     private fun tryExportBlockedNumbers() {
-        ExportBlockedNumbersDialog(
-            activity = this,
-            path = baseConfig.lastBlockedNumbersExportPath,
-            hidePath = true
-        ) { file ->
-            try {
-                createDocument.launch(file.name)
-            } catch (_: ActivityNotFoundException) {
-                toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
-            } catch (e: Exception) {
-                showErrorToast(e)
-            }
+        try {
+            val filename = "${getString(R.string.blocked_numbers)}_${getCurrentFormattedDateTime()}"
+            createDocument.launch("$filename$BLOCKED_NUMBERS_EXPORT_EXTENSION")
+        } catch (_: ActivityNotFoundException) {
+            toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
+        } catch (e: Exception) {
+            showErrorToast(e)
         }
     }
 

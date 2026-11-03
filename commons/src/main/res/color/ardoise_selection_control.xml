@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : case à cocher et bouton radio. Désactivé en ink-tertiary, coché en accent, sinon contour line-strong. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="@color/ardoise_ink_tertiary" android:state_enabled="false" />
+    <item android:color="?attr/colorPrimary" android:state_checked="true" />
+    <item android:color="@color/ardoise_line_strong" />
+</selector>

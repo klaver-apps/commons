@@ -45,7 +45,6 @@
     <string name="no_contacts_found">Nie znaleziono kontaktów</string>
     <string name="request_the_required_permissions">Poproś o wymagane uprawnienia</string>
     <string name="no_access_to_contacts">Aplikacja nie mogła uzyskać dostępu do Twoich kontaktów</string>
-    <string name="no_phone_call_permission">Aplikacja nie ma uprawnienia do nawiązywania połączeń telefonicznych. Nadaj je w ustawieniach urządzenia.</string>
     <string name="insert_text_here">Tutaj wstaw tekst</string>
     <string name="call_person">Zadzwoń do %s</string>
     <string name="confirm_calling_person">Potwierdź połączenie z %s</string>
@@ -59,7 +58,6 @@
     <string name="eight">Osiem</string>
     <string name="nine">Dziewięć</string>
     <string name="value">Wartość</string>
-    <string name="value_cannot_be_empty">Wartość nie może być pusta</string>
     <string name="create_new_contact">Utwórz nowy kontakt</string>
     <string name="add_to_existing_contact">Dodaj do istniejącego kontaktu</string>
     <string name="app_corrupt">Aplikacja uszkodzona</string>
@@ -164,32 +162,19 @@
     <string name="no_camera_permissions">Wymagane jest uprawnienie „Aparat”</string>
     <string name="no_audio_permissions">Wymagane jest uprawnienie „Mikrofon”</string>
     <string name="no_permission">Brak uprawnienia</string>
-    <string name="allow_notifications_reminders">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać przypomnień.</string>
-    <string name="allow_full_screen_notifications_reminders">Musisz zezwolić aplikacji na wyświetlanie powiadomień na pełnym ekranie, w przeciwnym razie możesz przegapić niektóre przypomnienia.</string>
-    <string name="allow_notifications_files">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać paska postępu.</string>
-    <string name="allow_notifications_music_player">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła odtwarzać utworów.</string>
-    <string name="allow_notifications_voice_recorder">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła nagrywać dźwięku.</string>
-    <string name="allow_notifications_incoming_calls">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać połączeń przychodzących.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Musisz zezwolić aplikacji na wyświetlanie powiadomień na pełnym ekranie, w przeciwnym razie możesz przegapić niektóre połączenia przychodzące.</string>
     <string name="allow_notifications_incoming_messages">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać wiadomości przychodzących.</string>
     <string name="allow_alarm_scheduled_messages">Musisz zezwolić aplikacji na dostęp do alarmów, w przeciwnym razie nie będzie mogła wysyłać zaplanowanych wiadomości.</string>
-    <string name="allow_alarm_sleep_timer">Musisz zezwolić aplikacji na dostęp do alarmów, w przeciwnym razie nie będzie mogła się wyłączyć po upływie czasu uśpienia.</string>
-    <string name="allow_location_permission">Musisz zezwolić aplikacji na dostęp do Twojej lokalizacji, w przeciwnym razie nie będzie jej znać.</string>
     <string name="grant_permission">Nadaj uprawnienie</string>
     <string name="permission_required">Wymagane uprawnienie</string>
     <string name="rename_file">Zmień nazwę pliku</string>
     <string name="rename_folder">Zmień nazwę folderu</string>
     <string name="rename_file_error">Nie udało się zmienić nazwy pliku</string>
     <string name="rename_folder_error">Nie udało się zmienić nazwy folderu</string>
-    <string name="rename_folder_empty">Nazwa folderu nie może być pusta</string>
     <string name="rename_folder_exists">Folder o tej nazwie już istnieje</string>
     <string name="rename_folder_root">Nie można zmienić nazwy folderu głównego</string>
     <string name="rename_folder_ok">Nazwa folderu została zmieniona</string>
     <string name="renaming_folder">Zmienianie nazwy folderu</string>
-    <string name="filename_cannot_be_empty">Nazwa pliku nie może być pusta</string>
-    <string name="filename_invalid_characters">Nazwa pliku zawiera niedozwolone znaki</string>
     <string name="filename_invalid_characters_placeholder">Nazwa pliku „%s” zawiera niedozwolone znaki</string>
-    <string name="extension_cannot_be_empty">Rozszerzenie nie może być puste</string>
     <string name="source_file_doesnt_exist">Plik źródłowy %s nie istnieje</string>
     <string name="prepend_filenames">Dodaj tekst przed nazwami plików</string>
     <string name="append_filenames">Dodaj tekst po nazwach plików</string>
@@ -209,7 +194,6 @@
     <string name="source">Źródło</string>
     <string name="destination">Cel</string>
     <string name="select_destination">Wybierz miejsce docelowe</string>
-    <string name="click_select_destination">Naciśnij tutaj, aby wybrać miejsce docelowe</string>
     <string name="invalid_destination">Nie udało się zapisać w wybranym miejscu</string>
     <string name="please_select_destination">Wybierz cel</string>
     <string name="source_and_destination_same">Miejsca źródłowe i docelowe nie mogą być takie same</string>
@@ -217,7 +201,6 @@
     <string name="copying">Kopiowanie…</string>
     <string name="copying_success">Pliki zostały skopiowane</string>
     <string name="copying_success_one">Plik został skopiowany</string>
-    <string name="copy_move_failed">Wystąpił błąd</string>
     <string name="moving">Przenoszenie…</string>
     <string name="moving_success">Pliki zostały przeniesione</string>
     <string name="moving_success_one">Plik został przeniesiony</string>
@@ -262,7 +245,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Naciśnij „&lt;b&gt;Zapisz&lt;/b&gt;” na dole następnego ekranu, aby utworzyć nowy folder.</string>
     <string name="confirm_selection">Potwierdź wybór</string>
     <string name="loading">Ładowanie…</string>
-    <string name="access_storage_prompt">Przyznaj naszej aplikacji dostęp do wszystkich swoich plików. Bez niego może nie działać dobrze.</string>
     <plurals name="items">
         <item quantity="one">%d element</item>
         <item quantity="few">%d elementy</item>
@@ -431,12 +413,6 @@
     <string name="yes">Tak</string>
     <string name="no">Nie</string>
     <string name="maybe">Być może</string>
-    <plurals name="delete_warning">
-        <item quantity="one">UWAGA: Usuwasz %d folder</item>
-        <item quantity="few">UWAGA: Usuwasz %d foldery</item>
-        <item quantity="many">UWAGA: Usuwasz %d folderów</item>
-        <item quantity="other">UWAGA: Usuwasz %d folderów</item>
-    </plurals>
     <string name="enter_pin">Wprowadź PIN</string>
     <string name="please_enter_pin">Wprowadź PIN</string>
     <string name="wrong_pin">Nieprawidłowy PIN</string>
@@ -651,7 +627,6 @@
     <string name="time_remaining">Pozostały czas:\n%s</string>
     <string name="alarm_warning">Upewnij się, że alarm działa prawidłowo, zanim zaczniesz na nim polegać. Przez ograniczenia związane m.in. z oszczędzaniem baterii coś może nie zadziałać.</string>
     <string name="reminder_warning">Upewnij się, że przypomnienia działają prawidłowo, zanim zaczniesz na nich polegać. Sprawdź ustawienia baterii i powiadomień w swoim urządzeniu, czy nic nie blokuje przypomnień lub nie wyłącza aplikacji w tle.</string>
-    <string name="notifications_disabled">Powiadomienia tej aplikacji są wyłączone. Przejdź do ustawień urządzenia, aby je włączyć.</string>
     <string name="snooze">Drzemka</string>
     <string name="dismiss">Odrzuć</string>
     <string name="no_reminder">Brak przypomnienia</string>
@@ -847,7 +822,6 @@
     <string name="other">Inne</string>
     <string name="privacy_policy">Polityka prywatności</string>
     <string name="version_placeholder">Wersja %s</string>
-    <string name="hello">Cześć :)</string>
     <string name="about_footer">Zrobione z ❤️ na Słowacji</string>
     <string name="additional_info">Dodatkowe informacje</string>
     <string name="app_version">Wersja aplikacji: %s</string>

@@ -42,7 +42,6 @@
     <string name="no_contacts_found">Kontak tidak ditemukan</string>
     <string name="request_the_required_permissions">Memohon izin yang diperlukan</string>
     <string name="no_access_to_contacts">Aplikasi tidak dapat mengakses kontak Anda</string>
-    <string name="no_phone_call_permission">Aplikasi tidak diizinkan untuk memulai panggilan, mohon berikan izin pada pengaturan perangkat</string>
     <string name="insert_text_here">Masukkan teks di sini</string>
     <string name="call_person">Panggil %s</string>
     <string name="confirm_calling_person">Konfirmasikan untuk memanggil %s</string>
@@ -57,7 +56,6 @@
     <string name="eight">Delapan</string>
     <string name="nine">Sembilan</string>
     <string name="value">Nilai</string>
-    <string name="value_cannot_be_empty">Nilai tidak boleh kosong</string>
     <string name="create_new_contact">Buat kontak baru</string>
     <string name="add_to_existing_contact">Tambah ke kontak yang sudah ada</string>
     <string name="app_corrupt">Aplikasi Rusak</string>
@@ -138,11 +136,6 @@
     <string name="no_camera_permissions">Izin kamera dibutuhkan</string>
     <string name="no_audio_permissions">Izin audio dibutuhkan</string>
     <string name="no_permission">Tidak ada izin yang diberikan</string>
-    <string name="allow_notifications_reminders">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya bisa menampilkan pengingat.</string>
-    <string name="allow_notifications_files">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya dapat menampilkan bilah proses.</string>
-    <string name="allow_notifications_music_player">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya dapat memutar lagu.</string>
-    <string name="allow_notifications_voice_recorder">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya dapat merekam audio.</string>
-    <string name="allow_notifications_incoming_calls">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya dapat menampilkan panggilan masuk.</string>
     <string name="allow_notifications_incoming_messages">Anda harus memperbolehkan aplikasi untuk menampilkan notifikasi supaya dapat menampilkan pesan masuk.</string>
     <string name="grant_permission">Berikan Izin</string>
     <string name="permission_required">Izin Dibutuhkan</string>
@@ -150,15 +143,11 @@
     <string name="rename_folder">Ubah nama folder</string>
     <string name="rename_file_error">Tidak bisa mengubah nama berkas</string>
     <string name="rename_folder_error">Tidak bisa mengubah nama folder</string>
-    <string name="rename_folder_empty">Nama folder tidak boleh kosong</string>
     <string name="rename_folder_exists">Folder dengan nama sama sudah ada</string>
     <string name="rename_folder_root">Tidak bisa mengubah nama folder root penyimpanan</string>
     <string name="rename_folder_ok">Nama folder berhasil diubah</string>
     <string name="renaming_folder">Mengubah nama folder</string>
-    <string name="filename_cannot_be_empty">Nama berkas tidak boleh kosong</string>
-    <string name="filename_invalid_characters">Nama berkas berisi karakter tidak valid</string>
     <string name="filename_invalid_characters_placeholder">\'%s\' berisi karakter tidak valid</string>
-    <string name="extension_cannot_be_empty">Ekstensi tidak boleh kosong</string>
     <string name="source_file_doesnt_exist">Berkas sumber %s tidak ada</string>
     <string name="prepend_filenames">Tambahkan teks sebelum nama file</string>
     <string name="append_filenames">Tambahkan teks setelah nama file</string>
@@ -178,7 +167,6 @@
     <string name="source">Sumber</string>
     <string name="destination">Tujuan</string>
     <string name="select_destination">Pilih tujuan</string>
-    <string name="click_select_destination">Klik di sini untuk memilih tujuan</string>
     <string name="invalid_destination">Tidak bisa menyimpan ke tujuan ini</string>
     <string name="please_select_destination">Silakan pilih tujuan</string>
     <string name="source_and_destination_same">Sumber dan tujuan tidak boleh sama</string>
@@ -186,7 +174,6 @@
     <string name="copying">Menyalin…</string>
     <string name="copying_success">Berkas berhasil disalin</string>
     <string name="copying_success_one">File berhasil disalin</string>
-    <string name="copy_move_failed">Telah terjadi kesalahan</string>
     <string name="moving">Memindahkan…</string>
     <string name="moving_success">Berkas berhasil dipindahkan</string>
     <string name="moving_success_one">File berhasil dipindah</string>
@@ -230,7 +217,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Mohon tekan \'&lt;b&gt;Simpan&lt;/b&gt;\' di bawah pada layar berikutnya untuk membuat folder baru.</string>
     <string name="confirm_selection">Konfirmasi pilihan</string>
     <string name="loading">Memuat…</string>
-    <string name="access_storage_prompt">Mohon berikan aplikasi ini akses ke semua file Anda, mungkin tidak bekerja tanpa itu.</string>
     <plurals name="items">
         <item quantity="other">%d item</item>
     </plurals>
@@ -360,9 +346,6 @@
     <string name="yes">Ya</string>
     <string name="no">Tidak</string>
     <string name="maybe">Mungkin</string>
-    <plurals name="delete_warning">
-        <item quantity="other">PERHATIAN: Anda akan menghapus %d folder</item>
-    </plurals>
     <string name="enter_pin">Masukkan PIN</string>
     <string name="please_enter_pin">Silakan masukkan PIN</string>
     <string name="wrong_pin">PIN salah</string>
@@ -484,7 +467,6 @@
     <string name="time_remaining">Waktu tersisa: \n%s</string>
     <string name="alarm_warning">Silakan pastikan alarm berfungsi dengan baik sebelum menggunakannya. Bisa saja terjadi salah tindakan karena keterbatasan sistem terkait penghematan baterai.</string>
     <string name="reminder_warning">Silakan pastikan pengingat berfungsi dengan baik sebelum menggunakannya. Bisa saja terjadi salah tindakan karena keterbatasan sistem terkait penghematan baterai.</string>
-    <string name="notifications_disabled">Notifikasi aplikasi ini dinonaktifkan. Silakan buka pengaturan perangkat untuk mengaktifkannya.</string>
     <string name="snooze">Tunda</string>
     <string name="dismiss">Abaikan</string>
     <string name="no_reminder">Tidak ada pengingat</string>
@@ -648,7 +630,6 @@
     <string name="donate">Donasi</string>
     <string name="follow_us">Ikuti kami</string>
     <string name="privacy_policy">Kebijakan privasi</string>
-    <string name="hello">Halo :)</string>
     <string name="about_footer">Dibuat dengan ❤️ di Slovakia</string>
     <string name="additional_info">Info tambahan</string>
     <string name="app_version">Versi aplikasi: %s</string>
@@ -796,17 +777,13 @@
     <string name="translation_hebrew">Ibrani</string>
     <string name="translation_welsh">Welsh</string>
     <string name="filter">Tapis</string>
-    <string name="allow_location_permission">Anda harus mengizinkan aplikasi mengakses lokasi Anda, jika tidak aplikasinya tidak akan tahu.</string>
     <string name="update_thank_you">Silakan perbarui Terima Kasih Fossify ke versi terkini</string>
     <string name="translation_nepali">Nepali</string>
     <string name="translation_lithuanian">Lituania</string>
     <string name="translation_norwegian">Norwegia</string>
     <string name="pager">Pager</string>
     <string name="row_count">Jumlah baris</string>
-    <string name="allow_full_screen_notifications_reminders">Anda harus mengizinkan aplikasi menampilkan notifikasi layar penuh, jika tidak Anda akan melewatkan pengingat.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Anda harus mengizinkan aplikasi menampilkan notifikasi layar penuh, jika tidak Anda akan melewatkan panggilan masuk.</string>
     <string name="allow_alarm_scheduled_messages">Anda harus mengizinkan aplikasi mengakses alarm internal, jika tidak Anda tidak akan dapat mengirim pesan terjadwal.</string>
-    <string name="allow_alarm_sleep_timer">Anda harus mengizinkan aplikasi mengakses alarm internal, jika tidak aplikasinya tidak dapat mati sendiri setelah pewaktu tidur.</string>
     <string name="folder">Folder</string>
     <string name="file">Berkas</string>
     <string name="internal">Internal</string>

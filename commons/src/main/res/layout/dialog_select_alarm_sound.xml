@@ -40,9 +40,9 @@
             android:id="@+id/dialog_select_alarm_system_radio"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingLeft="@dimen/activity_margin"
+            android:paddingStart="@dimen/activity_margin"
             android:paddingTop="@dimen/medium_margin"
-            android:paddingRight="@dimen/activity_margin" />
+            android:paddingEnd="@dimen/activity_margin" />
 
     </LinearLayout>
 </ScrollView>

@@ -31,7 +31,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:textDirection="locale"
-        android:textSize="@dimen/list_primary_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Body"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/drag_handle_icon"
         app:layout_constraintStart_toEndOf="@+id/item_contact_image"

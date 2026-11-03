@@ -1,5 +1,6 @@
 package com.klaver.commons.compose.screens
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -17,7 +18,7 @@ import com.klaver.commons.compose.settings.SettingsTitleTextComponent
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
 
-private val titleStartPadding = Modifier.padding(start = 40.dp)
+private val titleStartPadding = Modifier.padding(start = ArdoiseSpacing.s4)
 
 @Composable
 internal fun AboutScreen(

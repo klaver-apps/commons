@@ -86,15 +86,11 @@
     <string name="rename_folder">Ailenwi ffolder</string>
     <string name="rename_file_error">Methwyd ailenwi\'r ffeil</string>
     <string name="rename_folder_error">Methwyd ailenwi\'r ffolder</string>
-    <string name="rename_folder_empty">Ni all enw\'r ffolder fod yn wag</string>
     <string name="rename_folder_exists">Mae eisoes ffolder gyda\'r enw yna</string>
     <string name="rename_folder_root">Methu ailenwi ffolder craidd storfa</string>
     <string name="rename_folder_ok">Ail-enwyd y ffolder yn llwyddiannus</string>
     <string name="renaming_folder">Yn ail-enwi ffolder</string>
-    <string name="filename_cannot_be_empty">Ni all enw\'r ffeil fod yn wag</string>
-    <string name="filename_invalid_characters">Mae\'r enw yn cynnwys nodau annilys</string>
     <string name="filename_invalid_characters_placeholder">Mae\'r enw ffeil \'%s\' yn cynnwys nodau annilys</string>
-    <string name="extension_cannot_be_empty">Ni all yr estyniad fod yn wag</string>
     <string name="source_file_doesnt_exist">Dyw\'r ffeil tarddiad %s ddim yn bodoli</string>
     <string name="prepend_filenames">Ychwanegu testun o flaen enwau ffeiliau</string>
     <string name="append_filenames">Ychwanegu testun ar ôl enwau ffeiliau</string>
@@ -106,14 +102,12 @@
     <string name="source">Tarddiad</string>
     <string name="destination">Cyrchfan</string>
     <string name="select_destination">Dewisa gyrchfan</string>
-    <string name="click_select_destination">Clicia yma i ddewis gyrchfan</string>
     <string name="invalid_destination">Methwyd ag ysgrifennu i\'r gyrchfan a ddewiswyd</string>
     <string name="please_select_destination">Dewisa gyrchfan</string>
     <string name="source_and_destination_same">Ni all y tarddiad a\'r gyrchfan bod yr un lle</string>
     <string name="copy_failed">Methwyd â chopïo\'r ffeiliau</string>
     <string name="copying">Yn copïo…</string>
     <string name="copying_success">Copïwyd y ffeiliau\'n llwyddiannus</string>
-    <string name="copy_move_failed">Bu gwall</string>
     <string name="moving">Yn symud…</string>
     <string name="moving_success">Symudwyd y ffeiliau\'n llwyddiannus</string>
     <string name="moving_success_partial">Methwyd â symud rhai ffeiliau</string>
@@ -264,14 +258,6 @@
     <string name="do_not_ask_again">Peidio â gofyn eto yn y sesiwn hon</string>
     <string name="yes">Ydw</string>
     <string name="no">Nac ydw</string>
-    <plurals name="delete_warning">
-        <item quantity="zero">WARNING: You are deleting %d folder</item>
-        <item quantity="one">WARNING: You are deleting %d folders</item>
-        <item quantity="two">WARNING: You are deleting %d folders</item>
-        <item quantity="few">WARNING: You are deleting %d folders</item>
-        <item quantity="many">WARNING: You are deleting %d folders</item>
-        <item quantity="other">WARNING: You are deleting %d folders</item>
-    </plurals>
     <string name="enter_pin">Rho PIN</string>
     <string name="please_enter_pin">Rho PIN, plîs.</string>
     <string name="wrong_pin">PIN anghywir</string>
@@ -524,7 +510,6 @@
     <string name="reminder_triggers_in">Amser yn weddill nes dy fod yn cael dy atgoffa:\n%s</string>
     <string name="alarm_warning">Sicrha bod y larwm yn gweithio\'n iawn cyn dibynnu arno. Gall gamymddwyn o herwydd rhwystrau\'r system yn ymwneud ag arbed batri.</string>
     <string name="reminder_warning">Sicrha bod atgoffa yn gweithio yn iawn cyn dibynnu arnyn nhw. Gellir camymddwyn oherwydd rhwystrau\'r system yn ymwneud ag arbed batri.</string>
-    <string name="notifications_disabled">Mae hysbysiadau\'r ap hwn wedi\'u hanalluogi. Galluoga nhw yng ngosodiadau dy ddyfais.</string>
     <string name="alarm">Larwm</string>
     <string name="snooze">Hepian</string>
     <string name="dismiss">Diystyr</string>
