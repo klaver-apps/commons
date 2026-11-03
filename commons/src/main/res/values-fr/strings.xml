@@ -44,7 +44,7 @@
     <string name="no_access_to_contacts">L’app n’a pas pu accéder à tes contacts</string>
     <string name="insert_text_here">Saisis ton texte</string>
     <string name="call_person">Appeler %s</string>
-    <string name="confirm_calling_person">Confirmer l’appel de %s</string>
+    <string name="confirm_calling_person">Appeler %s ?</string>
     <string name="zero">Zéro</string>
     <string name="one">Un</string>
     <string name="two">Deux</string>

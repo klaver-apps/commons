@@ -52,7 +52,7 @@
     <string name="no_access_to_contacts">The app could not access your contacts</string>
     <string name="insert_text_here">Insert text here</string>
     <string name="call_person">Call %s</string>
-    <string name="confirm_calling_person">Confirm calling %s</string>
+    <string name="confirm_calling_person">Call %s?</string>
     <string name="zero">Zero</string>
     <string name="one">One</string>
     <string name="two">Two</string>
