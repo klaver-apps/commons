@@ -1,23 +1,16 @@
 package com.klaver.commons.compose.extensions
 
 import android.app.Activity
-import android.content.ComponentName
 import android.content.Context
-import android.content.pm.PackageManager
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import com.klaver.commons.R
 import com.klaver.commons.extensions.baseConfig
-import com.klaver.commons.extensions.checkAppIconColor
-import com.klaver.commons.extensions.getAppIconColors
 import com.klaver.commons.extensions.getInternalStoragePath
 import com.klaver.commons.extensions.isAppInstalledOnSDCard
 import com.klaver.commons.extensions.random
 import com.klaver.commons.extensions.showAutomaticSupportPromptIfEligible
-import com.klaver.commons.extensions.toggleAppIconColor
 import com.klaver.commons.extensions.updateSDCardPath
 import com.klaver.commons.helpers.isOreoMr1Plus
 import com.klaver.commons.models.Release
@@ -28,36 +21,7 @@ fun ComponentActivity.appLaunchedCompose(
     baseConfig.internalStoragePath = getInternalStoragePath()
     updateSDCardPath()
     baseConfig.appId = appId
-    if (baseConfig.appRunCount == 0) {
-        baseConfig.wasOrangeIconChecked = true
-        checkAppIconColor()
-    } else if (!baseConfig.wasOrangeIconChecked) {
-        baseConfig.wasOrangeIconChecked = true
-        val primaryColor = ContextCompat.getColor(this, R.color.color_primary)
-        if (baseConfig.appIconColor != primaryColor) {
-            getAppIconColors().forEachIndexed { index, color ->
-                toggleAppIconColor(appId, index, color, false)
-            }
-
-            val defaultClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, defaultClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
-                PackageManager.DONT_KILL_APP
-            )
-
-            val greenClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Green"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, greenClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP
-            )
-
-            baseConfig.appIconColor = primaryColor
-            baseConfig.lastIconColor = primaryColor
-        }
-    }
-
+    // Ardoise : plus de bascule des alias d'icône (couleur d'icône fixe, voir checkAppIconColor)
     baseConfig.appRunCount++
     showAutomaticSupportPromptIfEligible()
 }

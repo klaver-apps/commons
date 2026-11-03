@@ -1,10 +1,6 @@
 package com.klaver.commons.extensions
 
-import android.content.ComponentName
 import android.content.Context
-import android.content.pm.PackageManager
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 import android.content.res.Configuration
 import android.view.ViewGroup
 import androidx.loader.content.CursorLoader
@@ -14,7 +10,6 @@ import com.klaver.commons.helpers.getAccentRoles
 import com.klaver.commons.helpers.getArdoiseColor
 import com.klaver.commons.helpers.FontHelper
 import com.klaver.commons.helpers.MyContentProvider
-import com.klaver.commons.helpers.appIconColorStrings
 import com.klaver.commons.helpers.ensureBackgroundThread
 import com.klaver.commons.models.GlobalConfig
 import com.klaver.commons.views.MyAppCompatCheckbox
@@ -168,33 +163,18 @@ fun Context.ensureFontPresentLocally(fontName: String): Boolean {
     }
 }
 
-fun Context.checkAppIconColor() {
-    val appId = baseConfig.appId
-    if (appId.isNotEmpty() && baseConfig.lastIconColor != baseConfig.appIconColor) {
-        getAppIconColors().forEachIndexed { index, color ->
-            toggleAppIconColor(appId, index, color, false)
-        }
+/**
+ * Ardoise : la couleur de l'icône du lanceur n'est plus personnalisable (fond plein et fixe). Les alias
+ * `SplashActivity.<Couleur>` ne sont plus activés ni désactivés : une app qui n'en déclare pas (Notes) ou dont
+ * la couleur par défaut diffère de l'accent ne doit plus disparaître du lanceur au premier lancement.
+ */
+@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Suppress("UnusedReceiverParameter")
+fun Context.checkAppIconColor() = Unit
 
-        getAppIconColors().forEachIndexed { index, color ->
-            if (baseConfig.appIconColor == color) {
-                toggleAppIconColor(appId, index, color, true)
-            }
-        }
-    }
-}
-
-fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) {
-    val className = "${appId.removeSuffix(".debug")}.activities.SplashActivity${appIconColorStrings[colorIndex]}"
-    val state = if (enable) COMPONENT_ENABLED_STATE_ENABLED else COMPONENT_ENABLED_STATE_DISABLED
-    try {
-        packageManager.setComponentEnabledSetting(ComponentName(appId, className), state, PackageManager.DONT_KILL_APP)
-        if (enable) {
-            baseConfig.lastIconColor = color
-        }
-    } catch (e: Exception) {
-        showErrorToast(e)
-    }
-}
+@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
+fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) = Unit
 
 fun Context.getAppIconColors() = resources.getIntArray(R.array.md_app_icon_colors).toCollection(ArrayList())
 

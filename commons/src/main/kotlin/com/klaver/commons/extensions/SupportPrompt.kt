@@ -1,6 +1,7 @@
 package com.klaver.commons.extensions
 
 import android.app.Activity
+import android.content.Context
 import com.klaver.commons.R
 import com.klaver.commons.dialogs.DonateDialog
 import com.klaver.commons.dialogs.RateAppDialog
@@ -10,7 +11,8 @@ private const val RATING_DELAY_MILLIS = 5L * DAY_MILLIS
 private const val DONATION_DELAY_MILLIS = 10L * DAY_MILLIS
 
 internal fun Activity.showAutomaticSupportPromptIfEligible() {
-    if (resources.getBoolean(R.bool.is_paid_app)) {
+    // Klaver : pas d'invite de note ni de don Fossify dans les apps personnelles (paquet com.klaver.*)
+    if (resources.getBoolean(R.bool.is_paid_app) || isKlaverApp()) {
         return
     }
 
@@ -36,3 +38,6 @@ internal fun Activity.showAutomaticSupportPromptIfEligible() {
         }
     }
 }
+
+/** Vrai pour les apps forkées par Klaver (paquet `com.klaver.*`), qui ne relaient pas les promotions Fossify. */
+fun Context.isKlaverApp(): Boolean = packageName.startsWith("com.klaver.")

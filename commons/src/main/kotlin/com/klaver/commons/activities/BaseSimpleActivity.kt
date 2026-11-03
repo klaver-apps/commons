@@ -168,11 +168,17 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         var funAfterManageMediaPermission: (() -> Unit)? = null
     }
 
-    abstract fun getAppIconIDs(): ArrayList<Int>
+    /**
+     * Icônes de l'app (écran À propos, icône des tâches récentes). Ardoise : la couleur d'icône n'est plus
+     * personnalisable, une seule icône suffit ; par défaut, celle du manifeste.
+     */
+    open fun getAppIconIDs(): ArrayList<Int> = arrayListOf(applicationInfo.icon)
 
-    abstract fun getAppLauncherName(): String
+    /** Nom de l'app dans le lanceur ; par défaut, le libellé du manifeste. */
+    open fun getAppLauncherName(): String = applicationInfo.loadLabel(packageManager).toString()
 
-    abstract fun getRepositoryName(): String?
+    /** Nom du dépôt Fossify de l'app (liens GitHub de l'écran À propos), null s'il n'y en a pas. */
+    open fun getRepositoryName(): String? = null
 
     /** Return true if the back press was consumed. */
     protected open fun onBackPressedCompat(): Boolean = false
