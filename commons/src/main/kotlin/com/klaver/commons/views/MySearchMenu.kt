@@ -9,9 +9,12 @@ import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.appbar.AppBarLayout
 import com.google.android.material.appbar.MaterialToolbar
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
@@ -84,6 +87,56 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
         return title
     }
+
+    override fun getBehavior(): CoordinatorLayout.Behavior<AppBarLayout> = LargeTitleBehavior()
+
+    /**
+     * Par défaut, l'AppBarLayout suit tout défilement imbriqué du contenu, même quand celui-ci tient à l'écran : le
+     * grand titre se repliait alors et la page remontait sans rien avoir à montrer. Ici, le titre ne bouge que si le
+     * contenu touché peut réellement défiler ; sinon il reste en place (sans effet pour une barre sans grand titre).
+     * Un titre déjà replié, lui, peut toujours se déplier : un contenu qui ne tient à l'écran qu'avec le titre replié
+     * ne le bloque pas dans cet état.
+     */
+    private class LargeTitleBehavior : AppBarLayout.Behavior() {
+        // dernier contenu touché, pour savoir si un glissement sur la barre elle-même doit replier le titre
+        private var lastTarget: View? = null
+
+        init {
+            setDragCallback(object : DragCallback() {
+                override fun canDrag(appBarLayout: AppBarLayout): Boolean {
+                    val target = lastTarget ?: return true
+                    // comme le comportement par défaut (contenu en haut), et seulement s'il peut défiler
+                    return target.isShown && !target.canScrollVertically(-1) &&
+                        (target.canScrollVertically(1) || isCollapsed())
+                }
+            })
+        }
+
+        private fun isCollapsed() = topAndBottomOffset != 0
+
+        override fun onStartNestedScroll(
+            parent: CoordinatorLayout,
+            child: AppBarLayout,
+            directTargetChild: View,
+            target: View,
+            nestedScrollAxes: Int,
+            type: Int,
+        ): Boolean {
+            lastTarget = target
+            val canScroll = target.canScrollVertically(1) || target.canScrollVertically(-1) || isCollapsed()
+            return canScroll && super.onStartNestedScroll(parent, child, directTargetChild, target, nestedScrollAxes, type)
+        }
+    }
+
+    /**
+     * Vrai si le grand titre est replié, même en partie. Un tirer-pour-rafraîchir doit alors laisser le geste vers le
+     * bas déplier d'abord le titre (défilement imbriqué), au lieu de le prendre pour lui.
+     */
+    val isLargeTitleCollapsed: Boolean
+        get() {
+            val behavior = (layoutParams as? CoordinatorLayout.LayoutParams)?.behavior as? AppBarLayout.Behavior
+            return largeTitle != null && (behavior?.topAndBottomOffset ?: 0) != 0
+        }
 
     /** Déplie le grand titre (contenu en haut) ou le replie ; sans effet pendant une recherche. */
     fun setLargeTitleExpanded(expanded: Boolean) {
