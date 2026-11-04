@@ -14,6 +14,7 @@ import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.adapters.FilepickerFavoritesAdapter
 import com.klaver.commons.adapters.FilepickerItemsAdapter
 import com.klaver.commons.databinding.DialogFilepickerBinding
+import com.klaver.commons.extensions.applyArdoiseStyle
 import com.klaver.commons.extensions.areSystemAnimationsEnabled
 import com.klaver.commons.extensions.baseConfig
 import com.klaver.commons.extensions.beGone
@@ -138,7 +139,7 @@ class FilePickerDialog(
         }
 
         mDialogView.filepickerPlaceholder.setTextColor(activity.getProperTextColor())
-        mDialogView.filepickerFastscroller.updateColors(activity.getProperPrimaryColor())
+        mDialogView.filepickerFastscroller.applyArdoiseStyle()
         mDialogView.filepickerFabShowHidden.apply {
             beVisibleIf(!showHidden && canAddShowHiddenButton)
             setOnClickListener {

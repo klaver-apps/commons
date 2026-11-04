@@ -127,6 +127,8 @@
         <item name="toolbarStyle">@style/AppToolbar</item>
         <item name="android:popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
         <item name="popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
+        <!-- Barres de défilement système : fines et translucides, comme le pouce ScrollThumbDrawable -->
+        <item name="android:scrollbarThumbVertical">@drawable/ardoise_scrollbar_thumb</item>
     </style>
 
     <!-- Contraste élevé (UiModeManager.getContrast() >= 0.5) : noir et blanc purs, bords surface-edge, pas d'ombre -->
