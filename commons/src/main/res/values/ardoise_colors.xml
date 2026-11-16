@@ -18,6 +18,13 @@
     <color name="ardoise_surface_edge_hc">#5A5A64</color>
     <color name="ardoise_bar">#E0F9F9FB</color>
     <color name="ardoise_bar_hc">#FFFFFF</color>
+    <!-- Bureau (app Linux) : fond du menu de navigation à gauche, fond de la barre des onglets, lavis de survol -->
+    <color name="ardoise_surface_nav">#E9E9EE</color>
+    <color name="ardoise_surface_nav_hc">#F2F2F5</color>
+    <color name="ardoise_surface_tabs">#E9E9EE</color>
+    <color name="ardoise_surface_tabs_hc">#F2F2F5</color>
+    <color name="ardoise_hover">#0F111114</color>
+    <color name="ardoise_hover_hc">#1A000000</color>
     <color name="ardoise_line">#DCDCE2</color>
     <color name="ardoise_line_hc">#5A5A64</color>
     <color name="ardoise_line_strong">#85858F</color>
