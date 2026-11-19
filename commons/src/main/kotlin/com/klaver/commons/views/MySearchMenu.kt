@@ -8,10 +8,13 @@ import com.klaver.commons.helpers.ArdoiseColor
 import android.app.Activity
 import android.content.Context
 import android.util.AttributeSet
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.view.updateLayoutParams
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.AppBarLayout
@@ -210,6 +213,35 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
                 false
             }
         }
+    }
+
+    /** Bouton ajouté à droite du champ de recherche, cf. [setEndView]. */
+    private var endView: View? = null
+
+    /**
+     * Ardoise : un bouton rond à droite du champ de recherche, pour un filtre de l'écran (ex. : les expéditeurs
+     * inconnus de Messages). [view] occupe une cible tactile (48dp) ; la pilule de recherche raccourcit d'autant.
+     */
+    fun setEndView(view: View) {
+        endView?.let { binding.searchBarContainer.removeView(it) }
+        val size = resources.getDimensionPixelSize(R.dimen.ardoise_touch_min)
+        val params = FrameLayout.LayoutParams(size, size, Gravity.END or Gravity.CENTER_VERTICAL)
+        binding.searchBarContainer.addView(view, params)
+        endView = view
+        showEndView(true)
+    }
+
+    /** Affiche ou masque le bouton de [setEndView] ; masqué, la pilule de recherche reprend toute la largeur. */
+    fun showEndView(show: Boolean) {
+        val view = endView ?: return
+        view.beVisibleIf(show)
+        val margin = if (show) {
+            resources.getDimensionPixelSize(R.dimen.ardoise_touch_min) +
+                resources.getDimensionPixelSize(R.dimen.ardoise_space_2)
+        } else {
+            0
+        }
+        binding.toolbarContainer.updateLayoutParams<FrameLayout.LayoutParams> { marginEnd = margin }
     }
 
     fun focusView() {
