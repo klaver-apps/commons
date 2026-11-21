@@ -142,6 +142,7 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import androidx.core.net.toUri
 import com.klaver.commons.helpers.FontHelper
 import com.klaver.commons.helpers.KlaverThankYou
@@ -837,9 +838,15 @@ fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseCon
 val Context.formattingLocale: Locale
     get() = resources.configuration.locales[0] ?: Locale.getDefault()
 
+// DateFormat.getBestDateTimePattern clone un DateTimePatternGenerator ICU à chaque appel : coûteux quand on le
+// rappelle pour chaque ligne d'une liste. Le motif ne dépend que de la locale et du squelette, on le garde en cache.
+private val bestDateTimePatterns = ConcurrentHashMap<Pair<Locale, String>, String>()
+
 /** Le motif localisé le mieux adapté au squelette ICU donné (par exemple `yMMMd`), pour la locale de l'app. */
-fun Context.getBestDateTimePattern(skeleton: String): String =
-    DateFormat.getBestDateTimePattern(formattingLocale, skeleton)
+fun Context.getBestDateTimePattern(skeleton: String): String {
+    val locale = formattingLocale
+    return bestDateTimePatterns.getOrPut(locale to skeleton) { DateFormat.getBestDateTimePattern(locale, skeleton) }
+}
 
 /** Le format de date du téléphone (jour, mois abrégé, année si [withYear]). */
 fun Context.getSystemDateFormat(withYear: Boolean = true): String =
