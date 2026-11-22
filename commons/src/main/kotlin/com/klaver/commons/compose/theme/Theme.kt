@@ -1,5 +1,7 @@
 package com.klaver.commons.compose.theme
 
+import android.content.Context
+import android.content.res.Configuration
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
@@ -23,6 +25,7 @@ import com.klaver.commons.compose.theme.ardoise.rememberReduceMotion
 import com.klaver.commons.compose.theme.model.Theme
 import com.klaver.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
 import com.klaver.commons.helpers.AccentChoice
+import com.klaver.commons.helpers.isNightMode
 
 /**
  * Thème Compose Ardoise : quatre schémas (sombre, clair et leurs versions contrastées), surfaces, textes et
@@ -31,12 +34,15 @@ import com.klaver.commons.helpers.AccentChoice
 @Composable
 internal fun Theme(
     theme: Theme = systemDefaultMaterialYou(),
+    dark: Boolean? = null,
     content: @Composable () -> Unit,
 ) {
     val view = LocalView.current
-    val context = LocalContext.current
-    val baseConfig = remember { context.config }
-    val isDark = isSystemInDarkTheme()
+    val baseContext = LocalContext.current
+    val baseConfig = remember { baseContext.config }
+    val isDark = dark ?: isSystemInDarkTheme()
+    // Les couleurs se lisent dans les ressources du thème demandé : un contexte de nuit (ou de jour) quand [dark] l'impose
+    val context = remember(baseContext, isDark) { baseContext.withNightMode(isDark) }
     val highContrast = rememberHighContrast()
     val reduceMotion = rememberReduceMotion()
     // la clé « theme » est renouvelée à chaque ON_START (AppTheme) : un changement d'accent est donc relu au retour
@@ -48,7 +54,7 @@ internal fun Theme(
 
     SideEffect {
         if (!view.isInEditMode) {
-            updateRecentsAppIcon(baseConfig, context)
+            updateRecentsAppIcon(baseConfig, baseContext)
         }
     }
 
@@ -68,6 +74,15 @@ internal fun Theme(
             }
         },
     )
+}
+
+/** Ce contexte, ou une copie dans le mode nuit [night] quand le sien est l'autre. */
+private fun Context.withNightMode(night: Boolean): Context {
+    if (isNightMode() == night) return this
+    val configuration = Configuration(resources.configuration)
+    configuration.uiMode = (configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+        if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
+    return createConfigurationContext(configuration)
 }
 
 val LocalTheme: ProvidableCompositionLocal<Theme> =
