@@ -578,7 +578,7 @@
     <string name="alarm_warning">Vérifie que l’alarme fonctionne bien avant de t’y fier : les restrictions d’économie de batterie du système peuvent la perturber.</string>
     <string name="reminder_warning">Vérifie que les rappels fonctionnent bien avant de t’y fier : les réglages de batterie et de notifications du téléphone ne doivent pas bloquer leur affichage ni arrêter l’app en arrière-plan.</string>
     <string name="alarm">Alarme</string>
-    <string name="snooze">Répéter</string>
+    <string name="snooze">Reporter</string>
     <string name="dismiss">Rejeter</string>
     <string name="no_reminder">Aucun rappel</string>
     <string name="at_start">Au démarrage</string>
