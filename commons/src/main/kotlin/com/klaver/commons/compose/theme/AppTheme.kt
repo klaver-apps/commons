@@ -12,8 +12,14 @@ import com.klaver.commons.compose.extensions.TransparentSystemBars
 import com.klaver.commons.compose.theme.model.Theme
 import com.klaver.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
 
+/**
+ * The Ardoise theme of an app in Compose. [systemBars]: the theme makes the system bars transparent,
+ * their icons following the theme; `false` for a Compose part embedded in a screen of Views that
+ * colors its bars itself (the editor of a note of Notes, whose bars follow the color of the note).
+ */
 @Composable
 fun AppTheme(
+    systemBars: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val view = LocalView.current
@@ -33,7 +39,7 @@ fun AppTheme(
             currentTheme = getTheme(context = context, materialYouTheme = materialYouTheme)
         }
     }
-    TransparentSystemBars()
+    if (systemBars) TransparentSystemBars()
     Theme(theme = currentTheme) {
         content()
     }
