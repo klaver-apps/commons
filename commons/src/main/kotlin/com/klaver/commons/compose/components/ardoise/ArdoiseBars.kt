@@ -1,6 +1,8 @@
 package com.klaver.commons.compose.components.ardoise
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.height
@@ -28,8 +30,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.klaver.commons.compose.theme.ardoise.ArdoiseElevation
 import com.klaver.commons.compose.theme.ardoise.ArdoisePillShape
@@ -199,13 +203,18 @@ fun ArdoiseNavigationBar(
     }
 }
 
-/** Un élément de menu Ardoise. */
+/**
+ * Un élément de menu Ardoise. [supportingText] : une seconde ligne en caption ink-secondary (la taille
+ * et l'usage d'un choix) ; [selected] : le choix en cours, libellé en semi-gras sur surface-high.
+ */
 data class ArdoiseMenuItem(
     val label: String,
     val onClick: () -> Unit,
     val icon: Painter? = null,
     val destructive: Boolean = false,
     val enabled: Boolean = true,
+    val supportingText: String? = null,
+    val selected: Boolean = false,
 )
 
 /**
@@ -236,10 +245,35 @@ fun ArdoiseDropdownMenu(
             group.forEach { item ->
                 val contentColor = if (item.destructive) colors.danger else colors.ink
                 DropdownMenuItem(
-                    text = { Text(text = item.label, style = MaterialTheme.typography.bodyLarge) },
+                    text = {
+                        val label = @Composable {
+                            Text(
+                                text = item.label,
+                                style = MaterialTheme.typography.bodyLarge,
+                                fontWeight = if (item.selected) FontWeight.SemiBold else null,
+                            )
+                        }
+                        if (item.supportingText == null) {
+                            label()
+                        } else {
+                            Column(modifier = Modifier.padding(vertical = ArdoiseSpacing.s2)) {
+                                label()
+                                Text(
+                                    text = item.supportingText,
+                                    style = ArdoiseTheme.textStyles.caption,
+                                    color = colors.inkSecondary,
+                                )
+                            }
+                        }
+                    },
                     onClick = {
                         onDismissRequest()
                         item.onClick()
+                    },
+                    modifier = if (item.selected) {
+                        Modifier.background(colors.surfaceHigh).semantics { selected = true }
+                    } else {
+                        Modifier
                     },
                     enabled = item.enabled,
                     leadingIcon = item.icon?.let { painter -> { Icon(painter = painter, contentDescription = null) } },
