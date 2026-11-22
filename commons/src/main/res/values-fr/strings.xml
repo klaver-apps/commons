@@ -151,7 +151,7 @@
     <string name="no_storage_permissions">L’autorisation d’accès au stockage est nécessaire</string>
     <string name="no_contacts_permission">L’autorisation d’accès aux contacts est nécessaire</string>
     <string name="no_camera_permissions">L’autorisation d’accès à la caméra est nécessaire</string>
-    <string name="no_audio_permissions">L’autorisation d’accès aux paramètres audio est nécessaire</string>
+    <string name="no_audio_permissions">Autorise le micro pour enregistrer</string>
     <string name="no_permission">Pas d’autorisation</string>
     <string name="allow_notifications_incoming_messages">Autorise l’app à afficher des notifications pour voir les messages entrants.</string>
     <string name="allow_alarm_scheduled_messages">Autorise l’app à utiliser les alarmes pour envoyer les messages programmés.</string>
@@ -298,7 +298,7 @@
     <string name="theme">Thème de l’application</string>
     <string name="changing_color_description">Modifier une couleur la fera passer au thème personnalisé</string>
     <string name="save">Enregistrer</string>
-    <string name="discard">Annuler</string>
+    <string name="discard">Abandonner</string>
     <string name="undo_changes">Annuler les modifications</string>
     <string name="undo_changes_confirmation">Annuler les modifications ?</string>
     <string name="cannot_be_undone">Cette action ne peut pas être annulée.</string>
@@ -588,7 +588,7 @@
     <string name="no_sound">Aucune sonnerie</string>
     <string name="during_day_at_hh_mm">Au cours de la journée à hh:mm</string>
     <string name="during_day_at">Au cours de la journée à %1$02d:%2$02d</string>
-    <string name="settings">Paramètres</string>
+    <string name="settings">Réglages</string>
     <string name="general_settings">Général</string>
     <string name="color_customization">Aspect et comportement</string>
     <string name="customize_colors">Personnaliser l’apparence</string>
