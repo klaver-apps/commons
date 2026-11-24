@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -51,8 +52,8 @@ class AppearanceActivity : BaseComposeActivity() {
                     },
                     initialAccent = AccentChoice.fromId(baseConfig.accentChoice),
                     onAccentChange = { choice ->
+                        // the Compose theme observes this setting: the screen recolors in place, no recreate()
                         baseConfig.accentChoice = choice.id
-                        recreate()
                     },
                     openDisplaySettings = { startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS)) },
                 )
@@ -73,6 +74,7 @@ private fun AppearanceScreen(
     openDisplaySettings: () -> Unit,
 ) {
     var themeIndex by remember { mutableIntStateOf(THEME_MODES.indexOf(initialThemeMode).coerceAtLeast(0)) }
+    var accent by remember { mutableStateOf(initialAccent) }
     SimpleColumnScaffold(title = stringResource(R.string.appearance), goBack = goBack) {
         val themeLabel = stringResource(R.string.theme_mode)
         ArdoiseListGroup(header = themeLabel) {
@@ -92,7 +94,13 @@ private fun AppearanceScreen(
             )
         }
         ArdoiseListGroup(header = stringResource(R.string.accent_color)) {
-            ArdoiseAccentPicker(selected = initialAccent, onSelect = onAccentChange)
+            ArdoiseAccentPicker(
+                selected = accent,
+                onSelect = { choice ->
+                    accent = choice
+                    onAccentChange(choice)
+                },
+            )
         }
         ArdoiseListGroup(footer = stringResource(R.string.appearance_footer)) {
             ArdoiseListRow(
