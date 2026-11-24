@@ -3,6 +3,8 @@ package com.klaver.commons.compose.components.ardoise
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,7 +25,9 @@ import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -126,11 +130,15 @@ fun ArdoiseAccentPicker(
         AccentChoice.entries.forEach { choice ->
             val roles = choice.roles(context, colors.isHighContrast)
             val isSelected = choice == selected
+            val interactionSource = remember { MutableInteractionSource() }
             Column(
                 modifier = Modifier
                     .widthIn(min = ArdoiseSizes.touchMin)
                     .selectable(
                         selected = isSelected,
+                        interactionSource = interactionSource,
+                        // The ripple is drawn on the round swatch below, not on the whole column.
+                        indication = null,
                         role = Role.RadioButton,
                         onClick = {
                             view.performHapticFeedback(HapticFeedbackConstants.SEGMENT_TICK)
@@ -143,6 +151,8 @@ fun ArdoiseAccentPicker(
                 Box(
                     modifier = Modifier
                         .size(ArdoiseSizes.touchMin)
+                        .clip(CircleShape)
+                        .indication(interactionSource, ripple())
                         .then(
                             if (isSelected) {
                                 Modifier.border(ArdoiseSizes.controlBorder, colors.ink, CircleShape)
