@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat.Type
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.databinding.InitialPermissionPageBinding
@@ -163,6 +164,14 @@ internal class InitialPermissionsFlow(
             val bars = insets.getInsetsIgnoringVisibility(Type.systemBars() or Type.displayCutout())
             view.updatePaddingWithBase(top = bars.top, bottom = bars.bottom)
             insets
+        }
+        // on a large screen the page is a centered reading column (Ardoise, at most 640dp wide)
+        val maxWidth = activity.resources.getDimensionPixelSize(R.dimen.ardoise_reading_max_width)
+        binding.root.addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
+            val side = ((right - left - maxWidth) / 2).coerceAtLeast(0)
+            if (view.paddingLeft != side || view.paddingRight != side) {
+                view.post { view.updatePadding(left = side, right = side) }
+            }
         }
         container.addView(binding.root, ViewGroup.LayoutParams(MATCH_PARENT, MATCH_PARENT))
         ViewCompat.requestApplyInsets(binding.root)
