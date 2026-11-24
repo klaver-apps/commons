@@ -36,6 +36,14 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(LAST_VERSION, 0)
         set(lastVersion) = prefs.edit().putInt(LAST_VERSION, lastVersion).apply()
 
+    /**
+     * Index of the next first-launch step, see BaseSimpleActivity.requestInitialPermissions(). A step is done once
+     * answered (granted, refused or "Not now"); "Skip" sets it to the number of steps.
+     */
+    var initialPermissionStep: Int
+        get() = prefs.getInt(INITIAL_PERMISSION_STEP, 0)
+        set(initialPermissionStep) = prefs.edit().putInt(INITIAL_PERMISSION_STEP, initialPermissionStep).apply()
+
     var primaryAndroidDataTreeUri: String
         get() = prefs.getString(PRIMARY_ANDROID_DATA_TREE_URI, "")!!
         set(uri) = prefs.edit().putString(PRIMARY_ANDROID_DATA_TREE_URI, uri).apply()

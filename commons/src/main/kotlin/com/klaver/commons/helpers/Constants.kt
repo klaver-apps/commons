@@ -77,6 +77,8 @@ const val YEAR_SECONDS = YEAR_MINUTES * 60
 const val PREFS_KEY = "Prefs"
 const val APP_RUN_COUNT = "app_run_count"
 const val LAST_VERSION = "last_version"
+// same key as Calendar's former Config.initialPermissionsStep (same steps, same order): its progress carries over
+const val INITIAL_PERMISSION_STEP = "initial_permissions_step"
 const val SD_TREE_URI = "tree_uri_2"
 const val PRIMARY_ANDROID_DATA_TREE_URI = "primary_android_data_tree_uri_2"
 const val OTG_ANDROID_DATA_TREE_URI = "otg_android_data_tree__uri_2"

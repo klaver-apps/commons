@@ -927,4 +927,7 @@
     <string name="permission_location">Autorise l’accès à la position pour utiliser cette fonction.</string>
     <string name="notifications_off">Les notifications sont désactivées. Active-les dans les réglages pour les recevoir.</string>
     <string name="phone_call_permission_needed">Autorise l’app à passer des appels dans les réglages.</string>
+    <string name="initial_permission_allow">Autoriser</string>
+    <string name="initial_permission_skip">Passer</string>
+    <string name="initial_permission_progress">%1$d sur %2$d</string>
 </resources>

@@ -115,6 +115,7 @@ import com.klaver.commons.helpers.REQUEST_CODE_SET_DEFAULT_CALLER_ID
 import com.klaver.commons.helpers.REQUEST_CODE_SET_DEFAULT_DIALER
 import com.klaver.commons.helpers.SD_OTG_SHORT
 import com.klaver.commons.helpers.SELECT_EXPORT_SETTINGS_FILE_INTENT
+import com.klaver.commons.helpers.InitialPermissionsFlow
 import com.klaver.commons.helpers.ensureBackgroundThread
 import com.klaver.commons.helpers.getConflictResolution
 import com.klaver.commons.helpers.isQPlus
@@ -124,6 +125,7 @@ import com.klaver.commons.helpers.isUpsideDownCakePlus
 import com.klaver.commons.helpers.sumByLong
 import com.klaver.commons.interfaces.CopyMoveListener
 import com.klaver.commons.models.FileDirItem
+import com.klaver.commons.models.InitialPermissionStep
 import com.klaver.commons.views.MyAppBarLayout
 import java.io.File
 import java.io.OutputStream
@@ -1207,6 +1209,28 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
                 )
             }
         }
+    }
+
+    /**
+     * Klaver first launch: asks the app's runtime permissions one after the other, one full-screen page per
+     * [InitialPermissionStep] (icon, title, rationale, "Allow", "Not now", "Skip" and the "1 of 3" progress), laid
+     * over the activity. "Allow" opens the system request; "Not now" goes to the next step; "Skip" ends the flow.
+     * A granted step can chain an [com.klaver.commons.models.InitialPermissionSubStep] (see
+     * [InitialPermissionStep.onGranted]). A refusal never blocks: the request made when a feature is used stays
+     * as a safety net.
+     *
+     * The index of the next step is kept in [com.klaver.commons.helpers.BaseConfig.initialPermissionStep]: a step
+     * is done once answered, so the flow resumes where it stopped and is never shown again once finished. Only
+     * add new steps at the end of [steps] (an existing user then sees only them), never reorder them. A step
+     * whose permissions are already granted shows no page.
+     *
+     * Call it from `onCreate` on every creation: once the steps are done, [onDone] runs at once and nothing is
+     * shown; otherwise the page of the current step comes back after a recreation. [onDone] runs after the last
+     * step or "Skip", not if the activity goes away during the flow. Back is not intercepted: it leaves the
+     * activity, and the same step comes back at the next launch.
+     */
+    fun requestInitialPermissions(steps: List<InitialPermissionStep>, onDone: () -> Unit = {}) {
+        InitialPermissionsFlow(this, steps, onDone).start()
     }
 
     fun handleNotificationPermission(callback: (granted: Boolean) -> Unit) {
