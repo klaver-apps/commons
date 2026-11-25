@@ -1,5 +1,7 @@
 package com.klaver.commons.views
 
+import android.os.Bundle
+import android.os.Parcelable
 import android.view.inputmethod.EditorInfo
 import com.klaver.commons.extensions.beVisibleIf
 import com.klaver.commons.extensions.getProperTextColor
@@ -14,6 +16,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.os.BundleCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
@@ -248,6 +251,32 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         binding.topToolbarSearch.requestFocus()
     }
 
+    /**
+     * The open state survives a recreation (rotation, theme, font size): otherwise the restored field kept its text
+     * and its focus while the search stayed closed, and typing searched nothing any more.
+     */
+    override fun onSaveInstanceState(): Parcelable = Bundle().apply {
+        putParcelable(STATE_SUPER, super.onSaveInstanceState())
+        putBoolean(STATE_SEARCH_OPEN, isSearchOpen)
+    }
+
+    override fun onRestoreInstanceState(state: Parcelable?) {
+        if (state !is Bundle) {
+            super.onRestoreInstanceState(state)
+            return
+        }
+
+        super.onRestoreInstanceState(BundleCompat.getParcelable(state, STATE_SUPER, Parcelable::class.java))
+        if (state.getBoolean(STATE_SEARCH_OPEN)) {
+            // once the text of the field is restored (after this view), so that the screen searches the restored query
+            post {
+                if (!isSearchOpen) {
+                    openSearch()
+                }
+            }
+        }
+    }
+
     private fun openSearch() {
         isSearchOpen = true
         onSearchOpenListener?.invoke()
@@ -303,5 +332,10 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         binding.topToolbarSearch.setTextColor(context.getProperTextColor())
         binding.topToolbarSearch.setHintTextColor(context.getArdoiseColor(ArdoiseColor.PLACEHOLDER))
         (context as? BaseSimpleActivity)?.updateTopBarColors(this, backgroundColor)
+    }
+
+    private companion object {
+        const val STATE_SUPER = "search_menu_super_state"
+        const val STATE_SEARCH_OPEN = "search_menu_open"
     }
 }
