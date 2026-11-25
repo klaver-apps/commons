@@ -571,11 +571,15 @@ fun Context.getSizeFromContentUri(uri: Uri): Long {
 
 fun Context.getMyContentProviderCursorLoader() = CursorLoader(this, MyContentProvider.MY_CONTENT_URI, null, null, null, null)
 
-fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean) = try {
+/**
+ * The private contacts shared by Klaver Contacts. A plain query, not a CursorLoader: the loader needs a Looper (it
+ * creates a Handler), so it threw on the background threads this is called from and gave no contact.
+ */
+fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean): Cursor? = try {
     val getFavoritesOnly = if (favoritesOnly) "1" else "0"
     val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
     val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
-    CursorLoader(this, MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null).loadInBackground()
+    contentResolver.query(MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null)
 } catch (e: Exception) {
     null
 }
