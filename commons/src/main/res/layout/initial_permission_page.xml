@@ -4,6 +4,7 @@
     activity. Top: progress ("1 of 3", subtext ink-secondary) and "Skip" (plain). Center: 48dp icon in a 96dp
     accent-soft circle, title in large-title, rationale in body ink-secondary, optional content of a sub-step.
     Bottom: main action (filled lg) and "Not now" (plain lg).
+    In a window under 480dp tall (a phone in landscape), no icon and less space around (InitialPermissionsFlow).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -50,6 +51,7 @@
         android:fillViewport="true">
 
         <LinearLayout
+            android:id="@+id/initial_permission_body"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
@@ -98,6 +100,7 @@
     </androidx.core.widget.NestedScrollView>
 
     <LinearLayout
+        android:id="@+id/initial_permission_buttons"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"

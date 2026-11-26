@@ -8,6 +8,7 @@ import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat.Type
 import androidx.core.view.isVisible
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
@@ -165,6 +166,9 @@ internal class InitialPermissionsFlow(
             view.updatePaddingWithBase(top = bars.top, bottom = bars.bottom)
             insets
         }
+        if (activity.resources.configuration.screenHeightDp < SHORT_WINDOW_HEIGHT_DP) {
+            binding.compactForShortWindow()
+        }
         // on a large screen the page is a centered reading column (Ardoise, at most 640dp wide)
         val maxWidth = activity.resources.getDimensionPixelSize(R.dimen.ardoise_reading_max_width)
         binding.root.addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
@@ -185,4 +189,20 @@ internal class InitialPermissionsFlow(
         page = null
         onDone()
     }
+}
+
+// under it, a window is short (Android window size classes: compact height)
+private const val SHORT_WINDOW_HEIGHT_DP = 480
+
+/**
+ * A short window (a phone in landscape) keeps room for the title and the text between the pinned top bar and
+ * buttons: no icon, and less space above the title and around the buttons (BUG-35 of Calendar).
+ */
+private fun InitialPermissionPageBinding.compactForShortWindow() {
+    val res = root.resources
+    val small = res.getDimensionPixelSize(R.dimen.ardoise_space_2)
+    initialPermissionIcon.isVisible = false
+    initialPermissionTitle.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = 0 }
+    initialPermissionBody.updatePadding(top = small)
+    initialPermissionButtons.updatePadding(top = small, bottom = res.getDimensionPixelSize(R.dimen.ardoise_space_4))
 }
