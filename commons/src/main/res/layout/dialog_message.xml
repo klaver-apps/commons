@@ -2,8 +2,11 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/message_scrollview"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:defaultFocusHighlightEnabled="false">
 
+    <!-- no focus highlight: out of touch mode (a key, a hardware keyboard), the dialog focuses this scroll view first,
+         and the highlight drew a lighter band around the message -->
     <com.klaver.commons.views.MyTextView
         android:id="@+id/message"
         android:layout_width="match_parent"
