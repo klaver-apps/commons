@@ -2,6 +2,7 @@ package com.klaver.commons.views
 
 import com.klaver.commons.extensions.performToggleHaptic
 import android.graphics.Color
+import android.graphics.drawable.Drawable
 import android.view.HapticFeedbackConstants
 import com.klaver.commons.helpers.getAccentRoles
 import com.klaver.commons.helpers.getArdoiseColor
@@ -24,9 +25,21 @@ open class MyMaterialSwitch : MaterialSwitch {
 
     constructor(context: Context, attrs: AttributeSet, defStyle: Int) : super(context, attrs, defStyle)
 
+    // Null while the super constructor runs (it may call setChecked before this class is initialized).
+    private var checkIcon: Drawable? = null
+
     init {
-        // Ardoise : la coche du pouce est toujours affichée quand l'interrupteur est activé
-        thumbIconDrawable = AppCompatResources.getDrawable(context, R.drawable.ardoise_ic_check)
+        // Ardoise: the check shows on the thumb only when the switch is on; off, the thumb stays small and empty
+        // (MaterialSwitch grows the off thumb as soon as any icon is set, so the icon is removed instead).
+        checkIcon = AppCompatResources.getDrawable(context, R.drawable.ardoise_ic_check)
+        updateThumbIcon()
+    }
+
+    private fun updateThumbIcon() {
+        val icon = if (isChecked) checkIcon else null
+        if (thumbIconDrawable !== icon) {
+            thumbIconDrawable = icon
+        }
     }
 
     @Deprecated("Ardoise : la coche est toujours affichée quand l'interrupteur est activé.")
@@ -36,6 +49,9 @@ open class MyMaterialSwitch : MaterialSwitch {
     override fun setChecked(checked: Boolean) {
         val changed = checked != isChecked
         super.setChecked(checked)
+        if (checkIcon != null) {
+            updateThumbIcon()
+        }
         // retour haptique TOGGLE_ON / TOGGLE_OFF (le réglage système « Retour tactile » s'applique)
         if (changed && isAttachedToWindow) {
             performToggleHaptic(checked)
