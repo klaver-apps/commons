@@ -82,8 +82,10 @@
 
             <com.klaver.commons.views.MyTextView
                 android:id="@+id/color_picker_old_hex"
-                android:layout_width="@dimen/colorpicker_color_width"
+                android:layout_width="wrap_content"
                 android:layout_height="match_parent"
+                android:minWidth="@dimen/colorpicker_color_width"
+                android:maxLines="1"
                 android:layout_centerInParent="true"
                 android:layout_toStartOf="@+id/color_picker_hex_arrow"
                 android:gravity="center"
