@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise (SearchField) : pilule de 48dp sur surface-high, loupe à gauche, bouton pour effacer à droite. -->
+<!-- Ardoise (SearchField) : pilule de 48dp sur surface-high, loupe à gauche, bouton pour effacer à droite.
+     No default focus highlight: the container takes the focus when the field drops it (search validated), and outside
+     touch mode Android drew a rectangle behind the pill. No extract UI: a full-screen white IME editor in landscape. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -20,6 +22,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/ardoise_touch_min"
             android:background="@drawable/search_menu_background"
+            android:defaultFocusHighlightEnabled="false"
             android:focusableInTouchMode="true"
             tools:ignore="UselessParent">
 
@@ -41,10 +44,11 @@
                 android:layout_toStartOf="@+id/top_toolbar_search_clear"
                 android:layout_toEndOf="@+id/top_toolbar_search_icon"
                 android:background="@null"
+                android:defaultFocusHighlightEnabled="false"
                 android:ellipsize="end"
                 android:gravity="start|center_vertical"
                 android:hint="@string/search"
-                android:imeOptions="actionSearch"
+                android:imeOptions="actionSearch|flagNoExtractUi"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:lines="1"
