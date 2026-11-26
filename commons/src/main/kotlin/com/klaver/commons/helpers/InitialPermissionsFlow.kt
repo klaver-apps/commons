@@ -3,6 +3,7 @@ package com.klaver.commons.helpers
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.widget.LinearLayout
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.core.view.ViewCompat
@@ -195,8 +196,9 @@ internal class InitialPermissionsFlow(
 private const val SHORT_WINDOW_HEIGHT_DP = 480
 
 /**
- * A short window (a phone in landscape) keeps room for the title and the text between the pinned top bar and
- * buttons: no icon, and less space above the title and around the buttons (BUG-35 of Calendar).
+ * A short window (a phone in landscape) keeps room for the title, the text and the content of a sub-step (a list to
+ * check) between the pinned top bar and buttons: no icon, less space above the title and around the buttons, and the
+ * two buttons on one row, "Not now" then the main action at the end as in a dialog (BUG-35 of Calendar).
  */
 private fun InitialPermissionPageBinding.compactForShortWindow() {
     val res = root.resources
@@ -205,4 +207,17 @@ private fun InitialPermissionPageBinding.compactForShortWindow() {
     initialPermissionTitle.updateLayoutParams<ViewGroup.MarginLayoutParams> { topMargin = 0 }
     initialPermissionBody.updatePadding(top = small)
     initialPermissionButtons.updatePadding(top = small, bottom = res.getDimensionPixelSize(R.dimen.ardoise_space_4))
+    initialPermissionButtons.orientation = LinearLayout.HORIZONTAL
+    initialPermissionButtons.removeView(initialPermissionLater)
+    initialPermissionButtons.addView(initialPermissionLater, 0)
+    initialPermissionLater.updateLayoutParams<LinearLayout.LayoutParams> {
+        width = 0
+        weight = 1f
+        topMargin = 0
+    }
+    initialPermissionAction.updateLayoutParams<LinearLayout.LayoutParams> {
+        width = 0
+        weight = 1f
+        marginStart = small
+    }
 }
