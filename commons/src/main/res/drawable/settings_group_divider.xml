@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Séparateur entre deux réglages d'un groupe, aligné sur le texte -->
+<!-- Séparateur entre deux réglages d'un groupe, aligné sur le texte des deux côtés -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:insetLeft="@dimen/settings_label_start_margin">
+    android:insetLeft="@dimen/settings_label_start_margin"
+    android:insetRight="@dimen/settings_label_start_margin">
     <shape android:shape="rectangle">
         <solid android:color="?attr/colorOutlineVariant" />
         <size android:height="@dimen/ardoise_line_width" />
