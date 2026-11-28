@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : menu sur surface-raised, radius-md, padding vertical space-2 -->
+<!-- Ardoise : menu sur surface-raised, radius-md, padding vertical space-2, fine bordure line
+     (surface-edge en contraste élevé) -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="?attr/colorSurfaceContainerHigh" />
     <corners android:radius="@dimen/ardoise_radius_md" />
     <stroke
         android:width="@dimen/ardoise_line_width"
-        android:color="?attr/ardoiseSurfaceEdge" />
+        android:color="?attr/ardoiseMenuEdge" />
     <padding
         android:bottom="@dimen/ardoise_space_2"
         android:top="@dimen/ardoise_space_2" />

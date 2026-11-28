@@ -1,9 +1,12 @@
 package com.klaver.commons.compose.lists
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
@@ -32,30 +35,33 @@ fun SimpleScaffoldTopBar(
     contrastColor: Color,
     goBack: () -> Unit,
 ) {
-    TopAppBar(
-        title = {
-            Text(
-                text = title,
-                modifier = Modifier.fillMaxWidth(),
-                color = scrolledColor,
-                // Ardoise : « title » (24sp, 650), le titre d'un écran secondaire
-                style = SimpleTheme.typography.headlineSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        },
-        navigationIcon = {
-            SimpleNavigationIcon(
-                goBack = goBack,
-                navigationIconInteractionSource = navigationIconInteractionSource,
-                iconColor = scrolledColor
-            )
-        },
-        scrollBehavior = scrollBehavior,
-        colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
-        modifier = modifier.topAppBarPaddings(),
-        windowInsets = topAppBarInsets()
-    )
+    Column(modifier = modifier) {
+        TopAppBar(
+            title = {
+                Text(
+                    text = title,
+                    modifier = Modifier.fillMaxWidth(),
+                    color = scrolledColor,
+                    // Ardoise : « title » (24sp, 650), le titre d'un écran secondaire
+                    style = SimpleTheme.typography.headlineSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            },
+            navigationIcon = {
+                SimpleNavigationIcon(
+                    goBack = goBack,
+                    navigationIconInteractionSource = navigationIconInteractionSource,
+                    iconColor = scrolledColor
+                )
+            },
+            scrollBehavior = scrollBehavior,
+            colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
+            modifier = Modifier.topAppBarPaddings(),
+            windowInsets = topAppBarInsets()
+        )
+        TopAppBarScrollLine(colorTransitionFraction)
+    }
 }
 
 @Composable
@@ -70,22 +76,25 @@ fun SimpleScaffoldTopBar(
     contrastColor: Color,
     goBack: () -> Unit,
 ) {
-    TopAppBar(
-        title = {
-            title(scrolledColor)
-        },
-        navigationIcon = {
-            SimpleNavigationIcon(
-                goBack = goBack,
-                navigationIconInteractionSource = navigationIconInteractionSource,
-                iconColor = scrolledColor
-            )
-        },
-        scrollBehavior = scrollBehavior,
-        colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
-        modifier = modifier.topAppBarPaddings(),
-        windowInsets = topAppBarInsets()
-    )
+    Column(modifier = modifier) {
+        TopAppBar(
+            title = {
+                title(scrolledColor)
+            },
+            navigationIcon = {
+                SimpleNavigationIcon(
+                    goBack = goBack,
+                    navigationIconInteractionSource = navigationIconInteractionSource,
+                    iconColor = scrolledColor
+                )
+            },
+            scrollBehavior = scrollBehavior,
+            colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
+            modifier = Modifier.topAppBarPaddings(),
+            windowInsets = topAppBarInsets()
+        )
+        TopAppBarScrollLine(colorTransitionFraction)
+    }
 }
 
 @Composable
@@ -101,22 +110,45 @@ fun SimpleScaffoldTopBar(
     contrastColor: Color,
     goBack: () -> Unit,
 ) {
-    TopAppBar(
-        title = {
-            title(scrolledColor)
-        },
-        navigationIcon = {
-            SimpleNavigationIcon(
-                goBack = goBack,
-                navigationIconInteractionSource = navigationIconInteractionSource,
-                iconColor = scrolledColor
-            )
-        },
-        actions = actions,
-        scrollBehavior = scrollBehavior,
-        colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
-        modifier = modifier.topAppBarPaddings(),
-        windowInsets = topAppBarInsets()
+    Column(modifier = modifier) {
+        TopAppBar(
+            title = {
+                title(scrolledColor)
+            },
+            navigationIcon = {
+                SimpleNavigationIcon(
+                    goBack = goBack,
+                    navigationIconInteractionSource = navigationIconInteractionSource,
+                    iconColor = scrolledColor
+                )
+            },
+            actions = actions,
+            scrollBehavior = scrollBehavior,
+            colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
+            modifier = Modifier.topAppBarPaddings(),
+            windowInsets = topAppBarInsets()
+        )
+        TopAppBarScrollLine(colorTransitionFraction)
+    }
+}
+
+/**
+ * Ardoise : un trait `line` sous la barre une fois que le contenu passe dessous. Il apparaît avec la couleur `bar`
+ * (même seuil que la couleur de TopAppBar sur [colorTransitionFraction]), invisible au repos.
+ */
+@Composable
+fun TopAppBarScrollLine(colorTransitionFraction: Float, modifier: Modifier = Modifier) {
+    val line = ArdoiseTheme.colors.line
+    // same threshold as the container color of TopAppBar, which switches to `bar` past 0.01
+    val visibility by animateFloatAsState(
+        targetValue = if (colorTransitionFraction > 0.01f) 1f else 0f,
+        animationSpec = tween(durationMillis = 250),
+        label = "topAppBarScrollLine",
+    )
+    HorizontalDivider(
+        modifier = modifier,
+        thickness = ArdoiseSizes.line,
+        color = line.copy(alpha = line.alpha * visibility),
     )
 }
 

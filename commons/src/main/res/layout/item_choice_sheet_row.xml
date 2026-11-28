@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : une ligne d'une ListGroup `choice` (56dp minimum, body), coche accent en fin sur le choix courant -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ripple_background"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/ardoise_row_min"
+    android:orientation="horizontal"
+    android:paddingHorizontal="@dimen/ardoise_space_4"
+    android:paddingVertical="@dimen/ardoise_space_2">
+
+    <TextView
+        android:id="@+id/choice_row_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:textAppearance="@style/TextAppearance.Ardoise.Body"
+        android:textColor="?android:attr/textColorPrimary"
+        tools:text="Choice" />
+
+    <ImageView
+        android:id="@+id/choice_row_check"
+        android:layout_width="@dimen/ardoise_icon"
+        android:layout_height="@dimen/ardoise_icon"
+        android:layout_marginStart="@dimen/ardoise_space_3"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ardoise_ic_check"
+        android:visibility="gone"
+        tools:visibility="visible" />
+
+</LinearLayout>

@@ -2,6 +2,7 @@ package com.klaver.commons.compose.theme.ardoise
 
 import android.app.UiModeManager
 import android.provider.Settings
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.widthIn
@@ -99,6 +100,17 @@ fun rememberReduceMotion(): Boolean {
 fun Modifier.ardoiseSurfaceEdge(shape: Shape = RectangleShape): Modifier {
     val colors = LocalArdoiseColors.current
     return if (colors.isHighContrast) border(ArdoiseSizes.line, colors.surfaceEdge, shape) else this
+}
+
+/**
+ * Border of a menu (dropdown / overflow): a thin `line` border in the standard themes, surface-edge in high
+ * contrast (one border only, it replaces [ardoiseSurfaceEdge]).
+ */
+@Composable
+@ReadOnlyComposable
+fun ardoiseMenuBorder(): BorderStroke {
+    val colors = LocalArdoiseColors.current
+    return BorderStroke(ArdoiseSizes.line, if (colors.isHighContrast) colors.surfaceEdge else colors.line)
 }
 
 /**

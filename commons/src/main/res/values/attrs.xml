@@ -3,6 +3,8 @@
     <!-- Ardoise : jetons sans rôle Material équivalent, résolus par le thème (standard ou contraste élevé) -->
     <attr name="ardoiseSurfaceEdge" format="color" />
     <attr name="ardoiseBar" format="color" />
+    <!-- Border of popup / overflow menus: line in the standard themes, surface-edge in high contrast -->
+    <attr name="ardoiseMenuEdge" format="color" />
 
     <attr name="applyWindowInsets" format="boolean" />
 

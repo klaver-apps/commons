@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
@@ -105,7 +106,10 @@ fun ArdoiseListGroup(
     }
 }
 
-/** Séparateur entre deux lignes d'un groupe, en retrait (56dp avec une icône de tête : 16 + 32 + 12). */
+/**
+ * Séparateur entre deux lignes d'un groupe, aligné sur le texte : en retrait de 16dp des deux côtés ; avec une icône
+ * de tête, aligné sur le texte au début (16 + 32 + 12 = 60dp) et jusqu'au bord de fin.
+ */
 @Composable
 fun ArdoiseListDivider(modifier: Modifier = Modifier, hasLeadingIcon: Boolean = false) {
     val start = if (hasLeadingIcon) {
@@ -113,8 +117,9 @@ fun ArdoiseListDivider(modifier: Modifier = Modifier, hasLeadingIcon: Boolean = 
     } else {
         ArdoiseSpacing.s4
     }
+    val end = if (hasLeadingIcon) 0.dp else ArdoiseSpacing.s4
     HorizontalDivider(
-        modifier = modifier.padding(start = start),
+        modifier = modifier.padding(start = start, end = end),
         thickness = ArdoiseSizes.line,
         color = MaterialTheme.colorScheme.outlineVariant,
     )

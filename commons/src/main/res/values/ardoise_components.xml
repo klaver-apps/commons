@@ -105,12 +105,18 @@
     </style>
 
     <!--
-        Groupe d'une page de réglages (modèle de File-Manager) : un filet aligné sur le texte entre deux lignes.
+        Groupe d'une page de réglages (modèle de File-Manager) : un filet aligné sur le texte, en retrait des deux côtés,
+        entre deux lignes.
         Page : SettingsSectionLabelStyle, puis ce groupe, puis éventuellement Widget.Ardoise.SettingsGroupFooter.
     -->
     <style name="Widget.Ardoise.SettingsGroup.Divided">
         <item name="android:divider">@drawable/settings_group_divider</item>
         <item name="android:showDividers">middle</item>
+    </style>
+
+    <!-- Même groupe quand ses lignes ont une icône de tête : le filet commence sous le texte, après l'icône -->
+    <style name="Widget.Ardoise.SettingsGroup.Divided.Icon">
+        <item name="android:divider">@drawable/settings_group_divider_icon</item>
     </style>
 
     <!-- Note sous un groupe de réglages : subtext ink-secondary, aligné sur le texte des lignes -->

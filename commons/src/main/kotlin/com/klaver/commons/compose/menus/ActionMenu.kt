@@ -35,7 +35,7 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
-import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
+import com.klaver.commons.compose.theme.ardoise.ardoiseMenuBorder
 
 /**
  * Essentially a wrapper around a lambda function to give it a name and icon
@@ -154,15 +154,15 @@ fun ActionMenu(
                 )
             }
         }
-        // Ardoise (Menu) : surface-raised, radius-md, ombre shadow-float
+        // Ardoise (Menu) : surface-raised, radius-md, ombre shadow-float, fine bordure `line`
         DropdownMenu(
-            modifier = Modifier.ardoiseSurfaceEdge(ArdoiseShapes.medium),
             expanded = isMenuVisible,
             onDismissRequest = { onMenuToggle(false) },
             shape = ArdoiseShapes.medium,
             containerColor = dialogContainerColor,
             tonalElevation = ArdoiseElevation.none,
             shadowElevation = ArdoiseTheme.floatElevation,
+            border = ardoiseMenuBorder(),
         ) {
             for (item in overflowActions) {
                 key(item.hashCode()) {

@@ -38,6 +38,7 @@
         <item name="colorControlHighlight">@color/ardoise_state_pressed</item>
         <item name="android:navigationBarColor">@color/ardoise_bg</item>
         <item name="ardoiseSurfaceEdge">@color/ardoise_surface_edge</item>
+        <item name="ardoiseMenuEdge">@color/ardoise_line</item>
         <item name="ardoiseBar">@color/ardoise_bar</item>
         <item name="colorPrimary">@color/ardoise_accent</item>
         <item name="colorOnPrimary">@color/ardoise_on_accent</item>
@@ -165,6 +166,7 @@
         <item name="colorControlHighlight">@color/ardoise_state_pressed_hc</item>
         <item name="android:navigationBarColor">@color/ardoise_bg_hc</item>
         <item name="ardoiseSurfaceEdge">@color/ardoise_surface_edge_hc</item>
+        <item name="ardoiseMenuEdge">@color/ardoise_surface_edge_hc</item>
         <item name="ardoiseBar">@color/ardoise_bar_hc</item>
         <item name="colorPrimary">@color/ardoise_accent</item>
         <item name="colorOnPrimary">@color/ardoise_on_accent</item>

@@ -34,6 +34,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.painterResource
 import com.klaver.commons.compose.theme.ardoise.ArdoiseMotion
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
+import com.klaver.commons.compose.theme.ardoise.ArdoiseElevation
+import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
+import com.klaver.commons.compose.theme.ardoise.ardoiseMenuBorder
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTextStyles
 import androidx.compose.ui.draw.drawBehind
@@ -416,7 +419,12 @@ private fun BlockedNumberTrailingContent(modifier: Modifier = Modifier, onDelete
         //https://github.com/JetBrains/compose-multiplatform/issues/1878 same in M3, remove the top and bottom margin blocker
         expanded = isMenuVisible,
         onDismissRequest = dismissMenu,
-        modifier = modifier
+        modifier = modifier,
+        shape = ArdoiseShapes.medium,
+        containerColor = ArdoiseTheme.colors.surfaceRaised,
+        tonalElevation = ArdoiseElevation.none,
+        shadowElevation = ArdoiseTheme.floatElevation,
+        border = ardoiseMenuBorder(),
     ) {
         SimpleDropDownMenuItem(onClick = {
             onCopy()

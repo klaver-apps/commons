@@ -38,6 +38,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.klaver.commons.compose.theme.ardoise.ArdoiseElevation
 import com.klaver.commons.compose.theme.ardoise.ArdoisePillShape
 import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
+import com.klaver.commons.compose.theme.ardoise.ardoiseMenuBorder
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
@@ -160,7 +161,7 @@ data class ArdoiseNavItem(
 
 /**
  * Barre de navigation (NavigationBar) : seulement pour une app à 3 à 5 domaines indépendants. 80dp, fond
- * `bar`, indicateur accent-soft en pilule, libellés caption.
+ * `bar`, un trait `line` au-dessus, indicateur accent-soft en pilule, libellés caption.
  */
 @Composable
 fun ArdoiseNavigationBar(
@@ -170,35 +171,39 @@ fun ArdoiseNavigationBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = ArdoiseTheme.colors
-    NavigationBar(
-        modifier = modifier.height(ArdoiseSizes.navBar),
-        containerColor = colors.bar,
-        tonalElevation = ArdoiseElevation.none,
-    ) {
-        items.forEachIndexed { index, item ->
-            val selected = index == selectedIndex
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onSelect(index) },
-                icon = { Icon(painter = if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                label = {
-                    Text(
-                        text = item.label, style = MaterialTheme.typography.labelSmall,
-                        maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                modifier = Modifier.semantics {
-                    contentDescription = item.label
-                    if (item.badge != null) stateDescription = item.badge
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    indicatorColor = colors.accentSoft,
-                    selectedIconColor = colors.onAccentSoft,
-                    selectedTextColor = colors.ink,
-                    unselectedIconColor = colors.inkSecondary,
-                    unselectedTextColor = colors.inkSecondary,
-                ),
-            )
+    // a `line` on top separates the bar from the content that scrolls under it
+    Column(modifier = modifier) {
+        HorizontalDivider(thickness = ArdoiseSizes.line, color = colors.line)
+        NavigationBar(
+            modifier = Modifier.height(ArdoiseSizes.navBar),
+            containerColor = colors.bar,
+            tonalElevation = ArdoiseElevation.none,
+        ) {
+            items.forEachIndexed { index, item ->
+                val selected = index == selectedIndex
+                NavigationBarItem(
+                    selected = selected,
+                    onClick = { onSelect(index) },
+                    icon = { Icon(painter = if (selected) item.selectedIcon else item.icon, contentDescription = null) },
+                    label = {
+                        Text(
+                            text = item.label, style = MaterialTheme.typography.labelSmall,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    modifier = Modifier.semantics {
+                        contentDescription = item.label
+                        if (item.badge != null) stateDescription = item.badge
+                    },
+                    colors = NavigationBarItemDefaults.colors(
+                        indicatorColor = colors.accentSoft,
+                        selectedIconColor = colors.onAccentSoft,
+                        selectedTextColor = colors.ink,
+                        unselectedIconColor = colors.inkSecondary,
+                        unselectedTextColor = colors.inkSecondary,
+                    ),
+                )
+            }
         }
     }
 }
@@ -219,7 +224,8 @@ data class ArdoiseMenuItem(
 
 /**
  * Menu (Menu) : surface-raised, radius-md, ombre shadow-float, éléments de 48dp en body, séparateur `line`
- * entre groupes, élément destructif en danger, dernier et seul dans son groupe.
+ * entre groupes, élément destructif en danger, dernier et seul dans son groupe. Fine bordure `line` autour
+ * du menu (surface-edge en contraste élevé).
  */
 @Composable
 fun ArdoiseDropdownMenu(
@@ -232,11 +238,12 @@ fun ArdoiseDropdownMenu(
     DropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
-        modifier = modifier.ardoiseSurfaceEdge(ArdoiseShapes.medium),
+        modifier = modifier,
         shape = ArdoiseShapes.medium,
         containerColor = colors.surfaceRaised,
         tonalElevation = ArdoiseElevation.none,
         shadowElevation = ArdoiseTheme.floatElevation,
+        border = ardoiseMenuBorder(),
     ) {
         groups.forEachIndexed { groupIndex, group ->
             if (groupIndex > 0) {
