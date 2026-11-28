@@ -930,4 +930,13 @@
     <string name="initial_permission_allow">Autoriser</string>
     <string name="initial_permission_skip">Passer</string>
     <string name="initial_permission_progress">%1$d sur %2$d</string>
+    <!-- Crédits et licences (CreditsActivity) -->
+    <string name="credits_and_licenses">Crédits et licences</string>
+    <string name="credits_free_software">%1$s est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la %2$s. Il est fourni sans aucune garantie.</string>
+    <string name="credits_read_full_text">Lire le texte complet</string>
+    <string name="credits_source_code">Code source</string>
+    <string name="credits_components">Composants</string>
+    <string name="credits_notice">Mentions</string>
+    <string name="credits_author">Auteur</string>
+    <string name="credits_license">Licence</string>
 </resources>

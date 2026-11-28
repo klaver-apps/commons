@@ -24,6 +24,7 @@ import com.klaver.commons.compose.theme.AppThemeSurface
 @Composable
 fun MainScreen(
     openColorCustomization: () -> Unit,
+    openCredits: () -> Unit,
     manageBlockedNumbers: () -> Unit,
     showComposeDialogs: () -> Unit,
     showViewDialogs: () -> Unit,
@@ -49,6 +50,11 @@ fun MainScreen(
                 onClick = openColorCustomization
             ) {
                 Text(stringResource(id = R.string.color_customization))
+            }
+            Button(
+                onClick = openCredits
+            ) {
+                Text(stringResource(id = R.string.credits_and_licenses))
             }
             Button(
                 onClick = manageBlockedNumbers
@@ -80,6 +86,7 @@ private fun MainScreenPreview() {
     AppThemeSurface {
         MainScreen(
             openColorCustomization = {},
+            openCredits = {},
             manageBlockedNumbers = {},
             showComposeDialogs = {},
             showViewDialogs = {},

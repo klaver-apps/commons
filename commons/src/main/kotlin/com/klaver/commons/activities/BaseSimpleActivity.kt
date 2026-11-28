@@ -662,6 +662,14 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
+    /**
+     * Opens « Crédits et licences » ([CreditsActivity]), for an app whose `Application` is a
+     * [com.klaver.commons.credits.CreditsProvider].
+     */
+    fun startCreditsActivity() {
+        startActivity(Intent(applicationContext, CreditsActivity::class.java))
+    }
+
     fun launchCustomizeNotificationsIntent() {
         Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
             putExtra(Settings.EXTRA_APP_PACKAGE, packageName)

@@ -24,6 +24,7 @@ class MainActivity : BaseSimpleActivity() {
             AppThemeSurface {
                 MainScreen(
                     openColorCustomization = ::startCustomizationActivity,
+                    openCredits = ::startCreditsActivity,
                     manageBlockedNumbers = {
                         startActivity(Intent(this@MainActivity, ManageBlockedNumbersActivity::class.java))
                     },

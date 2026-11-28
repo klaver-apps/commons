@@ -54,6 +54,11 @@
             android:label="@string/appearance" />
 
         <activity
+            android:name=".activities.CreditsActivity"
+            android:exported="false"
+            android:label="@string/credits_and_licenses" />
+
+        <activity
             android:name=".activities.AppLockActivity"
             android:exported="false" />
 
