@@ -15,6 +15,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.content.pm.ShortcutManager
 import android.content.res.Configuration
@@ -576,13 +577,30 @@ fun Context.getMyContentProviderCursorLoader() = CursorLoader(this, MyContentPro
  * creates a Handler), so it threw on the background threads this is called from and gave no contact.
  */
 fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean): Cursor? = try {
-    val getFavoritesOnly = if (favoritesOnly) "1" else "0"
-    val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
-    val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
-    contentResolver.query(MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null)
+    if (isTrustedContactsProvider()) {
+        val getFavoritesOnly = if (favoritesOnly) "1" else "0"
+        val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
+        val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
+        contentResolver.query(MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null)
+    } else {
+        null
+    }
 } catch (e: Exception) {
     null
 }
+
+/**
+ * Whether the private contacts provider belongs to Klaver Contacts signed with our own key. Any app can declare the
+ * authority, so without this check one installed before Klaver Contacts could feed fake names to Phone and Messages.
+ */
+private fun Context.isTrustedContactsProvider(): Boolean {
+    val providerPackage = packageManager.resolveContentProvider(MyContactsContentProvider.AUTHORITY, 0)?.packageName
+        ?: return false
+    return providerPackage.removeSuffix(".debug") == KLAVER_CONTACTS_PACKAGE &&
+        packageManager.checkSignatures(packageName, providerPackage) == PackageManager.SIGNATURE_MATCH
+}
+
+private const val KLAVER_CONTACTS_PACKAGE = "com.klaver.contacts"
 
 fun Context.getCurrentFormattedDateTime(): String {
     val simpleDateFormat = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())

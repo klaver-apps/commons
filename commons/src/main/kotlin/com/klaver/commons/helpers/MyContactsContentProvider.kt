@@ -15,7 +15,7 @@ import com.klaver.commons.models.contacts.Contact
 class MyContactsContentProvider {
     companion object {
         // authority exposed by Klaver Contacts (see its AndroidManifest.xml), must stay in sync
-        private const val AUTHORITY = "com.klaver.commons.contactsprovider"
+        const val AUTHORITY = "com.klaver.commons.contactsprovider"
         private val ALLOWED_PACKAGES = setOf("com.klaver.phone", "com.klaver.messages", "com.klaver.calendar")
         val CONTACTS_CONTENT_URI = Uri.parse("content://$AUTHORITY/contacts")
 
