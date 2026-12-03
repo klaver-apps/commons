@@ -17,6 +17,7 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.os.BundleCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.updateLayoutParams
 import androidx.core.widget.NestedScrollView
 import androidx.recyclerview.widget.RecyclerView
@@ -118,6 +119,13 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
             })
         }
 
+        /** True while a finger drags the content (nested scroll of type touch, from start to release). */
+        var isTouchScrolling = false
+            private set
+
+        /** State asked by [setLargeTitleExpanded] during a drag, applied on release (see [onStopNestedScroll]). */
+        var pendingExpanded: Boolean? = null
+
         private fun isCollapsed() = topAndBottomOffset != 0
 
         override fun onStartNestedScroll(
@@ -130,7 +138,35 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         ): Boolean {
             lastTarget = target
             val canScroll = target.canScrollVertically(1) || target.canScrollVertically(-1) || isCollapsed()
-            return canScroll && super.onStartNestedScroll(parent, child, directTargetChild, target, nestedScrollAxes, type)
+            val started = canScroll &&
+                super.onStartNestedScroll(parent, child, directTargetChild, target, nestedScrollAxes, type)
+            if (started && type == ViewCompat.TYPE_TOUCH) {
+                isTouchScrolling = true
+                pendingExpanded = null
+            }
+            return started
+        }
+
+        /**
+         * On release, the default behavior snaps the title to its nearest state. When the content reached (or left)
+         * the top during the drag, the state asked by [setLargeTitleExpanded] wins instead: snapping a title that
+         * had only started to expand used to fold it back at once, a glitch seen when slowly scrolling to the top.
+         */
+        override fun onStopNestedScroll(coordinatorLayout: CoordinatorLayout, abl: AppBarLayout, target: View, type: Int) {
+            if (type != ViewCompat.TYPE_TOUCH) {
+                super.onStopNestedScroll(coordinatorLayout, abl, target, type)
+                return
+            }
+
+            isTouchScrolling = false
+            val expanded = pendingExpanded
+            pendingExpanded = null
+            if (expanded == null) {
+                super.onStopNestedScroll(coordinatorLayout, abl, target, type)
+            } else {
+                // no super call: its snap would cancel the animation below
+                abl.setExpanded(expanded, true)
+            }
         }
     }
 
@@ -144,10 +180,21 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
             return largeTitle != null && (behavior?.topAndBottomOffset ?: 0) != 0
         }
 
-    /** Déplie le grand titre (contenu en haut) ou le replie ; sans effet pendant une recherche. */
+    /**
+     * Déplie le grand titre (contenu en haut) ou le replie ; sans effet pendant une recherche.
+     *
+     * Pendant qu'un doigt fait défiler le contenu, le titre suit déjà le doigt (défilement imbriqué) : l'animation
+     * attend le lâcher. Lancée sous le doigt, elle déplaçait le contenu sous lui, ce que la liste prenait pour un
+     * geste inverse, puis le snap du lâcher l'annulait.
+     */
     fun setLargeTitleExpanded(expanded: Boolean) {
         if (largeTitle != null && !isSearchOpen) {
-            setExpanded(expanded, true)
+            val behavior = (layoutParams as? CoordinatorLayout.LayoutParams)?.behavior as? LargeTitleBehavior
+            if (behavior?.isTouchScrolling == true) {
+                behavior.pendingExpanded = expanded
+            } else {
+                setExpanded(expanded, true)
+            }
         }
     }
 
