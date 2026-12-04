@@ -239,7 +239,8 @@ object ArdoiseProgressDefaults {
 
 /**
  * Indicateur de progression : circulaire (24dp, 20 dans un bouton) ou linéaire (4dp), déterminé si
- * [progress] est fourni. [label] dit à TalkBack ce qui charge.
+ * [progress] est fourni. [label] dit à TalkBack ce qui charge. Le linéaire est l'accent posé sur sa
+ * piste, comme `.ar-progress-linear` d'Ardoise : sans l'écart ni le point d'arrêt de Material 3.
  */
 @Composable
 fun ArdoiseProgressIndicator(
@@ -257,6 +258,7 @@ fun ArdoiseProgressIndicator(
                 .fillMaxWidth()
                 .height(ArdoiseProgressDefaults.linearHeight),
             color = colors.accent, trackColor = colors.surfaceHigh,
+            gapSize = 0.dp, drawStopIndicator = {},
         )
 
         linear -> LinearProgressIndicator(
@@ -264,6 +266,7 @@ fun ArdoiseProgressIndicator(
                 .fillMaxWidth()
                 .height(ArdoiseProgressDefaults.linearHeight),
             color = colors.accent, trackColor = colors.surfaceHigh,
+            gapSize = 0.dp,
         )
 
         progress != null -> CircularProgressIndicator(

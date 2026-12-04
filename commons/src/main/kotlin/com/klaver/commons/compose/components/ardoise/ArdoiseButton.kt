@@ -23,17 +23,24 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import com.klaver.commons.R
 import com.klaver.commons.compose.theme.ardoise.ArdoisePillShape
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTextStyles
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
 /** Variantes du bouton Ardoise : un seul [Filled] par écran, une action destructrice jamais en principal. */
 enum class ArdoiseButtonVariant { Filled, Tonal, Secondary, Plain, Danger, DangerPlain }
 
-/** Tailles : [Large] 52dp (action principale en bas d'écran), [Medium] 40dp visibles et 48dp touchables. */
-enum class ArdoiseButtonSize { Large, Medium }
+/**
+ * Tailles : [Large] 52dp (action principale en bas d'écran), [Medium] 40dp visibles et 48dp touchables,
+ * [Small] control-sm (32dp visibles, 48dp touchables) : le bouton d'une barre compacte (« Terminer · 3 »
+ * de la caméra des documents de Notes), texte subtext en graisse de label sur une ligne, coupé par « … »
+ * s'il manque de place, marges space-2 côté icône et space-3. Comme `ArdoiseButtonSize.Small` du PC.
+ */
+enum class ArdoiseButtonSize { Large, Medium, Small }
 
 /**
  * Le bouton Ardoise, en pilule. [text] est un verbe à l'infinitif, sans article (« Créer la liste »).
@@ -52,15 +59,27 @@ fun ArdoiseButton(
     block: Boolean = false,
 ) {
     val colors = ArdoiseTheme.colors
-    val height = if (size == ArdoiseButtonSize.Large) ArdoiseSizes.controlLg else ArdoiseSizes.controlMd
+    val height = when (size) {
+        ArdoiseButtonSize.Large -> ArdoiseSizes.controlLg
+        ArdoiseButtonSize.Medium -> ArdoiseSizes.controlMd
+        ArdoiseButtonSize.Small -> ArdoiseSizes.controlSm
+    }
+    val small = size == ArdoiseButtonSize.Small
     val buttonModifier = modifier
         .then(if (block) Modifier.fillMaxWidth() else Modifier)
         .heightIn(min = height)
-    val padding = PaddingValues(horizontal = ArdoiseSpacing.s5)
+    val padding = if (small) {
+        PaddingValues(
+            start = if (icon != null || loading) ArdoiseSpacing.s2 else ArdoiseSpacing.s3,
+            end = ArdoiseSpacing.s3,
+        )
+    } else {
+        PaddingValues(horizontal = ArdoiseSpacing.s5)
+    }
     val loadingLabel = stringResource(R.string.loading_progress)
     val stateModifier = if (loading) Modifier.semantics { stateDescription = loadingLabel } else Modifier
     val content: @Composable () -> Unit = {
-        ButtonContent(text = text, icon = icon, loading = loading)
+        ButtonContent(text = text, icon = icon, loading = loading, small = small)
     }
     val isEnabled = enabled && !loading
 
@@ -104,7 +123,7 @@ fun ArdoiseButton(
 }
 
 @Composable
-private fun ButtonContent(text: String, icon: Painter?, loading: Boolean) {
+private fun ButtonContent(text: String, icon: Painter?, loading: Boolean, small: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         when {
             loading -> CircularProgressIndicator(
@@ -120,6 +139,19 @@ private fun ButtonContent(text: String, icon: Painter?, loading: Boolean) {
         if (loading || icon != null) {
             Spacer(Modifier.width(ArdoiseSpacing.s2))
         }
-        Text(text = text, style = MaterialTheme.typography.labelLarge)
+        if (small) {
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge.copy(
+                    fontSize = ArdoiseTextStyles.subtext.fontSize,
+                    lineHeight = ArdoiseTextStyles.subtext.lineHeight,
+                ),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Ellipsis,
+            )
+        } else {
+            Text(text = text, style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
