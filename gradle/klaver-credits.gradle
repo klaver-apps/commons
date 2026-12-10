@@ -14,7 +14,8 @@
  *   the notice of the component (Apache-2.0 §4(d), copyright lines of MIT and BSD), and the native libraries (jni/);
  * - commons/gradle/credits/: the license catalog (license-catalog.json: the accepted licenses, how POMs name them,
  *   their texts in licenses/) and the components of the Commons projects in the classpath (projects/<project>/);
- * - <repository>/credits/ of the app (folder in the AboutLibraries format): app.json, libraries/*.json (components
+ * - <repository>/credits/ of the app (folder in the AboutLibraries format): app.json (license, licenseFile: the text
+ *   shown as the app license, one file or several parts), libraries/*.json (components
  *   no POM gives, and overrides of a Maven module, by its uniqueId group:artifact), licenses/ (a license missing from
  *   the catalog: <id>.json and <id>.txt), notices/ (texts referenced by the "notice" field of a library).
  *
@@ -23,7 +24,8 @@
  *
  * The build fails when a module has no license, a license is not in the catalog, a license needs a copyright notice
  * (MIT, BSD…) that no file gives, an AAR ships native libraries not reviewed in app.json, an override or notice
- * points to nothing, or the app (GPL / LGPL) ships a component whose only license is incompatible with it.
+ * points to nothing, the app (GPL / LGPL) ships a component whose only license is incompatible with it, or an LGPL
+ * app ships a GPL-only component (the APK would be GPL).
  */
 
 import groovy.json.JsonOutput
@@ -424,6 +426,9 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
     def appLicense = catalog[app.license as String]
     if (appLicense == null) errors << "credits/app.json: license ${app.license} is not in the catalog."
     def copyleftApp = (app.license as String)?.matches(/L?GPL-.*/)
+    // An LGPL app stays LGPL only if nothing in it is GPL-only: GPL code would make the whole APK GPL
+    def lgplApp = (app.license as String)?.startsWith('LGPL-')
+    def gplOnly = { Map l -> l.id ==~ /GPL-.*/ && !l.id.contains('exception') }
     components2.each { c ->
         def lics = c.licenses.collect { catalog[it] }.findAll { it }
         if (lics.any { it.needsCopyright } && !c.notices.values().any { it =~ /(?i)copyright|\(c\)|©/ }) {
@@ -434,6 +439,10 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
         if (copyleftApp && !lics.isEmpty() && lics.every { !it.gplCompatible }) {
             errors << "${c.id}: licensed only under ${c.licenses.join(', ')}, which is not compatible with the " +
                 "${app.license} of the app."
+        }
+        if (lgplApp && !lics.isEmpty() && lics.every { gplOnly(it) }) {
+            errors << "${c.id}: licensed only under ${c.licenses.join(', ')}: the APK would have to be distributed " +
+                "under the GPL, not the ${app.license} of the app."
         }
     }
     if (!errors.isEmpty()) {
@@ -452,9 +461,24 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
         new File(out, path).bytes = l.text.bytes
         licensesJson[lid] = [name: l.name, text: path]
     }
-    def appLicenseFile = app.licenseFile ? rootProject.file(app.licenseFile) : appLicense.text
-    if (!appLicenseFile.isFile()) throw new GradleException("Credits: licenseFile ${app.licenseFile} not found.")
-    new File(creditsOut, 'app-license.txt').bytes = appLicenseFile.bytes
+    // licenseFile: one file, or the parts of the license in order (a file of the repository or a license id of the
+    // catalog), each part after the first under a title: LGPL + its additional terms + the GPL it incorporates
+    def licenseParts = app.licenseFile instanceof List ? app.licenseFile : (app.licenseFile ? [app.licenseFile] : [])
+    def licenseFiles = (licenseParts.isEmpty() ? [app.license] : licenseParts).collect { part ->
+        def fromCatalog = catalog[part as String]
+        def f = fromCatalog ? fromCatalog.text : rootProject.file(part as String)
+        if (!f.isFile()) throw new GradleException("Credits: licenseFile ${part} not found.")
+        [title: fromCatalog ? fromCatalog.name : part, file: f]
+    }
+    def appLicenseOut = new File(creditsOut, 'app-license.txt')
+    if (licenseFiles.size() == 1) {
+        appLicenseOut.bytes = licenseFiles[0].file.bytes
+    } else {
+        appLicenseOut.setText(licenseFiles.withIndex().collect { part, i ->
+            def body = part.file.getText('UTF-8').replaceAll(/\s+$/, '')
+            i == 0 ? body : "── ${part.title} ──\n\n${body}"
+        }.join('\n\n\n') + '\n', 'UTF-8')
+    }
 
     def ids = [] as Set
     def sorted = components2.sort { a, b -> (a.pinned <=> b.pinned) ?: a.name.toLowerCase(Locale.ROOT) <=> b.name.toLowerCase(Locale.ROOT) }

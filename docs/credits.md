@@ -71,7 +71,11 @@ The config folder is `<repo>/credits/`. A project whose repository root is not t
 
 - `license`: SPDX id from the catalog. Fossify forks and Purr: `GPL-3.0-only`. Weather: `LGPL-3.0-only`.
 - `licenseFile`: the full text shown as the app license, relative to the repository root (the app's `LICENSE`).
-  Without it, the catalog text is used.
+  Without it, the catalog text is used. A list gives the parts of the text in order, each a file of the repository or
+  a license id of the catalog; every part after the first is shown under a title (its file name or license name).
+  Weather: `["LICENSE", "LICENSE_ADDITIONAL", "GPL-3.0-only"]`: its LGPL (the repository's `LICENSE` is the LGPL
+  alone), the additional terms of Breezy Weather (trademarks, origin of modified versions), then the GPL the LGPL
+  incorporates.
 - `sourceUrl`: `https://github.com/klaver-apps/<calendar|clock|contacts|files|launcher|messages|phone|voice-recorder|purr|weather>`.
   Empty: no "Source code" row.
 - `copyright`: legal lines, not translated. Keep every upstream holder (see rules). Dates from the git history
@@ -270,9 +274,11 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
    the others at the Material 3 defaults (purple): `surfaceContainerHighest` is the track of the loading indicator,
    so set it from the app's tokens (Purr: `colorScheme.copy(surfaceContainerHigh = …, surfaceContainerHighest = …)`).
 
-3. Apply `klaver-credits.gradle` and fill `credits/` as above. Weather's `config-fork/libraries/*.json` (AboutLibraries)
-   use the same format: copy the entries it needs (Breezy Weather origin, fonts…). Settings row: build it the app's way,
-   last group, label from `R.string.klaver_credits_title` (`com.klaver.credits.R`).
+3. Apply `klaver-credits.gradle` and fill `credits/` as above. Settings row: build it the app's way, last group, label
+   from `R.string.klaver_credits_title` (`com.klaver.credits.R`). Weather replaced the AboutLibraries plugin and
+   Breezy's dependencies screen with this; its `credits/` holds the former `config-fork/libraries` entries (checked
+   against their repositories), the licenses only it ships (`credits/licenses/`: EUPL-1.2, Unicode-3.0, FTL, curl, ICU…)
+   and one entry per library built into the native library of MapLibre.
 
 ## License rules to respect
 
@@ -283,11 +289,13 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
   ships the full license text and gives the source. A modified version says it is modified (origin sentence and the
   notice of the origin entry). Every component must be GPL-compatible: the build fails on a component whose only
   license has `gplCompatible: false` in the catalog.
-- **LGPL v3** (Weather; LGPL libraries): ship the LGPL and the GPL texts (the catalog's `LGPL-3.0-only.txt` holds both)
-  and keep the LGPL part replaceable (dynamic linking for native code).
+- **LGPL v3** (Weather; LGPL libraries): ship the LGPL and the GPL texts (the catalog's `LGPL-3.0-only.txt` holds both;
+  an LGPL app whose `LICENSE` is the LGPL alone lists `GPL-3.0-only` in `licenseFile`, plus its additional terms if it
+  has some) and keep the LGPL part replaceable (dynamic linking for native code). An LGPL app ships no GPL-only
+  component: the APK as a whole would then be GPL (the build fails).
 - **Apache 2.0 §4**: license text + the NOTICE file of the component, when it has one (extracted automatically from the
   jar/aar; add it by hand in an override when the NOTICE is only in the repository).
-- **MIT, BSD, ISC, OFL**: the copyright line must ship with the license text. The catalog marks them
+- **MIT, BSD, ISC, OFL** (and in Weather: Unicode, ICU, curl, FTL, HarfBuzz's MIT variant): the copyright line must ship with the license text. The catalog marks them
   `needsCopyright`: the build fails when no notice of the component contains a copyright line.
 - **OFL 1.1** fonts: copyright line and Reserved Font Names in the notice; don't sell the font alone.
 - **CC BY / attribution licenses** (images, sounds): author, title, link and license in the entry.
@@ -304,7 +312,8 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
 - an aar ships `jni/*.so` and is listed neither in the app's `nativeLibsReviewed` nor in the catalog's;
 - `nativeLibsReviewed` lists an aar that ships no native library, an override matches no module, a `notice` file is
   missing, `app.json` is missing, or the app license is not in the catalog;
-- the app is GPL/LGPL and a component is licensed only under licenses marked `gplCompatible: false`.
+- the app is GPL/LGPL and a component is licensed only under licenses marked `gplCompatible: false`;
+- the app is LGPL and a component is licensed only under the GPL (`GPL-*`, except the classpath exception).
 
 It does not detect: code copied into the sources, assets or native code built into the app itself, a wrong license
 in a POM, upstream copyright lines. Those are the manual steps of the checklist.
