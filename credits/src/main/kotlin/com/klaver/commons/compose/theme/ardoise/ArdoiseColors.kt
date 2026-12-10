@@ -1,15 +1,11 @@
 package com.klaver.commons.compose.theme.ardoise
 
-import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import com.klaver.commons.helpers.AccentRoles
-import com.klaver.commons.helpers.ArdoiseColor
-import com.klaver.commons.helpers.getArdoiseColor
 
 /**
  * Les jetons de couleur d'Ardoise pour le thème courant (clair/sombre, standard/contrasté).
@@ -57,47 +53,54 @@ data class ArdoiseColors(
     /** Anneau de focus clavier / D-pad. */
     val focus: Color get() = accent
 
+    /**
+     * [from] (in Commons) builds the colors of the Ardoise themes from the resources of Commons; [fromColorScheme]
+     * maps a Material 3 color scheme, for an app that doesn't use Commons.
+     */
     companion object {
-        fun from(context: Context, isDark: Boolean, highContrast: Boolean, accent: AccentRoles): ArdoiseColors {
-            fun token(token: ArdoiseColor) = Color(context.getArdoiseColor(token, highContrast))
-            return ArdoiseColors(
-                isDark = isDark,
-                isHighContrast = highContrast,
-                bg = token(ArdoiseColor.BG),
-                surface = token(ArdoiseColor.SURFACE),
-                surfaceRaised = token(ArdoiseColor.SURFACE_RAISED),
-                surfaceHigh = token(ArdoiseColor.SURFACE_HIGH),
-                surfaceEdge = token(ArdoiseColor.SURFACE_EDGE),
-                bar = token(ArdoiseColor.BAR),
-                line = token(ArdoiseColor.LINE),
-                lineStrong = token(ArdoiseColor.LINE_STRONG),
-                ink = token(ArdoiseColor.INK),
-                inkSecondary = token(ArdoiseColor.INK_SECONDARY),
-                inkTertiary = token(ArdoiseColor.INK_TERTIARY),
-                placeholder = token(ArdoiseColor.PLACEHOLDER),
-                accent = Color(accent.accent),
-                onAccent = Color(accent.onAccent),
-                accentSoft = Color(accent.accentSoft),
-                onAccentSoft = Color(accent.onAccentSoft),
-                inverseAccent = Color(accent.inverseAccent),
-                success = token(ArdoiseColor.SUCCESS),
-                danger = token(ArdoiseColor.DANGER),
-                onDanger = token(ArdoiseColor.ON_DANGER),
-                dangerSoft = token(ArdoiseColor.DANGER_SOFT),
-                onDangerSoft = token(ArdoiseColor.ON_DANGER_SOFT),
-                warning = token(ArdoiseColor.WARNING),
-                warningSoft = token(ArdoiseColor.WARNING_SOFT),
-                onWarningSoft = token(ArdoiseColor.ON_WARNING_SOFT),
-                inverseSurface = token(ArdoiseColor.INVERSE_SURFACE),
-                inverseInk = token(ArdoiseColor.INVERSE_INK),
-                scrim = token(ArdoiseColor.SCRIM),
-            )
-        }
+        /**
+         * The Ardoise colors of an app that has its own Material 3 theme (Weather, Purr): surfaces, texts and lines
+         * taken from [scheme], following the mapping of [ardoiseColorScheme] backwards.
+         */
+        fun fromColorScheme(scheme: ColorScheme, isDark: Boolean, isHighContrast: Boolean = false) = ArdoiseColors(
+            isDark = isDark,
+            isHighContrast = isHighContrast,
+            bg = scheme.background,
+            surface = scheme.surfaceContainer,
+            surfaceRaised = scheme.surfaceContainerHigh,
+            surfaceHigh = scheme.surfaceContainerHighest,
+            surfaceEdge = scheme.outline,
+            bar = scheme.surfaceContainer,
+            line = scheme.outlineVariant,
+            lineStrong = scheme.outline,
+            ink = scheme.onBackground,
+            inkSecondary = scheme.onSurfaceVariant,
+            inkTertiary = scheme.onSurfaceVariant.copy(alpha = TERTIARY_ALPHA),
+            placeholder = scheme.onSurfaceVariant.copy(alpha = TERTIARY_ALPHA),
+            accent = scheme.primary,
+            onAccent = scheme.onPrimary,
+            accentSoft = scheme.primaryContainer,
+            onAccentSoft = scheme.onPrimaryContainer,
+            inverseAccent = scheme.inversePrimary,
+            success = scheme.primary,
+            danger = scheme.error,
+            onDanger = scheme.onError,
+            dangerSoft = scheme.errorContainer,
+            onDangerSoft = scheme.onErrorContainer,
+            warning = scheme.error,
+            warningSoft = scheme.errorContainer,
+            onWarningSoft = scheme.onErrorContainer,
+            inverseSurface = scheme.inverseSurface,
+            inverseInk = scheme.inverseOnSurface,
+            scrim = scheme.scrim,
+        )
     }
 }
 
+private const val TERTIARY_ALPHA = 0.7f
+
 val LocalArdoiseColors = staticCompositionLocalOf<ArdoiseColors> {
-    error("ArdoiseColors absent : envelopper le contenu dans AppTheme")
+    error("ArdoiseColors missing: wrap the content in AppTheme (Commons) or CreditsTheme")
 }
 
 /**

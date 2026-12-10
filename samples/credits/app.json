@@ -1,0 +1,12 @@
+{
+  "license": "GPL-3.0-only",
+  "licenseFile": "LICENSE",
+  "sourceUrl": "",
+  "copyright": [
+    "Copyright © 2026 Klaver",
+    "Copyright © 2023–2026 the authors of Fossify Commons",
+    "Copyright © 2016–2023 Simple Mobile Tools and the authors of Simple Commons"
+  ],
+  "origin": "The samples of Klaver Commons, a fork of Fossify Commons.",
+  "nativeLibsReviewed": []
+}

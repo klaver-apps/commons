@@ -118,3 +118,8 @@ dependencies {
     debugImplementation(libs.bundles.compose.preview)
     detektPlugins(libs.compose.detekt)
 }
+
+// Credits and licenses, as in the apps (docs/credits.md); the config folder is samples/credits/ here, the credits/ at
+// the root of this repository being the :credits module
+extra["klaverCreditsDir"] = "credits"
+apply(from = "../gradle/klaver-credits.gradle")

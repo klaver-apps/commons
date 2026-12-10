@@ -184,7 +184,7 @@ object Ardoise {
      * « Élevé » d'Android (1.0). Le niveau « Moyen » (0.5) reste sur les thèmes standards : leurs textes
      * visent déjà 7:1, et les rôles d'accent du téléphone (Material You) suivent eux-mêmes ce niveau.
      */
-    const val HIGH_CONTRAST_THRESHOLD = 1.0f
+    const val HIGH_CONTRAST_THRESHOLD = ARDOISE_HIGH_CONTRAST_THRESHOLD
 
     /** Les rôles d'accent générés depuis une couleur source, avec le même algorithme que le système. */
     @SuppressLint("RestrictedApi")
@@ -203,11 +203,7 @@ object Ardoise {
 
 private const val HIGH_CONTRAST_LEVEL = 1.0
 
-/** Vrai quand le téléphone demande le contraste élevé (thèmes dark-hc / light-hc d'Ardoise). */
-fun Context.isHighContrastEnabled(): Boolean {
-    val uiModeManager = getSystemService(UiModeManager::class.java) ?: return false
-    return uiModeManager.contrast >= Ardoise.HIGH_CONTRAST_THRESHOLD
-}
+// Context.isHighContrastEnabled() is in the :credits module (ArdoiseContrast.kt), same package.
 
 fun Context.isNightMode(): Boolean =
     resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES

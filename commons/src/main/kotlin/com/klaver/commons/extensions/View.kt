@@ -137,7 +137,4 @@ fun View.updateMarginWithBase(
     }
 }
 
-/** Ardoise : retour haptique d'un interrupteur, TOGGLE_ON ou TOGGLE_OFF selon le nouvel état. */
-fun View.performToggleHaptic(checked: Boolean) = performHapticFeedback(
-    if (checked) HapticFeedbackConstants.TOGGLE_ON else HapticFeedbackConstants.TOGGLE_OFF
-)
+// View.performToggleHaptic() is in the :credits module (ViewHaptics.kt), same package.

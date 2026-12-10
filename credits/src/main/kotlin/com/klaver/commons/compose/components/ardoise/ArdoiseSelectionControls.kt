@@ -26,7 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
-import com.klaver.commons.R
+import com.klaver.credits.R
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme

@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "Klaver-Commons"
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
-include(":commons", ":samples")
+include(":commons", ":credits", ":samples")

@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.github.tibbi.reprint:*",
+  "name": "Reprint",
+  "developers": [{ "name": "AJ Alt, Tibor Kaputa" }],
+  "website": "https://github.com/tibbi/reprint",
+  "description": "Override: JitPack POMs without license. Apache 2.0 per LICENSE.txt of the repository.",
+  "licenses": ["Apache-2.0"]
+}

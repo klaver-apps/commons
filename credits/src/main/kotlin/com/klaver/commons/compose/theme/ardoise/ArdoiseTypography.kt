@@ -9,7 +9,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.klaver.commons.R
+import com.klaver.credits.R
 
 /** Graisses de la police variable Figtree (axe wght 300 à 900, défaut 300 : toujours fixer la graisse). */
 private const val FIGTREE_MIN_WEIGHT = 300

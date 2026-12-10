@@ -1,0 +1,9 @@
+{
+  "uniqueId": "com.github.bumptech.glide:*",
+  "name": "Glide",
+  "developers": [{ "name": "Google, the Glide authors" }],
+  "website": "https://github.com/bumptech/glide",
+  "description": "Override: the POMs name no license. Licenses and notice from the LICENSE file of the Glide repository (BSD 2-Clause, disklrucache under Apache 2.0, gif decoder under MIT).",
+  "licenses": ["BSD-2-Clause", "Apache-2.0", "MIT"],
+  "notice": "notices/glide.txt"
+}

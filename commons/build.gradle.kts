@@ -106,6 +106,8 @@ detekt {
 }
 
 dependencies {
+    // Credits screen and the Ardoise Compose foundation (tokens, colors, typography, list rows): see docs/credits.md
+    api(project(":credits"))
     implementation(libs.kotlinx.serialization.json)
     api(libs.kotlin.immutable.collections)
     implementation(libs.androidx.constraintlayout)

@@ -1,0 +1,7 @@
+Klaver Commons, the code shared by the Klaver apps, is a modified version of Fossify Commons
+(https://github.com/FossifyOrg/Commons), by the Fossify contributors, itself a fork of Simple Commons
+(https://github.com/SimpleMobileTools/Simple-Commons), written by Tibor Kaputa (Simple Mobile Tools) and its
+contributors from 2016.
+
+Fossify Commons and Simple Commons are licensed under the GNU General Public License v3.0. Klaver Commons is
+distributed under the same license; the changes made by Klaver are dated in its source history.

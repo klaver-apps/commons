@@ -132,26 +132,6 @@ fun SimpleScaffoldTopBar(
     }
 }
 
-/**
- * Ardoise : un trait `line` sous la barre une fois que le contenu passe dessous. Il apparaît avec la couleur `bar`
- * (même seuil que la couleur de TopAppBar sur [colorTransitionFraction]), invisible au repos.
- */
-@Composable
-fun TopAppBarScrollLine(colorTransitionFraction: Float, modifier: Modifier = Modifier) {
-    val line = ArdoiseTheme.colors.line
-    // same threshold as the container color of TopAppBar, which switches to `bar` past 0.01
-    val visibility by animateFloatAsState(
-        targetValue = if (colorTransitionFraction > 0.01f) 1f else 0f,
-        animationSpec = tween(durationMillis = 250),
-        label = "topAppBarScrollLine",
-    )
-    HorizontalDivider(
-        modifier = modifier,
-        thickness = ArdoiseSizes.line,
-        color = line.copy(alpha = line.alpha * visibility),
-    )
-}
-
 /** Ardoise : fond bg au repos, `bar` une fois défilé, titre et icônes en ink (jamais l'accent). */
 @Suppress("UNUSED_PARAMETER")
 @Composable

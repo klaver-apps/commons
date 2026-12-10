@@ -29,7 +29,6 @@ import com.klaver.commons.compose.bottom_sheet.rememberBottomSheetDialogState
 import com.klaver.commons.compose.extensions.config
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.dialogs.AddOrEditBlockedNumberAlertDialog
-import com.klaver.commons.dialogs.AppSideLoadedAlertDialog
 import com.klaver.commons.dialogs.CallConfirmationAlertDialog
 import com.klaver.commons.dialogs.ChangeViewTypeAlertDialog
 import com.klaver.commons.dialogs.ChooserBottomSheetDialog
@@ -71,7 +70,6 @@ class TestDialogActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Spacer(modifier = Modifier.padding(top = 16.dp))
-                    ShowButton(getAppSideLoadedDialogState(), text = "App side loaded")
                     ShowButton(getAddBlockedNumberDialogState(), text = "Add blocked number")
                     ShowButton(getConfirmationAlertDialogState(), text = "Confirmation normal")
                     ShowButton(getConfirmationAdvancedAlertDialogState(), text = "Confirmation advanced")
@@ -283,14 +281,6 @@ class TestDialogActivity : ComponentActivity() {
             ConfirmationAlertDialog(alertDialogState = this, dialogTitle = "Some fancy title") {}
         }
     }
-
-    @Composable
-    private fun getAppSideLoadedDialogState() =
-        rememberAlertDialogState().apply {
-            DialogMember {
-                AppSideLoadedAlertDialog(alertDialogState = this, onDownloadClick = {}) {}
-            }
-        }
 
     @Composable
     private fun getAddBlockedNumberDialogState() =

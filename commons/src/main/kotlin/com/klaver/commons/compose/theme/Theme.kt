@@ -23,6 +23,7 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseTypography
 import com.klaver.commons.compose.theme.ardoise.LocalArdoiseColors
 import com.klaver.commons.compose.theme.ardoise.LocalReduceMotion
 import com.klaver.commons.compose.theme.ardoise.ardoiseColorScheme
+import com.klaver.commons.compose.theme.ardoise.from
 import com.klaver.commons.compose.theme.ardoise.rememberHighContrast
 import com.klaver.commons.compose.theme.ardoise.rememberReduceMotion
 import com.klaver.commons.compose.theme.model.Theme

@@ -1,0 +1,516 @@
+/*
+ * Credits and licenses of a Klaver app: generates, for each variant, the assets read by the "Credits and licenses"
+ * screen (module :credits of Commons) and fails the build when a shipped component has no identified license.
+ * Integration guide: commons/docs/credits.md.
+ *
+ * To apply at the end of app/build.gradle.kts, after the android block:
+ *     apply(from = "../../commons/gradle/klaver-credits.gradle")
+ *
+ * Inputs
+ * - the runtime classpath of the variant: every Maven module shipped in the APK, read from its POM (and its parent
+ *   POMs): name, website, author, licenses. The POMs come from the Gradle cache, no network access is needed once
+ *   the dependencies are resolved;
+ * - the files of each module (jar, aar and its classes.jar): NOTICE, LICENSE, COPYING and COPYRIGHT files, shipped as
+ *   the notice of the component (Apache-2.0 §4(d), copyright lines of MIT and BSD), and the native libraries (jni/);
+ * - commons/gradle/credits/: the license catalog (license-catalog.json: the accepted licenses, how POMs name them,
+ *   their texts in licenses/) and the components of the Commons projects in the classpath (projects/<project>/);
+ * - <repository>/credits/ of the app (folder in the AboutLibraries format): app.json, libraries/*.json (components
+ *   no POM gives, and overrides of a Maven module, by its uniqueId group:artifact), licenses/ (a license missing from
+ *   the catalog: <id>.json and <id>.txt), notices/ (texts referenced by the "notice" field of a library).
+ *
+ * Output: assets credits/credits.json, credits/licenses/<id>.txt, credits/notices/<id>.txt, credits/app-license.txt,
+ * and the report build/reports/klaver-credits/<variant>.txt (what the screen lists, module by module).
+ *
+ * The build fails when a module has no license, a license is not in the catalog, a license needs a copyright notice
+ * (MIT, BSD…) that no file gives, an AAR ships native libraries not reviewed in app.json, an override or notice
+ * points to nothing, or the app (GPL / LGPL) ships a component whose only license is incompatible with it.
+ */
+
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+import groovy.xml.XmlSlurper
+import java.security.MessageDigest
+import java.util.zip.ZipEntry
+import java.util.zip.ZipFile
+import java.util.zip.ZipInputStream
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedArtifactResult
+import org.gradle.maven.MavenModule
+import org.gradle.maven.MavenPomArtifact
+
+class KlaverCreditsTask extends DefaultTask {
+    @OutputDirectory
+    final DirectoryProperty outputDir = project.objects.directoryProperty()
+
+    @Internal
+    Closure<Void> generator
+
+    @TaskAction
+    void generate() {
+        def out = outputDir.get().asFile
+        project.delete(out)
+        out.mkdirs()
+        generator.call(out)
+    }
+}
+
+def creditsHome = new File(buildscript.sourceFile.parentFile, 'credits')
+// The credits/ folder of the app: at the root of its repository, or `klaverCreditsDir` set before applying this script
+def appCreditsDir = project.hasProperty('klaverCreditsDir') ? project.file(project.property('klaverCreditsDir')) :
+    rootProject.file('credits')
+def slurper = new JsonSlurper()
+
+// ---------------------------------------------------------------------------------------------------------------
+// Configuration files
+
+def readJson = { File f ->
+    try {
+        slurper.parse(f)
+    } catch (Exception e) {
+        throw new GradleException("Credits: cannot read ${f}: ${e.message}")
+    }
+}
+
+/** The libraries/*.json of a config folder, in file name order. */
+def readLibraries = { File dir ->
+    def libs = new File(dir, 'libraries')
+    if (!libs.isDirectory()) return []
+    libs.listFiles().findAll { it.name.endsWith('.json') }.sort { it.name }.collect { f ->
+        def entry = readJson(f)
+        if (!(entry.uniqueId instanceof String) || entry.uniqueId.isEmpty()) {
+            throw new GradleException("Credits: ${f} has no uniqueId.")
+        }
+        entry.put('_file', f)
+        entry.put('_dir', dir)
+        entry
+    }
+}
+
+/** "The Apache Software License, Version 2.0" → "apache software license version 2 0". */
+def normName = { String s ->
+    if (s == null) return ''
+    s.toLowerCase(Locale.ROOT).replaceAll(/^the\s+/, '').replaceAll(/[^a-z0-9]+/, ' ').trim()
+}
+
+/** "https://www.apache.org/licenses/LICENSE-2.0.txt" → "apache.org/licenses/license-2.0". */
+def normUrl = { String s ->
+    if (s == null) return ''
+    s.toLowerCase(Locale.ROOT).trim().replaceAll(/^https?:\/\//, '').replaceAll(/^www\./, '')
+        .replaceAll(/[#?].*$/, '').replaceAll(/\/+$/, '').replaceAll(/\.(txt|html?|php|md)$/, '')
+}
+
+/** The license catalog of Commons, plus the licenses an app adds in its credits/licenses/. */
+def loadCatalog = {
+    def catalog = [:]
+    def addLicense = { String id, Map spec, File textDir ->
+        def text = new File(textDir, (spec.text ?: "${id}.txt") as String)
+        if (!text.isFile()) throw new GradleException("Credits: no text for the license ${id} (${text}).")
+        catalog[id] = [
+            id                : id,
+            name              : spec.name ?: id,
+            text              : text,
+            needsCopyright    : spec.needsCopyright == true,
+            gplCompatible     : spec.gplCompatible != false,
+            names             : ((spec.match?.names ?: []) + [spec.name ?: id, id]).collect { normName(it as String) } as Set,
+            urls              : ((spec.match?.urls ?: []) + (spec.url ? [spec.url] : [])).collect { normUrl(it as String) } as Set,
+        ]
+    }
+    def common = readJson(new File(creditsHome, 'license-catalog.json'))
+    common.licenses.each { id, spec -> addLicense(id as String, spec as Map, new File(creditsHome, 'licenses')) }
+    def appLicenses = new File(appCreditsDir, 'licenses')
+    if (appLicenses.isDirectory()) {
+        appLicenses.listFiles().findAll { it.name.endsWith('.json') }.sort { it.name }.each { f ->
+            def spec = readJson(f)
+            def id = (spec.spdxId ?: spec.hash ?: f.name - '.json') as String
+            addLicense(id, spec as Map, appLicenses)
+        }
+    }
+    catalog
+}
+
+/** The AARs whose native libraries Commons reviewed for every app (license-catalog.json, nativeLibsReviewed). */
+def catalogNativeLibsReviewed = {
+    (readJson(new File(creditsHome, 'license-catalog.json')).nativeLibsReviewed ?: [:]).keySet()
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// POMs
+
+def pomCache = [:]
+
+def resolvePoms = { Collection<List<String>> coordinates ->
+    def missing = coordinates.findAll { !pomCache.containsKey(it.join(':')) }
+    if (missing.isEmpty()) return
+    def query = dependencies.createArtifactResolutionQuery()
+    missing.each { query.forModule(it[0], it[1], it[2]) }
+    def result = query.withArtifacts(MavenModule, MavenPomArtifact).execute()
+    result.resolvedComponents.each { component ->
+        def id = component.id as ModuleComponentIdentifier
+        def pom = component.getArtifacts(MavenPomArtifact).find { it instanceof ResolvedArtifactResult }
+        pomCache["${id.group}:${id.module}:${id.version}".toString()] = pom ? new XmlSlurper(false, false).parse(pom.file) : null
+    }
+    missing.each { if (!pomCache.containsKey(it.join(':'))) pomCache[it.join(':')] = null }
+}
+
+def text = { node -> def v = node?.text()?.trim(); (v && !v.contains('${')) ? v : null }
+
+/** Name, website, author and licenses of a module: its POM, then its parent POMs for what it lacks. */
+def pomInfo = { String group, String module, String version ->
+    def info = [name: null, url: null, author: null, licenses: [], packaging: 'jar']
+    def coords = [group, module, version]
+    def depth = 0
+    while (coords != null && depth < 8) {
+        resolvePoms([coords])
+        def pom = pomCache[coords.join(':')]
+        if (pom == null) {
+            if (depth == 0) info.pomMissing = true
+            break
+        }
+        if (depth == 0) {
+            info.name = text(pom.name)
+            info.packaging = text(pom.packaging) ?: 'jar'
+        }
+        info.url = info.url ?: text(pom.url)
+        if (info.author == null) {
+            info.author = text(pom.organization.name)
+            if (info.author == null) {
+                def devs = pom.developers.developer.collect { text(it.organization) ?: text(it.name) }.findAll { it }.unique()
+                if (!devs.isEmpty()) info.author = devs.take(3).join(', ')
+            }
+        }
+        if (info.licenses.isEmpty()) {
+            info.licenses = pom.licenses.license.collect { [name: text(it.name), url: text(it.url)] }
+                .findAll { it.name || it.url }
+        }
+        def parent = pom.parent
+        coords = (parent.size() > 0 && text(parent.groupId) && text(parent.artifactId) && text(parent.version)) ?
+            [text(parent.groupId), text(parent.artifactId), text(parent.version)] : null
+        depth++
+    }
+    info
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Files of the modules: notices and native libraries
+
+def NOTICE_FILE = ~/(?i)^(.*\/)?([^\/]*[-_.])?(notice|license|licence|copying|copyright)([-_.][^\/]*)?$/
+
+/** Notice-like entries of a zip (jar or aar, and the classes.jar inside an aar), and its native libraries. */
+def scanArchive = { File file ->
+    def notices = [:]
+    def natives = []
+    def scanStream
+    scanStream = { InputStream input, String prefix ->
+        def zip = new ZipInputStream(input)
+        ZipEntry e
+        while ((e = zip.nextEntry) != null) {
+            if (e.directory) continue
+            def name = e.name
+            if (name.endsWith('.so') && (prefix.isEmpty() ? name.startsWith('jni/') : true)) natives << prefix + name
+            if (prefix.isEmpty() && (name == 'classes.jar' || name ==~ /libs\/[^\/]+\.jar/)) {
+                scanStream(new FilterInputStream(zip) { void close() {} }, name + '!/')
+            } else if (name ==~ NOTICE_FILE && !name.endsWith('.class') && e.size < 512 * 1024) {
+                def bytes = zip.readAllBytes()
+                notices[prefix + name] = new String(bytes, 'UTF-8')
+            }
+        }
+    }
+    file.withInputStream { scanStream(it, '') }
+    [notices: notices, natives: natives]
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Generation
+
+def squash = { String s -> s.toLowerCase(Locale.ROOT).replaceAll(/[^a-z0-9]+/, '') }
+def knownLicenseTexts = null
+
+/**
+ * True when a file of a module is only the text of a license of the catalog (the Apache License that AndroidX puts in
+ * every jar): the screen shows that text with the license already, it is no notice.
+ */
+def isLicenseTextOnly = { String content ->
+    if (knownLicenseTexts == null) {
+        knownLicenseTexts = new File(creditsHome, 'licenses').listFiles().collect { squash(it.getText('UTF-8')) }
+    }
+    def body = squash(content)
+    knownLicenseTexts.any { lt ->
+        // the license text, maybe with a title of a few words, and no copyright line of its own
+        if (lt.length() < 200) return false
+        if (lt.contains(body) && body.length() > lt.length() * 0.8) return true  // without its appendix
+        if (!body.contains(lt)) return false
+        def rest = body.replace(lt, '')
+        rest.length() < 120 && !rest.contains('copyright')
+    }
+}
+
+def sanitize = { String s -> s.replaceAll(/[^A-Za-z0-9._-]+/, '_') }
+
+def generateCredits = { String variantName, Configuration runtime, File out ->
+    def errors = []
+    def catalog = loadCatalog()
+    def appConfigFile = new File(appCreditsDir, 'app.json')
+    if (!appConfigFile.isFile()) {
+        throw new GradleException("Credits: ${appConfigFile} is missing (see commons/docs/credits.md).")
+    }
+    def app = readJson(appConfigFile)
+
+    // Maven modules and Commons projects of the runtime classpath
+    def root = runtime.incoming.resolutionResult.root
+    def components = runtime.incoming.resolutionResult.allComponents
+    def allModules = components.findAll { it.id instanceof ModuleComponentIdentifier }.collect { it.id as ModuleComponentIdentifier }
+    // Commons and :credits published to a Maven repository (com.klaver:commons, com.klaver:credits) count as the
+    // Commons projects: Klaver code under the license of the app, with the components of projects/<name>/
+    def klaverModules = allModules.findAll { it.group == 'com.klaver' }
+    def modules = (allModules - klaverModules).sort { "${it.group}:${it.module}" }
+    def projectNames = components.findAll { it.id instanceof ProjectComponentIdentifier && it != root }
+        .collect { (it.id as ProjectComponentIdentifier).projectName } + klaverModules.collect { it.module }
+
+    // Manual entries: the Commons projects first, then the app. An entry overrides the Maven modules its uniqueId
+    // matches ("group:artifact", or "group:*" for a whole group), or adds a component (uniqueId "…:custom").
+    def entries = []
+    projectNames.each { name ->
+        readLibraries(new File(creditsHome, "projects/${name}")).each { e ->
+            e.put('_fromCommons', true)  // an override of Commons for a module this app doesn't ship is fine
+            entries << e
+        }
+    }
+    entries.addAll(readLibraries(appCreditsDir))
+    def moduleKeys = modules.collect { "${it.group}:${it.module}".toString() }.unique()
+    def overrides = [:]
+    def customs = [:]
+    entries.each { entry ->
+        def id = entry.uniqueId as String
+        def pattern = ~('^' + id.split(/\*/, -1).collect { java.util.regex.Pattern.quote(it) }.join('[^:]*') + '$')
+        def matched = moduleKeys.findAll { it ==~ pattern }
+        if (!matched.isEmpty()) {
+            matched.each { key -> overrides[key] = (overrides[key] ?: [:]) + entry }  // the app's entry wins
+        } else if (id.endsWith(':custom')) {
+            customs[id] = entry  // the app replaces an entry of Commons with the same uniqueId
+        } else if (entry.optional != true && entry._fromCommons != true) {
+            errors << "${entry._file.name}: uniqueId ${id} matches no module of ${variantName} (an override of a " +
+                "removed dependency?). A component not coming from Maven ends its uniqueId with \":custom\"; an " +
+                "override only used by another variant has \"optional\": true."
+        }
+    }
+
+    def licenseIdsOf = { String what, List pomLicenses, boolean pomMissing ->
+        if (pomMissing) {
+            errors << "${what}: its POM could not be read (POMs are downloaded once, then read from the Gradle cache: " +
+                "run the build online once, without --offline)."
+            return []
+        }
+        if (pomLicenses.isEmpty()) {
+            errors << "${what}: no license in its POM. Add an override credits/libraries/<name>.json with its " +
+                "\"licenses\" (check the license in the sources of the library)."
+            return []
+        }
+        pomLicenses.collect { l ->
+            def byUrl = l.url ? catalog.values().find { it.urls.contains(normUrl(l.url)) } : null
+            def byName = l.name ? catalog.values().find { it.names.contains(normName(l.name)) } : null
+            def match = byUrl ?: byName
+            if (match == null) {
+                errors << "${what}: unknown license \"${l.name}\" (${l.url}). Map it in commons/gradle/credits/" +
+                    "license-catalog.json if it is an accepted license, or override the module in credits/libraries/."
+            }
+            match?.id
+        }.findAll { it }.unique()
+    }
+
+    // Files of the modules (raw aar and jar)
+    def archives = [:]
+    ['aar', 'jar'].each { type ->
+        runtime.incoming.artifactView {
+            lenient(true)
+            componentFilter { it instanceof ModuleComponentIdentifier }
+            attributes { attribute(Attribute.of('artifactType', String), type) }
+        }.artifacts.each { a ->
+            def id = a.id.componentIdentifier as ModuleComponentIdentifier
+            archives.computeIfAbsent("${id.group}:${id.module}".toString()) { [] } << a.file
+        }
+    }
+
+    // AARs whose native libraries were reviewed: by Commons (license-catalog.json, any app) and by the app
+    def appReviewedNatives = ((app.nativeLibsReviewed instanceof Map ? app.nativeLibsReviewed.keySet() : app.nativeLibsReviewed) ?: []) as Set
+    def reviewedNatives = appReviewedNatives + (catalogNativeLibsReviewed() as Set)
+    def manualNotice = { Map entry ->
+        if (!entry.notice) return null
+        def f = new File(entry._dir as File, entry.notice as String)
+        if (!f.isFile()) {
+            errors << "${entry._file.name}: notice ${entry.notice} not found in ${entry._dir}."
+            return null
+        }
+        f.getText('UTF-8')
+    }
+
+    // One record per Maven module
+    // A module without files (a BOM, a platform) ships nothing
+    def shipped = modules.findAll { id -> archives.containsKey("${id.group}:${id.module}".toString()) }
+    def records = shipped.collect { id ->
+        def key = "${id.group}:${id.module}".toString()
+        def pom = pomInfo(id.group, id.module, id.version)
+        def override = overrides[key] ?: [:]
+        def licenses = override.licenses ? (override.licenses as List).collect { lid ->
+            if (!catalog.containsKey(lid)) errors << "${override._file.name}: license ${lid} is not in the catalog."
+            lid
+        } : licenseIdsOf(key, pom.licenses, pom.pomMissing == true)
+        def notices = [:]
+        def natives = []
+        archives[key]?.each { f ->
+            def scan = scanArchive(f)
+            notices.putAll(scan.notices.findAll { path, content -> !isLicenseTextOnly(content) })
+            natives.addAll(scan.natives)
+        }
+        def manual = manualNotice(override)
+        if (manual != null) notices['credits/' + override.notice] = manual
+        if (natives.isEmpty() && appReviewedNatives.contains(key)) {
+            errors << "credits/app.json: ${key} is in \"nativeLibsReviewed\" but ships no native library: remove it."
+        }
+        if (!natives.isEmpty() && !reviewedNatives.contains(key)) {
+            errors << "${key} ships native libraries (${natives.take(3).join(', ')}${natives.size() > 3 ? '…' : ''}): " +
+                "find what they are built from, add a credits/libraries/ entry for each third-party library they " +
+                "contain, then list ${key} in \"nativeLibsReviewed\" of credits/app.json."
+        }
+        [
+            key     : key,
+            module  : "${key}:${id.version}".toString(),
+            group   : id.group,
+            name    : override.name ?: pom.name ?: id.module,
+            groupName: override.name ?: '',
+            author  : override.developers ? override.developers.collect { it.name }.join(', ') : (pom.author ?: ''),
+            url     : override.website ?: pom.url ?: '',
+            licenses: licenses,
+            notices : notices,
+        ]
+    }
+
+    // Maven modules of one group, author and licenses make one component ("androidx.compose.ui", 9 modules)
+    def components2 = []
+    records.groupBy { [it.groupName ?: it.group, it.author, it.licenses.sort(false)] }.each { k, group ->
+        def single = group.size() == 1
+        def groupName = group[0].groupName
+        def notices = [:]
+        group.each { r -> r.notices.each { path, content -> notices["${r.key}: ${path}".toString()] = content } }
+        components2 << [
+            id      : single ? group[0].key : (groupName ? groupName.toLowerCase(Locale.ROOT) : group[0].group),
+            name    : single ? group[0].name : (groupName ?: group[0].group),
+            author  : group[0].author,
+            url     : group.collect { it.url }.find { it } ?: '',
+            licenses: group[0].licenses,
+            modules : group.collect { it.module },
+            notices : notices,
+            pinned  : Integer.MAX_VALUE,
+        ]
+    }
+    customs.values().each { entry ->
+        def licenses = (entry.licenses ?: []) as List
+        if (licenses.isEmpty()) errors << "${entry._file.name}: no \"licenses\"."
+        licenses.each { lid -> if (!catalog.containsKey(lid)) errors << "${entry._file.name}: license ${lid} is not in the catalog." }
+        def notice = manualNotice(entry)
+        components2 << [
+            id      : (entry.uniqueId as String) - ':custom',
+            name    : entry.name ?: entry.uniqueId,
+            author  : entry.developers ? entry.developers.collect { it.name }.join(', ') : '',
+            url     : entry.website ?: '',
+            licenses: licenses,
+            modules : [],
+            notices : notice != null ? ['': notice] : [:],
+            pinned  : entry.pinned instanceof Number ? (entry.pinned as Number).intValue() : (entry.pinned == true ? 100 : Integer.MAX_VALUE),
+        ]
+    }
+
+    // License rules
+    def appLicense = catalog[app.license as String]
+    if (appLicense == null) errors << "credits/app.json: license ${app.license} is not in the catalog."
+    def copyleftApp = (app.license as String)?.matches(/L?GPL-.*/)
+    components2.each { c ->
+        def lics = c.licenses.collect { catalog[it] }.findAll { it }
+        if (lics.any { it.needsCopyright } && !c.notices.values().any { it =~ /(?i)copyright|\(c\)|©/ }) {
+            errors << "${c.id} (${c.licenses.join(', ')}): its license needs its copyright notice and no file of " +
+                "the module gives it. Add credits/notices/<name>.txt with the copyright lines (from the sources of " +
+                "the library) and point to it with \"notice\" in an override credits/libraries/<name>.json."
+        }
+        if (copyleftApp && !lics.isEmpty() && lics.every { !it.gplCompatible }) {
+            errors << "${c.id}: licensed only under ${c.licenses.join(', ')}, which is not compatible with the " +
+                "${app.license} of the app."
+        }
+    }
+    if (!errors.isEmpty()) {
+        throw new GradleException("Credits of ${project.path} (${variantName}) are incomplete:\n- " + errors.unique().join('\n- '))
+    }
+
+    // Assets
+    def creditsOut = new File(out, 'credits')
+    new File(creditsOut, 'licenses').mkdirs()
+    new File(creditsOut, 'notices').mkdirs()
+    def usedLicenses = (components2.collectMany { it.licenses } + [app.license]).unique().sort()
+    def licensesJson = [:]
+    usedLicenses.each { lid ->
+        def l = catalog[lid]
+        def path = "credits/licenses/${sanitize(lid)}.txt"
+        new File(out, path).bytes = l.text.bytes
+        licensesJson[lid] = [name: l.name, text: path]
+    }
+    def appLicenseFile = app.licenseFile ? rootProject.file(app.licenseFile) : appLicense.text
+    if (!appLicenseFile.isFile()) throw new GradleException("Credits: licenseFile ${app.licenseFile} not found.")
+    new File(creditsOut, 'app-license.txt').bytes = appLicenseFile.bytes
+
+    def ids = [] as Set
+    def sorted = components2.sort { a, b -> (a.pinned <=> b.pinned) ?: a.name.toLowerCase(Locale.ROOT) <=> b.name.toLowerCase(Locale.ROOT) }
+    def componentsJson = sorted.collect { c ->
+        def id = sanitize(c.id)
+        while (!ids.add(id)) id = id + '_'
+        def notice = null
+        if (!c.notices.isEmpty()) {
+            notice = "credits/notices/${id}.txt"
+            def seen = [] as Set
+            def body = c.notices.findAll { path, content -> seen.add(MessageDigest.getInstance('SHA-256').digest(content.bytes).encodeHex().toString()) }
+                .collect { path, content -> path ? "── ${path} ──\n\n${content.trim()}\n" : "${content.trim()}\n" }.join('\n')
+            new File(out, notice).setText(body, 'UTF-8')
+        }
+        [id: id, name: c.name, author: c.author, url: c.url, licenses: c.licenses, notice: notice, modules: c.modules]
+    }
+    def json = [
+        app       : [
+            license  : app.license,
+            text     : 'credits/app-license.txt',
+            sourceUrl: app.sourceUrl ?: '',
+            copyright: app.copyright ?: [],
+            origin   : app.origin ?: '',
+        ],
+        licenses  : licensesJson,
+        components: componentsJson,
+    ]
+    new File(creditsOut, 'credits.json').setText(JsonOutput.prettyPrint(JsonOutput.toJson(json)), 'UTF-8')
+
+    // Report for the review: what the screen lists, and where each piece comes from
+    def report = layout.buildDirectory.file("reports/klaver-credits/${variantName}.txt").get().asFile
+    report.parentFile.mkdirs()
+    report.setText(componentsJson.collect { c ->
+        "${c.name} — ${c.author} — ${c.licenses.join(', ')}${c.notice ? ' — notice' : ''}\n" +
+            c.modules.collect { "    ${it}\n" }.join('')
+    }.join(''), 'UTF-8')
+    logger.lifecycle("Credits (${variantName}): ${componentsJson.size()} components, ${modules.size()} Maven modules, " +
+        "licenses ${usedLicenses.join(', ')}. Report: ${report}")
+}
+
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def variantName = variant.name
+        def runtime = variant.runtimeConfiguration
+        def task = tasks.register("generate${variantName.capitalize()}Credits", KlaverCreditsTask) { t ->
+            t.group = 'verification'
+            t.description = "Generates the credits and licenses of ${variantName} (fails on an unknown license)."
+            t.notCompatibleWithConfigurationCache('Resolves POMs and reads the module files at execution time.')
+            t.outputDir.set(layout.buildDirectory.dir("generated/klaverCredits/${variantName}"))
+            t.inputs.dir(creditsHome).withPropertyName('commonsCredits')
+            if (appCreditsDir.isDirectory()) t.inputs.dir(appCreditsDir).withPropertyName('appCredits')
+            t.inputs.property('modules', providers.provider {
+                runtime.incoming.resolutionResult.allComponents.collect { it.id.displayName }.sort().join(',')
+            })
+            t.generator = { File out -> generateCredits(variantName, runtime, out) }
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(task, { KlaverCreditsTask t -> t.outputDir } as kotlin.jvm.functions.Function1)
+    }
+}

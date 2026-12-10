@@ -45,22 +45,6 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
 /**
- * Couleurs de la barre du haut Ardoise : fond bg au repos, `bar` quand le contenu défile dessous ;
- * titre et icônes en ink, jamais l'accent.
- */
-@Composable
-fun ardoiseTopAppBarColors(): TopAppBarColors {
-    val colors = ArdoiseTheme.colors
-    return TopAppBarDefaults.topAppBarColors(
-        containerColor = colors.bg,
-        scrolledContainerColor = colors.bar,
-        navigationIconContentColor = colors.ink,
-        titleContentColor = colors.ink,
-        actionIconContentColor = colors.ink,
-    )
-}
-
-/**
  * Bouton d'action flottant (Fab) : 56dp, radius-lg, accent, ombre shadow-float. [label] est toujours le nom
  * accessible ; avec [extended], il est aussi affiché.
  */

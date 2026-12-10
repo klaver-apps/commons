@@ -1,0 +1,9 @@
+{
+  "uniqueId": "com.google.accompanist.systemuicontroller:custom",
+  "name": "Accompanist System UI Controller",
+  "developers": [{ "name": "The Android Open Source Project" }],
+  "website": "https://github.com/google/accompanist",
+  "description": "Copied into Commons (compose/system_ui_controller/SystemUIController.kt).",
+  "licenses": ["Apache-2.0"],
+  "notice": "notices/accompanist.txt"
+}

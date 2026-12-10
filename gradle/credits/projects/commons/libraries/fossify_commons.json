@@ -1,0 +1,16 @@
+{
+  "uniqueId": "org.fossify.commons:custom",
+  "name": "Fossify Commons",
+  "developers": [
+    {
+      "name": "Fossify, Simple Mobile Tools and contributors"
+    }
+  ],
+  "website": "https://github.com/FossifyOrg/Commons",
+  "description": "Klaver Commons, the shared code of the Klaver apps, is a fork of Fossify Commons, itself a fork of Simple Commons by Simple Mobile Tools.",
+  "licenses": [
+    "GPL-3.0-only"
+  ],
+  "notice": "notices/fossify_commons.txt",
+  "pinned": 2
+}

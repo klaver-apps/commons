@@ -1,0 +1,14 @@
+{
+  "uniqueId": "com.github.aritraroy*:*",
+  "name": "PatternLockView",
+  "developers": [
+    {
+      "name": "Aritra Roy"
+    }
+  ],
+  "website": "https://github.com/aritraroy/PatternLockView",
+  "description": "Override: the JitPack root module has no license in its POM. Apache 2.0 per LICENSE of the repository.",
+  "licenses": [
+    "Apache-2.0"
+  ]
+}
