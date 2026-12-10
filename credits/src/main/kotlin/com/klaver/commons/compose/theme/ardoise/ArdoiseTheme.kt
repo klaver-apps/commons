@@ -1,6 +1,7 @@
 package com.klaver.commons.compose.theme.ardoise
 
 import android.app.UiModeManager
+import android.os.Build
 import android.provider.Settings
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -74,11 +75,14 @@ fun rememberHighContrast(): Boolean {
     if (view.isInEditMode) return false
 
     var highContrast by remember { mutableStateOf(context.isHighContrastEnabled()) }
-    DisposableEffect(context) {
-        val uiModeManager = context.getSystemService(UiModeManager::class.java)
-        val listener = UiModeManager.ContrastChangeListener { highContrast = context.isHighContrastEnabled() }
-        uiModeManager?.addContrastChangeListener(context.mainExecutor, listener)
-        onDispose { uiModeManager?.removeContrastChangeListener(listener) }
+    // Contrast listeners exist since Android 14; :credits goes down to API 24 (apps without Commons).
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+        DisposableEffect(context) {
+            val uiModeManager = context.getSystemService(UiModeManager::class.java)
+            val listener = UiModeManager.ContrastChangeListener { highContrast = context.isHighContrastEnabled() }
+            uiModeManager?.addContrastChangeListener(context.mainExecutor, listener)
+            onDispose { uiModeManager?.removeContrastChangeListener(listener) }
+        }
     }
     return highContrast
 }

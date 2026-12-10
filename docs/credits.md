@@ -78,6 +78,7 @@ The config folder is `<repo>/credits/`. A project whose repository root is not t
   (`git log --reverse --format='%ad %an' --date=short`, `git log --author=… --format=%ad --date=format:%Y | sort -u`).
 - `origin`: English fallback of the origin sentence. The translated one is the string `credits_app_origin` of the app
   (step 4).
+  An app that is not a fork (Purr) sets `"origin": ""` and skips step 4: the screen shows no origin sentence.
 - `nativeLibsReviewed`: aars of this app whose native libraries were reviewed (step 3).
 
 ### 3. Generate, read the errors, add entries
@@ -233,10 +234,18 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
    ```
 
    An included build must use the **same Android Gradle Plugin version** as the app (AGP refuses two versions in one
-   build). Commons is on AGP 9.4.1, Weather and Purr on 9.5.0: align the versions first, or publish the module
+   build). Commons, Weather and Purr are on AGP 9.5.0: keep them aligned when bumping one, or publish the module
    instead (`cd ../commons && ./gradlew :credits:publishToMavenLocal -PVERSION=1.0.0`, `mavenLocal()` in the
    repositories, no `includeBuild`). Either way, the generator treats `com.klaver:*` as Klaver code and adds the
    components of `projects/credits/` (Figtree, Material Symbols).
+
+   `:credits` has its own `minSdk` (24, Weather's), lower than the rest of Commons (`app-build-minimumSDK`, 36):
+   the manifest merger refuses a library whose `minSdk` is above the app's (Purr: 30). Lint (`NewApi`) checks the
+   module's code against it: keep `./gradlew :credits:lintDebug` passing when changing the module.
+
+   The composite build shares `commons/credits/build/` with every app that includes Commons: two Gradle builds at
+   the same time (one per app) can corrupt its Kotlin caches (`Failed to create MD5 hash … source-to-output.tab`).
+   Run one build at a time.
 
 2. The activity, in the app (declared in the manifest, `exported="false"`):
 
@@ -257,7 +266,9 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
    `onSurfaceVariant` → secondary ink, `outlineVariant` → lines, `primary` → accent). Weather's `BreezyWeatherTheme`
    is already an Ardoise scheme: the screen is identical to the commons apps. Purr's "Veilleuse" scheme gives the
    same structure in its colors; check that its `surfaceContainer` differs from `background` (else groups don't stand
-   out) and that `onSurfaceVariant` is readable on it, in light and dark.
+   out) and that `onSurfaceVariant` is readable on it, in light and dark. A scheme that only sets a few roles leaves
+   the others at the Material 3 defaults (purple): `surfaceContainerHighest` is the track of the loading indicator,
+   so set it from the app's tokens (Purr: `colorScheme.copy(surfaceContainerHigh = …, surfaceContainerHighest = …)`).
 
 3. Apply `klaver-credits.gradle` and fill `credits/` as above. Weather's `config-fork/libraries/*.json` (AboutLibraries)
    use the same format: copy the entries it needs (Breezy Weather origin, fonts…). Settings row: build it the app's way,

@@ -22,7 +22,10 @@ android {
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {
-        minSdk = libs.versions.app.build.minimumSDK.get().toInt()
+        // Lower than Commons (app-build-minimumSDK): the apps without Commons that use this module go lower
+        // (Weather: 24, Purr: 30), and the manifest merger refuses a library with a higher minSdk than the app.
+        // Lint (NewApi) checks the code against it.
+        minSdk = 24
     }
 
     publishing {
