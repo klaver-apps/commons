@@ -224,6 +224,64 @@
           "http://openjdk.java.net/legal/gplv2+ce.html"
         ]
       }
+    },
+    "GPL-3.0-or-later": {
+      "_comment": "The text of GPL-3.0-only: \"or later\" is a grant of the licensor (the notice of the work), not part of the text; Klaver apps take such code under v3. url: the SPDX page, so that a POM linking to the GNU page maps to GPL-3.0-only. No spelling that loses its \"or later\" once punctuation is ignored (GPLv3+ = GPLv3).",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+      "text": "GPL-3.0-only.txt",
+      "match": {
+        "names": [
+          "GNU General Public License v3.0 or later",
+          "GNU General Public License, Version 3 or later",
+          "GPL-3.0-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "LGPL-2.0-or-later": {
+      "_comment": "Text: https://www.gnu.org/licenses/old-licenses/lgpl-2.0.txt (GNU Library General Public License, version 2). GPL-compatible: its section 3 lets the code be used under the GNU GPL v2 or later. url: the SPDX page, so that a POM naming LGPL 2.0 without \"or later\" fails instead of being mapped here.",
+      "name": "GNU Library General Public License v2 or later",
+      "url": "https://spdx.org/licenses/LGPL-2.0-or-later.html",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "GNU Library General Public License v2 or later",
+          "LGPL-2.0-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "LGPL-2.1-or-later": {
+      "_comment": "Text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt (GNU Lesser General Public License, version 2.1). GPL-compatible: its section 3 lets the code be used under the GNU GPL v2 or later. url: the SPDX page, so that a POM naming LGPL 2.1 without \"or later\" fails instead of being mapped here.",
+      "name": "GNU Lesser General Public License v2.1 or later",
+      "url": "https://spdx.org/licenses/LGPL-2.1-or-later.html",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "GNU Lesser General Public License v2.1 or later",
+          "LGPL-2.1-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "CC-BY-SA-3.0": {
+      "_comment": "Text: https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt. For data, images, snippets: attribution (author, title, source, license) in the notice. gplCompatible false: CC BY-SA 3.0 code combined with GPL code is not allowed; an app that ships such content as a separate aggregate (Calendar: holiday data in assets) redefines the license in its credits/licenses/ with its justification.",
+      "name": "Creative Commons Attribution Share Alike 3.0 Unported",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+      "needsCopyright": true,
+      "gplCompatible": false,
+      "match": {
+        "names": [
+          "Creative Commons Attribution-ShareAlike 3.0 Unported",
+          "CC BY-SA 3.0",
+          "CC-BY-SA-3.0"
+        ],
+        "urls": [
+          "https://creativecommons.org/licenses/by-sa/3.0",
+          "https://spdx.org/licenses/CC-BY-SA-3.0.html"
+        ]
+      }
     }
   }
 }

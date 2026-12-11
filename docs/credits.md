@@ -13,6 +13,7 @@ This page is the integration guide: what exists, how to add the screen to an app
 |---|---|---|
 | `klaver-credits.gradle` | `commons/gradle/` | Gradle script applied by the app. For each variant, task `generate<Variant>Credits`: reads the runtime classpath, the POMs, the jars and aars, and the config folders; writes the assets `credits/…`; fails on any license problem. Runs before every build of the variant. |
 | License catalog | `commons/gradle/credits/license-catalog.json`, `licenses/*.txt` | The accepted licenses (SPDX ids), how POMs name them, their full texts (shipped offline), which need a copyright notice, which are incompatible with the GPL. Also the AARs whose native libraries Commons reviewed for every app. |
+| Shared overrides | `commons/gradle/credits/shared/` | Overrides of Maven modules any app may ship, applied to every app (no error when an app doesn't ship the module): upstream NOTICE files missing from the artifacts (Kotlin, kotlinx.coroutines, kotlinx.serialization, FreeMarker, JJWT), the author of `viewbinding`. |
 | Commons components | `commons/gradle/credits/projects/<project>/` | What `:commons` and `:credits` ship beyond Maven (Fossify Commons, Accompanist code, Figtree, Material Symbols) and their overrides of Maven modules (Glide, Reprint, PatternLockView…). Added automatically when the project is in the classpath. |
 | App config | `<repo>/credits/` | `app.json` (app license, source URL, copyright lines), `libraries/*.json` (components and overrides), `notices/*.txt`, optional `licenses/` (a license missing from the catalog). |
 | Module `:credits` | `commons/credits/` | Compose + Material 3 only. Model (`CreditsInfo`…), `CreditsLoader` (reads the assets), the screens (`CreditsNavigation`, `CreditsScreen`, `CreditsTextScreen`), `BaseCreditsActivity` and `CreditsTheme` for apps without Commons, and the Ardoise Compose foundation the screen is drawn with (tokens, `ArdoiseColors`, typography + Figtree, `ArdoiseListGroup/Row/Divider`, selection controls, progress, top bar colors). `:commons` exposes it with `api(project(":credits"))`: same packages as before, one implementation for every app. |
@@ -33,6 +34,8 @@ What the generator does with the classpath:
 - NOTICE, LICENSE, COPYING, COPYRIGHT files of the jar, the aar and the `classes.jar` / `libs/*.jar` inside it become
   the notice of the row (Apache-2.0 §4(d), copyright lines of MIT/BSD, bundled code like the commons-codec inside
   ez-vcard). A file that is only the text of a catalog license is dropped (the license text is shown anyway);
+- a NOTICE that is only in the upstream repository is added by an override (`shared/` when any app may ship the
+  module, else the app's `credits/`);
 - `jni/*.so` in an aar must be reviewed (see below).
 
 POMs are downloaded once by Gradle (Gradle module metadata makes it skip them for compilation), then read from the
@@ -144,7 +147,7 @@ from (the library's README, build scripts, `git` of the wrapper), add one custom
 }
 ```
 
-(`LGPL-2.0-or-later` is not in the catalog yet: add it with its text first, see "License catalog".)
+(`LGPL-2.0-or-later` is in the catalog; Voice-Recorder ships LAME's own `COPYING` as its text, see "License catalog".)
 
 **License override** (POM without license, wrong license, missing copyright line): same `uniqueId` as the Maven module
 (`group:artifact`), or `group:*` / `group*:*` for several modules; the fields given replace the POM's:
@@ -162,7 +165,23 @@ from (the library's README, build scripts, `git` of the wrapper), add one custom
 ```
 
 Always check the license in the library's repository (LICENSE file, README) at the version used, never guess from the
-name. Put the source of the information in `description`. An override that matches no module fails the build (the
+name. Put the source of the information in `description`.
+
+**NOTICE in the repository, not in the jar** (Apache-2.0 §4(d)): an override with only a `notice` adds it (name, author
+and licenses stay the POM's). The text is the verbatim upstream NOTICE at the tag of the version used (tag and commit
+in `description`). When the NOTICE changes with the versions, `notice` maps versions (`*` allowed) to files; a version
+not listed fails the build, so a bump means reading the NOTICE at the new tag and adding it:
+
+```json
+{
+  "uniqueId": "org.jetbrains.kotlinx:kotlinx-coroutines-*",
+  "description": "Adds the NOTICE of the repository (license/NOTICE.txt) … at tags 1.9.0 (d8d6f8f3) and 1.11.0 (8564f657).",
+  "notice": { "1.9.0": "notices/kotlinx_coroutines_1.9.0.txt", "1.11.0": "notices/kotlinx_coroutines_1.11.0.txt" }
+}
+```
+
+A module any app may ship goes in `commons/gradle/credits/shared/` (every app picks it up at its next build); an app's
+own override of the same module wins field by field (its `notice` replaces the shared one). An override that matches no module fails the build (the
 dependency was removed): delete it, or set `"optional": true` if another variant uses it.
 
 **Copied or adapted code** (grep the sources: `grep -rniE "copyright|licensed under|SPDX|copied from|based on|adapted from|taken from|ported from|github.com/" app/src`):
@@ -294,7 +313,8 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
   has some) and keep the LGPL part replaceable (dynamic linking for native code). An LGPL app ships no GPL-only
   component: the APK as a whole would then be GPL (the build fails).
 - **Apache 2.0 §4**: license text + the NOTICE file of the component, when it has one (extracted automatically from the
-  jar/aar; add it by hand in an override when the NOTICE is only in the repository).
+  jar/aar; add it by hand in an override when the NOTICE is only in the repository, `shared/` for common modules).
+  AndroidX and Material Components have no repository-wide NOTICE: the few modules that need one ship it in their jar.
 - **MIT, BSD, ISC, OFL** (and in Weather: Unicode, ICU, curl, FTL, HarfBuzz's MIT variant): the copyright line must ship with the license text. The catalog marks them
   `needsCopyright`: the build fails when no notice of the component contains a copyright line.
 - **OFL 1.1** fonts: copyright line and Reserved Font Names in the notice; don't sell the font alone.
@@ -311,7 +331,8 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
 - a license marked `needsCopyright` has no notice containing "Copyright", "(c)" or "©";
 - an aar ships `jni/*.so` and is listed neither in the app's `nativeLibsReviewed` nor in the catalog's;
 - `nativeLibsReviewed` lists an aar that ships no native library, an override matches no module, a `notice` file is
-  missing, `app.json` is missing, or the app license is not in the catalog;
+  missing, a `notice` by version has no entry for the version shipped, `app.json` is missing, or the app license is not
+  in the catalog;
 - the app is GPL/LGPL and a component is licensed only under licenses marked `gplCompatible: false`;
 - the app is LGPL and a component is licensed only under the GPL (`GPL-*`, except the classpath exception).
 
@@ -322,8 +343,14 @@ in a POM, upstream copyright lines. Those are the manual steps of the checklist.
 
 Add a license to `commons/gradle/credits/license-catalog.json` only after reading it: SPDX id as key, `name`, `url`,
 `match.names` / `match.urls` (POM spellings), `needsCopyright`, `gplCompatible`, and its official text in
-`licenses/<id>.txt` (from spdx.org or the license steward). A license specific to one app can instead go in
-`<repo>/credits/licenses/<id>.json` + `<id>.txt` (same fields). Then run the generation of every app that uses it.
+`licenses/<id>.txt` (from spdx.org or the license steward; `text` names another file when two ids share a text, as
+`GPL-3.0-or-later`). A license specific to one app can instead go in `<repo>/credits/licenses/<id>.json` + `<id>.txt`
+(same fields). An app may redefine a catalog license this way: its definition wins in that app (Calendar keeps
+`CC-BY-SA-3.0` GPL-compatible for its holiday data, an aggregate; the catalog says no). Then run the generation of every
+app that uses it.
+
+POM matching takes the first catalog license whose URL or normalized name matches: never give an `-or-later` license a
+spelling or URL that also names the `-only` one (`GPLv3+` normalizes to `GPLv3`); its `url` is the SPDX page.
 
 ## Checklist per app
 
@@ -339,3 +366,53 @@ Add a license to `commons/gradle/credits/license-catalog.json` only after readin
 7. Build every flavor that is distributed (`assembleFossRelease` too if R8 is on: the screen only reads assets),
    install the debug APK, check the screen on the phone (list above).
 8. Report the components count, the manual entries, anything uncertain.
+
+## Lessons from the first ten apps
+
+What the integrations of Messages, Calendar, Clock, Contacts, Files, Launcher, Phone, Voice-Recorder, Purr and Weather
+taught. Check each point when adding the screen to an app or a dependency to Commons.
+
+**Sources and dates**
+
+- A shallow clone has no history: `git fetch --unshallow` (or clone the upstream) before dating copyright lines.
+  Date the upstream holders from the upstream history (first and last commit of the project or of the author), not
+  from the fork.
+- An "inspired by" / "ported from" comment is copied code until proven otherwise: find the upstream file and the date
+  of the copy (`git log -S` in the fork), then read the upstream license at that date. It may have changed since
+  (Phone: call_manage was MIT when Simple Dialer took `CallManager`, GPL v3 later; Files: Amaze was GPL v3 or later).
+- Code copied from a library's extras or samples is not covered by the library's entry: its own custom entry (Clock:
+  `RuntimeTypeAdapterFactory` of gson extras; Files: the GestureViews sample).
+- Data generated by a script kept outside the APK: credit the data with its license, not the script (Calendar: the
+  holiday `.ics` of date-holidays are CC BY-SA 3.0; its ISC code is not shipped). Note the generator and data version.
+- Brand logos and images of unknown origin: don't guess a license, list them as doubts for the user.
+
+**Licenses and notices**
+
+- NOTICE in the repository but not in the jar: look for `NOTICE*` anywhere in the repository at the tag used
+  (`git ls-tree -r --name-only <tag> | grep -i notice`; Kotlin and kotlinx keep it in `license/`, Reprint in
+  `core/src/main/res/`), copy it verbatim, version by version (see "NOTICE in the repository"). Common modules go in
+  `shared/`; Files adds Zip4j's. No NOTICE upstream is common too (EventBus, AudioRecordView, hiddenapibypass: their
+  apps add the copyright line of the sources, which the Apache License doesn't require but helps the reader).
+- A license or copyright stated only in the README (TAndroidLame, mmslib, Mihon) or in a `license/README.md` of
+  third-party code (kotlin-stdlib: ThreeTen-BP under BSD-3-Clause, whose binary clause needs its text): quote it in
+  `description` and ship the needed texts in the notice.
+- `-or-later` licenses: the catalog has `GPL-3.0-or-later`, `LGPL-2.0-or-later`, `LGPL-2.1-or-later`; an app may still
+  ship the text its component distributes (Voice-Recorder: LAME's `COPYING`). The app takes the code under the version
+  of its own license.
+- Native `.so`: review the binary, not only the build scripts. `strings -a lib.so | grep -iE 'copyright|version|lame'`,
+  `readelf -d lib.so` (NEEDED libraries), `readelf -Ws` (symbols: was a part built in or not). One entry per
+  third-party library inside. LGPL native code: keep it a separate shared library, say where its source is (repository
+  and commit) and ship the full LGPL texts (and the GPL it refers to).
+- Dependency checks: POM licenses can be wrong or missing (Glide, JitPack builds); jsr305's POM says Apache 2.0 but
+  the JSR-305 sources are BSD and its `javax.annotation.concurrent` annotations are CC BY 2.5 (open doubt).
+
+**Builds and commits**
+
+- Bumping Commons can break an app's compilation: `:credits` exposes `androidx.activity` 1.12 (`api`), whose
+  `ActivityResultLauncher` is annotated for nullness (Launcher had to stop passing a nullable permission).
+- One Gradle build at a time on the machine (shared composite build, RAM): before a build,
+  `if pgrep -fa '[g]radle-wrapper.jar|[G]radleWrapperMain'; then …wait (bounded loop)…; fi`, and `./gradlew --stop`
+  after it. The brackets keep the pattern from matching the shell that runs it.
+- When the tree has unrelated changes (another session at work), stage only your own hunks (explicit paths; in a
+  file shared with other changes, `git add -p`, or `git apply --cached` of a patch of your hunks), never `git add -A`,
+  and check `git diff --cached` before committing.

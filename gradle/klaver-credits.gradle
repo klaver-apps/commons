@@ -13,11 +13,13 @@
  * - the files of each module (jar, aar and its classes.jar): NOTICE, LICENSE, COPYING and COPYRIGHT files, shipped as
  *   the notice of the component (Apache-2.0 §4(d), copyright lines of MIT and BSD), and the native libraries (jni/);
  * - commons/gradle/credits/: the license catalog (license-catalog.json: the accepted licenses, how POMs name them,
- *   their texts in licenses/) and the components of the Commons projects in the classpath (projects/<project>/);
+ *   their texts in licenses/), the overrides shared by every app (shared/: upstream NOTICE files missing from the
+ *   Maven artifacts…) and the components of the Commons projects in the classpath (projects/<project>/);
  * - <repository>/credits/ of the app (folder in the AboutLibraries format): app.json (license, licenseFile: the text
  *   shown as the app license, one file or several parts), libraries/*.json (components
  *   no POM gives, and overrides of a Maven module, by its uniqueId group:artifact), licenses/ (a license missing from
- *   the catalog: <id>.json and <id>.txt), notices/ (texts referenced by the "notice" field of a library).
+ *   the catalog: <id>.json and <id>.txt), notices/ (texts referenced by the "notice" field of a library: a path, or
+ *   for an override of Maven modules a map from version (glob) to path, the notice of each version used).
  *
  * Output: assets credits/credits.json, credits/licenses/<id>.txt, credits/notices/<id>.txt, credits/app-license.txt,
  * and the report build/reports/klaver-credits/<variant>.txt (what the screen lists, module by module).
@@ -85,6 +87,12 @@ def readLibraries = { File dir ->
         }
         entry.put('_file', f)
         entry.put('_dir', dir)
+        // Where the notice is read from: kept with it when entries of several folders are merged (an app override
+        // without a notice of a module that Commons gives a notice)
+        if (entry.notice) {
+            entry.put('_noticeFile', f)
+            entry.put('_noticeDir', dir)
+        }
         entry
     }
 }
@@ -269,9 +277,14 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
     def projectNames = components.findAll { it.id instanceof ProjectComponentIdentifier && it != root }
         .collect { (it.id as ProjectComponentIdentifier).projectName } + klaverModules.collect { it.module }
 
-    // Manual entries: the Commons projects first, then the app. An entry overrides the Maven modules its uniqueId
-    // matches ("group:artifact", or "group:*" for a whole group), or adds a component (uniqueId "…:custom").
+    // Manual entries: the overrides shared by every app, the Commons projects, then the app. An entry overrides the
+    // Maven modules its uniqueId matches ("group:artifact", or "group:*" for a whole group), or adds a component
+    // (uniqueId "…:custom").
     def entries = []
+    readLibraries(new File(creditsHome, 'shared')).each { e ->
+        e.put('_fromCommons', true)  // overrides of modules an app may ship: matching none is fine
+        entries << e
+    }
     projectNames.each { name ->
         readLibraries(new File(creditsHome, "projects/${name}")).each { e ->
             e.put('_fromCommons', true)  // an override of Commons for a module this app doesn't ship is fine
@@ -282,9 +295,11 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
     def moduleKeys = modules.collect { "${it.group}:${it.module}".toString() }.unique()
     def overrides = [:]
     def customs = [:]
+    // "group:*", "1.2.*": "*" stands for any run of characters but ":"
+    def glob = { String g -> ~('^' + g.split(/\*/, -1).collect { java.util.regex.Pattern.quote(it) }.join('[^:]*') + '$') }
     entries.each { entry ->
         def id = entry.uniqueId as String
-        def pattern = ~('^' + id.split(/\*/, -1).collect { java.util.regex.Pattern.quote(it) }.join('[^:]*') + '$')
+        def pattern = glob(id)
         def matched = moduleKeys.findAll { it ==~ pattern }
         if (!matched.isEmpty()) {
             matched.each { key -> overrides[key] = (overrides[key] ?: [:]) + entry }  // the app's entry wins
@@ -336,14 +351,29 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
     // AARs whose native libraries were reviewed: by Commons (license-catalog.json, any app) and by the app
     def appReviewedNatives = ((app.nativeLibsReviewed instanceof Map ? app.nativeLibsReviewed.keySet() : app.nativeLibsReviewed) ?: []) as Set
     def reviewedNatives = appReviewedNatives + (catalogNativeLibsReviewed() as Set)
-    def manualNotice = { Map entry ->
+    // The notice of an entry: [path, text]. "notice" is a path, or for an override of Maven modules a map from version
+    // (glob) to path: the upstream NOTICE changes with the versions, a version not listed fails the build
+    def manualNotice = { Map entry, String what, String version ->
         if (!entry.notice) return null
-        def f = new File(entry._dir as File, entry.notice as String)
+        def source = (entry._noticeFile ?: entry._file) as File
+        def dir = (entry._noticeDir ?: entry._dir) as File
+        def path = entry.notice
+        if (path instanceof Map) {
+            def match = version == null ? null : path.find { v, p -> version ==~ glob(v as String) }
+            if (match == null) {
+                errors << (version == null ? "${source.name}: a notice by version is only for an override of Maven modules." :
+                    "${source.name}: no notice for ${what}:${version} (notices for ${path.keySet().join(', ')}). Read the " +
+                    "NOTICE of the upstream repository at that version and add it (commons/docs/credits.md).")
+                return null
+            }
+            path = match.value
+        }
+        def f = new File(dir, path as String)
         if (!f.isFile()) {
-            errors << "${entry._file.name}: notice ${entry.notice} not found in ${entry._dir}."
+            errors << "${source.name}: notice ${path} not found in ${dir}."
             return null
         }
-        f.getText('UTF-8')
+        [path: path as String, text: f.getText('UTF-8')]
     }
 
     // One record per Maven module
@@ -364,8 +394,8 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
             notices.putAll(scan.notices.findAll { path, content -> !isLicenseTextOnly(content) })
             natives.addAll(scan.natives)
         }
-        def manual = manualNotice(override)
-        if (manual != null) notices['credits/' + override.notice] = manual
+        def manual = manualNotice(override, key, id.version)
+        if (manual != null) notices['credits/' + manual.path] = manual.text
         if (natives.isEmpty() && appReviewedNatives.contains(key)) {
             errors << "credits/app.json: ${key} is in \"nativeLibsReviewed\" but ships no native library: remove it."
         }
@@ -409,7 +439,7 @@ def generateCredits = { String variantName, Configuration runtime, File out ->
         def licenses = (entry.licenses ?: []) as List
         if (licenses.isEmpty()) errors << "${entry._file.name}: no \"licenses\"."
         licenses.each { lid -> if (!catalog.containsKey(lid)) errors << "${entry._file.name}: license ${lid} is not in the catalog." }
-        def notice = manualNotice(entry)
+        def notice = manualNotice(entry, entry.uniqueId as String, null)?.text
         components2 << [
             id      : (entry.uniqueId as String) - ':custom',
             name    : entry.name ?: entry.uniqueId,

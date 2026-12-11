@@ -1,0 +1,8 @@
+{
+  "uniqueId": "org.jetbrains.kotlinx:kotlinx-serialization-*",
+  "description": "Adds the NOTICE of the kotlinx.serialization repository (license/NOTICE.txt), which the jars do not contain (Apache 2.0, section 4(d)). Verbatim at tags v1.11.0 (6956af2e) and v1.12.0 (4c28c3e3), identical.",
+  "notice": {
+    "1.11.0": "notices/kotlinx_serialization.txt",
+    "1.12.0": "notices/kotlinx_serialization.txt"
+  }
+}
