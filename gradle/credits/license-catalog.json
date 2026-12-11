@@ -282,6 +282,44 @@
           "https://spdx.org/licenses/CC-BY-SA-3.0.html"
         ]
       }
+    },
+    "CC-BY-2.5": {
+      "_comment": "Text: https://creativecommons.org/licenses/by/2.5/legalcode (Attribution 2.5 Generic). Accepted only for the javax.annotation.concurrent annotations of jsr305 (JCIP, Brian Goetz and Tim Peierls): attribution-only license on annotation types, no functional code. gplCompatible true for that use only; it is no general statement that CC BY 2.5 is GPL-compatible (the FSF does not recommend CC licenses for software). Do not map other components here without reading them.",
+      "name": "Creative Commons Attribution 2.5 Generic",
+      "url": "https://creativecommons.org/licenses/by/2.5/legalcode",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "Creative Commons Attribution 2.5 Generic",
+          "Creative Commons Attribution 2.5",
+          "CC BY 2.5",
+          "CC-BY-2.5"
+        ],
+        "urls": [
+          "https://creativecommons.org/licenses/by/2.5",
+          "https://spdx.org/licenses/CC-BY-2.5.html"
+        ]
+      }
+    },
+    "MPL-2.0": {
+      "_comment": "Text: https://www.mozilla.org/media/MPL/2.0/index.txt (Mozilla Public License 2.0). File-level copyleft: the MPL files stay under the MPL, with their source available; combining them with GPL code is allowed (section 3.3, secondary license) unless the file carries the \"Incompatible With Secondary Licenses\" notice (Exhibit B). Components under it must be checked for that notice (the Public Suffix List has none).",
+      "name": "Mozilla Public License 2.0",
+      "url": "https://www.mozilla.org/MPL/2.0/",
+      "match": {
+        "names": [
+          "Mozilla Public License 2.0",
+          "Mozilla Public License, Version 2.0",
+          "Mozilla Public License Version 2.0",
+          "MPL 2.0",
+          "MPL-2.0"
+        ],
+        "urls": [
+          "https://www.mozilla.org/en-US/MPL/2.0",
+          "https://mozilla.org/MPL/2.0",
+          "https://spdx.org/licenses/MPL-2.0.html",
+          "https://opensource.org/licenses/MPL-2.0"
+        ]
+      }
     }
   }
 }

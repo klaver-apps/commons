@@ -404,7 +404,8 @@ taught. Check each point when adding the screen to an app or a dependency to Com
   third-party library inside. LGPL native code: keep it a separate shared library, say where its source is (repository
   and commit) and ship the full LGPL texts (and the GPL it refers to).
 - Dependency checks: POM licenses can be wrong or missing (Glide, JitPack builds); jsr305's POM says Apache 2.0 but
-  the JSR-305 sources are BSD and its `javax.annotation.concurrent` annotations are CC BY 2.5 (open doubt).
+  the JSR-305 sources are BSD and its `javax.annotation.concurrent` annotations are CC BY 2.5 (shared override
+  `jsr305.json`; `CC-BY-2.5` is accepted in the catalog for that use only: attribution-only license on annotation types).
 
 **Builds and commits**
 
