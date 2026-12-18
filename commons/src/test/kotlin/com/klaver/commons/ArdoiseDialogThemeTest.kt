@@ -78,8 +78,8 @@ class ArdoiseDialogThemeTest(
         attrs.forEach { (name, attr) ->
             val value = TypedValue()
             val found = dialogContext.theme.resolveAttribute(attr, value, true)
-            assertTrue("$name introuvable dans le thème de dialogue", found)
-            assertNotEquals("$name ne se résout pas (référence circulaire ?)", TypedValue.TYPE_ATTRIBUTE, value.type)
+            assertTrue("$name not found in the dialog theme", found)
+            assertNotEquals("$name does not resolve (circular reference?)", TypedValue.TYPE_ATTRIBUTE, value.type)
         }
     }
 
