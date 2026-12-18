@@ -98,7 +98,7 @@ fun ChooserBottomSheetDialog(
         for (item in items) {
             val color = if (item.selected) SimpleTheme.colorScheme.primary else SimpleTheme.colorScheme.onSurface
             ListItem(
-                // l'élément choisi est annoncé comme sélectionné (pas seulement par la couleur et la coche)
+                // the chosen item is announced as selected (not only through the color and the check mark)
                 modifier = Modifier
                     .selectable(selected = item.selected, role = Role.RadioButton) {
                         onItemClicked(item)

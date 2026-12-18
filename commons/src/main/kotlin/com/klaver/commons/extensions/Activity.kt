@@ -1666,7 +1666,7 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
 @Suppress("UnusedReceiverParameter")
 fun BaseSimpleActivity.showModdedAppWarning() = Unit
 
-// Vérification anti-sideloading supprimée (build Klaver) : le reset efface le statut d'une installation précédente
+// Anti-sideloading check removed (Klaver build): the reset clears the status left by a previous installation
 fun Activity.onApplyWindowInsets(callback: (WindowInsetsCompat) -> Unit) {
     window.decorView.setOnApplyWindowInsetsListener { view, insets ->
         callback(WindowInsetsCompat.toWindowInsetsCompat(insets))

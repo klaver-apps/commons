@@ -50,7 +50,7 @@ abstract class BaseSecurityTab(context: Context, attrs: AttributeSet) : Constrai
             onLockedOutChange(lockedOut = true)
             startCountdown()
         } else {
-            // le message reste affiché jusqu'à la prochaine saisie (pas d'effacement minuté)
+            // the message stays visible until the next input (no timed clearing)
             showError(context.getString(wrongTextRes))
         }
     }
@@ -119,13 +119,13 @@ abstract class BaseSecurityTab(context: Context, attrs: AttributeSet) : Constrai
 
     private var isShowingError = false
 
-    /** Erreur près du champ : texte en danger, icône `error` (jamais la couleur seule), annoncée par TalkBack. */
+    /** Error next to the field: text in danger, `error` icon (never color alone), announced by TalkBack. */
     protected fun showError(text: String) {
         isShowingError = true
         updateTitle(text, context.getArdoiseColor(ArdoiseColor.DANGER), R.drawable.ardoise_ic_error)
     }
 
-    /** À appeler à chaque nouvelle saisie : le message d'erreur précédent disparaît. */
+    /** To call on each new input: the previous error message disappears. */
     protected fun clearError() {
         if (isShowingError && !isLockedOut()) {
             isShowingError = false

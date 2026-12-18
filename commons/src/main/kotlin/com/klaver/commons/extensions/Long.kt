@@ -15,8 +15,8 @@ import java.util.Locale
 fun Long.formatSize(): String = FileSizeFormatter.format(this)
 
 /**
- * La date et l'heure au format du téléphone. [dateFormat] et [timeFormat] restent possibles pour un motif imposé ;
- * sans eux, le motif vient de la locale de l'app et du réglage 12 h / 24 h du téléphone.
+ * The date and time in the phone's format. [dateFormat] and [timeFormat] are still possible for a fixed pattern;
+ * without them, the pattern comes from the app's locale and the phone's 12 h / 24 h setting.
  */
 fun Long.formatDate(context: Context, dateFormat: String? = null, timeFormat: String? = null): String {
     val pattern = if (dateFormat == null && timeFormat == null) {
@@ -30,8 +30,8 @@ fun Long.formatDate(context: Context, dateFormat: String? = null, timeFormat: St
 fun Long.formatTime(context: Context): String = format(context, context.getTimeFormat())
 
 /**
- * L'heure seule pour aujourd'hui (si [hideTodaysDate]), sinon la date (avec l'année si ce n'est pas l'année en cours
- * ou si [showCurrentYear]) et l'heure (sauf si [hideTimeOnOtherDays]). Toujours au format du téléphone.
+ * The time alone for today (if [hideTodaysDate]), otherwise the date (with the year if it is not the current year
+ * or if [showCurrentYear]) and the time (unless [hideTimeOnOtherDays]). Always in the phone's format.
  */
 fun Long.formatDateOrTime(
     context: Context,

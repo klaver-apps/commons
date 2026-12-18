@@ -206,7 +206,7 @@ fun WritePermissionAlertDialog(
     }
 }
 
-// les captures sont décoratives (non cliquables) : l'action existe déjà dans le bouton « Continuer »
+// the screenshots are decorative (not clickable): the action already exists in the "Continue" button
 @Suppress("UNUSED_PARAMETER")
 @Composable
 private fun CreateDocumentSDK30(onImageClick: () -> Unit) {

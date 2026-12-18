@@ -17,7 +17,7 @@ object FontHelper {
     private var cachedTypeface: Typeface? = null
     private val weightedTypefaces = mutableMapOf<Int, Typeface>()
 
-    /** Figtree en graisse 400. Les paramètres sont conservés pour compatibilité et ignorés. */
+    /** Figtree at weight 400. The parameters are kept for compatibility and ignored. */
     @Suppress("UNUSED_PARAMETER")
     fun getTypeface(
         context: Context,
@@ -55,14 +55,14 @@ object FontHelper {
     }
 
     @Deprecated("Ardoise : plus de police importée.")
-    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun saveFontData(context: Context, fontData: ByteArray, fileName: String): Boolean = false
 
     @Deprecated("Ardoise : plus de police importée.")
-    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun getFontData(context: Context, fileName: String): ByteArray? = null
 
     @Deprecated("Ardoise : plus de police importée.")
-    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API conservée pour les apps
+    @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun deleteFont(context: Context, fileName: String): Boolean = true
 }

@@ -166,7 +166,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
      */
     open fun getAppIconIDs(): ArrayList<Int> = arrayListOf(applicationInfo.icon)
 
-    /** Nom de l'app dans le lanceur ; par défaut, le libellé du manifeste. */
+    /** Name of the app in the launcher; by default, the manifest label. */
     open fun getAppLauncherName(): String = applicationInfo.loadLabel(packageManager).toString()
 
     /**
@@ -190,7 +190,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         callback?.isEnabled = true
     }
 
-    /** Vrai si une sous-classe surcharge [onBackPressedCompat] (nom conservé par consumer-rules.pro). */
+    /** True if a subclass overrides [onBackPressedCompat] (name kept by consumer-rules.pro). */
     private fun overridesOnBackPressedCompat(): Boolean {
         var type: Class<*>? = javaClass
         while (type != null && type != BaseSimpleActivity::class.java) {
@@ -218,7 +218,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         getSystemService(UiModeManager::class.java)?.addContrastChangeListener(mainExecutor, contrastChangeListener)
     }
 
-    // le changement du niveau de contraste du téléphone bascule entre les thèmes standard et contrastés
+    // a change of the phone's contrast level switches between the standard and high contrast themes
     private val contrastChangeListener = UiModeManager.ContrastChangeListener {
         if (isHighContrastEnabled() != appliedHighContrast) {
             recreate()
@@ -255,12 +255,12 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     /**
-     * Raccourci clavier Ctrl+F : les écrans qui ont une recherche le surchargent (par exemple en appelant
-     * MySearchMenu.focusView()) et renvoient true.
+     * Ctrl+F keyboard shortcut: screens that have a search override it (for example by calling
+     * MySearchMenu.focusView()) and return true.
      */
     protected open fun onSearchShortcut(): Boolean = false
 
-    /** Vrai pour les écrans qui gèrent Ctrl+F : le raccourci est alors listé dans l'aide clavier du système. */
+    /** True for screens that handle Ctrl+F: the shortcut is then listed in the system keyboard shortcuts help. */
     protected open val hasSearchShortcut: Boolean = false
 
     override fun onKeyShortcut(keyCode: Int, event: KeyEvent): Boolean {
@@ -1185,7 +1185,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
-    /** Conservée pour la compatibilité binaire des appels sans justification. */
+    /** Kept for binary compatibility of calls without a rationale. */
     fun handlePermission(
         permissionId: Int,
         callback: (granted: Boolean) -> Unit

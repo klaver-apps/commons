@@ -18,13 +18,13 @@ import com.klaver.commons.helpers.getArdoiseColor
 import kotlin.math.roundToInt
 
 /**
- * Pouce discret des barres de défilement attrapables : fin et translucide au repos, il s'élargit et
- * fonce quand on le tient (état pressé), avec une transition animée.
+ * Discreet thumb of the draggable scrollbars: thin and translucent at rest, it widens and darkens
+ * while held (pressed state), with an animated transition.
  *
- * Utilisé par les barres à bulle (`RecyclerViewFastScroller.applyArdoiseStyle`), et par Notes pour
- * le fast scroller de RecyclerView et celui de l'éditeur. Hérite de [StateListDrawable] parce que le
- * fast scroller de RecyclerView en exige un, mais se dessine lui-même au lieu de basculer entre des
- * drawables enfants.
+ * Used by the bubble scrollbars (`RecyclerViewFastScroller.applyArdoiseStyle`), and by Notes for
+ * the RecyclerView fast scroller and the editor's one. Extends [StateListDrawable] because the
+ * RecyclerView fast scroller requires one, but draws itself instead of switching between child
+ * drawables.
  */
 class ScrollThumbDrawable(
     context: Context,
@@ -39,7 +39,7 @@ class ScrollThumbDrawable(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val rect = RectF()
 
-    /** Couleur du pouce, dessinée translucide (voir [REST_ALPHA] et [PRESSED_ALPHA]). */
+    /** Thumb color, drawn translucent (see [REST_ALPHA] and [PRESSED_ALPHA]). */
     @ColorInt
     var color: Int = color
         set(value) {
@@ -48,15 +48,15 @@ class ScrollThumbDrawable(
         }
 
     /**
-     * Vue redessinée pendant la transition quand elle ne s'enregistre pas comme callback du
-     * drawable, comme le fast scroller de RecyclerView.
+     * View redrawn during the transition when it does not register as the drawable's callback,
+     * like the RecyclerView fast scroller.
      */
     var host: View? = null
 
-    /** Alpha posé par le fast scroller pour faire apparaître et disparaître le pouce. */
+    /** Alpha set by the fast scroller to show and hide the thumb. */
     private var fadeAlpha = 255
 
-    /** 0 au repos, 1 quand on le tient. */
+    /** 0 at rest, 1 while held. */
     private var progress = 0f
     private var pressed = false
 
@@ -96,7 +96,7 @@ class ScrollThumbDrawable(
     override fun draw(canvas: Canvas) {
         val width = restWidth + (pressedWidth - restWidth) * progress
         val bounds = bounds
-        // Calé sur le bord de fin : le pouce s'élargit vers le contenu
+        // Aligned to the end edge: the thumb widens toward the content
         val left =
             if (layoutDirection == LayoutDirection.RTL) bounds.left + endInset
             else bounds.right - endInset - width
@@ -122,10 +122,10 @@ class ScrollThumbDrawable(
     @Deprecated("Deprecated in Java")
     override fun getOpacity() = PixelFormat.TRANSLUCENT
 
-    /** Assez large pour le pouce tenu : la zone qu'on touche ne change pas. */
+    /** Wide enough for the held thumb: the touch area does not change. */
     override fun getIntrinsicWidth() = (pressedWidth + endInset).roundToInt()
 
-    /** Hauteur des pouces de taille fixe ; le fast scroller de RecyclerView dimensionne le sien. */
+    /** Height of the fixed-size thumbs; the RecyclerView fast scroller sizes its own. */
     override fun getIntrinsicHeight() = (HEIGHT_DP * density).roundToInt()
 
     override fun mutate() = this

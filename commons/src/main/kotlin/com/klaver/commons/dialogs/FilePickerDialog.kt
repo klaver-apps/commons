@@ -125,7 +125,7 @@ class FilePickerDialog(
             }
         }
 
-        // boutons icône : infobulle (clavier, souris) en plus du libellé accessible
+        // icon buttons: tooltip (keyboard, mouse) in addition to the accessible label
         val iconButtons = listOf(
             mDialogView.filepickerFab, mDialogView.filepickerFabShowHidden, mDialogView.filepickerFabShowFavorites
         )

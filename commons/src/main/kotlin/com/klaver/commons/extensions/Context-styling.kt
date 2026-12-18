@@ -26,21 +26,21 @@ import com.klaver.commons.views.MyTextView
 import java.io.File
 
 @Deprecated("Ardoise : un seul thème, qui suit toujours le téléphone.", ReplaceWith("true"))
-@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+@Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isDynamicTheme() = true
 
 @Deprecated("Ardoise : le thème « Noir et blanc » est remplacé par le contraste élevé.", ReplaceWith("false"))
-@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+@Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isBlackAndWhiteTheme(): Boolean = false
 
 @Deprecated("Ardoise : le thème « Blanc » n'existe plus.", ReplaceWith("false"))
-@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+@Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isWhiteTheme(): Boolean = false
 
 fun Context.isSystemInDarkMode() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_YES != 0
 
 @Deprecated("Ardoise : minSdk 36, le thème dynamique existe toujours.", ReplaceWith("false"))
-@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+@Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isAutoTheme() = false
 
 /** Main text: `ink` token. */
@@ -49,10 +49,10 @@ fun Context.getProperTextColor() = getArdoiseColor(ArdoiseColor.INK)
 /** Screen background: `bg` token. */
 fun Context.getProperBackgroundColor() = getArdoiseColor(ArdoiseColor.BG)
 
-/** Accent : choix de Réglages › Apparence, ou couleur du téléphone (Material You). */
+/** Accent: the choice in Settings › Appearance, or the phone's color (Material You). */
 fun Context.getProperPrimaryColor() = getAccentRoles().accent
 
-/** Texte et icônes posés sur l'accent : rôle `on-accent`. */
+/** Text and icons drawn on the accent: `on-accent` role. */
 fun Context.getProperOnPrimaryColor() = getAccentRoles().onAccent
 
 fun Context.getProperStatusBarColor() = getProperBackgroundColor()

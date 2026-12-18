@@ -10,24 +10,24 @@ import androidx.core.view.children
 import androidx.core.view.drawToBitmap
 
 /**
- * Glissement entre onglets (design, patterns « Basculer entre deux vues d'un même écran »), pour un écran dont les
- * onglets sont des vues affichées ou masquées dans un même conteneur (File Manager). Les écrans dont les onglets sont
- * les pages d'un [com.klaver.commons.views.MyViewPager] glissent déjà d'eux-mêmes.
+ * Slide between tabs (design, "Switch between two views of the same screen" pattern), for a screen whose tabs are
+ * views shown or hidden in the same container (File Manager). Screens whose tabs are the pages of a
+ * [com.klaver.commons.views.MyViewPager] already slide on their own.
  *
- * Les onglets sont des pages posées côte à côte : le contenu de l'onglet quitté part d'un côté pendant que celui de
- * l'onglet ouvert arrive de l'autre, sans coupure. Le contenu quitté glisse sous forme d'image, prise juste avant le
- * changement (des onglets peuvent partager une vue) ; celui qui arrive est le vrai.
+ * The tabs are pages laid side by side: the content of the tab being left goes out on one side while the content
+ * of the opened tab comes in from the other, without a gap. The content being left slides as an image, taken just
+ * before the change (tabs may share a view); the incoming one is the real one.
  */
 class TabSlider(private val holder: FrameLayout) {
 
     private var animator: ValueAnimator? = null
 
     /**
-     * Applique [change] (le changement d'onglet) en faisant glisser le contenu : l'onglet ouvert arrive par la droite
-     * s'il est après l'onglet quitté ([forward]), par la gauche sinon (l'inverse en RTL).
+     * Applies [change] (the tab change) while sliding the content: the opened tab comes in from the right if it
+     * is after the tab being left ([forward]), from the left otherwise (the opposite in RTL).
      */
     fun slide(forward: Boolean, change: () -> Unit) {
-        // un nouvel onglet touché pendant un glissement : le précédent se termine aussitôt
+        // a new tab tapped during a slide: the previous one finishes at once
         animator?.cancel()
         if (!canSlide()) {
             change()
@@ -44,7 +44,7 @@ class TabSlider(private val holder: FrameLayout) {
             setImageBitmap(snapshot)
             scaleType = ImageView.ScaleType.MATRIX
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            // l'image couvre tout le conteneur, marges intérieures comprises (colonne de lecture)
+            // the image covers the whole container, padding included (reading column)
             layoutParams = FrameLayout.LayoutParams(holder.width, holder.height, Gravity.TOP or Gravity.LEFT).apply {
                 leftMargin = -holder.paddingLeft
                 topMargin = -holder.paddingTop
@@ -71,7 +71,7 @@ class TabSlider(private val holder: FrameLayout) {
         }
     }
 
-    // « Supprimer les animations » : l'onglet change sans glisser ; écran pas encore affiché : rien à faire glisser
+    // "Remove animations": the tab changes without sliding; screen not displayed yet: nothing to slide
     private fun canSlide() =
         ValueAnimator.areAnimatorsEnabled() && holder.isLaidOut && holder.width > 0 && holder.height > 0
 }

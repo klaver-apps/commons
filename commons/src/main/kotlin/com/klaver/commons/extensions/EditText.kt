@@ -45,8 +45,8 @@ fun EditText.highlightText(highlightText: String, color: Int) {
 }
 
 /**
- * Entrée (clavier physique) ou l'action « OK » du clavier à l'écran déclenche [action], en général le bouton
- * principal du dialogue.
+ * Enter (physical keyboard) or the "OK" action of the on-screen keyboard triggers [action], usually the main
+ * button of the dialog.
  */
 fun EditText.onImeDone(action: () -> Unit) {
     imeOptions = EditorInfo.IME_ACTION_DONE

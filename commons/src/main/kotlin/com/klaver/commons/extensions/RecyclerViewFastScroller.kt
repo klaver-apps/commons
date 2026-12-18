@@ -28,7 +28,7 @@ fun RecyclerViewFastScroller.applyArdoiseStyle() {
                 handleDrawable = thumb
                 handleWidth = thumb.intrinsicWidth
                 handleHeight = thumb.intrinsicHeight
-                // La bibliothèque gère le toucher elle-même : la poignée n'est jamais pressée
+                // The library handles touch itself: the handle is never pressed
                 setHandleStateListener(
                     object : RecyclerViewFastScroller.HandleStateListener {
                         override fun onEngaged() {

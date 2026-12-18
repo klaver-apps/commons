@@ -130,7 +130,7 @@ fun ChangeDateTimeFormatAlertDialog(
         selections.values.toImmutableList()
     }
     val initiallySelected = remember {
-        // le format du téléphone n'est en général pas un des choix proposés
+        // the phone's format is usually not one of the offered choices
         selections[context.baseConfig.dateFormat] ?: kinds.first()
     }
     val (selected, setSelected) = remember { mutableStateOf(initiallySelected) }

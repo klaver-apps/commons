@@ -51,7 +51,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
     override val toolbar: MaterialToolbar?
         get() = binding.topToolbar
 
-    /** Grand titre de l'écran racine, au-dessus du champ de recherche, cf. [addLargeTitle]. */
+    /** Large title of the root screen, above the search field, see [addLargeTitle]. */
     var largeTitle: ArdoiseLargeTitle? = null
         private set
 
@@ -73,8 +73,8 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
         val params = LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-            // le doigt peut faire défiler le titre en partie (défilement imbriqué) : au lâcher, il finit déplié ou
-            // replié, jamais à mi-course
+            // the finger can scroll the title partway (nested scrolling): on release, it ends up expanded or
+            // collapsed, never halfway
             scrollFlags = LayoutParams.SCROLL_FLAG_SCROLL or LayoutParams.SCROLL_FLAG_SNAP
         }
         addView(title, 0, params)
@@ -82,7 +82,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
 
         var hiddenBottom = 0
         addOnOffsetChangedListener { appBar, offset ->
-            // le titre s'efface en se repliant, pour ne pas passer sous les icônes de la barre d'état
+            // the title fades out while collapsing, so that it does not pass under the status bar icons
             val range = appBar.totalScrollRange
             title.alpha = if (range == 0) 1f else 1f + offset.toFloat() / range
 
@@ -98,21 +98,21 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
     override fun getBehavior(): CoordinatorLayout.Behavior<AppBarLayout> = LargeTitleBehavior()
 
     /**
-     * Par défaut, l'AppBarLayout suit tout défilement imbriqué du contenu, même quand celui-ci tient à l'écran : le
-     * grand titre se repliait alors et la page remontait sans rien avoir à montrer. Ici, le titre ne bouge que si le
-     * contenu touché peut réellement défiler ; sinon il reste en place (sans effet pour une barre sans grand titre).
-     * Un titre déjà replié, lui, peut toujours se déplier : un contenu qui ne tient à l'écran qu'avec le titre replié
-     * ne le bloque pas dans cet état.
+     * By default, the AppBarLayout follows any nested scrolling of the content, even when the content fits on screen:
+     * the large title then collapsed and the page moved up with nothing to show. Here, the title only moves if the
+     * touched content can really scroll; otherwise it stays in place (no effect for a bar without a large title).
+     * A title that is already collapsed can still expand: content that fits on screen only with the title collapsed
+     * does not lock it in that state.
      */
     private class LargeTitleBehavior : AppBarLayout.Behavior() {
-        // dernier contenu touché, pour savoir si un glissement sur la barre elle-même doit replier le titre
+        // last touched content, to know whether a drag on the bar itself should collapse the title
         private var lastTarget: View? = null
 
         init {
             setDragCallback(object : DragCallback() {
                 override fun canDrag(appBarLayout: AppBarLayout): Boolean {
                     val target = lastTarget ?: return true
-                    // comme le comportement par défaut (contenu en haut), et seulement s'il peut défiler
+                    // like the default behavior (content at the top), and only if it can scroll
                     return target.isShown && !target.canScrollVertically(-1) &&
                         (target.canScrollVertically(1) || isCollapsed())
                 }
@@ -171,8 +171,8 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
     }
 
     /**
-     * Vrai si le grand titre est replié, même en partie. Un tirer-pour-rafraîchir doit alors laisser le geste vers le
-     * bas déplier d'abord le titre (défilement imbriqué), au lieu de le prendre pour lui.
+     * True if the large title is collapsed, even partly. A pull-to-refresh must then let the downward gesture
+     * expand the title first (nested scrolling), instead of taking it for itself.
      */
     val isLargeTitleCollapsed: Boolean
         get() {
@@ -181,11 +181,11 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
     /**
-     * Déplie le grand titre (contenu en haut) ou le replie ; sans effet pendant une recherche.
+     * Expands the large title (content at the top) or collapses it; no effect during a search.
      *
-     * Pendant qu'un doigt fait défiler le contenu, le titre suit déjà le doigt (défilement imbriqué) : l'animation
-     * attend le lâcher. Lancée sous le doigt, elle déplaçait le contenu sous lui, ce que la liste prenait pour un
-     * geste inverse, puis le snap du lâcher l'annulait.
+     * While a finger scrolls the content, the title already follows the finger (nested scrolling): the animation
+     * waits for the release. Started under the finger, it moved the content under it, which the list took for a
+     * reverse gesture, and then the snap on release cancelled it.
      */
     fun setLargeTitleExpanded(expanded: Boolean) {
         if (largeTitle != null && !isSearchOpen) {
@@ -198,7 +198,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
     }
 
-    /** Le grand titre se replie quand [list] quitte le haut et revient quand elle y retourne. */
+    /** The large title collapses when [list] leaves the top and comes back when it returns there. */
     fun followScroll(list: RecyclerView) {
         var atTop = true
         list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
@@ -212,7 +212,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         })
     }
 
-    /** Comme [followScroll] pour une liste, pour une [NestedScrollView] (remplace son écouteur de défilement). */
+    /** Like [followScroll] for a list, for a [NestedScrollView] (replaces its scroll listener). */
     fun followScroll(scrollView: NestedScrollView) {
         var atTop = true
         scrollView.setOnScrollChangeListener { view: NestedScrollView, _, _, _, _ ->
@@ -265,7 +265,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
     }
 
-    /** Bouton ajouté à droite du champ de recherche, cf. [setEndView]. */
+    /** Button added to the right of the search field, see [setEndView]. */
     private var endView: View? = null
 
     /**
@@ -281,7 +281,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         showEndView(true)
     }
 
-    /** Affiche ou masque le bouton de [setEndView] ; masqué, la pilule de recherche reprend toute la largeur. */
+    /** Shows or hides the button of [setEndView]; when hidden, the search pill takes the full width again. */
     fun showEndView(show: Boolean) {
         val view = endView ?: return
         view.beVisibleIf(show)

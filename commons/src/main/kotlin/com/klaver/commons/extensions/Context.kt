@@ -199,7 +199,7 @@ fun Context.showErrorToast(exception: Exception, length: Int = Toast.LENGTH_LONG
     toast(getErrorMessageRes(exception), length)
 }
 
-/** Le message à afficher pour une erreur courante. */
+/** The message to show for a common error. */
 @StringRes
 fun getErrorMessageRes(exception: Exception): Int = when {
     exception is FileNotFoundException || exception is SecurityException -> R.string.error_file_access
@@ -854,32 +854,32 @@ fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseCon
 // Dates and times always follow the phone (locale and 12 h / 24 h setting); the app no longer has
 // a format setting. The returned patterns suit SimpleDateFormat, DateTimeFormatter and Joda-Time.
 
-/** La locale de formatage : celle de l'app, c'est-à-dire la langue du téléphone ou la langue choisie pour l'app. */
+/** The formatting locale: the app's, that is the phone's language or the language chosen for the app. */
 val Context.formattingLocale: Locale
     get() = resources.configuration.locales[0] ?: Locale.getDefault()
 
-// DateFormat.getBestDateTimePattern clone un DateTimePatternGenerator ICU à chaque appel : coûteux quand on le
-// rappelle pour chaque ligne d'une liste. Le motif ne dépend que de la locale et du squelette, on le garde en cache.
+// DateFormat.getBestDateTimePattern clones an ICU DateTimePatternGenerator on every call: costly when it is
+// called again for each row of a list. The pattern only depends on the locale and the skeleton, so it is cached.
 private val bestDateTimePatterns = ConcurrentHashMap<Pair<Locale, String>, String>()
 
-/** Le motif localisé le mieux adapté au squelette ICU donné (par exemple `yMMMd`), pour la locale de l'app. */
+/** The localized pattern that best fits the given ICU skeleton (for example `yMMMd`), for the app's locale. */
 fun Context.getBestDateTimePattern(skeleton: String): String {
     val locale = formattingLocale
     return bestDateTimePatterns.getOrPut(locale to skeleton) { DateFormat.getBestDateTimePattern(locale, skeleton) }
 }
 
-/** Le format de date du téléphone (jour, mois abrégé, année si [withYear]). */
+/** The phone's date format (day, abbreviated month, year if [withYear]). */
 fun Context.getSystemDateFormat(withYear: Boolean = true): String =
     getBestDateTimePattern(if (withYear) DATE_SKELETON else DATE_SKELETON_NO_YEAR)
 
-/** L'heure au format du téléphone, en 12 h ou 24 h selon son réglage. */
+/** The time in the phone's format, 12 h or 24 h according to its setting. */
 fun Context.getTimeFormat(): String = getBestDateTimePattern(getTimeSkeleton())
 
 fun Context.getTimeFormatWithSeconds(): String = getBestDateTimePattern(
     if (DateFormat.is24HourFormat(this)) TIME_SKELETON_24_WITH_SECS else TIME_SKELETON_12_WITH_SECS
 )
 
-/** Le squelette ICU de l'heure (sans secondes) selon le réglage 12 h / 24 h du téléphone. */
+/** The ICU skeleton of the time (without seconds) according to the phone's 12 h / 24 h setting. */
 fun Context.getTimeSkeleton(): String = if (DateFormat.is24HourFormat(this)) TIME_SKELETON_24 else TIME_SKELETON_12
 
 fun Context.getResolution(path: String): Point? {
@@ -1257,8 +1257,8 @@ fun Context.isNumberBlockedByPattern(number: String, blockedNumbers: ArrayList<B
 }
 
 /**
- * Copie [text] dans le presse-papiers. Android affiche déjà sa propre confirmation : pas de toast en double,
- * et une valeur [sensitive] (mot de passe, code) est masquée dans l'aperçu système.
+ * Copies [text] to the clipboard. Android already shows its own confirmation: no duplicate toast, and a
+ * [sensitive] value (password, code) is hidden in the system preview.
  */
 fun Context.copyToClipboard(text: String, sensitive: Boolean = false) {
     val clip = ClipData.newPlainText(applicationInfo.loadLabel(packageManager), text)

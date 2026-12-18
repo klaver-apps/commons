@@ -55,7 +55,7 @@ data class AccentRoles(
     @ColorInt val inverseAccent: Int,
 )
 
-/** Les ressources de couleur des rôles d'accent d'un préréglage. */
+/** The color resources of the accent roles of a preset. */
 data class AccentRes(
     @ColorRes val accent: Int,
     @ColorRes val onAccent: Int,
@@ -138,7 +138,7 @@ enum class AccentChoice(
         ),
     );
 
-    /** Rôles d'accent de ce choix, pour la configuration (clair / sombre) de [context]. */
+    /** Accent roles of this choice, for the (light / dark) configuration of [context]. */
     fun roles(context: Context, highContrast: Boolean): AccentRoles {
         val ids = if (highContrast) rolesHighContrast else roles
         if (ids != null) {
@@ -151,7 +151,7 @@ enum class AccentChoice(
             )
         }
 
-        // Fond d'écran : les rôles du schéma dynamique du téléphone, tels quels...
+        // Wallpaper: the roles of the phone's dynamic scheme, as is...
         val systemRoles = AccentRoles(
             accent = context.getColor(R.color.ardoise_accent),
             onAccent = context.getColor(R.color.ardoise_on_accent),
@@ -159,7 +159,7 @@ enum class AccentChoice(
             onAccentSoft = context.getColor(R.color.ardoise_on_accent_soft),
             inverseAccent = context.getColor(R.color.ardoise_inverse_accent),
         )
-        // ... et en contraste élevé, régénérés depuis la couleur du téléphone au niveau de contraste 1.0
+        // ... and in high contrast, regenerated from the phone's color at contrast level 1.0
         return if (highContrast) {
             Ardoise.schemeFromSeed(
                 seed = context.getColor(android.R.color.system_primary_light),
@@ -178,13 +178,13 @@ enum class AccentChoice(
 
 object Ardoise {
     /**
-     * Seuil de UiModeManager.getContrast() à partir duquel les thèmes contrastés s'appliquent : le niveau
-     * « Élevé » d'Android (1.0). Le niveau « Moyen » (0.5) reste sur les thèmes standards : leurs textes
-     * visent déjà 7:1, et les rôles d'accent du téléphone (Material You) suivent eux-mêmes ce niveau.
+     * Threshold of UiModeManager.getContrast() from which the high contrast themes apply: Android's "High"
+     * level (1.0). The "Medium" level (0.5) stays on the standard themes: their texts already aim for 7:1,
+     * and the phone's accent roles (Material You) follow that level themselves.
      */
     const val HIGH_CONTRAST_THRESHOLD = ARDOISE_HIGH_CONTRAST_THRESHOLD
 
-    /** Les rôles d'accent générés depuis une couleur source, avec le même algorithme que le système. */
+    /** The accent roles generated from a source color, with the same algorithm as the system. */
     @SuppressLint("RestrictedApi")
     fun schemeFromSeed(@ColorInt seed: Int, dark: Boolean, contrast: Double): AccentRoles {
         val scheme = SchemeTonalSpot(Hct.fromInt(seed), dark, contrast)
@@ -211,16 +211,16 @@ fun Context.isNightMode(): Boolean =
 fun Context.getArdoiseColor(token: ArdoiseColor, highContrast: Boolean = isHighContrastEnabled()): Int =
     getColor(if (highContrast) token.highContrast else token.standard)
 
-/** Le choix d'accent enregistré (Réglages › Apparence). */
+/** The saved accent choice (Settings › Appearance). */
 val Context.accentChoice: AccentChoice get() = AccentChoice.fromId(baseConfig.accentChoice)
 
-/** Les rôles d'accent courants : choix de l'app, thème clair/sombre et contraste du téléphone. */
+/** The current accent roles: the app's choice, light/dark theme and the phone's contrast. */
 fun Context.getAccentRoles(highContrast: Boolean = isHighContrastEnabled()): AccentRoles =
     accentChoice.roles(this, highContrast)
 
 /**
- * Applique le thème choisi dans Réglages › Apparence (Automatique, Sombre, Clair) via
- * UiModeManager.setApplicationNightMode, pour que l'écran de lancement suive aussi.
+ * Applies the theme chosen in Settings › Appearance (Automatic, Dark, Light) through
+ * UiModeManager.setApplicationNightMode, so that the splash screen follows it too.
  */
 fun Context.applyArdoiseThemeMode(mode: Int = baseConfig.themeMode) {
     val nightMode = when (mode) {

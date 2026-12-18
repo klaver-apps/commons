@@ -127,7 +127,7 @@ class CopyMoveTask(
         val title = activity.getString(if (copyOnly) R.string.copying else R.string.moving)
         if (isOreoPlus()) {
             val importance = NotificationManager.IMPORTANCE_LOW
-            // le canal est nommé par ce qu'il contient (le nom reste ensuite affiché dans les réglages système)
+            // the channel is named after what it contains (the name then stays visible in the system settings)
             NotificationChannel(channelId, activity.getString(R.string.channel_file_operations), importance).apply {
                 enableLights(false)
                 enableVibration(false)

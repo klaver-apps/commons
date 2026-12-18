@@ -89,7 +89,7 @@ class PinTab(context: Context, attrs: AttributeSet) : BaseSecurityTab(context, a
         if (!isLockedOut()) {
             val newHash = getHashedPin()
             when {
-                // erreurs affichées à la place du titre, près du champ (plus de toast éphémère)
+                // errors shown in place of the title, next to the field (no more short-lived toast)
                 pin.isEmpty() -> {
                     showError(context.getString(R.string.please_enter_pin))
                 }

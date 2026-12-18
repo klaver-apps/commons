@@ -52,7 +52,7 @@ open class MyMaterialSwitch : MaterialSwitch {
         if (checkIcon != null) {
             updateThumbIcon()
         }
-        // retour haptique TOGGLE_ON / TOGGLE_OFF (le réglage système « Retour tactile » s'applique)
+        // TOGGLE_ON / TOGGLE_OFF haptic feedback (the "Touch feedback" system setting applies)
         if (changed && isAttachedToWindow) {
             performToggleHaptic(checked)
         }

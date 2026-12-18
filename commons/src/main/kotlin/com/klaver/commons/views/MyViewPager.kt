@@ -39,10 +39,10 @@ open class MyViewPager : RtlViewPager {
         }
     }
 
-    /** Balayage horizontal entre les pages : seulement entre périodes d'un calendrier, jamais entre onglets. */
+    /** Horizontal swipe between pages: only between periods of a calendar, never between tabs. */
     var swipeEnabled = false
 
-    /** Image de la page quittée pendant le glissement, et sa position à l'écran. */
+    /** Image of the page being left during the slide, and its position on screen. */
     private var slideSnapshot: Bitmap? = null
     private var slideSnapshotX = 0f
     private var slideAnimator: ValueAnimator? = null
@@ -59,7 +59,7 @@ open class MyViewPager : RtlViewPager {
         return try {
             super.onInterceptTouchEvent(ev)
         } catch (_: IllegalArgumentException) {
-            // ViewPager perd parfois l'index du doigt actif au multitouch (pincer pour zoomer) : geste laissé
+            // ViewPager sometimes loses the index of the active pointer on multitouch (pinch to zoom): gesture ignored
             false
         }
     }
@@ -77,13 +77,13 @@ open class MyViewPager : RtlViewPager {
         }
     }
 
-    // une fois l'écran affiché, l'onglet choisi arrive en glissant
+    // once the screen is displayed, the chosen tab slides in
     override fun setCurrentItem(item: Int) {
         setCurrentItem(item, isLaidOut)
     }
 
     override fun setCurrentItem(item: Int, smoothScroll: Boolean) {
-        // un nouvel onglet touché pendant un glissement : le précédent se termine aussitôt
+        // a new tab tapped during a slide: the previous one finishes at once
         slideAnimator?.end()
         if (!smoothScroll || item == currentItem || !canSlide()) {
             super.setCurrentItem(item, false)
@@ -98,7 +98,7 @@ open class MyViewPager : RtlViewPager {
             return
         }
 
-        // la page ouverte arrive du côté où elle se trouve (à droite pour un onglet suivant, à gauche en RTL)
+        // the opened page comes in from the side where it lies (from the right for a next tab, from the left in RTL)
         val distance = width * (to - from).sign
         slideSnapshot = snapshot
         slideAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
@@ -124,7 +124,7 @@ open class MyViewPager : RtlViewPager {
 
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
-        // la page quittée, à côté de celle qui arrive (le canevas suit le défilement)
+        // the page being left, next to the incoming one (the canvas follows the scroll)
         slideSnapshot?.let { canvas.drawBitmap(it, scrollX + slideSnapshotX, scrollY.toFloat(), null) }
     }
 

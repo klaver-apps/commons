@@ -50,7 +50,7 @@ fun View.isInvisible() = visibility == View.INVISIBLE
 
 fun View.isGone() = visibility == View.GONE
 
-/** Retour haptique d'une touche (pavé PIN, schéma) ; le réglage système « Retour tactile » s'applique. */
+/** Haptic feedback of a key press (PIN pad, pattern); the "Touch feedback" system setting applies. */
 fun View.performHapticFeedback() = performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
 
 fun View.fadeIn(duration: Long = SHORT_ANIMATION_DURATION) {

@@ -80,7 +80,7 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
                         selectAll()
                     }
                 }
-                // le compteur est un bouton « Tout sélectionner » pour TalkBack
+                // the counter is a "Select all" button for TalkBack
                 ViewCompat.setAccessibilityDelegate(actBarTextView!!, object : AccessibilityDelegateCompat() {
                     override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
                         super.onInitializeAccessibilityNodeInfo(host, info)

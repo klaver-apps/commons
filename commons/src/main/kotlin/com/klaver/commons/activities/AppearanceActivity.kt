@@ -47,7 +47,7 @@ class AppearanceActivity : BaseComposeActivity() {
                     initialThemeMode = baseConfig.themeMode,
                     onThemeModeChange = { mode ->
                         baseConfig.themeMode = mode
-                        // le système recrée l'écran avec le nouveau mode, écran de lancement compris
+                        // the system recreates the screen with the new mode, splash screen included
                         applyArdoiseThemeMode(mode)
                     },
                     initialAccent = AccentChoice.fromId(baseConfig.accentChoice),

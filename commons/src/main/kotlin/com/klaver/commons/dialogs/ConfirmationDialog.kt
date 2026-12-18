@@ -74,7 +74,7 @@ class ConfirmationDialog(
             activity.setupDialogStuff(view.root, this, titleText = dialogTitle, cancelOnTouchOutside = cancelOnTouchOutside) { alertDialog ->
                 dialog = alertDialog
                 if (destructive) {
-                    // le voile ne ferme pas une confirmation destructrice ; Retour l'annule toujours
+                    // the scrim does not dismiss a destructive confirmation; Back always cancels it
                     alertDialog.setCanceledOnTouchOutside(false)
                     alertDialog.getButton(DialogInterface.BUTTON_POSITIVE)
                         ?.setTextColor(activity.getArdoiseColor(ArdoiseColor.DANGER))
