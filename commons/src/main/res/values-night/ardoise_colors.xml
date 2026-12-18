@@ -58,11 +58,11 @@
     <color name="ardoise_scrim">#A6000000</color>
     <color name="ardoise_scrim_hc">#CC000000</color>
 
-    <!-- Alias (mêmes valeurs que leur jeton source) -->
+    <!-- Aliases (same values as their source token) -->
     <color name="ardoise_placeholder">@color/ardoise_ink_secondary</color>
     <color name="ardoise_placeholder_hc">@color/ardoise_ink_secondary_hc</color>
 
-    <!-- Accent par défaut : rôles du schéma dynamique du téléphone (Material You, fond d'écran) -->
+    <!-- Default accent: roles of the phone's dynamic scheme (Material You, wallpaper) -->
     <color name="ardoise_accent">@android:color/system_primary_dark</color>
     <color name="ardoise_on_accent">@android:color/system_on_primary_dark</color>
     <color name="ardoise_accent_soft">@android:color/system_secondary_container_dark</color>
@@ -84,8 +84,8 @@
     <color name="ardoise_mint_inverse_accent">#006B4A</color>
     <color name="ardoise_mint_inverse_accent_hc">#00553A</color>
 
-    <!-- Préréglages Océan, Lavande, Corail, Ambre : rôles générés depuis leur couleur source
-         (ardoise_seed_*) par SchemeTonalSpot, contraste 0 (standard) ou 1.0 (_hc), comme le système. -->
+    <!-- Ocean, Lavender, Coral, Amber presets: roles generated from their source color
+         (ardoise_seed_*) by SchemeTonalSpot, contrast 0 (standard) or 1.0 (_hc), like the system. -->
     <color name="ardoise_ocean_accent">#ABC7FF</color>
     <color name="ardoise_ocean_on_accent">#0C305F</color>
     <color name="ardoise_ocean_accent_soft">#3E4759</color>
@@ -127,7 +127,7 @@
     <color name="ardoise_amber_on_accent_soft_hc">#130900</color>
     <color name="ardoise_amber_inverse_accent_hc">#634100</color>
 
-    <!-- Calque d'appui (state-pressed 0,12) posé en ink -->
+    <!-- Pressed layer (state-pressed 0.12) drawn in ink -->
     <color name="ardoise_state_pressed">#1FF5F5F7</color>
     <color name="ardoise_state_pressed_hc">#1FFFFFFF</color>
 </resources>

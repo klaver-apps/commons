@@ -85,7 +85,7 @@
         <item name="textAppearanceLabelMedium">@style/TextAppearance.Ardoise.Caption</item>
         <item name="textAppearanceLabelSmall">@style/TextAppearance.Ardoise.Caption</item>
 
-        <!-- Formes : pilule pour les boutons, radius-sm/md/lg/xl pour le reste -->
+        <!-- Shapes: pill for buttons, radius-sm/md/lg/xl for the rest -->
         <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Ardoise.Small</item>
         <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Ardoise.Small</item>
         <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Ardoise.Medium</item>
@@ -128,11 +128,11 @@
         <item name="toolbarStyle">@style/AppToolbar</item>
         <item name="android:popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
         <item name="popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
-        <!-- Barres de défilement système : fines et translucides, comme le pouce ScrollThumbDrawable -->
+        <!-- System scrollbars: thin and translucent, like the ScrollThumbDrawable thumb -->
         <item name="android:scrollbarThumbVertical">@drawable/ardoise_scrollbar_thumb</item>
     </style>
 
-    <!-- Contraste élevé (UiModeManager.getContrast() >= 0.5) : noir et blanc purs, bords surface-edge, pas d'ombre -->
+    <!-- High contrast (UiModeManager.getContrast() >= 0.5): pure black and white, surface-edge borders, no shadow -->
     <style name="ThemeOverlay.Ardoise.HighContrast" parent="">
         <item name="android:colorBackground">@color/ardoise_bg_hc</item>
         <item name="colorOnBackground">@color/ardoise_ink_hc</item>
@@ -192,7 +192,7 @@
         <item name="android:popupElevation">@dimen/ardoise_elevation_none</item>
     </style>
 
-    <!-- Accent « Mint » (AccentPicker) -->
+    <!-- "Mint" accent (AccentPicker) -->
     <style name="ThemeOverlay.Ardoise.Accent.Mint" parent="">
         <item name="colorPrimary">@color/ardoise_mint_accent</item>
         <item name="colorOnPrimary">@color/ardoise_mint_on_accent</item>
@@ -238,7 +238,7 @@
         <item name="android:textColorHighlight">@color/ardoise_mint_accent_soft_hc</item>
     </style>
 
-    <!-- Accent « Ocean » (AccentPicker) -->
+    <!-- "Ocean" accent (AccentPicker) -->
     <style name="ThemeOverlay.Ardoise.Accent.Ocean" parent="">
         <item name="colorPrimary">@color/ardoise_ocean_accent</item>
         <item name="colorOnPrimary">@color/ardoise_ocean_on_accent</item>
@@ -284,7 +284,7 @@
         <item name="android:textColorHighlight">@color/ardoise_ocean_accent_soft_hc</item>
     </style>
 
-    <!-- Accent « Lavender » (AccentPicker) -->
+    <!-- "Lavender" accent (AccentPicker) -->
     <style name="ThemeOverlay.Ardoise.Accent.Lavender" parent="">
         <item name="colorPrimary">@color/ardoise_lavender_accent</item>
         <item name="colorOnPrimary">@color/ardoise_lavender_on_accent</item>
@@ -330,7 +330,7 @@
         <item name="android:textColorHighlight">@color/ardoise_lavender_accent_soft_hc</item>
     </style>
 
-    <!-- Accent « Coral » (AccentPicker) -->
+    <!-- "Coral" accent (AccentPicker) -->
     <style name="ThemeOverlay.Ardoise.Accent.Coral" parent="">
         <item name="colorPrimary">@color/ardoise_coral_accent</item>
         <item name="colorOnPrimary">@color/ardoise_coral_on_accent</item>
@@ -376,7 +376,7 @@
         <item name="android:textColorHighlight">@color/ardoise_coral_accent_soft_hc</item>
     </style>
 
-    <!-- Accent « Amber » (AccentPicker) -->
+    <!-- "Amber" accent (AccentPicker) -->
     <style name="ThemeOverlay.Ardoise.Accent.Amber" parent="">
         <item name="colorPrimary">@color/ardoise_amber_accent</item>
         <item name="colorOnPrimary">@color/ardoise_amber_on_accent</item>
@@ -422,7 +422,7 @@
         <item name="android:textColorHighlight">@color/ardoise_amber_accent_soft_hc</item>
     </style>
 
-    <!-- Accent du téléphone en contraste élevé : mêmes rôles système (Android les génère au niveau de contraste demandé) -->
+    <!-- Phone accent in high contrast: same system roles (Android generates them at the requested contrast level) -->
     <style name="ThemeOverlay.Ardoise.Accent.System" parent="">
         <item name="colorPrimary">@color/ardoise_accent</item>
         <item name="colorOnPrimary">@color/ardoise_on_accent</item>
@@ -473,8 +473,8 @@
 
     <!-- FAB : 56dp, radius-lg, accent -->
     <!--
-        Sélecteur d'heure Material : les boutons qui basculent entre cadran et clavier prennent les symboles
-        Material Symbols Outlined « schedule » et « keyboard » au lieu des icônes Material de la bibliothèque.
+        Material time picker: the buttons that switch between dial and keyboard use the Material Symbols
+        Outlined "schedule" and "keyboard" symbols instead of the library's Material icons.
     -->
     <style name="ThemeOverlay.Ardoise.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
         <item name="materialTimePickerStyle">@style/Widget.Ardoise.MaterialTimePicker</item>
@@ -493,8 +493,8 @@
     </style>
 
     <!--
-        ListRow à avatar (contacts, conversations, appels récents) : mêmes avatar et nom dans toutes les apps.
-        Avatar list-avatar (52dp) sans marge interne ; le layout pose l'écart space-3 avec le nom.
+        ListRow with an avatar (contacts, conversations, recent calls): same avatar and name in every app.
+        list-avatar avatar (52dp) without padding; the layout sets the space-3 gap with the name.
     -->
     <style name="Widget.Ardoise.ListRow.Avatar" parent="">
         <item name="android:layout_width">@dimen/ardoise_list_avatar</item>
@@ -503,14 +503,14 @@
     </style>
 
     <!--
-        Nom d'une ligne à avatar : body en graisse 600 (Figtree variable, entrée 600 de res/font/figtree.xml,
-        résolue par android:textFontWeight dès l'API 28), une ligne tronquée en fin. La hauteur minimale reprend
-        la hauteur de ligne de body, qu'Android n'applique pas à un texte d'une seule ligne. Une graisse qui
-        change selon l'état (conversation non lue) se pose en code avec FontHelper.getWeightedTypeface.
+        Name of a row with an avatar: body at weight 600 (Figtree variable, entry 600 of res/font/figtree.xml,
+        resolved by android:textFontWeight from API 28), one line truncated at the end. The minimum height uses
+        the body line height, which Android does not apply to single-line text. A weight that changes with the
+        state (unread conversation) is set in code with FontHelper.getWeightedTypeface.
     -->
     <!--
-        Grand titre d'écran racine (le nom de l'app, au-dessus du champ de recherche), cf. ArdoiseLargeTitle :
-        large-title en graisse 700, marge de page sur les côtés, légère marge avant la barre de recherche.
+        Large title of a root screen (the app name, above the search field), see ArdoiseLargeTitle:
+        large-title at weight 700, page margin on the sides, small margin before the search bar.
     -->
     <style name="Widget.Ardoise.LargeTitle" parent="">
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.LargeTitle</item>

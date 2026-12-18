@@ -12,7 +12,7 @@
     <dimen name="section_margin">@dimen/ardoise_space_8</dimen>
     <dimen name="label_start_margin">72dp</dimen>
     <dimen name="settings_label_start_margin">@dimen/ardoise_space_4</dimen>
-    <!-- space-4 + lead-tile (32) + space-3 : début du texte d'une ligne à icône de tête -->
+    <!-- space-4 + lead-tile (32) + space-3: start of the text of a row with a leading icon -->
     <dimen name="settings_divider_icon_start">60dp</dimen>
     <dimen name="min_radio_checkbox_height">@dimen/ardoise_touch_min</dimen>
 

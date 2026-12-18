@@ -46,7 +46,7 @@
     <item name="ic_play_vector" type="drawable">@drawable/ardoise_ic_play_arrow_fill</item>
     <item name="ic_pause_vector" type="drawable">@drawable/ardoise_ic_pause_fill</item>
 
-    <!-- Série 3 : toutes les autres icônes génériques de Commons (À propos, sécurité, sélecteur de fichiers, lecture…) -->
+    <!-- Series 3: all the other generic icons of Commons (About, security, file picker, playback…) -->
     <item name="ic_apps_vector" type="drawable">@drawable/ardoise_ic_apps</item>
     <item name="ic_arrow_right_vector" type="drawable">@drawable/ardoise_ic_arrow_forward</item>
     <item name="ic_article_outline_vector" type="drawable">@drawable/ardoise_ic_article</item>

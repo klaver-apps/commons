@@ -20,7 +20,7 @@
     <color name="hint_black">@color/ardoise_placeholder</color>
     <color name="light_grey_stroke">@color/ardoise_surface_edge</color>
 
-    <!-- Anciennes couleurs de personnalisation (thèmes d'origine retirés) -->
+    <!-- Former customization colors (original themes removed) -->
     <color name="theme_light_text_color">@color/ardoise_ink</color>
     <color name="theme_light_background_color">@color/ardoise_bg</color>
     <color name="theme_dark_text_color">@color/ardoise_ink</color>
@@ -48,12 +48,12 @@
 
     <!-- Former Material You colors (values-v31): aliases to the design tokens -->
     <color name="you_status_bar_color">@color/ardoise_bg</color>
-    <!-- Barre du mode sélection : surface de niveau 1, jamais l'accent -->
+    <!-- Selection mode bar: level 1 surface, never the accent -->
     <color name="you_contextual_status_bar_color">@color/ardoise_surface</color>
     <color name="you_background_color">@color/ardoise_bg</color>
     <!--
-        Bande qu'AppCompat pose sous la barre d'état pendant le mode sélection (noir ou blanc par défaut) :
-        même surface que la barre de sélection, résolue par le thème (contraste élevé compris).
+        Strip that AppCompat draws under the status bar during selection mode (black or white by default):
+        same surface as the selection bar, resolved by the theme (high contrast included).
     -->
     <color name="abc_decor_view_status_guard" tools:override="true">@color/ardoise_surface_themed</color>
     <color name="abc_decor_view_status_guard_light" tools:override="true">@color/ardoise_surface_themed</color>

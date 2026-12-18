@@ -23,12 +23,12 @@
     </style>
 
     <!--
-        Dialogues Material : surface-raised (colorSurfaceContainerHigh), titre en ink, corps en ink-secondary.
-        Cette surcouche est appliquée de force par-dessus le thème de l'activité : elle ne doit JAMAIS redéfinir
-        un attribut par une référence à lui-même (ex. android:textColorPrimary = ?android:attr/textColorPrimary),
-        sinon l'attribut devient circulaire et le gonflage de DialogTitle plante (UnsupportedOperationException
-        « Failed to resolve attribute »). Les couleurs de texte (ink, ink-secondary, et leurs variantes de
-        contraste élevé) et colorOnSurface viennent donc du thème de l'activité, sans redéfinition ici.
+        Material dialogs: surface-raised (colorSurfaceContainerHigh), title in ink, body in ink-secondary.
+        This overlay is forced on top of the activity theme: it must NEVER redefine an attribute with a
+        reference to itself (e.g. android:textColorPrimary = ?android:attr/textColorPrimary), otherwise the
+        attribute becomes circular and inflating DialogTitle crashes (UnsupportedOperationException
+        "Failed to resolve attribute"). The text colors (ink, ink-secondary, and their high contrast
+        variants) and colorOnSurface therefore come from the activity theme, without being redefined here.
     -->
     <style name="ThemeOverlay.App.MaterialAlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
@@ -77,8 +77,8 @@
     </style>
 
     <!--
-        Mode sélection (barre contextuelle) : surface de niveau 1 avec bord surface-edge, titre et icônes en ink
-        (voir ArdoiseActionMode.kt). Jamais un aplat d'accent : l'accent reste réservé aux éléments sélectionnés.
+        Selection mode (contextual bar): level 1 surface with a surface-edge border, title and icons in ink
+        (see ArdoiseActionMode.kt). Never a solid accent fill: the accent stays reserved for selected items.
     -->
     <style name="AppTheme.ActionModeYou" parent="@style/Widget.Material3.ActionMode">
         <item name="android:outlineProvider">none</item>
@@ -88,13 +88,13 @@
         <item name="actionBarPopupTheme">?attr/actionBarPopupTheme</item>
     </style>
 
-    <!-- Bouton « Fermer » du mode sélection : Material Symbols Outlined « close », en ink -->
+    <!-- "Close" button of selection mode: Material Symbols Outlined "close", in ink -->
     <style name="Widget.Ardoise.ActionMode.CloseButton" parent="@style/Widget.AppCompat.ActionButton.CloseMode">
         <item name="tint">?android:attr/textColorPrimary</item>
         <item name="android:minWidth">@dimen/ardoise_touch_min</item>
     </style>
 
-    <!-- Bouton « Plus d'options » des barres AppCompat (mode sélection compris) : « more_vert » en ink -->
+    <!-- "More options" button of the AppCompat bars (selection mode included): "more_vert" in ink -->
     <style name="Widget.Ardoise.ActionButton.Overflow" parent="@style/ActionMenuOverflowIcon">
         <item name="srcCompat">@drawable/ardoise_ic_more_vert</item>
         <item name="tint">?android:attr/textColorPrimary</item>
@@ -117,7 +117,7 @@
         <item name="android:actionOverflowButtonStyle">@style/ActionMenuOverflowIcon</item>
     </style>
 
-    <!-- Écran de lancement : l'icône de l'app sur bg, rien d'autre (clair/sombre via values-night) -->
+    <!-- Splash screen: the app icon on bg, nothing else (light/dark through values-night) -->
     <style name="SplashTheme" parent="AppTheme.Ardoise">
         <item name="android:windowSplashScreenBackground">@color/ardoise_bg</item>
         <item name="android:windowBackground">@color/ardoise_bg</item>
@@ -212,7 +212,7 @@
         <item name="android:buttonBarNeutralButtonStyle">@style/DialogButtonStyle</item>
     </style>
 
-    <!-- Conservés pour compatibilité : identiques à MyDialogTheme (le thème suit values-night) -->
+    <!-- Kept for compatibility: identical to MyDialogTheme (the theme follows values-night) -->
     <style name="MyDialogTheme.Dark" />
     <style name="MyTimePickerMaterialTheme.Dark" parent="MyDialogTheme" />
     <style name="MyDateTimePickerMaterialTheme" parent="MyDialogTheme" />
@@ -321,7 +321,7 @@
         <item name="android:visibility">invisible</item>
     </style>
 
-    <!-- Menus : surface-raised, radius-md, texte body en ink, ombre shadow-float -->
+    <!-- Menus: surface-raised, radius-md, body text in ink, shadow-float shadow -->
     <style name="AppTheme.YouPopupMenuStyle" parent="">
         <item name="android:popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
         <item name="popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
@@ -331,7 +331,7 @@
         <item name="android:fontFamily">@font/figtree</item>
     </style>
 
-    <!-- Conservés pour compatibilité : identiques à AppTheme.YouPopupMenuStyle -->
+    <!-- Kept for compatibility: identical to AppTheme.YouPopupMenuStyle -->
     <style name="AppTheme.YouPopupMenuStyle.Light" />
     <style name="AppTheme.PopupMenuDarkStyle" parent="AppTheme.YouPopupMenuStyle" />
     <style name="AppTheme.PopupMenuLightStyle" parent="AppTheme.YouPopupMenuStyle" />
@@ -348,14 +348,14 @@
     </style>
 
     <!--
-        Surcouche des feuilles (bottom sheets) : appliquée par-dessus le thème de l'activité, elle garde ses rôles
-        d'accent (couleur choisie dans Réglages › Apparence) et le contraste élevé ; seule la surface devient
+        Overlay of the bottom sheets: applied on top of the activity theme, it keeps its accent roles
+        (color chosen in Settings › Appearance) and high contrast; only the surface becomes
         surface-raised.
     -->
     <style name="AppTheme.Material3.BottomSheetDialogTheme" parent="ThemeOverlay.Material3.BottomSheetDialog">
         <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount</item>
         <item name="bottomSheetStyle">@style/AppTheme.Material3.BottomSheetModalStyle</item>
-        <!-- surface-raised du thème de l'activité (suit le contraste élevé) -->
+        <!-- surface-raised of the activity theme (follows high contrast) -->
         <item name="colorSurface">?attr/colorSurfaceContainerHigh</item>
         <item name="android:fontFamily">@font/figtree</item>
         <item name="fontFamily">@font/figtree</item>
@@ -393,7 +393,7 @@
         <item name="android:layout_marginStart">@dimen/settings_label_start_margin</item>
     </style>
 
-    <!-- En-tête de section : caption en capitales, ink-secondary (jamais l'accent), annoncé comme titre -->
+    <!-- Section header: uppercase caption, ink-secondary (never the accent), announced as a heading -->
     <style name="MaterialSectionLabelStyle">
         <item name="android:layout_marginStart">@dimen/label_start_margin</item>
         <item name="android:paddingTop">@dimen/ardoise_space_6</item>
@@ -427,7 +427,7 @@
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Body</item>
     </style>
 
-    <!-- Valeur d'un réglage : subtext en ink-secondary (sans alpha, jamais Light) -->
+    <!-- Value of a setting: subtext in ink-secondary (no alpha, never Light) -->
     <style name="SettingsTextValueStyle">
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Subtext</item>
         <item name="android:textColor">?android:attr/textColorSecondary</item>

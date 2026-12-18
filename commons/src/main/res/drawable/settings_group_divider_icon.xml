@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Séparateur entre deux réglages à icône de tête : aligné sur le texte au début (space-4 + lead-tile + space-3)
-    et jusqu'au bord de fin, comme ArdoiseListDivider(hasLeadingIcon = true). Un layer-list pour suivre le sens
-    de lecture (start), qu'un inset ne sait pas faire.
+    Separator between two settings with a leading icon: aligned with the text at the start (space-4 + lead-tile + space-3)
+    and up to the end edge, like ArdoiseListDivider(hasLeadingIcon = true). A layer-list to follow the reading
+    direction (start), which an inset cannot do.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:start="@dimen/settings_divider_icon_start">

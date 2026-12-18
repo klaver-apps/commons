@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Séparateur entre deux réglages d'un groupe, aligné sur le texte des deux côtés -->
+<!-- Separator between two settings of a group, aligned with the text on both sides -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:insetLeft="@dimen/settings_label_start_margin"
     android:insetRight="@dimen/settings_label_start_margin">

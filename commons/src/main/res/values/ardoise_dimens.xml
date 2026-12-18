@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Spacing, radii, sizes and elevations -->
 <resources>
-    <!-- Espacements, grille de 4dp -->
+    <!-- Spacing, 4dp grid -->
     <dimen name="ardoise_space_1">4dp</dimen>
     <dimen name="ardoise_space_2">8dp</dimen>
     <dimen name="ardoise_space_3">12dp</dimen>
@@ -10,9 +10,9 @@
     <dimen name="ardoise_space_6">24dp</dimen>
     <dimen name="ardoise_space_8">32dp</dimen>
     <dimen name="ardoise_space_10">40dp</dimen>
-    <!-- Marge basse du contenu qui défile sous une barre flottante -->
+    <!-- Bottom margin of content that scrolls under a floating bar -->
     <dimen name="ardoise_floating_bar_clearance">104dp</dimen>
-    <!-- Largeur maximale d'une colonne de lecture (et d'une sheet) -->
+    <!-- Maximum width of a reading column (and of a sheet) -->
     <dimen name="ardoise_reading_max_width">640dp</dimen>
 
     <!-- Rayons -->
@@ -27,7 +27,7 @@
     <!-- Tailles -->
     <dimen name="ardoise_touch_min">48dp</dimen>
     <dimen name="ardoise_control_lg">52dp</dimen>
-    <!-- TextField : boîte de control-lg (52dp) = interligne body (24sp) + 2 × 14dp ; trois lignes au repos en multiligne -->
+    <!-- TextField: control-lg box (52dp) = body line height (24sp) + 2 × 14dp; three lines at rest when multiline -->
     <dimen name="ardoise_text_field_padding_vertical">14dp</dimen>
     <dimen name="ardoise_text_field_multiline_min_height">104dp</dimen>
     <dimen name="ardoise_control_md">40dp</dimen>
@@ -45,7 +45,7 @@
     <dimen name="ardoise_icon_empty">48dp</dimen>
     <dimen name="ardoise_lead_tile">32dp</dimen>
     <dimen name="ardoise_avatar">40dp</dimen>
-    <!-- list-avatar : avatar d'une ligne de liste (contact, conversation, appel), sans marge interne -->
+    <!-- list-avatar: avatar of a list row (contact, conversation, call), without padding -->
     <dimen name="ardoise_list_avatar">52dp</dimen>
     <dimen name="ardoise_fab">56dp</dimen>
     <dimen name="ardoise_accent_swatch">44dp</dimen>
@@ -81,15 +81,15 @@
     <dimen name="ardoise_card_column_min_width">200dp</dimen>
     <dimen name="ardoise_card_image_height">80dp</dimen>
 
-    <!-- Ombre flottante (shadow-float) : sheet, dialogue, menu, snackbar, FAB. Aucune en contraste élevé. -->
+    <!-- Floating shadow (shadow-float): sheet, dialog, menu, snackbar, FAB. None in high contrast. -->
     <dimen name="ardoise_elevation_float">6dp</dimen>
     <dimen name="ardoise_elevation_none">0dp</dimen>
 
-    <!-- Voile derrière sheets et dialogues (token scrim, opacité) -->
+    <!-- Scrim behind sheets and dialogs (scrim token, opacity) -->
     <item name="ardoise_scrim_amount" format="float" type="dimen">0.32</item>
     <item name="ardoise_scrim_amount_hc" format="float" type="dimen">0.50</item>
 
-    <!-- Opacités des calques d'état -->
+    <!-- State layer opacities -->
     <item name="ardoise_state_hover" format="float" type="dimen">0.08</item>
     <item name="ardoise_state_pressed_alpha" format="float" type="dimen">0.12</item>
     <item name="ardoise_state_focus" format="float" type="dimen">0.10</item>

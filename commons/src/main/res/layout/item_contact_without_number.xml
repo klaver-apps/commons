@@ -14,8 +14,8 @@
     android:paddingVertical="@dimen/list_item_padding_vertical">
 
     <!--
-        Avatar et nom communs aux lignes à avatar (Widget.Ardoise.ListRow.*) : avatar list-avatar (52dp) sans
-        marge interne, écart space-3 avec le nom, nom en body semi-gras sur une ligne.
+        Avatar and name shared by the rows with an avatar (Widget.Ardoise.ListRow.*): list-avatar avatar (52dp)
+        without padding, space-3 gap with the name, name in semibold body on one line.
     -->
     <ImageView
         android:id="@+id/item_contact_image"

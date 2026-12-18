@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Pouce des barres de défilement système (non attrapables) : même apparence que ScrollThumbDrawable
-    au repos, 6dp de large à 5dp du bord de fin. La largeur de la barre est celle du drawable.
+    Thumb of the system scrollbars (not draggable): same look as ScrollThumbDrawable
+    at rest, 6dp wide, 5dp from the end edge. The width of the bar is the drawable's.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:end="5dp">

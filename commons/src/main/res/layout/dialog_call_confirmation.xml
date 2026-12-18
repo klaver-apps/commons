@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- icône décorative : l'appel se lance avec le bouton « Appeler » du dialogue -->
+<!-- decorative icon: the call is started with the "Call" button of the dialog -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/dialog_holder"
     android:layout_width="match_parent"

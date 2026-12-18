@@ -35,7 +35,7 @@
         <attr name="ardoiseTextField" />
     </declare-styleable>
 
-    <!-- MyViewPager : balayage entre les pages, permis entre périodes d'un calendrier, jamais entre onglets -->
+    <!-- MyViewPager: swipe between pages, allowed between periods of a calendar, never between tabs -->
     <declare-styleable name="MyViewPager">
         <attr name="swipeEnabled" format="boolean" />
     </declare-styleable>
