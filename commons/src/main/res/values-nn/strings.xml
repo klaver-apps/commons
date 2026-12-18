@@ -47,11 +47,9 @@
     <string name="edit_with">Gjer om med</string>
     <string name="no_app_found">Fann ingen gild app</string>
     <string name="no_browser_found">Fann ingen gild nettlesar</string>
-    <string name="no_email_client_found">Fann ingen gild e-postklient</string>
     <string name="set_as">Nytta som</string>
     <string name="copy_to_clipboard">Kopier til utklippstavla</string>
     <string name="copy_number_to_clipboard">Kopier nummer til utklippstavla</string>
-    <string name="value_copied_to_clipboard">Kopierte verdien til utklippstavla</string>
     <string name="value_copied_to_clipboard_show">Kopierte verdien til utklippstavla:\n%s</string>
     <string name="dial_number">Ring nummer</string>
     <string name="unknown">Ukjend</string>
@@ -65,7 +63,6 @@
     <string name="transparent">Gjennomskinleg</string>
     <string name="transparent_color">Gjennomskinleg lit</string>
     <string name="select_a_different_color">Vel ein annan lit</string>
-    <string name="download">Lasta ned</string>
     <string name="notification">Varsel</string>
     <string name="notifications">Varsel</string>
     <string name="email">E-post</string>
@@ -88,7 +85,6 @@
     <string name="eight">Åtte</string>
     <string name="nine">Ni</string>
     <string name="value">Verdi</string>
-    <string name="value_cannot_be_empty">Verdien kan ikkje vera tom</string>
     <string name="create_new_contact">Oppretta ein ny kontakt</string>
     <string name="add_to_existing_contact">Legg til ein kontakt som alt finst</string>
     <string name="take_photo">Tak eit bilete</string>

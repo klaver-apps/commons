@@ -22,7 +22,7 @@
             android:layout_height="wrap_content"
             android:inputType="phone"
             android:textCursorDrawable="@null"
-            android:textSize="@dimen/bigger_text_size" />
+            android:textAppearance="@style/TextAppearance.Ardoise.Body" />
 
     </com.klaver.commons.views.MyTextInputLayout>
 </RelativeLayout>

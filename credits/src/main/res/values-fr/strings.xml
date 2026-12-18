@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="klaver_credits_title">Crédits et licences</string>
+    <string name="klaver_credits_free_software">%1$s est un logiciel libre : vous pouvez le redistribuer et le modifier selon les termes de la %2$s. Il est fourni sans aucune garantie.</string>
+    <string name="klaver_credits_read_full_text">Lire le texte complet</string>
+    <string name="klaver_credits_source_code">Code source</string>
+    <string name="klaver_credits_components">Composants</string>
+    <string name="klaver_credits_notice">Mentions</string>
+    <string name="klaver_credits_author">Auteur</string>
+    <string name="klaver_credits_modules">Modules</string>
+    <string name="klaver_credits_license">Licence</string>
+    <string name="klaver_credits_website">Site web</string>
+    <string name="klaver_credits_loading">Chargement</string>
+    <string name="klaver_credits_back">Retour</string>
+    <string name="klaver_credits_no_app">Aucune application valide n’a été trouvée</string>
+</resources>

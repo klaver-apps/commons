@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Credits and licenses screen. Commons keeps its credits_* strings as aliases of these. -->
+    <string name="klaver_credits_title">Credits and licenses</string>
+    <string name="klaver_credits_free_software">%1$s is free software: you can redistribute it and modify it under the terms of the %2$s. It comes with absolutely no warranty.</string>
+    <string name="klaver_credits_read_full_text">Read the full text</string>
+    <string name="klaver_credits_source_code">Source code</string>
+    <string name="klaver_credits_components">Components</string>
+    <string name="klaver_credits_notice">Notice</string>
+    <string name="klaver_credits_author">Author</string>
+    <string name="klaver_credits_modules">Modules</string>
+    <string name="klaver_credits_license">License</string>
+    <string name="klaver_credits_website">Website</string>
+    <string name="klaver_credits_loading">Loading</string>
+    <string name="klaver_credits_back">Back</string>
+    <string name="klaver_credits_no_app">No valid app found</string>
+    <!--
+        Where the app comes from, under its copyright ("Messages is a fork of Fossify Messages…"), translated.
+        Empty here: an app overrides it in its own strings.xml (values and values-fr), see docs/credits.md.
+    -->
+    <string name="credits_app_origin" translatable="false" />
+</resources>

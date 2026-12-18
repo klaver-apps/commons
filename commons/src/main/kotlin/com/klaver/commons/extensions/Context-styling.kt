@@ -1,29 +1,17 @@
 package com.klaver.commons.extensions
 
-import android.annotation.SuppressLint
-import android.content.ComponentName
 import android.content.Context
-import android.content.pm.PackageManager
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_DISABLED
-import android.content.pm.PackageManager.COMPONENT_ENABLED_STATE_ENABLED
 import android.content.res.Configuration
-import android.graphics.Color
-import android.graphics.Typeface
 import android.view.ViewGroup
 import androidx.loader.content.CursorLoader
-import com.google.android.material.color.MaterialColors
 import com.klaver.commons.R
-import com.klaver.commons.helpers.DARK_GREY
-import com.klaver.commons.helpers.FONT_TYPE_CUSTOM
-import com.klaver.commons.helpers.FONT_TYPE_SYSTEM_DEFAULT
+import com.klaver.commons.helpers.ArdoiseColor
+import com.klaver.commons.helpers.getAccentRoles
+import com.klaver.commons.helpers.getArdoiseColor
 import com.klaver.commons.helpers.FontHelper
 import com.klaver.commons.helpers.MyContentProvider
-import com.klaver.commons.helpers.MyContentProvider.GLOBAL_THEME_SYSTEM
-import com.klaver.commons.helpers.appIconColorStrings
 import com.klaver.commons.helpers.ensureBackgroundThread
-import com.klaver.commons.helpers.isSPlus
 import com.klaver.commons.models.GlobalConfig
-import com.klaver.commons.models.isGlobalThemingEnabled
 import com.klaver.commons.views.MyAppCompatCheckbox
 import com.klaver.commons.views.MyAppCompatSpinner
 import com.klaver.commons.views.MyAutoCompleteTextView
@@ -37,64 +25,46 @@ import com.klaver.commons.views.MyTextInputLayout
 import com.klaver.commons.views.MyTextView
 import java.io.File
 
-fun Context.isDynamicTheme() = isSPlus() && baseConfig.isSystemThemeEnabled
+@Deprecated("Ardoise : un seul thème, qui suit toujours le téléphone.", ReplaceWith("true"))
+@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+fun Context.isDynamicTheme() = true
 
-fun Context.isBlackAndWhiteTheme(): Boolean {
-    return baseConfig.textColor == Color.WHITE
-            && baseConfig.primaryColor == Color.BLACK
-            && baseConfig.backgroundColor == Color.BLACK
-}
+@Deprecated("Ardoise : le thème « Noir et blanc » est remplacé par le contraste élevé.", ReplaceWith("false"))
+@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+fun Context.isBlackAndWhiteTheme(): Boolean = false
 
-fun Context.isWhiteTheme(): Boolean {
-    return baseConfig.textColor == DARK_GREY
-            && baseConfig.primaryColor == Color.WHITE
-            && baseConfig.backgroundColor == Color.WHITE
-}
+@Deprecated("Ardoise : le thème « Blanc » n'existe plus.", ReplaceWith("false"))
+@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+fun Context.isWhiteTheme(): Boolean = false
 
 fun Context.isSystemInDarkMode() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_YES != 0
 
-fun Context.isAutoTheme() = !isSPlus() && baseConfig.isSystemThemeEnabled
+@Deprecated("Ardoise : minSdk 36, le thème dynamique existe toujours.", ReplaceWith("false"))
+@Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
+fun Context.isAutoTheme() = false
 
-fun Context.getProperTextColor() = when {
-    isDynamicTheme() -> resources.getColor(R.color.you_neutral_text_color, theme)
-    else -> baseConfig.textColor
-}
+/** Texte principal : jeton Ardoise `ink`. */
+fun Context.getProperTextColor() = getArdoiseColor(ArdoiseColor.INK)
 
-fun Context.getProperBackgroundColor() = when {
-    isDynamicTheme() -> resources.getColor(R.color.you_background_color, theme)
-    else -> baseConfig.backgroundColor
-}
+/** Fond d'écran : jeton Ardoise `bg`. */
+fun Context.getProperBackgroundColor() = getArdoiseColor(ArdoiseColor.BG)
 
-fun Context.getProperPrimaryColor() = when {
-    isDynamicTheme() -> resources.getColor(R.color.you_primary_color, theme)
-    isWhiteTheme() || isBlackAndWhiteTheme() -> baseConfig.accentColor
-    else -> baseConfig.primaryColor
-}
+/** Accent : choix de Réglages › Apparence, ou couleur du téléphone (Material You). */
+fun Context.getProperPrimaryColor() = getAccentRoles().accent
 
-fun Context.getProperStatusBarColor() = when {
-    isDynamicTheme() -> resources.getColor(R.color.you_status_bar_color, theme)
-    else -> getProperBackgroundColor()
-}
+/** Texte et icônes posés sur l'accent : rôle `on-accent`. */
+fun Context.getProperOnPrimaryColor() = getAccentRoles().onAccent
+
+fun Context.getProperStatusBarColor() = getProperBackgroundColor()
 
 // get the color of the status bar with material activity, if the layout is scrolled down a bit
-fun Context.getColoredMaterialStatusBarColor(): Int {
-    return when {
-        isDynamicTheme() -> resources.getColor(R.color.you_status_bar_color, theme)
-        else -> getProperPrimaryColor()
-    }
-}
+// Ardoise : une barre du haut défilée prend le jeton `bar`, jamais l'accent.
+fun Context.getColoredMaterialStatusBarColor(): Int = getArdoiseColor(ArdoiseColor.BAR)
 
 fun Context.updateTextColors(viewGroup: ViewGroup) {
-    val textColor = when {
-        isDynamicTheme() -> getProperTextColor()
-        else -> baseConfig.textColor
-    }
-
-    val backgroundColor = baseConfig.backgroundColor
-    val accentColor = when {
-        isWhiteTheme() || isBlackAndWhiteTheme() -> baseConfig.accentColor
-        else -> getProperPrimaryColor()
-    }
+    val textColor = getProperTextColor()
+    val backgroundColor = getProperBackgroundColor()
+    val accentColor = getProperPrimaryColor()
 
     val cnt = viewGroup.childCount
     (0 until cnt).map { viewGroup.getChildAt(it) }.forEach {
@@ -115,88 +85,25 @@ fun Context.updateTextColors(viewGroup: ViewGroup) {
     }
 }
 
-fun Context.getTimePickerDialogTheme() = when {
-    isDynamicTheme() -> if (isSystemInDarkMode()) {
-        R.style.MyTimePickerMaterialTheme_Dark
-    } else {
-        R.style.MyDateTimePickerMaterialTheme
-    }
+fun Context.getTimePickerDialogTheme() = R.style.MyDialogTheme
 
-    baseConfig.backgroundColor.getContrastColor() == Color.WHITE -> R.style.MyDialogTheme_Dark
-    else -> R.style.MyDialogTheme
-}
+fun Context.getDatePickerDialogTheme() = R.style.MyDialogTheme
 
-fun Context.getDatePickerDialogTheme() = when {
-    isDynamicTheme() -> R.style.MyDateTimePickerMaterialTheme
-    baseConfig.backgroundColor.getContrastColor() == Color.WHITE -> R.style.MyDialogTheme_Dark
-    else -> R.style.MyDialogTheme
-}
+fun Context.getPopupMenuTheme(): Int = R.style.AppTheme_YouPopupMenuStyle
 
-fun Context.getPopupMenuTheme(): Int {
-    return if (isDynamicTheme()) {
-        if (isSystemInDarkMode()) {
-            R.style.AppTheme_YouPopupMenuStyle
-        } else {
-            R.style.AppTheme_YouPopupMenuStyle_Light
-        }
-    } else if (isWhiteTheme()) {
-        R.style.AppTheme_PopupMenuLightStyle
-    } else {
-        R.style.AppTheme_PopupMenuDarkStyle
-    }
-}
-
+/**
+ * Synchronise les réglages partagés par l'app « Thank You ». Ardoise : seules les unités de
+ * stockage restent importées ; couleurs, police et coches ne sont plus personnalisables.
+ */
 fun Context.syncGlobalConfig(callback: (() -> Unit)? = null) {
     if (canAccessGlobalConfig()) {
         withGlobalConfig {
             baseConfig.useBinaryStorageUnits = it?.useBinaryStorageUnits ?: false
-            if (it != null) {
-                baseConfig.apply {
-                    showCheckmarksOnSwitches = it.showCheckmarksOnSwitches
-                    if (it.isGlobalThemingEnabled()) {
-                        isGlobalThemeEnabled = true
-                        isSystemThemeEnabled = it.themeType == GLOBAL_THEME_SYSTEM
-                        textColor = it.textColor
-                        backgroundColor = it.backgroundColor
-                        primaryColor = it.primaryColor
-                        accentColor = it.accentColor
-
-                        if (it.fontType >= 0 && (fontType != it.fontType || fontName != it.fontName)) {
-                            if (it.fontType != FONT_TYPE_CUSTOM || ensureFontPresentLocally(it.fontName)) {
-                                fontType = it.fontType
-                                fontName = it.fontName
-                            }
-                            FontHelper.clearCache()
-                        }
-
-                        if (baseConfig.appIconColor != it.appIconColor) {
-                            baseConfig.appIconColor = it.appIconColor
-                            checkAppIconColor()
-                        }
-                    }
-                }
-            }
-
-            validateFontSettings()
             callback?.invoke()
         }
     } else {
-        baseConfig.isGlobalThemeEnabled = false
-        baseConfig.showCheckmarksOnSwitches = false
         baseConfig.useBinaryStorageUnits = false
-        validateFontSettings()
         callback?.invoke()
-    }
-}
-
-private fun Context.validateFontSettings() {
-    if (baseConfig.fontType == FONT_TYPE_CUSTOM) {
-        val typeface = FontHelper.getTypeface(this)
-        if (typeface == Typeface.DEFAULT) {
-            baseConfig.fontType = FONT_TYPE_SYSTEM_DEFAULT
-            baseConfig.fontName = ""
-            FontHelper.clearCache()
-        }
     }
 }
 
@@ -256,53 +163,23 @@ fun Context.ensureFontPresentLocally(fontName: String): Boolean {
     }
 }
 
-fun Context.checkAppIconColor() {
-    val appId = baseConfig.appId
-    if (appId.isNotEmpty() && baseConfig.lastIconColor != baseConfig.appIconColor) {
-        getAppIconColors().forEachIndexed { index, color ->
-            toggleAppIconColor(appId, index, color, false)
-        }
+/**
+ * Ardoise : la couleur de l'icône du lanceur n'est plus personnalisable (fond plein et fixe). Les alias
+ * `SplashActivity.<Couleur>` ne sont plus activés ni désactivés : une app qui n'en déclare pas (Notes) ou dont
+ * la couleur par défaut diffère de l'accent ne doit plus disparaître du lanceur au premier lancement.
+ */
+@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Suppress("UnusedReceiverParameter")
+fun Context.checkAppIconColor() = Unit
 
-        getAppIconColors().forEachIndexed { index, color ->
-            if (baseConfig.appIconColor == color) {
-                toggleAppIconColor(appId, index, color, true)
-            }
-        }
-    }
-}
-
-fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) {
-    val className = "${appId.removeSuffix(".debug")}.activities.SplashActivity${appIconColorStrings[colorIndex]}"
-    val state = if (enable) COMPONENT_ENABLED_STATE_ENABLED else COMPONENT_ENABLED_STATE_DISABLED
-    try {
-        packageManager.setComponentEnabledSetting(ComponentName(appId, className), state, PackageManager.DONT_KILL_APP)
-        if (enable) {
-            baseConfig.lastIconColor = color
-        }
-    } catch (e: Exception) {
-        showErrorToast(e)
-    }
-}
+@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
+fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) = Unit
 
 fun Context.getAppIconColors() = resources.getIntArray(R.array.md_app_icon_colors).toCollection(ArrayList())
 
-@SuppressLint("NewApi")
-fun Context.getBottomNavigationBackgroundColor(): Int {
-    val baseColor = baseConfig.backgroundColor
-    val bottomColor = when {
-        isDynamicTheme() -> resources.getColor(R.color.you_status_bar_color, theme)
-        baseColor == Color.WHITE -> resources.getColor(R.color.bottom_tabs_light_background)
-        else -> baseConfig.backgroundColor.lightenColor(4)
-    }
-    return bottomColor
-}
+/** Barre de navigation du bas : jeton Ardoise `bar`. */
+fun Context.getBottomNavigationBackgroundColor(): Int = getArdoiseColor(ArdoiseColor.BAR)
 
-fun Context.getDialogBackgroundColor(): Int {
-    return when {
-        isDynamicTheme() -> MaterialColors.getColor(
-            this, com.google.android.material.R.attr.colorSurfaceContainerHigh, Color.TRANSPARENT
-        )
-
-        else -> baseConfig.backgroundColor
-    }
-}
+/** Dialogues, sheets et menus : jeton Ardoise `surface-raised`. */
+fun Context.getDialogBackgroundColor(): Int = getArdoiseColor(ArdoiseColor.SURFACE_RAISED)

@@ -51,7 +51,7 @@ class RenameDialog(val activity: BaseSimpleActivity, val paths: ArrayList<String
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.rename, null)
             .setNegativeButton(R.string.cancel) { _, _ -> dismissDialog() }
             .apply {
                 activity.setupDialogStuff(view.root, this) { alertDialog ->

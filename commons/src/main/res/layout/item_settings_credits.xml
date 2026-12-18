@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Settings › Credits and licenses: the last group of every settings screen made of views, the same in every app.
+    Include it at the end of the settings column, then wire it with BaseSimpleActivity.setupCreditsSettingsEntry(root):
+        <include layout="@layout/item_settings_credits" />
+    See docs/credits.md.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_credits_group"
+    style="@style/Widget.Ardoise.SettingsGroup.Divided"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="@dimen/ardoise_space_6">
+
+    <RelativeLayout
+        android:id="@+id/settings_credits_holder"
+        style="@style/SettingsHolderTextViewOneLinerStyle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <com.klaver.commons.views.MyTextView
+            android:id="@+id/settings_credits_label"
+            style="@style/SettingsTextLabelStyle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/credits_and_licenses" />
+
+    </RelativeLayout>
+</LinearLayout>

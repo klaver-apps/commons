@@ -1,5 +1,11 @@
 package com.klaver.commons.compose.components
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import com.klaver.commons.compose.components.ardoise.ardoiseRadioButtonColors
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -25,11 +31,15 @@ fun RadioButtonDialogComponent(
 ) {
     val interactionSource = rememberMutableInteractionSource()
     val indication = LocalIndication.current
+    // Ardoise : toute la ligne (48dp au moins) est annoncée comme bouton radio
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(
+            .heightIn(min = ArdoiseSizes.touchMin)
+            .selectable(
+                selected = selected == item,
+                role = Role.RadioButton,
                 onClick = { setSelected(item) },
                 interactionSource = interactionSource,
                 indication = indication
@@ -40,14 +50,13 @@ fun RadioButtonDialogComponent(
             selected = selected == item,
             onClick = null,
             enabled = true,
-            colors = RadioButtonDefaults.colors(
-                selectedColor = SimpleTheme.colorScheme.primary
-            ),
+            colors = ardoiseRadioButtonColors(),
         )
         Text(
             text = item,
-            modifier = Modifier.padding(start = SimpleTheme.dimens.padding.medium),
-            color = dialogTextColor
+            modifier = Modifier.padding(start = ArdoiseSpacing.s3),
+            color = dialogTextColor,
+            style = SimpleTheme.typography.bodyLarge
         )
     }
 }
@@ -64,7 +73,7 @@ private fun RadioButtonDialogComponentPreview() {
         ) {
             RadioButtonDialogComponent(
                 setSelected = {}, item = "item", selected = "item",
-                modifier = Modifier.padding(horizontal = 16.dp, vertical = 18.dp)
+                modifier = Modifier.padding(horizontal = ArdoiseSpacing.s4, vertical = ArdoiseSpacing.s4)
             )
         }
     }

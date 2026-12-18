@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : Material Symbols Outlined « drive_file_rename » (graisse 400, grade 0, FILL 0, taille optique 24, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/ardoise_icon"
+    android:height="@dimen/ardoise_icon"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M449-280h271v-80H529l-80 80Zm-209 0h123l260-260q9-9 13-20.5t4-22.5q0-11-4.5-22T623-625l-37-37q-9-9-20-13.5t-23-4.5q-11 0-22 4t-20 13L240-403v123Zm340-303-37-37 37 37ZM300-340v-38l162-161 19 18 18 19-161 162h-38Zm181-181 18 19-37-37 19 18ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z" />
+    </group>
+</vector>

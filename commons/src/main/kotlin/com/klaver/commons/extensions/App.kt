@@ -1,13 +1,8 @@
 package com.klaver.commons.extensions
 
 import android.app.Application
-import com.klaver.commons.helpers.isNougatPlus
-import java.util.Locale
 
-fun Application.checkUseEnglish() {
-    if (baseConfig.useEnglish && !isNougatPlus()) {
-        val conf = resources.configuration
-        conf.locale = Locale.ENGLISH
-        resources.updateConfiguration(conf, resources.displayMetrics)
-    }
-}
+/** Ardoise : la langue se règle dans les réglages système (langue par app) ; ne fait plus rien. */
+@Deprecated("Ardoise : la langue par app se règle dans les réglages système.")
+@Suppress("UnusedReceiverParameter")
+fun Application.checkUseEnglish() = Unit

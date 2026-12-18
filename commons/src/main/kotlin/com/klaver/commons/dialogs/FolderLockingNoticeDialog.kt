@@ -7,9 +7,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.extensions.andThen
@@ -26,7 +25,7 @@ class FolderLockingNoticeDialog(val activity: Activity, val callback: () -> Unit
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setPositiveButton(R.string.continue_action) { _, _ -> dialogConfirmed() }
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.disclaimer)
@@ -55,7 +54,7 @@ fun FolderLockingNoticeAlertDialog(
             TextButton(
                 onClick = alertDialogState::hide andThen callback
             ) {
-                Text(text = stringResource(id = R.string.ok))
+                Text(text = stringResource(id = R.string.continue_action))
             }
         },
         dismissButton = {
@@ -69,8 +68,7 @@ fun FolderLockingNoticeAlertDialog(
             Text(
                 text = stringResource(id = R.string.disclaimer),
                 color = dialogTextColor,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold,
+                style = SimpleTheme.typography.headlineSmall,
             )
         },
         text = {

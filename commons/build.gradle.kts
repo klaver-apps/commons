@@ -79,6 +79,14 @@ android {
 
     sourceSets {
         getByName("main").java.directories.add("src/main/kotlin")
+        getByName("test").java.directories.add("src/test/kotlin")
+    }
+
+    // Tests Robolectric des thèmes : ils gonflent de vrais dialogues avec les ressources de Commons
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        // Robolectric pour Android 16 (SDK 36) touche aux descripteurs de fichiers internes du JDK
+        unitTests.all { it.jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED") }
     }
 }
 
@@ -98,6 +106,8 @@ detekt {
 }
 
 dependencies {
+    // Credits screen and the Ardoise Compose foundation (tokens, colors, typography, list rows): see docs/credits.md
+    api(project(":credits"))
     implementation(libs.kotlinx.serialization.json)
     api(libs.kotlin.immutable.collections)
     implementation(libs.androidx.constraintlayout)
@@ -130,4 +140,8 @@ dependencies {
     api(libs.bundles.room)
     ksp(libs.androidx.room.compiler)
     detektPlugins(libs.compose.detekt)
+
+    testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

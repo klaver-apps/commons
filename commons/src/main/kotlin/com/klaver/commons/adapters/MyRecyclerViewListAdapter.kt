@@ -1,17 +1,19 @@
 package com.klaver.commons.adapters
 
 import android.view.*
-import android.widget.ImageView
+import android.widget.Button
 import android.widget.TextView
 import androidx.appcompat.app.ActionBar
-import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.DividerItemDecoration
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.extensions.*
+import com.klaver.commons.helpers.applyArdoiseActionModeStyle
 import com.klaver.commons.interfaces.MyActionModeCallback
 import com.klaver.commons.models.RecyclerSelectionPayload
 import com.klaver.commons.views.MyRecyclerView
@@ -84,24 +86,24 @@ abstract class MyRecyclerViewListAdapter<T>(
                         selectAll()
                     }
                 }
+                // le compteur est un bouton « Tout sélectionner » pour TalkBack
+                ViewCompat.setAccessibilityDelegate(actBarTextView!!, object : AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        info.className = Button::class.java.name
+                        info.addAction(
+                            AccessibilityNodeInfoCompat.AccessibilityActionCompat(
+                                AccessibilityNodeInfoCompat.ACTION_CLICK,
+                                activity.getString(R.string.select_all)
+                            )
+                        )
+                    }
+                })
 
                 activity.menuInflater.inflate(getActionMenuId(), menu)
-                val bgColor = if (activity.isDynamicTheme()) {
-                    ResourcesCompat.getColor(resources, R.color.you_contextual_status_bar_color, activity.theme)
-                } else {
-                    resources.getColor(R.color.dark_grey, activity.theme)
-                }
-
-                actBarTextView!!.setTextColor(bgColor.getContrastColor())
-                activity.updateMenuItemColors(menu, baseColor = bgColor)
+                // Ardoise : fond surface (thème), titre, icônes et bouton « Fermer » en ink
+                activity.applyArdoiseActionModeStyle(menu, actBarTextView!!)
                 onActionModeCreated()
-
-                if (activity.isDynamicTheme()) {
-                    actBarTextView?.onGlobalLayout {
-                        val backArrow = activity.findViewById<ImageView>(androidx.appcompat.R.id.action_mode_close_button)
-                        backArrow?.applyColorFilter(bgColor.getContrastColor())
-                    }
-                }
                 return true
             }
 
@@ -279,19 +281,6 @@ abstract class MyRecyclerViewListAdapter<T>(
 
     fun setupZoomListener(zoomListener: MyRecyclerView.MyZoomListener?) {
         recyclerView.setupZoomListener(zoomListener)
-    }
-
-    fun addVerticalDividers(add: Boolean) {
-        if (recyclerView.itemDecorationCount > 0) {
-            recyclerView.removeItemDecorationAt(0)
-        }
-
-        if (add) {
-            DividerItemDecoration(activity, DividerItemDecoration.VERTICAL).apply {
-                setDrawable(resources.getDrawable(R.drawable.divider))
-                recyclerView.addItemDecoration(this)
-            }
-        }
     }
 
     fun finishActMode() {

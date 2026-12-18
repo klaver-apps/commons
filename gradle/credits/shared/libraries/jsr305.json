@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.google.code.findbugs:jsr305",
+  "description": "The POM says Apache 2.0, wrongly. Sources jar of jsr305 3.0.2 (Maven Central) and ri/LICENSE of the JSR-305 project: the javax.annotation and javax.annotation.meta annotations are BSD 3-Clause (Copyright (c) 2007-2009, JSR305 expert group); the four javax.annotation.concurrent annotations (GuardedBy, Immutable, NotThreadSafe, ThreadSafe) have the header 'Copyright (c) 2005 Brian Goetz, Released under the Creative Commons Attribution License (http://creativecommons.org/licenses/by/2.5)' (JCIP, https://jcip.net, where the same annotations name Brian Goetz and Tim Peierls). The notice holds the BSD license of the project and these headers. Verbatim for 3.0.2, the last release.",
+  "licenses": ["BSD-3-Clause", "CC-BY-2.5"],
+  "notice": {
+    "3.0.2": "notices/jsr305.txt"
+  }
+}

@@ -17,7 +17,6 @@
     <string name="set_as">Sett som</string>
     <string name="copy_to_clipboard">Kopier til utklippstavle</string>
     <string name="copy_number_to_clipboard">Kopier nummer til utklippstavle</string>
-    <string name="value_copied_to_clipboard">Verdi kopiert til utklippstavle</string>
     <string name="value_copied_to_clipboard_show">Verdi kopiert til utklippstavle:\n%s</string>
     <string name="unknown">Ukjent</string>
     <string name="always">Alltid</string>
@@ -35,7 +34,6 @@
     <string name="playpause">Spill / Pause</string>
     <string name="next">Neste</string>
     <string name="value">Verdi</string>
-    <string name="value_cannot_be_empty">Verdien kan ikke være tom</string>
     <string name="create_new_contact">Opprett ny kontakt</string>
     <string name="add_to_existing_contact">Legg til i eksisterende kontakt</string>
     <string name="take_photo">Ta bilde</string>
@@ -89,14 +87,12 @@
     <string name="source">Kilde</string>
     <string name="destination">Mål</string>
     <string name="select_destination">Velg mål</string>
-    <string name="click_select_destination">Trykk her for å velge mål</string>
     <string name="invalid_destination">Kunne ikke skrive til det valgte målet</string>
     <string name="please_select_destination">Velg et mål</string>
     <string name="source_and_destination_same">Kilde og mål kan ikke være det samme</string>
     <string name="copy_failed">Kunne ikke kopiere filene</string>
     <string name="copying">Kopierer…</string>
     <string name="copying_success">Filer ble kopiert vellykket</string>
-    <string name="copy_move_failed">En feil oppstod</string>
     <string name="moving">Flytter…</string>
     <string name="moving_success">Filer ble flyttet vellykket</string>
     <string name="moving_success_partial">Noen filer kunne ikke flyttes</string>
@@ -183,7 +179,6 @@
     <string name="undo_changes_confirmation">Er du sikker på at du vil angre dine endringer?</string>
     <string name="cannot_be_undone">Denne handlingen kan ikke angres.</string>
     <string name="save_before_closing">Du har endringer som ikke er lagret. Lagre før du avslutter?</string>
-    <string name="global_theme_success">Fargene er vellykket oppdatert. Et nytt tema kalt \'Delt\' er lagt til, bruk det for å oppdatere alle appenes farger i fremtiden.</string>
     <string name="light_theme">Lyst</string>
     <string name="dark_theme">Mørkt</string>
     <string name="auto_theme">Automatisk</string>
@@ -245,10 +240,6 @@
     <string name="yes">Ja</string>
     <string name="no">Nei</string>
     <string name="maybe">Kanskje</string>
-    <plurals name="delete_warning">
-        <item quantity="one">ADVARSEL: Du sletter %d mappe</item>
-        <item quantity="other">ADVARSEL: Du sletter %d mapper</item>
-    </plurals>
     <string name="pin">PIN-kode</string>
     <string name="enter_pin">Oppfør PIN-kode</string>
     <string name="please_enter_pin">Oppfør en PIN-kode</string>
@@ -521,19 +512,9 @@
     <string name="about">Om</string>
     <string name="website_label">For kildekoden besøk</string>
     <string name="email_label">Send tilbakemelding eller forslag til</string>
-    <string name="invite_friends">Inviter venner</string>
-    <string name="invite_via">Inviter via</string>
-    <string name="donate">Gi et bidrag</string>
     <string name="follow_us">Følg oss</string>
     <string name="other">Annet</string>
     <string name="additional_info">Tilleggsinformasjon</string>
-    <string name="app_version">App-versjon: %s</string>
-    <string name="device_os">Operativsystem: %s</string>
-    <string name="purchase">Kjøp</string>
-    <string name="frequently_asked_questions">Ofte stilte spørsmål</string>
-    <string name="before_asking_question">Før du stiller et spørsmål, les først</string>
-    <string name="third_party_licences">Tredjepartslisenser</string>
-    <string name="audio_record_view_title">Audio Record View (lydvisualisering)</string>
     <string name="draw_short">Tegneblokk</string>
     <string name="file_manager_short">Filbehandler</string>
     <string name="every_day">Hver dag</string>

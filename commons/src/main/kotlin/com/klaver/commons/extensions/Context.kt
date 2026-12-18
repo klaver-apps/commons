@@ -7,6 +7,7 @@ import android.app.NotificationManager
 import android.app.role.RoleManager
 import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ClipDescription
 import android.content.ClipboardManager
 import android.content.ContentResolver
 import android.content.ContentUris
@@ -14,6 +15,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.pm.PackageManager.PERMISSION_GRANTED
 import android.content.pm.ShortcutManager
 import android.content.res.Configuration
@@ -29,6 +31,10 @@ import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
 import android.os.Looper
+import java.io.IOException
+import java.io.FileNotFoundException
+import android.util.Log
+import android.os.PersistableBundle
 import android.os.UserManager
 import android.provider.BaseColumns
 import android.provider.BlockedNumberContract.BlockedNumbers
@@ -44,6 +50,7 @@ import android.provider.OpenableColumns
 import android.provider.Settings
 import android.telecom.TelecomManager
 import android.telephony.PhoneNumberUtils
+import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
@@ -65,6 +72,9 @@ import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.klaver.commons.R
 import com.klaver.commons.helpers.AppLockManager
+import com.klaver.commons.helpers.ArdoiseColor
+import com.klaver.commons.helpers.getAccentRoles
+import com.klaver.commons.helpers.getArdoiseColor
 import com.klaver.commons.helpers.BaseConfig
 import com.klaver.commons.helpers.ContactsHelper
 import com.klaver.commons.helpers.DAY_SECONDS
@@ -108,10 +118,12 @@ import com.klaver.commons.helpers.PREFS_KEY
 import com.klaver.commons.helpers.SATURDAY_BIT
 import com.klaver.commons.helpers.SUNDAY_BIT
 import com.klaver.commons.helpers.THURSDAY_BIT
-import com.klaver.commons.helpers.TIME_FORMAT_12
-import com.klaver.commons.helpers.TIME_FORMAT_12_WITH_SECS
-import com.klaver.commons.helpers.TIME_FORMAT_24
-import com.klaver.commons.helpers.TIME_FORMAT_24_WITH_SECS
+import com.klaver.commons.helpers.DATE_SKELETON
+import com.klaver.commons.helpers.DATE_SKELETON_NO_YEAR
+import com.klaver.commons.helpers.TIME_SKELETON_12
+import com.klaver.commons.helpers.TIME_SKELETON_12_WITH_SECS
+import com.klaver.commons.helpers.TIME_SKELETON_24
+import com.klaver.commons.helpers.TIME_SKELETON_24_WITH_SECS
 import com.klaver.commons.helpers.TUESDAY_BIT
 import com.klaver.commons.helpers.WEDNESDAY_BIT
 import com.klaver.commons.helpers.WEEK_SECONDS
@@ -131,9 +143,10 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import androidx.core.net.toUri
 import com.klaver.commons.helpers.FontHelper
-import com.klaver.commons.helpers.FossifyThankYou
+import com.klaver.commons.helpers.KlaverThankYou
 import com.klaver.commons.helpers.isPiePlus
 import kotlin.math.roundToInt
 
@@ -180,9 +193,24 @@ fun Context.showErrorToast(msg: String, length: Int = Toast.LENGTH_LONG) {
     toast(String.format(getString(R.string.error), msg), length)
 }
 
+/**
+ * Ardoise : un message humain, sans jargon, qui dit comment s'en sortir ; la trace technique va dans le journal.
+ */
 fun Context.showErrorToast(exception: Exception, length: Int = Toast.LENGTH_LONG) {
-    showErrorToast(exception.toString(), length)
+    Log.e(ERROR_LOG_TAG, exception.message, exception)
+    toast(getErrorMessageRes(exception), length)
 }
+
+/** Le message à afficher pour une erreur courante. */
+@StringRes
+fun getErrorMessageRes(exception: Exception): Int = when {
+    exception is FileNotFoundException || exception is SecurityException -> R.string.error_file_access
+    exception is IOException && exception.message.orEmpty().contains(NO_SPACE_ERRNO) -> R.string.error_storage_full
+    else -> R.string.error_try_again
+}
+
+private const val ERROR_LOG_TAG = "KlaverCommons"
+private const val NO_SPACE_ERRNO = "ENOSPC"
 
 val Context.baseConfig: BaseConfig get() = BaseConfig.newInstance(this)
 val Context.sdCardPath: String get() = baseConfig.sdCardPath
@@ -358,7 +386,7 @@ fun Context.launchActivityIntent(intent: Intent) {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        toast(R.string.no_app_found)
+        toast(R.string.error_no_app_to_open)
     } catch (e: Exception) {
         showErrorToast(e)
     }
@@ -366,7 +394,7 @@ fun Context.launchActivityIntent(intent: Intent) {
 
 fun Context.getFilePublicUri(file: File, applicationId: String): Uri {
     // for images/videos/gifs try getting a media content uri first, like content://media/external/images/media/438
-    // if media content uri is null, get our custom uri like content://org.fossify.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
+    // if media content uri is null, get our custom uri like content://com.klaver.gallery.provider/external_files/emulated/0/DCIM/IMG_20171104_233915.jpg
     var uri = if (file.isMediaFile()) {
         getMediaContentUri(file.absolutePath)
     } else {
@@ -544,14 +572,35 @@ fun Context.getSizeFromContentUri(uri: Uri): Long {
 
 fun Context.getMyContentProviderCursorLoader() = CursorLoader(this, MyContentProvider.MY_CONTENT_URI, null, null, null, null)
 
-fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean) = try {
-    val getFavoritesOnly = if (favoritesOnly) "1" else "0"
-    val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
-    val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
-    CursorLoader(this, MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null).loadInBackground()
+/**
+ * The private contacts shared by Klaver Contacts. A plain query, not a CursorLoader: the loader needs a Looper (it
+ * creates a Handler), so it threw on the background threads this is called from and gave no contact.
+ */
+fun Context.getMyContactsCursor(favoritesOnly: Boolean, withPhoneNumbersOnly: Boolean): Cursor? = try {
+    if (isTrustedContactsProvider()) {
+        val getFavoritesOnly = if (favoritesOnly) "1" else "0"
+        val getWithPhoneNumbersOnly = if (withPhoneNumbersOnly) "1" else "0"
+        val args = arrayOf(getFavoritesOnly, getWithPhoneNumbersOnly)
+        contentResolver.query(MyContactsContentProvider.CONTACTS_CONTENT_URI, null, null, args, null)
+    } else {
+        null
+    }
 } catch (e: Exception) {
     null
 }
+
+/**
+ * Whether the private contacts provider belongs to Klaver Contacts signed with our own key. Any app can declare the
+ * authority, so without this check one installed before Klaver Contacts could feed fake names to Phone and Messages.
+ */
+private fun Context.isTrustedContactsProvider(): Boolean {
+    val providerPackage = packageManager.resolveContentProvider(MyContactsContentProvider.AUTHORITY, 0)?.packageName
+        ?: return false
+    return providerPackage.removeSuffix(".debug") == KLAVER_CONTACTS_PACKAGE &&
+        packageManager.checkSignatures(packageName, providerPackage) == PackageManager.SIGNATURE_MATCH
+}
+
+private const val KLAVER_CONTACTS_PACKAGE = "com.klaver.contacts"
 
 fun Context.getCurrentFormattedDateTime(): String {
     val simpleDateFormat = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())
@@ -576,37 +625,10 @@ fun Context.getUriMimeType(path: String, newUri: Uri): String {
     return mimeType
 }
 
-fun Context.isThankYouInstalled() = isPackageInstalled(FossifyThankYou.PACKAGE_NAME)
-
-fun Context.isThankYouFontsSupported(): Boolean {
-    return try {
-        val thankYouAppInfo = packageManager.getPackageInfo(FossifyThankYou.PACKAGE_NAME, 0)
-        if (isPiePlus()) {
-            thankYouAppInfo.longVersionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        } else {
-            @Suppress("DEPRECATION")
-            thankYouAppInfo.versionCode >= FossifyThankYou.MIN_VERSION_CODE_FOR_FONTS
-        }
-    } catch (_: Exception) {
-        false
-    }
-}
+fun Context.isThankYouInstalled() = isPackageInstalled(KlaverThankYou.PACKAGE_NAME)
 
 fun Context.canAccessGlobalConfig(): Boolean {
     return isThankYouInstalled() && ContextCompat.checkSelfPermission(this, PERMISSION_WRITE_GLOBAL_SETTINGS) == PERMISSION_GRANTED
-}
-
-fun Context.hasThankYouUnlock(): Boolean {
-    return when {
-        isThankYouInstalled() -> {
-            if (!baseConfig.hadThankYouInstalled) {
-                baseConfig.hadThankYouInstalled = true
-            }
-            true
-        }
-        baseConfig.hadThankYouInstalled -> true
-        else -> false
-    }
 }
 
 fun Context.isPackageInstalled(pkgName: String): Boolean {
@@ -831,15 +853,36 @@ fun Context.saveExifRotation(exif: ExifInterface, degrees: Int) {
 
 fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseConfig.appId)
 
-fun Context.getStoreUrl() = "https://play.google.com/store/apps/details?id=${packageName.removeSuffix(".debug")}"
+// Ardoise : les dates et les heures suivent toujours le téléphone (locale et réglage 12 h / 24 h) ; l'app n'a plus
+// de réglage de format. Les motifs renvoyés conviennent à SimpleDateFormat, DateTimeFormatter et Joda-Time.
 
-fun Context.getTimeFormat() = if (baseConfig.use24HourFormat) TIME_FORMAT_24 else TIME_FORMAT_12
+/** La locale de formatage : celle de l'app, c'est-à-dire la langue du téléphone ou la langue choisie pour l'app. */
+val Context.formattingLocale: Locale
+    get() = resources.configuration.locales[0] ?: Locale.getDefault()
 
-fun Context.getTimeFormatWithSeconds() = if (baseConfig.use24HourFormat) {
-    TIME_FORMAT_24_WITH_SECS
-} else {
-    TIME_FORMAT_12_WITH_SECS
+// DateFormat.getBestDateTimePattern clone un DateTimePatternGenerator ICU à chaque appel : coûteux quand on le
+// rappelle pour chaque ligne d'une liste. Le motif ne dépend que de la locale et du squelette, on le garde en cache.
+private val bestDateTimePatterns = ConcurrentHashMap<Pair<Locale, String>, String>()
+
+/** Le motif localisé le mieux adapté au squelette ICU donné (par exemple `yMMMd`), pour la locale de l'app. */
+fun Context.getBestDateTimePattern(skeleton: String): String {
+    val locale = formattingLocale
+    return bestDateTimePatterns.getOrPut(locale to skeleton) { DateFormat.getBestDateTimePattern(locale, skeleton) }
 }
+
+/** Le format de date du téléphone (jour, mois abrégé, année si [withYear]). */
+fun Context.getSystemDateFormat(withYear: Boolean = true): String =
+    getBestDateTimePattern(if (withYear) DATE_SKELETON else DATE_SKELETON_NO_YEAR)
+
+/** L'heure au format du téléphone, en 12 h ou 24 h selon son réglage. */
+fun Context.getTimeFormat(): String = getBestDateTimePattern(getTimeSkeleton())
+
+fun Context.getTimeFormatWithSeconds(): String = getBestDateTimePattern(
+    if (DateFormat.is24HourFormat(this)) TIME_SKELETON_24_WITH_SECS else TIME_SKELETON_12_WITH_SECS
+)
+
+/** Le squelette ICU de l'heure (sans secondes) selon le réglage 12 h / 24 h du téléphone. */
+fun Context.getTimeSkeleton(): String = if (DateFormat.is24HourFormat(this)) TIME_SKELETON_24 else TIME_SKELETON_12
 
 fun Context.getResolution(path: String): Point? {
     return if (path.isImageFast() || path.isImageSlow()) {
@@ -1045,12 +1088,8 @@ fun Context.getFontSizeText() = getString(
     }
 )
 
-fun Context.getTextSize() = when (baseConfig.fontSize) {
-    FONT_SIZE_SMALL -> resources.getDimension(R.dimen.smaller_text_size)
-    FONT_SIZE_MEDIUM -> resources.getDimension(R.dimen.bigger_text_size)
-    FONT_SIZE_LARGE -> resources.getDimension(R.dimen.big_text_size)
-    else -> resources.getDimension(R.dimen.extra_big_text_size)
-}
+/** Ardoise : la taille du texte courant (body, 16sp), mise à l'échelle par le réglage système. */
+fun Context.getTextSize() = resources.getDimension(R.dimen.ardoise_text_body)
 
 val Context.telecomManager: TelecomManager get() = getSystemService(Context.TELECOM_SERVICE) as TelecomManager
 val Context.windowManager: WindowManager get() = getSystemService(Context.WINDOW_SERVICE) as WindowManager
@@ -1075,11 +1114,12 @@ val Context.realScreenSize: Point
 
 fun Context.getCornerRadius() = resources.getDimension(R.dimen.rounded_corner_radius_small)
 
-// we need the Default Dialer functionality only in Simple Dialer and in Simple Contacts for now
+// we need the Default Dialer functionality only in Klaver Phone and in Klaver Contacts for now
 fun Context.isDefaultDialer(): Boolean {
-    return if (!packageName.startsWith("org.fossify.contacts") && !packageName.startsWith("org.fossify.phone")) {
+    val isDialerCapableApp = packageName.startsWith("com.klaver.contacts") || packageName.startsWith("com.klaver.phone")
+    return if (!isDialerCapableApp) {
         true
-    } else if ((packageName.startsWith("org.fossify.contacts") || packageName.startsWith("org.fossify.phone")) && isQPlus()) {
+    } else if (isQPlus()) {
         val roleManager = getSystemService(RoleManager::class.java)
         roleManager!!.isRoleAvailable(RoleManager.ROLE_DIALER) && roleManager.isRoleHeld(RoleManager.ROLE_DIALER)
     } else {
@@ -1218,11 +1258,18 @@ fun Context.isNumberBlockedByPattern(number: String, blockedNumbers: ArrayList<B
     return false
 }
 
-fun Context.copyToClipboard(text: String) {
-    val clip = ClipData.newPlainText(getString(R.string.fossify_commons), text)
+/**
+ * Copie [text] dans le presse-papiers. Android affiche déjà sa propre confirmation : pas de toast en double,
+ * et une valeur [sensitive] (mot de passe, code) est masquée dans l'aperçu système.
+ */
+fun Context.copyToClipboard(text: String, sensitive: Boolean = false) {
+    val clip = ClipData.newPlainText(applicationInfo.loadLabel(packageManager), text)
+    if (sensitive) {
+        clip.description.extras = PersistableBundle().apply {
+            putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
+        }
+    }
     (getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(clip)
-    val toastText = String.format(getString(R.string.value_copied_to_clipboard_show), text)
-    toast(toastText)
 }
 
 fun Context.getPhoneNumberTypeText(type: Int, label: String): String {
@@ -1244,20 +1291,32 @@ fun Context.getPhoneNumberTypeText(type: Int, label: String): String {
     }
 }
 
+/**
+ * Ardoise (NavigationBar) : onglet actif = indicateur pilule accent-soft, icône on-accent-soft (pleine si
+ * [drawableId] fournit la version -fill), libellé en ink et en gras ; inactif = ink-secondary.
+ */
 fun Context.updateBottomTabItemColors(view: View?, isActive: Boolean, drawableId: Int? = null) {
-    val color = if (isActive) {
-        getProperPrimaryColor()
-    } else {
-        getProperTextColor()
-    }
+    val roles = getAccentRoles()
+    val iconColor = if (isActive) roles.onAccentSoft else getArdoiseColor(ArdoiseColor.INK_SECONDARY)
+    val labelColor = if (isActive) getProperTextColor() else getArdoiseColor(ArdoiseColor.INK_SECONDARY)
 
+    val icon = view?.findViewById<ImageView>(R.id.tab_item_icon)
     if (drawableId != null) {
         val drawable = ResourcesCompat.getDrawable(resources, drawableId, theme)
-        view?.findViewById<ImageView>(R.id.tab_item_icon)?.setImageDrawable(drawable)
+        icon?.setImageDrawable(drawable)
     }
 
-    view?.findViewById<ImageView>(R.id.tab_item_icon)?.applyColorFilter(color)
-    view?.findViewById<TextView>(R.id.tab_item_label)?.setTextColor(color)
+    icon?.applyColorFilter(iconColor)
+    icon?.background = if (isActive) {
+        ResourcesCompat.getDrawable(resources, R.drawable.ardoise_nav_indicator, theme)
+    } else {
+        null
+    }
+    view?.findViewById<TextView>(R.id.tab_item_label)?.apply {
+        setTextColor(labelColor)
+        setTypeface(typeface, if (isActive) Typeface.BOLD else Typeface.NORMAL)
+    }
+    view?.isSelected = isActive
 }
 
 fun Context.sendEmailIntent(recipient: String) {
@@ -1277,7 +1336,7 @@ fun Context.getTempFile(folderName: String, filename: String): File? {
     val folder = File(cacheDir, folderName)
     if (!folder.exists()) {
         if (!folder.mkdir()) {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
             return null
         }
     }
@@ -1359,16 +1418,19 @@ fun Context.formatWithDeprecatedBadge(
     vararg labelArgs: Any
 ): CharSequence = formatWithBadge(labelRes, R.string.badge_deprecated, *labelArgs)
 
+/**
+ * Ardoise : la police (Figtree) et sa graisse viennent du thème et des styles de texte. Rien n'est appliqué
+ * sans [typeface] explicite, pour ne pas écraser la graisse d'un style.
+ */
 fun Context.applyFontToTextView(
     textView: TextView,
     typeface: Typeface? = null,
     force: Boolean = false
 ) {
-    if (typeface == null && !isCredentialStorageAvailable) return
-    val actualTypeface = typeface ?: FontHelper.getTypeface(this)
-    if (actualTypeface == Typeface.DEFAULT && !force) return // avoid unnecessary calls and overwrites
+    if (typeface == null) return
+    if (!force && textView.typeface == typeface) return
     val existingStyle = textView.typeface?.style ?: Typeface.NORMAL
-    textView.setTypeface(actualTypeface, existingStyle)
+    textView.setTypeface(typeface, existingStyle)
 }
 
 fun Context.applyFontToViewRecursively(

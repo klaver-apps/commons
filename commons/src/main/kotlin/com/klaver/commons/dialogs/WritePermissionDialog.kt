@@ -1,5 +1,7 @@
 package com.klaver.commons.dialogs
 
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import android.app.Activity
 import android.text.Html
 import android.text.Spanned
@@ -7,7 +9,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -24,11 +25,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions
@@ -116,7 +115,7 @@ class WritePermissionDialog(activity: Activity, val writePermissionDialogMode: W
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> dialogConfirmed() }
+            .setPositiveButton(R.string.continue_action) { _, _ -> dialogConfirmed() }
             .setOnCancelListener {
                 BaseSimpleActivity.funAfterSAFPermission?.invoke(false)
                 BaseSimpleActivity.funAfterSAFPermission = null
@@ -162,7 +161,7 @@ fun WritePermissionAlertDialog(
             Box {
                 Column(
                     modifier = modifier
-                        .padding(bottom = 64.dp)
+                        .padding(bottom = ArdoiseSizes.touchMin + ArdoiseSpacing.s4)
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
@@ -171,8 +170,7 @@ fun WritePermissionAlertDialog(
                         modifier = Modifier
                             .padding(horizontal = SimpleTheme.dimens.padding.extraLarge.plus(SimpleTheme.dimens.padding.large))
                             .padding(top = SimpleTheme.dimens.padding.extraLarge.plus(SimpleTheme.dimens.padding.small)),
-                        fontSize = 21.sp,
-                        fontWeight = FontWeight.Bold,
+                        style = SimpleTheme.typography.headlineSmall,
                     )
 
                     when (writePermissionDialogMode) {
@@ -201,22 +199,25 @@ fun WritePermissionAlertDialog(
                         )
                         .align(Alignment.BottomEnd)
                 ) {
-                    Text(text = stringResource(id = R.string.ok))
+                    Text(text = stringResource(id = R.string.continue_action))
                 }
             }
         }
     }
 }
 
+// les captures sont décoratives (non cliquables) : l'action existe déjà dans le bouton « Continuer »
+@Suppress("UNUSED_PARAMETER")
 @Composable
 private fun CreateDocumentSDK30(onImageClick: () -> Unit) {
     WritePermissionText(stringResource(R.string.confirm_create_doc_for_new_folder_text).fromHtml())
     WritePermissionImage(
         drawable = R.drawable.img_write_storage_create_doc_sdk_30,
-        modifier = Modifier.clickable(onClick = onImageClick)
+        modifier = Modifier
     )
 }
 
+@Suppress("UNUSED_PARAMETER")
 @Composable
 private fun OpenDocumentTreeSDK30(onImageClick: () -> Unit, path: String) {
     val context = LocalContext.current
@@ -226,7 +227,7 @@ private fun OpenDocumentTreeSDK30(onImageClick: () -> Unit, path: String) {
     WritePermissionText(stringResource(R.string.confirm_storage_access_android_text_specific, humanizedPath).fromHtml())
     WritePermissionImage(
         drawable = R.drawable.img_write_storage_sdk_30,
-        modifier = Modifier.clickable(onClick = onImageClick)
+        modifier = Modifier
     )
 }
 

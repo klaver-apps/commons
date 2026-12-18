@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <solid android:color="@color/you_dialog_background_color" />
-            <corners android:radius="@dimen/normal_margin" />
-            <padding
-                android:bottom="8dp"
-                android:top="8dp" />
-        </shape>
-    </item>
-</layer-list>
+<!-- Ardoise : menu sur surface-raised, radius-md, padding vertical space-2, fine bordure line
+     (surface-edge en contraste élevé) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?attr/colorSurfaceContainerHigh" />
+    <corners android:radius="@dimen/ardoise_radius_md" />
+    <stroke
+        android:width="@dimen/ardoise_line_width"
+        android:color="?attr/ardoiseMenuEdge" />
+    <padding
+        android:bottom="@dimen/ardoise_space_2"
+        android:top="@dimen/ardoise_space_2" />
+</shape>

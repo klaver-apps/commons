@@ -1513,7 +1513,8 @@ class ContactsHelper(val context: Context) {
         LocalContactsHelper(context).toggleFavorites(localContacts, addToFavorites)
     }
 
-    fun updateRingtone(contactId: String, newUri: String) {
+    // newUri : null = sonnerie par défaut, "" = aucune sonnerie (convention de CUSTOM_RINGTONE, lue par Telecom)
+    fun updateRingtone(contactId: String, newUri: String?) {
         try {
             val operations = ArrayList<ContentProviderOperation>()
             val uri = Uri.withAppendedPath(Contacts.CONTENT_URI, contactId)

@@ -1,0 +1,7 @@
+{
+  "uniqueId": "androidx.databinding:viewbinding",
+  "name": "View Binding",
+  "developers": [{ "name": "The Android Open Source Project" }],
+  "website": "https://android.googlesource.com/platform/frameworks/data-binding/+/refs/heads/main/extensions/viewbinding",
+  "description": "Override: the POM of this Android Gradle Plugin artifact has no name, URL nor developer. Built from extensions/viewbinding of platform/frameworks/data-binding (source headers: Copyright (C) 2019 The Android Open Source Project; Apache 2.0 per the POM and the headers). No NOTICE in that directory nor at the root (checked at tag studio-2026.2.2-patch02); the NOTICE files of baseLibrary/ and compilerCommon/ cover build-time modules, not this one."
+}

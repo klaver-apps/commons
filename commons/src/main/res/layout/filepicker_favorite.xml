@@ -9,5 +9,5 @@
     android:paddingTop="@dimen/activity_margin"
     android:paddingEnd="@dimen/normal_margin"
     android:paddingBottom="@dimen/activity_margin"
-    android:textSize="@dimen/bigger_text_size"
+    android:textAppearance="@style/TextAppearance.Ardoise.Body"
     tools:text="/storage/emulated/0" />

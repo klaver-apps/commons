@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : couleurs sources des préréglages d'accent (AccentPicker). Les rôles d'accent
+    (ardoise_<préréglage>_*) en sont dérivés par SchemeTonalSpot ; Menthe a des valeurs fixes.
+-->
+<resources>
+    <color name="ardoise_seed_ocean">#3D7BD9</color>
+    <color name="ardoise_seed_lavender">#8A6FD1</color>
+    <color name="ardoise_seed_coral">#E0675C</color>
+    <color name="ardoise_seed_amber">#D99A2B</color>
+</resources>

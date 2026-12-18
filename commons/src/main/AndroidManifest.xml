@@ -3,8 +3,8 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <queries>
-        <package android:name="org.fossify.thankyou.debug" />
-        <package android:name="org.fossify.thankyou" />
+        <package android:name="com.klaver.thankyou.debug" />
+        <package android:name="com.klaver.thankyou" />
     </queries>
 
     <uses-feature
@@ -28,7 +28,7 @@
         android:name="com.samsung.android.providers.context.permission.WRITE_USE_APP_FEATURE_SURVEY"
         tools:node="remove" />
 
-    <uses-permission android:name="org.fossify.android.permission.WRITE_GLOBAL_SETTINGS" />
+    <uses-permission android:name="com.klaver.android.permission.WRITE_GLOBAL_SETTINGS" />
 
     <application android:supportsRtl="true">
         <provider
@@ -42,27 +42,6 @@
         </provider>
 
         <activity
-            android:name="com.klaver.commons.activities.ContributorsActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/contributors"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
-            android:name="com.klaver.commons.activities.FAQActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/frequently_asked_questions"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
-            android:name="com.klaver.commons.activities.LicenseActivity"
-            android:configChanges="orientation"
-            android:exported="false"
-            android:label="@string/third_party_licences"
-            android:parentActivityName="com.klaver.commons.activities.AboutActivity" />
-
-        <activity
             android:name=".activities.ManageBlockedNumbersActivity"
             android:configChanges="orientation"
             android:enableOnBackInvokedCallback="true"
@@ -70,20 +49,25 @@
             android:label="@string/manage_blocked_numbers" />
 
         <activity
-            android:name=".activities.DonationActivity"
+            android:name=".activities.AppearanceActivity"
             android:exported="false"
-            android:label="@string/donate_to_fossify" />
+            android:label="@string/appearance" />
+
+        <activity
+            android:name=".activities.CreditsActivity"
+            android:exported="false"
+            android:label="@string/credits_and_licenses" />
 
         <activity
             android:name=".activities.AppLockActivity"
             android:exported="false" />
 
         <receiver
-            android:name=".receivers.FossifyBroadcastReceiver"
+            android:name=".receivers.KlaverBroadcastReceiver"
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="org.fossify.android.GLOBAL_CONFIG_UPDATED" />
+                <action android:name="com.klaver.android.GLOBAL_CONFIG_UPDATED" />
             </intent-filter>
         </receiver>
     </application>

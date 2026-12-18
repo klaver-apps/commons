@@ -1,5 +1,7 @@
 package com.klaver.commons.dialogs
 
+import androidx.compose.ui.semantics.Role
+import androidx.compose.foundation.selection.selectable
 import android.os.Bundle
 import android.view.ViewGroup
 import androidx.compose.foundation.Image
@@ -14,8 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentManager
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -90,8 +90,7 @@ fun ChooserBottomSheetDialog(
         Text(
             text = stringResource(id = R.string.please_select_destination),
             color = dialogTextColor,
-            fontSize = 21.sp,
-            fontWeight = FontWeight.Bold,
+            style = SimpleTheme.typography.headlineSmall,
             modifier = Modifier
                 .padding(SimpleTheme.dimens.padding.extraLarge)
                 .padding(top = SimpleTheme.dimens.padding.large)
@@ -99,8 +98,9 @@ fun ChooserBottomSheetDialog(
         for (item in items) {
             val color = if (item.selected) SimpleTheme.colorScheme.primary else SimpleTheme.colorScheme.onSurface
             ListItem(
+                // l'élément choisi est annoncé comme sélectionné (pas seulement par la couleur et la coche)
                 modifier = Modifier
-                    .clickable {
+                    .selectable(selected = item.selected, role = Role.RadioButton) {
                         onItemClicked(item)
                         bottomSheetDialogState.close()
                     },
@@ -111,7 +111,7 @@ fun ChooserBottomSheetDialog(
                     if (item.imageRes != null) {
                         Image(
                             painter = painterResource(id = item.imageRes),
-                            contentDescription = stringResource(id = item.textRes),
+                            contentDescription = null,
                             colorFilter = ColorFilter.tint(color)
                         )
                     }

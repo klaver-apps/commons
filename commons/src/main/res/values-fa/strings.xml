@@ -17,7 +17,6 @@
     <string name="set_as">تنظیم به عنوان</string>
     <string name="copy_to_clipboard">رونوشت به بریده‌دان</string>
     <string name="copy_number_to_clipboard">رونوشت شماره به بریده‌دان</string>
-    <string name="value_copied_to_clipboard">مقدار به بریده‌دان رونوشت شد</string>
     <string name="value_copied_to_clipboard_show">مقدار به بریده‌دان رونوشت شد:\n%s</string>
     <string name="dial_number">شماره گردان</string>
     <string name="unknown">ناشناس</string>
@@ -31,7 +30,6 @@
     <string name="transparent">شفاف</string>
     <string name="transparent_color">رنگ شفاف</string>
     <string name="select_a_different_color">گزینش یک رنگ متفاوت</string>
-    <string name="download">بارگیری</string>
     <string name="notification">اعلان</string>
     <string name="email">ایمیل</string>
     <string name="previous">قبلی</string>
@@ -72,15 +70,11 @@
     <string name="rename_folder">تغییرنام پوشه</string>
     <string name="rename_file_error">نمی‌توان پرونده را تغییرنام داد</string>
     <string name="rename_folder_error">نمی‌توان پوشه را تغییرنام داد</string>
-    <string name="rename_folder_empty">نام پوشه نمی‌تواند خالی باشد</string>
     <string name="rename_folder_exists">یک پوشه با همین نام هم‌اکنون وجود دارد</string>
     <string name="rename_folder_root">نمی‌توان پوشهٔ ریشه یک انبار را تغییرنام داد</string>
     <string name="rename_folder_ok">پوشه با موفقیت تغییرنام یافت</string>
     <string name="renaming_folder">درحال تغییرنام پوشه</string>
-    <string name="filename_cannot_be_empty">نام پرونده نمیتواند خالی باشد</string>
-    <string name="filename_invalid_characters">نام پرونده دارای نویسه‌های نامعتبر است</string>
     <string name="filename_invalid_characters_placeholder">نام پرونده \'%s\' دارای نویسه‌های نامعتبر است</string>
-    <string name="extension_cannot_be_empty">پسوند نمیتواند خالی باشد</string>
     <string name="source_file_doesnt_exist">پروندهٔ منبع %s وجود ندارد</string>
     <string name="prepend_filenames">افزودن به ابتدای نام پرونده</string>
     <string name="append_filenames">افزودن به انتهای نام پرونده</string>
@@ -210,7 +204,6 @@
     <string name="move_to_top">جابه‌جایی به بالا</string>
     <string name="move_to_bottom">جابه‌جایی به پایین</string>
     <string name="send_sms">ارسال پیامک</string>
-    <string name="send_email">ارسال ایمیل</string>
     <string name="call">تماس</string>
     <string name="sort_by">مرتب سازی بر اساس</string>
     <string name="name">نام</string>
@@ -455,21 +448,9 @@
     <string name="about">درباره</string>
     <string name="website">وب‌سایت</string>
     <string name="email_label">پیشنهادات و بازخوردهایتان را بفرستید به</string>
-    <string name="invite_friends">دعوت دوستان</string>
-    <string name="invite_via">دعوت با</string>
-    <string name="donate">اهدا</string>
     <string name="follow_us">پیگیری ما</string>
-    <string name="support">حمایت</string>
-    <string name="help_us">کمک به ما</string>
-    <string name="social">شبکه‌های اجتماعی</string>
     <string name="other">سایر</string>
-    <string name="privacy_policy">سیاست حفظ حریم خصوصی</string>
-    <string name="version_placeholder">نسخهٔ %s</string>
-    <string name="hello">سلام :)</string>
-    <string name="about_footer">ساخته‌شده با ❤️ در اسلواکی</string>
     <string name="additional_info">اطلاعات اضافی</string>
-    <string name="app_version">نسخهٔ برنامه: %s</string>
-    <string name="device_os">سیستم‌عامل دستگاه: %s</string>
     <string name="thank_you">ممنونیم</string>
     <string name="home">خانه</string>
     <string name="work">کار</string>
@@ -484,7 +465,6 @@
         <item quantity="other">%d ستون</item>
     </plurals>
     <string name="column_count">تعداد ستون</string>
-    <string name="kotlin_title">کاتلین (زبان برنامه‌نویسی)</string>
     <string name="language">زبان</string>
     <string name="temporarily_show_excluded">نمایش موقت رسانه‌های مستثنا شده</string>
     <string name="updating">در حال به‌روزرسانی…</string>

@@ -37,11 +37,14 @@ class ExportBlockedNumbersDialog(
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.export_action, null)
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.export_blocked_numbers) { alertDialog ->
                     alertDialog.showKeyboard(view.exportBlockedNumbersFilename)
+                    view.exportBlockedNumbersFilename.onImeDone {
+                        alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                    }
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                         val filename = view.exportBlockedNumbersFilename.value
                         when {
@@ -60,7 +63,7 @@ class ExportBlockedNumbersDialog(
                                 }
                             }
 
-                            else -> activity.toast(R.string.invalid_name)
+                            else -> activity.toast(R.string.error_remove_invalid_characters)
                         }
                     }
                 }

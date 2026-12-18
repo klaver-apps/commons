@@ -1,0 +1,9 @@
+{
+  "uniqueId": "com.github.mangstadt:vinnie",
+  "name": "vinnie",
+  "developers": [{ "name": "Michael Angstadt" }],
+  "website": "https://github.com/mangstadt/vinnie",
+  "description": "Override: the jar ships no copyright line for its MIT License (LICENSE of the vinnie repository).",
+  "licenses": ["MIT"],
+  "notice": "notices/vinnie.txt"
+}

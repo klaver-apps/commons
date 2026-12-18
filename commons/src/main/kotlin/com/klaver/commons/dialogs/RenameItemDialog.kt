@@ -26,11 +26,14 @@ class RenameItemDialog(val activity: BaseSimpleActivity, val path: String, val c
         }
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.rename, null)
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.rename) { alertDialog ->
                     alertDialog.showKeyboard(view.renameItemName)
+                    view.renameItemName.onImeDone {
+                        alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                    }
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                         if (ignoreClicks) {
                             return@setOnClickListener
@@ -45,7 +48,7 @@ class RenameItemDialog(val activity: BaseSimpleActivity, val path: String, val c
                         }
 
                         if (!newName.isAValidFilename()) {
-                            activity.toast(R.string.invalid_name)
+                            activity.toast(R.string.error_remove_invalid_characters)
                             return@setOnClickListener
                         }
 

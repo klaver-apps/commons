@@ -114,8 +114,10 @@ abstract class EdgeToEdgeActivity : AppCompatActivity() {
     private fun scrollingChanged(newScrollY: Int, oldScrollY: Int) {
         if (newScrollY > 0 && oldScrollY == 0) {
             animateTopBarColors(getProperBackgroundColor(), getColoredMaterialStatusBarColor())
+            topAppBar?.setScrollLineVisible(true)
         } else if (newScrollY == 0 && oldScrollY > 0) {
             animateTopBarColors(getColoredMaterialStatusBarColor(), getRequiredTopBarColor())
+            topAppBar?.setScrollLineVisible(false)
         }
     }
 

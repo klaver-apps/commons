@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.github.tibbi:RecyclerView-FastScroller",
+  "name": "RecyclerView-FastScroller",
+  "developers": [{ "name": "FutureMind, Tibor Kaputa" }],
+  "website": "https://github.com/tibbi/RecyclerView-FastScroller",
+  "description": "Override: JitPack POM without license. Apache 2.0 per the repository.",
+  "licenses": ["Apache-2.0"]
+}

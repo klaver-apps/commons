@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : Material Symbols Outlined « fast_rewind », rempli (graisse 400, grade 0, FILL 1, taille optique 24, grille 960, Apache 2.0). Blanc, teinté à l'usage. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/ardoise_icon"
+    android:height="@dimen/ardoise_icon"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M860-240 500-480l360-240v480Zm-400 0L100-480l360-240v480Z" />
+    </group>
+</vector>

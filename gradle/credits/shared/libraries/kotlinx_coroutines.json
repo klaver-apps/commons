@@ -1,0 +1,8 @@
+{
+  "uniqueId": "org.jetbrains.kotlinx:kotlinx-coroutines-*",
+  "description": "Adds the NOTICE of the kotlinx.coroutines repository (license/NOTICE.txt), which the jars do not contain (Apache 2.0, section 4(d)). Verbatim at tags 1.9.0 (d8d6f8f3) and 1.11.0 (8564f657); the copyright years differ.",
+  "notice": {
+    "1.9.0": "notices/kotlinx_coroutines_1.9.0.txt",
+    "1.11.0": "notices/kotlinx_coroutines_1.11.0.txt"
+  }
+}

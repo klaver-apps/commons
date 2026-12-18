@@ -1,0 +1,7 @@
+{
+  "uniqueId": "io.jsonwebtoken:jjwt-*",
+  "description": "Adds NOTICE.md of the JJWT repository, which the jars do not contain (Apache 2.0, section 4(d)): the attributions of the MigBase64 code (BSD license, reproduced in full) and of the Apache Commons Codec and Commons IO classes copied into JJWT. Verbatim at tag 0.13.0 (a757addc).",
+  "notice": {
+    "0.13.0": "notices/jjwt.txt"
+  }
+}

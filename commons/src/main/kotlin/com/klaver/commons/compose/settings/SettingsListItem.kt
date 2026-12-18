@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -38,6 +39,7 @@ fun SettingsListItem(
     tint: Color? = null
 ) {
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         headlineContent = {
             Text(
                 text = text,
@@ -56,26 +58,26 @@ fun SettingsListItem(
                 icon != null && isImage && tint != null -> Image(
                     modifier = imageSize,
                     painter = painterResource(id = icon),
-                    contentDescription = text,
+                    contentDescription = null,
                     colorFilter = ColorFilter.tint(tint)
                 )
 
                 icon != null && isImage && tint == null -> Image(
                     modifier = imageSize,
                     painter = painterResource(id = icon),
-                    contentDescription = text,
+                    contentDescription = null,
                 )
 
                 icon != null && !isImage && tint == null -> Icon(
                     modifier = imageSize,
                     painter = painterResource(id = icon),
-                    contentDescription = text,
+                    contentDescription = null,
                 )
 
                 icon != null && !isImage && tint != null -> Icon(
                     modifier = imageSize,
                     painter = painterResource(id = icon),
-                    contentDescription = text,
+                    contentDescription = null,
                     tint = tint
                 )
 
@@ -104,6 +106,7 @@ fun SettingsListItem(
     tint: Color? = null
 ) {
     ListItem(
+        colors = ListItemDefaults.colors(containerColor = Color.Transparent),
         headlineContent = {
             text()
         },
@@ -154,7 +157,7 @@ private fun PreviewSettingsListItem(@PreviewParameter(BooleanPreviewParameterPro
     AppThemeSurface {
         SettingsListItem(
             click = {},
-            text = "Fossify",
+            text = "Klaver",
             icon = if (isImage) R.drawable.ic_telegram_vector else R.drawable.ic_dollar_vector,
             isImage = isImage
         )

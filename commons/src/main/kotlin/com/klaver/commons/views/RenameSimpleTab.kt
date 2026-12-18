@@ -44,7 +44,7 @@ class RenameSimpleTab(context: Context, attrs: AttributeSet) : RelativeLayout(co
         }
 
         if (!valueToAdd.isAValidFilename()) {
-            activity?.toast(R.string.invalid_name)
+            activity?.toast(R.string.error_remove_invalid_characters)
             return
         }
 
@@ -52,7 +52,7 @@ class RenameSimpleTab(context: Context, attrs: AttributeSet) : RelativeLayout(co
         val firstPath = validPaths.firstOrNull()
         val sdFilePath = validPaths.firstOrNull { activity?.isPathOnSD(it) == true } ?: firstPath
         if (firstPath == null || sdFilePath == null) {
-            activity?.toast(R.string.unknown_error_occurred)
+            activity?.toast(R.string.error_try_again)
             return
         }
 

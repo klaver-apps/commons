@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : barre du mode sélection. Surface de niveau 1 (`surface`, opaque, distincte de `bg`),
+    jamais un aplat d'accent ; bord inférieur `surface-edge` (invisible en standard, ≥ 3:1 en contraste élevé).
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurfaceContainer" />
+        </shape>
+    </item>
+    <item
+        android:height="@dimen/ardoise_line_width"
+        android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/ardoiseSurfaceEdge" />
+        </shape>
+    </item>
+</layer-list>

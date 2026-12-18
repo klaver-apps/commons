@@ -60,7 +60,9 @@ class PatternTab(context: Context, attrs: AttributeSet) : BaseSecurityTab(contex
 
             override fun onCleared() {}
 
-            override fun onStarted() {}
+            override fun onStarted() {
+                clearError()
+            }
 
             override fun onProgress(progressPattern: MutableList<PatternLockView.Dot>?) {}
         })

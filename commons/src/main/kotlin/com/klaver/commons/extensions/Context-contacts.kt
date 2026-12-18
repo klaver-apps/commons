@@ -222,7 +222,7 @@ fun Context.getTempFile(filename: String = DEFAULT_FILE_NAME): File? {
     val folder = File(cacheDir, "contacts")
     if (!folder.exists()) {
         if (!folder.mkdir()) {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
             return null
         }
     }

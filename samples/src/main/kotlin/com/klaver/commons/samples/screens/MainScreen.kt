@@ -4,8 +4,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -15,50 +13,27 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.lists.SimpleScaffold
 import com.klaver.commons.compose.lists.simpleTopAppBarColors
 import com.klaver.commons.compose.lists.topAppBarInsets
 import com.klaver.commons.compose.lists.topAppBarPaddings
-import com.klaver.commons.compose.menus.ActionItem
-import com.klaver.commons.compose.menus.ActionMenu
-import com.klaver.commons.compose.menus.OverflowMode
 import com.klaver.commons.compose.theme.AppThemeSurface
 
 @Composable
 fun MainScreen(
     openColorCustomization: () -> Unit,
+    openCredits: () -> Unit,
     manageBlockedNumbers: () -> Unit,
     showComposeDialogs: () -> Unit,
+    showViewDialogs: () -> Unit,
     openTestButton: () -> Unit,
-    showMoreApps: Boolean,
-    openAbout: () -> Unit,
-    moreAppsFromUs: () -> Unit,
 ) {
     SimpleScaffold(
         customTopBar = { scrolledColor: Color, _: MutableInteractionSource, scrollBehavior: TopAppBarScrollBehavior, statusBarColor: Int, colorTransitionFraction: Float, contrastColor: Color ->
             TopAppBar(
                 title = {},
-                actions = {
-                    val actionMenus = remember {
-                        buildActionMenuItems(
-                            showMoreApps = showMoreApps,
-                            openAbout = openAbout,
-                            moreAppsFromUs = moreAppsFromUs
-                        )
-                    }
-                    var isMenuVisible by remember { mutableStateOf(false) }
-                    ActionMenu(
-                        items = actionMenus,
-                        numIcons = 2,
-                        isMenuVisible = isMenuVisible,
-                        onMenuToggle = { isMenuVisible = it },
-                        iconsColor = scrolledColor
-                    )
-                },
                 scrollBehavior = scrollBehavior,
                 colors = simpleTopAppBarColors(statusBarColor, colorTransitionFraction, contrastColor),
                 modifier = Modifier.topAppBarPaddings(),
@@ -77,9 +52,9 @@ fun MainScreen(
                 Text(stringResource(id = R.string.color_customization))
             }
             Button(
-                onClick = openAbout
+                onClick = openCredits
             ) {
-                Text("About")
+                Text(stringResource(id = R.string.credits_and_licenses))
             }
             Button(
                 onClick = manageBlockedNumbers
@@ -92,6 +67,11 @@ fun MainScreen(
                 Text("Compose dialogs")
             }
             Button(
+                onClick = showViewDialogs
+            ) {
+                Text("View dialogs")
+            }
+            Button(
                 onClick = openTestButton
             ) {
                 Text("Test button")
@@ -100,40 +80,17 @@ fun MainScreen(
     }
 }
 
-private fun buildActionMenuItems(
-    showMoreApps: Boolean,
-    openAbout: () -> Unit,
-    moreAppsFromUs: () -> Unit
-): ImmutableList<ActionItem> {
-    val list = mutableListOf<ActionItem>()
-    list += ActionItem(
-        R.string.about,
-        icon = Icons.Outlined.Info,
-        doAction = openAbout,
-        overflowMode = OverflowMode.NEVER_OVERFLOW
-    )
-    if (showMoreApps) {
-        list += ActionItem(
-            R.string.more_fossify_apps,
-            doAction = moreAppsFromUs,
-            overflowMode = OverflowMode.ALWAYS_OVERFLOW
-        )
-    }
-    return list.toImmutableList()
-}
-
 @Composable
 @MyDevices
 private fun MainScreenPreview() {
     AppThemeSurface {
         MainScreen(
             openColorCustomization = {},
+            openCredits = {},
             manageBlockedNumbers = {},
             showComposeDialogs = {},
+            showViewDialogs = {},
             openTestButton = {},
-            showMoreApps = true,
-            openAbout = {},
-            moreAppsFromUs = {}
         )
     }
 }

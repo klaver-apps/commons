@@ -1,5 +1,7 @@
 package com.klaver.commons.extensions
 
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
 import android.text.Editable
 import android.text.Spannable
 import android.text.SpannableString
@@ -39,5 +41,22 @@ fun EditText.highlightText(highlightText: String, color: Int) {
         }
 
         offset = indexOf + 1
+    }
+}
+
+/**
+ * Entrée (clavier physique) ou l'action « OK » du clavier à l'écran déclenche [action], en général le bouton
+ * principal du dialogue.
+ */
+fun EditText.onImeDone(action: () -> Unit) {
+    imeOptions = EditorInfo.IME_ACTION_DONE
+    setOnEditorActionListener { _, actionId, event ->
+        val isEnter = event?.keyCode == KeyEvent.KEYCODE_ENTER && event.action == KeyEvent.ACTION_DOWN
+        if (actionId == EditorInfo.IME_ACTION_DONE || isEnter) {
+            action()
+            true
+        } else {
+            false
+        }
     }
 }

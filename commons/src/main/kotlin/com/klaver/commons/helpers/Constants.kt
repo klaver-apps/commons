@@ -16,25 +16,18 @@ import com.klaver.commons.overloads.times
 const val EXTERNAL_STORAGE_PROVIDER_AUTHORITY = "com.android.externalstorage.documents"
 const val EXTRA_SHOW_ADVANCED = "android.content.extra.SHOW_ADVANCED"
 
-const val APP_NAME = "app_name"
-const val APP_LICENSES = "app_licenses"
-const val APP_FAQ = "app_faq"
-const val APP_VERSION_NAME = "app_version_name"
-const val APP_PACKAGE_NAME = "app_package_name"
-const val APP_REPOSITORY_NAME = "app_repo_name"
 const val APP_ICON_IDS = "app_icon_ids"
 const val APP_ID = "app_id"
 const val APP_LAUNCHER_NAME = "app_launcher_name"
 const val REAL_FILE_PATH = "real_file_path_2"
 const val IS_FROM_GALLERY = "is_from_gallery"
-const val BROADCAST_REFRESH_MEDIA = "org.fossify.REFRESH_MEDIA"
+const val BROADCAST_REFRESH_MEDIA = "com.klaver.REFRESH_MEDIA"
 const val REFRESH_PATH = "refresh_path"
 const val IS_CUSTOMIZING_COLORS = "is_customizing_colors"
 const val BLOCKED_NUMBERS_EXPORT_DELIMITER = ","
 const val BLOCKED_NUMBERS_EXPORT_EXTENSION = ".txt"
 const val NOMEDIA = ".nomedia"
 const val YOUR_ALARM_SOUNDS_MIN_ID = 1000
-const val SHOW_FAQ_BEFORE_MAIL = "show_faq_before_mail"
 const val CHOPPED_LIST_DEFAULT_SIZE = 50
 const val SAVE_DISCARD_PROMPT_INTERVAL = 1000L
 const val SD_OTG_PATTERN = "^/storage/[A-Za-z0-9]{4}-[A-Za-z0-9]{4}$"
@@ -49,7 +42,9 @@ const val FIRST_GROUP_ID = 10000L
 const val MD5 = "MD5"
 const val SHA1 = "SHA-1"
 const val SHA256 = "SHA-256"
+// Ardoise : durées de mouvement (state 150 ms, control 250 ms, sheet/écran 300 ms, rien au-delà)
 const val SHORT_ANIMATION_DURATION = 150L
+const val CONTROL_ANIMATION_DURATION = 250L
 const val DEFAULT_ANIMATION_DURATION = 300L
 val DARK_GREY = 0xFF333333.toInt()
 
@@ -81,11 +76,9 @@ const val YEAR_SECONDS = YEAR_MINUTES * 60
 // shared preferences
 const val PREFS_KEY = "Prefs"
 const val APP_RUN_COUNT = "app_run_count"
-const val SUPPORT_PROMPT_FIRST_LAUNCH_TIMESTAMP = "support_prompt_first_launch_timestamp"
-const val WAS_RATE_PROMPT_SHOWN = "was_rate_prompt_shown"
-const val WAS_DONATION_PROMPT_SHOWN = "was_donation_prompt_shown"
-const val WAS_RATE_PROMPT_ACCEPTED = "was_rate_prompt_accepted"
 const val LAST_VERSION = "last_version"
+// same key as Calendar's former Config.initialPermissionsStep (same steps, same order): its progress carries over
+const val INITIAL_PERMISSION_STEP = "initial_permissions_step"
 const val SD_TREE_URI = "tree_uri_2"
 const val PRIMARY_ANDROID_DATA_TREE_URI = "primary_android_data_tree_uri_2"
 const val OTG_ANDROID_DATA_TREE_URI = "otg_android_data_tree__uri_2"
@@ -133,7 +126,6 @@ const val SHOW_INFO_BUBBLE = "show_info_bubble"
 const val LAST_CONFLICT_RESOLUTION = "last_conflict_resolution"
 const val LAST_CONFLICT_APPLY_TO_ALL = "last_conflict_apply_to_all"
 const val LAST_COPY_PATH = "last_copy_path"
-const val HAD_THANK_YOU_INSTALLED = "had_thank_you_installed"
 const val SKIP_DELETE_CONFIRMATION = "skip_delete_confirmation"
 const val ENABLE_PULL_TO_REFRESH = "enable_pull_to_refresh"
 const val SCROLL_HORIZONTALLY = "scroll_horizontally"
@@ -156,7 +148,6 @@ const val WAS_ORANGE_ICON_CHECKED = "was_orange_icon_checked"
 const val WAS_APP_ON_SD_SHOWN = "was_app_on_sd_shown"
 const val WAS_BEFORE_ASKING_SHOWN = "was_before_asking_shown"
 const val WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN = "was_app_icon_customization_warning_shown"
-const val APP_SIDELOADING_STATUS = "app_sideloading_status"
 const val DATE_FORMAT = "date_format"
 const val WAS_OTG_HANDLED = "was_otg_handled_2"
 const val WAS_SORTING_BY_NUMERIC_VALUE_ADDED = "was_sorting_by_numeric_value_added"
@@ -169,6 +160,8 @@ const val LAST_BLOCKED_NUMBERS_EXPORT_PATH = "last_blocked_numbers_export_path"
 const val BLOCK_UNKNOWN_NUMBERS = "block_unknown_numbers"
 const val BLOCK_HIDDEN_NUMBERS = "block_hidden_numbers"
 const val FONT_SIZE = "font_size"
+const val ACCENT_CHOICE = "ardoise_accent_choice"
+const val THEME_MODE = "ardoise_theme_mode"
 const val WAS_MESSENGER_RECORDER_SHOWN = "was_messenger_recorder_shown"
 const val DEFAULT_TAB = "default_tab"
 const val START_NAME_WITH_SURNAME = "start_name_with_surname"
@@ -233,47 +226,6 @@ const val MOBILE = "MOBILE"
 const val HANGOUTS = "Hangouts"
 const val QQ = "QQ"
 const val JABBER = "Jabber"
-
-// licenses
-internal const val LICENSE_KOTLIN = 1L
-const val LICENSE_SUBSAMPLING = 2L
-const val LICENSE_GLIDE = 4L
-const val LICENSE_CROPPER = 8L
-const val LICENSE_FILTERS = 16L
-const val LICENSE_RTL = 32L
-const val LICENSE_JODA = 64L
-const val LICENSE_STETHO = 128L
-const val LICENSE_OTTO = 256L
-const val LICENSE_PHOTOVIEW = 512L
-const val LICENSE_PICASSO = 1024L
-const val LICENSE_PATTERN = 2048L
-const val LICENSE_REPRINT = 4096L
-const val LICENSE_GIF_DRAWABLE = 8192L
-const val LICENSE_AUTOFITTEXTVIEW = 16384L
-const val LICENSE_ROBOLECTRIC = 32768L
-const val LICENSE_ESPRESSO = 65536L
-const val LICENSE_GSON = 131072L
-const val LICENSE_LEAK_CANARY = 262144L
-const val LICENSE_NUMBER_PICKER = 524288L
-const val LICENSE_EXOPLAYER = 1048576L
-const val LICENSE_PANORAMA_VIEW = 2097152L
-const val LICENSE_SANSELAN = 4194304L
-const val LICENSE_GESTURE_VIEWS = 8388608L
-const val LICENSE_INDICATOR_FAST_SCROLL = 16777216L
-const val LICENSE_EVENT_BUS = 33554432L
-const val LICENSE_AUDIO_RECORD_VIEW = 67108864L
-const val LICENSE_SMS_MMS = 134217728L
-const val LICENSE_APNG = 268435456L
-const val LICENSE_PDF_VIEW_PAGER = 536870912L
-const val LICENSE_M3U_PARSER = 1073741824L
-const val LICENSE_ANDROID_LAME = 2147483648L
-const val LICENSE_PDF_VIEWER = 4294967296L
-const val LICENSE_ZIP4J = 8589934592L
-const val LICENSE_EVALEX = 17179869184L
-const val LICENSE_MAMMOTH = 34359738368L
-const val LICENSE_COMMONMARK = 68719476736L
-const val LICENSE_JSOUP = 137438953472L
-const val LICENSE_COMMONS_CSV = 274877906944L
 
 // global intents
 const val OPEN_DOCUMENT_TREE_FOR_ANDROID_DATA_OR_OBB = 1000
@@ -367,6 +319,19 @@ const val FONT_SIZE_LARGE = 2
 const val FONT_SIZE_EXTRA_LARGE = 3
 
 // font types
+// Ardoise : choix de la couleur d'accent (Réglages › Apparence)
+const val ACCENT_SYSTEM = 0
+const val ACCENT_MINT = 1
+const val ACCENT_OCEAN = 2
+const val ACCENT_LAVENDER = 3
+const val ACCENT_CORAL = 4
+const val ACCENT_AMBER = 5
+
+// Ardoise : thème de l'app (Réglages › Apparence), Automatique par défaut
+const val THEME_MODE_AUTO = 0
+const val THEME_MODE_DARK = 1
+const val THEME_MODE_LIGHT = 2
+
 const val FONT_TYPE_SYSTEM_DEFAULT = 0
 const val FONT_TYPE_MONOSPACE = 1
 const val FONT_TYPE_CUSTOM = 2
@@ -383,9 +348,6 @@ const val EVERY_DAY_BIT =
 const val WEEK_DAYS_BIT = MONDAY_BIT or TUESDAY_BIT or WEDNESDAY_BIT or THURSDAY_BIT or FRIDAY_BIT
 const val WEEKENDS_BIT = SATURDAY_BIT or SUNDAY_BIT
 
-const val SIDELOADING_UNCHECKED = 0
-const val SIDELOADING_TRUE = 1
-const val SIDELOADING_FALSE = 2
 
 // default tabs
 const val TAB_LAST_USED = 0
@@ -476,6 +438,14 @@ const val TIME_FORMAT_24 = "HH:mm"
 
 const val TIME_FORMAT_12_WITH_SECS = "hh:mm:ss a"
 const val TIME_FORMAT_24_WITH_SECS = "HH:mm:ss"
+
+// Ardoise : squelettes passés à DateFormat.getBestDateTimePattern, qui en tire le format de la locale du téléphone
+const val DATE_SKELETON = "yMMMd"
+const val DATE_SKELETON_NO_YEAR = "MMMd"
+const val TIME_SKELETON_24 = "Hm"
+const val TIME_SKELETON_12 = "hma"
+const val TIME_SKELETON_24_WITH_SECS = "Hms"
+const val TIME_SKELETON_12_WITH_SECS = "hmsa"
 
 // possible icons at the top left corner
 enum class NavigationIcon(@StringRes val accessibilityResId: Int) {

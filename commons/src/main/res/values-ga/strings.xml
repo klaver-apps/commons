@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="reminder_warning">Cinntigh go n-oibríonn na meabhrúcháin i gceart sula mbraitheann tú orthu. Seiceáil socruithe ceallraí agus fógra do ghléis, mura bhfuil aon rud ag cur bac ar na meabhrúcháin, nó ag marú an fheidhmchláir sa chúlra.</string>
-    <string name="notifications_disabled">Tá fógraí an iarratais seo díchumasaithe. Téigh i socruithe do ghléis chun iad a chumasú.</string>
     <string name="dismiss">Ruaig</string>
     <string name="no_reminder">Gan meabhrúchán</string>
     <string name="at_start">Ag tús</string>
@@ -11,7 +10,6 @@
     <string name="no_sound">Gan fuaim</string>
     <string name="during_day_at_hh_mm">I rith an lae ag hh:mm</string>
     <string name="settings">Socruithe</string>
-    <string name="purchase_simple_thank_you">Ceannaigh Fossify Go raibh maith agat</string>
     <string name="customize_colors">Saincheap an chuma</string>
     <string name="customize_widget_colors">Saincheap dathanna giuirléidí</string>
     <string name="customize_notifications">Saincheap fógraí</string>
@@ -166,23 +164,7 @@
     <string name="website">Suíomh Gréasáin</string>
     <string name="website_label">Chun na cóid foinse tabhair cuairt ar</string>
     <string name="email_label">Seol d\'aiseolas nó do mholtaí chuig</string>
-    <string name="known_issues">Saincheisteanna aitheanta</string>
-    <string name="invite_friends">Tabhair cuireadh do chairde</string>
-    <string name="share_text">Hey, tar seiceáil amach %1$s ag%2$s</string>
-    <string name="donate">Deonaigh</string>
     <string name="follow_us">Lean sinn</string>
-    <string name="support">Tacaíocht</string>
-    <string name="help_us">Cabhraigh linn</string>
-    <string name="social">Sóisialta</string>
-    <string name="privacy_policy">Beartas príobháideachais</string>
-    <string name="version_placeholder">Leagan %s</string>
-    <string name="app_version">Leagan feidhmchláir: %s</string>
-    <string name="device_os">Gléas OS: %s</string>
-    <string name="before_asking_question_read_faq">Sula gcuireann tú ceist, seiceáil socruithe na haipe agus léigh na Ceisteanna Coitianta ar dtús. B\'fhéidir go bhfuil an réiteach ann.</string>
-    <string name="update_thank_you">Nuashonraigh Fossify Go raibh maith agat leis an leagan is déanaí</string>
-    <string name="make_sure_latest">Déan cinnte freisin go bhfuil an leagan is déanaí den aip á úsáid agat.</string>
-    <string name="read_faq">Léigh Ceisteanna Coitianta</string>
-    <string name="all_fossify_apps">Gach feidhmchlár Fossify</string>
     <string name="app_launcher_short">Tosaitheoir Feidhmchláir</string>
     <string name="calculator_short">Áireamhán</string>
     <string name="calendar_short">Féilire</string>
@@ -200,27 +182,7 @@
     <string name="music_player_short">Seinnteoir Ceoil</string>
     <string name="thank_you_short">Go raibh maith agat</string>
     <string name="voice_recorder_short">Taifeadán Gutha</string>
-    <string name="donate_to_fossify">Deonaigh do Fossify</string>
-    <string name="platforms">Ardáin</string>
-    <string name="little_to_no_fee">Beagán gan aon táille</string>
-    <string name="fee_up_to_pct">Suas le táille %1$d%%</string>
-    <string name="frequently_asked_questions">Ceisteanna coitianta</string>
-    <string name="before_asking_question">Sula gcuireann tú ceist, léigh an</string>
-    <string name="faq_1_title_commons">Conas nach bhfeicim an ghiuirléid feidhmchláir seo ar liosta na ngiuirléidí?</string>
-    <string name="faq_1_text_commons">Is dóichí gur bhog tú an aip ar chárta SD. Tá teorannú córais Android ann a cheileann na giuirléidí app a thugtar sa chás sin. Is é an t-aon réiteach ná an aip a bhogadh ar ais chuig an Stóráil Inmheánach trí shocruithe do ghléis.</string>
-    <string name="faq_2_title_commons">Ba mhaith liom tacaíocht a thabhairt duit, ach ní féidir liom airgead a bhronnadh. An bhfuil aon rud eile is féidir liom a dhéanamh?</string>
-    <string name="faq_3_text_commons">Faraor, ní féidir leat. Scriostar comhaid láithreach tar éis na dialóige deimhnithe, níl aon bhruscar ar fáil.</string>
-    <string name="faq_4_title_commons">Ní maith liom na dathanna giuirléidí, an féidir liom iad a athrú?</string>
-    <string name="faq_4_text_commons">Yep, agus tú ag tarraingt giuirléid ar do scáileán baile feictear scáileán cumraíochta giuirléidí. Feicfidh tú cearnóga daite ag bun an chúinne ar chlé, ach brúigh iad chun dath nua a roghnú. Is féidir leat an sleamhnán a úsáid chun an t-alfa a choigeartú freisin.</string>
-    <string name="faq_5_title_commons">An féidir liom comhaid scriosta a aischur ar bhealach éigin?</string>
-    <string name="faq_5_text_commons">Mura scriosadh iad i ndáiríre, ní féidir leat iad a aisghabháil. Mar sin féin, bíonn an bosca athchúrsála cumasaithe de réir réamhshocraithe agus bogann sé comhaid isteach sa bhosca seachas iad a scriosadh láithreach.</string>
-    <string name="faq_6_title_commons">D\'imigh deilbhín tosaitheoir an fheidhmchláir. Céard is féidir liom a dhéanamh?</string>
-    <string name="faq_6_text_commons">Tagann an cheist seo chun cinn nuair nach dtacaíonn do thosaitheoir go hiomlán le saincheaptha deilbhíní. Déan iarracht an aip a sheoladh trí Google Play nó giuirléid, más inrochtana. Tar éis seoladh, athchóirigh an #106D1F réamhshocraithe dath deilbhín glas. I gcásanna tromchúiseacha, d\'fhéadfadh sé go mbeadh gá leis an aip a athshuiteáil.</string>
-    <string name="faq_7_title_commons">Baineadh an t-airgead as mo chuntas bainc, ach ní féidir liom an aip a íoslódáil. Céard is féidir liom a dhéanamh?</string>
-    <string name="faq_7_text_commons">Láimhseálann Google íocaíochtaí go hiomlán, glitches a gcóras ó am go ham. Glan do thaisce app Google Play agus atosaigh do ghléas, ansin déan iarracht é a íoslódáil.</string>
-    <string name="faq_9_title_commons">Conas is féidir liom míreanna éagsúla a roghnú ag an am céanna?</string>
     <string name="value">Luach</string>
-    <string name="value_cannot_be_empty">Ní féidir luach a bheith folamh</string>
     <string name="phone_storage">Stóráil fón</string>
     <string name="phone_storage_hidden">Stóras gutháin (níl aipeanna eile le feiceáil)</string>
     <string name="scanning">Á scanadh…</string>
@@ -276,7 +238,6 @@
     <string name="duration">Fad ama</string>
     <string name="accent_color_black_and_white">Dath accent an téama Dubh &amp; Bán</string>
     <string name="undo_changes_confirmation">An bhfuil tú cinnte go bhfuil fonn ort do chuid athruithe a chealú?</string>
-    <string name="global_theme_success">Cuireadh an téama reatha i bhfeidhm go rathúil ar gach feidhmchlár Fossify. Déanfar aon athruithe ar an téama seo amach anseo a shioncronú go huathoibríoch.</string>
     <string name="dark_theme">Dorcha</string>
     <string name="auto_theme">Carr</string>
     <string name="auto_light_dark_theme">Solas uathoibríoch / dorcha</string>
@@ -293,13 +254,6 @@
     <string name="are_you_sure_recycle_bin">An bhfuil tú cinnte gur mhaith leat an mhír seo a bhogadh isteach sa bhosca athchúrsála?</string>
     <string name="do_not_ask_again">Ná fiafraigh arís sa seisiún seo</string>
     <string name="do_not_show_again">Ná taispeáin arís</string>
-    <plurals name="delete_warning">
-        <item quantity="one">RABHADH: Tá fillteán %d á scriosadh agat</item>
-        <item quantity="two">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="few">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="many">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-        <item quantity="other">RABHADH: Tá tú ag scriosadh %d fillteán</item>
-    </plurals>
     <string name="repeat_pin">Athdhéan UAP</string>
     <string name="pattern">Patrún</string>
     <string name="insert_pattern">Ionsáigh patrún</string>
@@ -499,37 +453,11 @@
     <string name="friday_short">Aoine</string>
     <string name="saturday_short">Satharn</string>
     <string name="more_info">Tuilleadh eolais</string>
-    <string name="invite_via">Tabhair cuireadh trí</string>
     <string name="other">Eile</string>
-    <string name="hello">Dia duit :)</string>
-    <string name="about_footer">Déanta leis ❤️ sa tSlóvaic</string>
     <string name="additional_info">Eolas breise</string>
-    <string name="purchase">Ceannach</string>
     <string name="read_it">Léigh é</string>
     <string name="thank_you">Go raibh maith agat</string>
-    <string name="faq_3_title_commons">Scrios mé roinnt comhad trí dhearmad, conas is féidir liom iad a ghnóthú?</string>
-    <string name="contributors">Rannpháirtithe</string>
-    <string name="translation">Aistriúchán</string>
-    <string name="translation_arabic">Araibis</string>
-    <string name="translation_azerbaijani">Asarbaiseáinis</string>
-    <string name="translation_finnish">Fionlainnis</string>
-    <string name="translation_french">Fraincis</string>
-    <string name="translation_galician">Gailísis</string>
-    <string name="translation_indonesian">Indinéisis</string>
-    <string name="translation_italian">Iodáilis</string>
-    <string name="translation_hebrew">Eabhrais</string>
-    <string name="translation_nepali">Neipeal</string>
-    <string name="translation_norwegian">Ioruais</string>
-    <string name="translation_dutch">Ísiltíris</string>
-    <string name="translation_polish">Polainnis</string>
-    <string name="translation_portuguese">Portaingéilis</string>
-    <string name="translation_romanian">Rómáinis</string>
-    <string name="translation_russian">Rúisis</string>
-    <string name="translation_slovak">Slóvaicis</string>
-    <string name="translation_slovenian">Slóivéinis</string>
     <string name="translation_serbian">Seirbis</string>
-    <string name="translation_swedish">Sualainnis</string>
-    <string name="translation_tamil">Tamailis</string>
     <string name="unlock_for_one_final_day">Díghlasáil an aip ar feadh lá deiridh amháin</string>
     <string name="developer_description">Grúpa apps Android foinse oscailte simplí le giuirléidí customizable, gan fógraí agus ceadanna gan ghá.</string>
     <string name="ok">Ceart go leor</string>
@@ -549,11 +477,9 @@
     <string name="edit">Cuir in eagar</string>
     <string name="no_app_found">Níor aimsíodh feidhmchlár bailí</string>
     <string name="no_browser_found">Níor aimsíodh brabhsálaí ar bith</string>
-    <string name="no_email_client_found">Níor aimsíodh aon chliant ríomhphoist</string>
     <string name="set_as">Socraigh mar</string>
     <string name="copy_to_clipboard">Cóipeáil go dtí an ghearrthaisce</string>
     <string name="copy_number_to_clipboard">Cóipeáil uimhir go dtí an ghearrthaisce</string>
-    <string name="value_copied_to_clipboard">Luach cóipeáilte go dtí an ghearrthaisce</string>
     <string name="value_copied_to_clipboard_show">Luach cóipeáilte go dtí an ghearrthaisce:\n%s</string>
     <string name="dial_number">Uimhir diailithe</string>
     <string name="unknown">Neamhaithnid</string>
@@ -568,7 +494,6 @@
     <string name="transparent_color">Dath trédhearcach</string>
     <string name="select_a_different_color">Roghnaigh dath eile</string>
     <string name="notification">Fógra</string>
-    <string name="download">Íoslódáil</string>
     <string name="notifications">Fógraí</string>
     <string name="email">Ríomhphost</string>
     <string name="previous">Roimhe Seo</string>
@@ -578,7 +503,6 @@
     <string name="no_contacts_found">Níor aimsíodh teagmhálacha ar bith</string>
     <string name="request_the_required_permissions">Iarr na ceadanna riachtanacha</string>
     <string name="no_access_to_contacts">Níorbh fhéidir leis an aip rochtain a fháil ar do theagmhálaithe</string>
-    <string name="no_phone_call_permission">Níl cead ag an bhfeidhmchlár glaonna gutháin a thionscnamh, tabhair é i socruithe an ghléis</string>
     <string name="insert_text_here">Ionsáigh téacs anseo</string>
     <string name="call_person">Glaoigh ar %s</string>
     <string name="confirm_calling_person">Deimhnigh go bhfuil %s á ghlaoch</string>
@@ -594,7 +518,6 @@
     <string name="nine">Naonúr</string>
     <string name="create_new_contact">Cruthaigh teagmháil nua</string>
     <string name="add_to_existing_contact">Cuir le teagmháil atá ann cheana</string>
-    <string name="app_corrupt">App Truaillithe</string>
     <string name="disclaimer">Séanadh</string>
     <string name="take_photo">Glac grianghraf</string>
     <string name="choose_photo">Roghnaigh grianghraf</string>
@@ -679,31 +602,18 @@
     <string name="no_contacts_permission">Tá cead teagmhála ag teastáil</string>
     <string name="no_camera_permissions">Tá cead ceamara ag teastáil</string>
     <string name="no_audio_permissions">Tá cead fuaime ag teastáil</string>
-    <string name="allow_notifications_reminders">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis meabhrúcháin a thaispeáint.</string>
-    <string name="allow_notifications_files">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, rud eile nach féidir leis an mbarra dul chun cinn a thaispeáint.</string>
-    <string name="allow_full_screen_notifications_reminders">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí lánscáileáin, nó b\'fhéidir go gcaillfidh tú roinnt meabhrúchán.</string>
-    <string name="allow_notifications_music_player">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis amhráin a sheinm.</string>
-    <string name="allow_notifications_voice_recorder">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí, nó ní féidir leis fuaim a thaifeadadh.</string>
-    <string name="allow_notifications_incoming_calls">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, rud eile nach féidir leis glaonna isteach a thaispeáint.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Ní mór duit cead a thabhairt don aip a thaispeánann fógraí scáileáin iomlána, nó b\'fhéidir go gcaillfidh tú roinnt glaonna isteach.</string>
     <string name="allow_notifications_incoming_messages">Ní mór duit cead a thabhairt don aip fógraí a thaispeáint, nó ní féidir leis teachtaireachtaí isteach a thaispeáint.</string>
     <string name="allow_alarm_scheduled_messages">Ní mór duit ligean don aip rochtain a fháil ar aláraim inmheánacha, nó ní féidir leis teachtaireachtaí sceidealta a sheoladh.</string>
-    <string name="allow_alarm_sleep_timer">Ní mór duit ligean don aip rochtain a fháil ar aláraim inmheánacha, nó ní féidir leis an bhfeidhmchlár a mhúchadh tar éis amadóir codlata.</string>
-    <string name="allow_location_permission">Ní mór duit ligean don aip rochtain a fháil ar do shuíomh, nó ní bheidh a fhios agat é.</string>
     <string name="permission_required">Cead ag teastáil</string>
     <string name="rename_file">Athainmnigh comhad</string>
     <string name="rename_folder">Athainmnigh fillteán</string>
     <string name="rename_file_error">Níorbh fhéidir an comhad a athainmniú</string>
     <string name="rename_folder_error">Níorbh fhéidir an fillteán a athainmniú</string>
-    <string name="rename_folder_empty">Ní féidir ainm an fhillteáin a bheith folamh</string>
     <string name="rename_folder_exists">Tá fillteán leis an ainm sin ann cheana</string>
     <string name="rename_folder_root">Ní féidir fréamhfhillteán stórála a athainmniú</string>
     <string name="rename_folder_ok">D\' éirigh leis an bhfillteán</string>
     <string name="renaming_folder">Fillteán á athainmniú</string>
-    <string name="filename_cannot_be_empty">Ní féidir ainm comhaid a bheith folamh</string>
-    <string name="filename_invalid_characters">Tá carachtair neamhbhailí in ainm comhaid</string>
     <string name="filename_invalid_characters_placeholder">Tá carachtair neamhbhailí in ainm comhaid \'%s\'</string>
-    <string name="extension_cannot_be_empty">Ní féidir leis an síneadh a bheith folamh</string>
     <string name="source_file_doesnt_exist">Níl comhad foinseach %s ann</string>
     <string name="prepend_filenames">Cuir téacs roimh ainmneacha comhad</string>
     <string name="append_filenames">Cuir téacs i ndiaidh ainmneacha comhad</string>
@@ -718,13 +628,11 @@
     <string name="move">Bog</string>
     <string name="destination">Ceann Scríbe</string>
     <string name="select_destination">Roghnaigh ceann scríbe</string>
-    <string name="click_select_destination">Cliceáil anseo chun an ceann scríbe a roghnú</string>
     <string name="invalid_destination">Níorbh fhéidir scríobh chuig an gceann scríbe roghnaithe</string>
     <string name="copy_failed">Níorbh fhéidir na comhaid a chóipeáil</string>
     <string name="copying">Á chóipeáil…</string>
     <string name="copying_success">D\' éirigh le cóipeáil na gcomhad</string>
     <string name="copying_success_one">D\' éirigh le cóipeáil an chomhaid</string>
-    <string name="copy_move_failed">Tharla earráid</string>
     <string name="moving">Ag bogadh…</string>
     <string name="moving_success">D\' éirigh le comhaid a bhogadh</string>
     <string name="moving_success_one">D\' éirigh le bogadh an chomhaid</string>
@@ -767,7 +675,6 @@
     <string name="confirm_storage_access_android_text">Lig don aip rochtain a fháil ar an stóráil roghnaithe ar an gcéad scáileán eile trí \'Úsáid an fillteán seo\' a bhrú ag bun an leathanaigh.</string>
     <string name="confirm_selection">Deimhnigh an roghnúchán</string>
     <string name="loading">Á lódáil…</string>
-    <string name="access_storage_prompt">Tabhair rochtain dár n-aip ar do chuid comhad go léir, b\'fhéidir nach n-oibreoidh sé go maith gan é.</string>
     <string name="select_storage">Roghnaigh stóráil</string>
     <string name="storage">Stóráil</string>
     <string name="internal">Inmheánach</string>
@@ -817,7 +724,6 @@
     <string name="undo_changes">Cealaigh athruithe</string>
     <string name="cannot_be_undone">Ní féidir an gníomh seo a chealú.</string>
     <string name="save_before_closing">Tá athruithe gan sábháil agat. Sábháil roimh scor?</string>
-    <string name="apply_to_all_apps">Cuir an téama i bhfeidhm ar gach Aip Fossify</string>
     <string name="app_icon_color_warning">Rabhadh: Ní fhéadfaidh lainseálaithe áirithe saincheaptha deilbhín feidhmchláir a láimhseáil i gceart. Má imíonn an deilbhín, déan iarracht an aip a sheoladh trí Google Play nó giuirléid, más inrochtana. Tar éis seoladh, athchóirigh an #106D1F réamhshocraithe dath deilbhín glas. I gcásanna tromchúiseacha, d\'fhéadfadh sé go mbeadh gá leis an aip a athshuiteáil.</string>
     <string name="white">Bán</string>
     <string name="light_theme">Solas</string>
@@ -858,7 +764,6 @@
     <string name="pin_item">Mír phionnála</string>
     <string name="unpin_item">Díphionnáil mír</string>
     <string name="send_sms">Seol SMS</string>
-    <string name="send_email">Seol ríomhphost</string>
     <string name="call">Glaoigh</string>
     <string name="contact_details">Sonraí teagmhála</string>
     <string name="add_contact">Cuir teagmháil leis</string>
@@ -960,20 +865,7 @@
         <item quantity="many">Ag bogadh %d míreanna isteach sa bhosca athchúrsála</item>
         <item quantity="other">Ag bogadh %d míreanna isteach sa bhosca athchúrsála</item>
     </plurals>
-    <string name="donate_short">An dtaitníonn Fossify leat? Tacaigh le forbairt ár n-aipeanna gan fógraí trí &lt;a href=\"https://play.google.com/store/apps/details?id=org.fossify.thankyou\"&gt;Fossify Thank You&lt;/a&gt; a cheannach. Cuirfidh sé ar do chumas clónna saincheaptha a úsáid agus socruithe saincheaptha a roinnt idir aipeanna Fossify chomh maith. Go raibh maith agat as do thacaíocht!</string>
     <string name="new_app"><![CDATA["\n            Haigh,<br><br>\n            ag cur in iúl duit go bhfuil roinnt aipeanna nua eisithe le déanaí:<br><br>\n            <a href=\"%1$s\">%2$s</a><br><br>\n            <a href=\"%3$s\">%4$s</a><br><br>\n            <a href=\"%5$s\">%6$s</a><br><br>\n            Is féidir leat iad a íoslódáil trí bhrú ar a dteidil nó a ndeilbhíní.<br><br>\n            Go raibh maith agat\n"]]></string>
-    <string name="sideloaded_app"><![CDATA[
-            Tá an chuma ar an scéal go bhfuil leagan do aipe truaillithe. Íoslódáil an bunleagan <a href="%s">anseo</a>, le do thoil.
-        ]]></string>
-    <string name="faq_2_text_commons"><![CDATA[
-            Sea, ar ndóigh. Is féidir leat an scéal a scaipeadh faoi na haipeanna nó aiseolas agus rátálacha maithe a thabhairt. Is féidir leat cabhrú freisin trí na haipeanna a aistriú go teanga nua, nó trí aistriúcháin atá ann cheana a nuashonrú. 
-            Tá an treoir maidir le haistriúchán le fáil ar <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">an suíomh gréasáin seo</a>, nó is féidir leat teagmháil a dhéanamh linn ag <a href="mailto:hello@fossify.org">hello@fossify.org</a> má tá aon cheist agat. 
-            ]]></string>
-    <string name="contributors_label"><![CDATA[
-            Tá gach duine ar an liosta seo a chabhraigh go suntasach le haon aip i sraith Fossify, ní hamháin leis an gceann seo. Is oibrithe deonacha a dhéanann an obair aistriúcháin;
-            cuir in iúl dúinn má tá fonn ort cabhrú freisin. Tá an treoir aistriúcháin le fáil ar <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">an suíomh gréasáin seo</a>, nó is féidir leat teagmháil a dhéanamh linn ag <a href="mailto:hello@fossify.org">hello@fossify.org</a> má tá ceisteanna ar bith agat. 
-            Buíochas leis na rannpháirtithe agus leis na daoine eile ar fad a thug tacaíocht dúinn! 
-        ]]></string>
     <string name="august_short">Lún</string>
     <string name="during_day_at">Le linn an lae ag %1$02d:%2$02d</string>
     <plurals name="trial_expires_days">
@@ -992,86 +884,20 @@
         <item quantity="many">%d míreanna á scriosadh</item>
         <item quantity="other">%d míreanna á scriosadh</item>
     </plurals>
-    <string name="purchase_thank_you"><![CDATA[
-            Ceannaigh <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a> chun an ghné seo a úsáid agus tacú leis an bhforbairt. Go raibh maith agat! 
-            ]]></string>
-    <string name="faq_9_text_commons">Tá bealaí éagsúla ann chun é sin a dhéanamh. Tá an chéad cheann ag tosú ar an modh roghnúcháin trí mhír amháin a bhrú le fada, ansin cliceáil gearr ar dhaoine eile chun iad a roghnú. Tá an dara bealach cosúil le míreanna a roghnú ar ríomhairí pearsanta le luch, ach tús a chur leis an modh roghnúcháin trí mhír amháin a bhrú le fada, ansin le do mhéar fós síos tarraing é thar mhíreanna eile le roghnú. Is é an tríú bealach chun míreanna iolracha a roghnú ná mír amháin a bhrú le fada, ansin brú fada ar cheann eile agus roghnaítear gach rud idir eatarthu. Más mian leat gach mír a roghnú, brúigh mír amháin le fada, ansin cliceáil ar an gcuntar míre roghnaithe ag an gcúinne ag barr na láimhe clé. Roghnóidh sé sin gach rud nó díroghnaigh é.</string>
-    <string name="faq_10_title_commons">Cheannaigh mé an aip, ach ní féidir liom é a íoslódáil ar ghléas eile.</string>
-    <string name="faq_10_text_commons">Bain triail as do thaisce app Google Play a ghlanadh agus do ghléas a atosú. Tá sé roinnt glitch Google Play, nach bhfuil baint i ndáiríre leis an app féin.</string>
-    <string name="development">Forbairt</string>
-    <string name="other_help">Cabhair eile</string>
     <string name="translation_belarusian">Bealarúisis</string>
-    <string name="translation_bengali">Beangáilis</string>
     <string name="translation_breton">Briotáinis</string>
     <string name="translation_bulgarian">Bulgáiris</string>
     <string name="translation_central_kurdish">Coirdis Láir</string>
-    <string name="translation_catalan">Catalóinis</string>
     <string name="translation_chuvash">ChuvashName</string>
-    <string name="translation_czech">Seicis</string>
     <string name="translation_esperanto">EsperantoName</string>
-    <string name="translation_welsh">Breatnais</string>
-    <string name="translation_danish">Danmhairgis</string>
     <string name="translation_english">Béarla</string>
-    <string name="translation_german">Gearmáinis</string>
-    <string name="translation_greek">Gréigis</string>
-    <string name="translation_spanish">Spainnis</string>
-    <string name="translation_basque">Bascais</string>
-    <string name="translation_persian">Peirsis</string>
     <string name="translation_gujarati">Gúisearáitis</string>
-    <string name="translation_hindi">Hiondúis</string>
-    <string name="translation_croatian">Cróitis</string>
-    <string name="translation_hungarian">Ungáiris</string>
-    <string name="translation_japanese">Seapáinis</string>
-    <string name="translation_korean">Cóiréis</string>
-    <string name="translation_lithuanian">Liotuáinis</string>
-    <string name="translation_turkish">Tuircis</string>
-    <string name="translation_ukrainian">Úcráinis</string>
     <string name="translation_vietnamese">Vítneaimis</string>
-    <string name="translation_chinese_hk">Sínis (Hong Cong)</string>
-    <string name="translation_chinese_cn">Sínis (Simplithe)</string>
-    <string name="translation_chinese_tw">Sínis (Traidisiúnta)</string>
-    <string name="third_party_licences">Ceadúnais tríú páirtí</string>
-    <string name="kotlin_title">Kotlin (teanga ríomhchlárúcháin)</string>
-    <string name="subsampling_title">Amharc Íomhá Scála Foshamplála (amharc íomhá zúmáilte)</string>
-    <string name="glide_title">Glide (luchtú íomhá agus caching)</string>
-    <string name="picasso_title">Picasso (luchtú íomhá agus caching)</string>
-    <string name="otto_title">Otto (bus imeachta)</string>
-    <string name="cropper_title">Android Íomhá Cropper (barr íomhá agus rothlú)</string>
-    <string name="rtl_viewpager_title">RtlViewPager (ar dheis go svaidhpeáil chlé)</string>
-    <string name="joda_title">Joda-Time (athsholáthar dáta Java)</string>
-    <string name="stetho_title">Stetho (bunachair shonraí dífhabhtaithe)</string>
-    <string name="photoview_title">PhotoView (GIFanna súmáilte)</string>
-    <string name="pattern_title">PatternLockView (cosaint patrún)</string>
-    <string name="reprint_title">Athchló (cosaint méarlorg)</string>
-    <string name="gif_drawable_title">Gif Drawable (GIFanna á luchtú)</string>
-    <string name="autofittextview_title">AutoFitTextView (téacs a athrú)</string>
-    <string name="robolectric_title">Robolectric (creat tástála)</string>
-    <string name="espresso_title">Espresso (cúntóir tástála)</string>
-    <string name="gson_title">Gson (parsálaí JSON)</string>
-    <string name="leak_canary_title">Leak Canary (brathadóir sceite cuimhne)</string>
-    <string name="number_picker_title">Uimhir Picker (roghnóir uimhir customizable)</string>
-    <string name="exoplayer_title">ExoPlayer (seinnteoir físe)</string>
-    <string name="sanselan_title">Apache Sanselan (meiteashonraí íomhá a léamh)</string>
-    <string name="filters_title">Scagairí Grianghraf Android (scagairí íomhá)</string>
-    <string name="gesture_views_title">Radhairc Gothaí (íomhánna zúmáilte)</string>
-    <string name="indicator_fast_scroll_title">Táscaire Scrollaigh Fast (litreacha ar scrollbharra)</string>
-    <string name="event_bus_title">Bus Imeachta (cumarsáid laistigh den aip)</string>
-    <string name="audio_record_view_title">Amharc Taifead Fuaime (léirshamhlú fuaime)</string>
-    <string name="sms_mms_title">SMS MMS (láimhseáil SMS agus MMS)</string>
-    <string name="apng_title">APNG Android (tacaíocht WebP beoite)</string>
-    <string name="pdf_view_pager_title">PDFViewPager (amharcóir PDF)</string>
-    <string name="pdf_viewer_title">Android PdfViewer (breathnóir PDF)</string>
-    <string name="m3u_parser_title">M3U Parser (láimhseáil comhad seinmliosta m3u)</string>
-    <string name="android_lame_title">AndroidLame (ionchódóir mp3)</string>
-    <string name="zip4j_title">Zip4j (comhbhrú ZIP agus dí-chomhbhrú)</string>
     <string name="trial_expired">Triail imithe in éag</string>
     <string name="start_free_trial">Tosaigh triail saor in aisce</string>
     <string name="trial_expires_soon">Rachaidh do thriail in éag go luath.</string>
     <string name="welcome_to_app_name">Fáilte go %s!</string>
-    <string name="pro_app_refund">Ná déan dearmad go n-aisíocfar thú go huathoibríoch má dhíshuiteálann tú aon fheidhmchlár íoctha laistigh de 2 uair an chloig. Más mian leat aisíocaíocht ag am ar bith ina dhiaidh sin, déan teagmháil linn ag hello@fossify.org agus gheobhaidh tú é. Fágann sin go bhfuil sé éasca triail a bhaint as :)</string>
-    <string name="copyright">in aghaidh %1$s\nCóipcheart © Fossify %2$d</string>
     <string name="sms_messenger_short">Teachtaireachtaí SMS</string>
-    <string name="cryptocurrency">Criptea-airgeadra</string>
     <string name="translation_kabyle">Kabyle</string>
     <string name="reorder_items_by_dragging">Déan míreanna a athordú trí tharraingt</string>
     <string name="number_of_items">Líon míreanna</string>
@@ -1079,11 +905,6 @@
     <string name="confirm_storage_access_restricted_text_not_found">Níorbh fhéidir aip bainisteora comhad córais a aimsiú.</string>
     <string name="confirm_storage_access_restricted_text">De bharr srianta córais, níl an fillteán seo ar fáil.</string>
     <string name="confirm_storage_access_restricted_text_open_system">Oscail san aip córais</string>
-    <string name="more_fossify_apps">Tuilleadh aipeanna Fossify</string>
-    <string name="rate_this_app">Rátáil an aip seo</string>
-    <string name="requires_fossify_thank_you">Éilíonn Fossify Go raibh maith agat</string>
-    <string name="evalex_title">EvalEx (meastóireacht ar shloinnt mhatamaitice)</string>
-    <string name="enables_more_customization">Cumasaíonn sé níos mó saincheaptha</string>
     <string name="translation_latvian">Laitvis</string>
     <plurals name="files_saved">
         <item quantity="one">Comhad sábháilte go rathúil</item>
@@ -1103,10 +924,4 @@
     <string name="call_contact">Déan teagmháil le glaoch</string>
     <string name="view_contact">Féach ar shonraí teagmhála</string>
     <string name="edit_contact">Cuir teagmhálaí in eagar</string>
-    <string name="mammoth_title">Mammoth (tiontaire DOCX)</string>
-    <string name="commonmark_title">CommonMark (parsálaí Markdown)</string>
-    <string name="jsoup_title">jsoup (parsálaí HTML)</string>
-    <string name="commons_csv_title">Apache Commons CSV (parsálaí CSV)</string>
-    <string name="donation_prompt">Má bhaineann tú taitneamh as an aip seo a úsáid, smaoinigh le do thoil ar thacú le forbairt Fossify.</string>
-    <string name="rate_app_prompt">Ag baint taitnimh as an aip? Déan í a rátáil ar Google Play, le do thoil.</string>
 </resources>

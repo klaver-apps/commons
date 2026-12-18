@@ -13,40 +13,41 @@
     android:paddingHorizontal="@dimen/list_item_padding_horizontal"
     android:paddingVertical="@dimen/list_item_padding_vertical">
 
+    <!--
+        Avatar et nom communs aux lignes à avatar (Widget.Ardoise.ListRow.*) : avatar list-avatar (52dp) sans
+        marge interne, centré dans la ligne, écart space-3 avec le nom, nom en body semi-gras sur une ligne.
+        Le nom et le numéro forment une chaîne serrée, centrée verticalement.
+    -->
     <ImageView
         android:id="@+id/item_contact_image"
-        android:layout_width="@dimen/list_icon_size_medium"
-        android:layout_height="@dimen/list_icon_size_medium"
-        android:padding="@dimen/tiny_margin"
+        style="@style/Widget.Ardoise.ListRow.Avatar"
         android:src="@drawable/ic_person_vector"
-        app:layout_constraintBottom_toBottomOf="@id/item_contact_number"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@id/item_contact_name" />
+        app:layout_constraintTop_toTopOf="parent" />
 
     <TextView
         android:id="@+id/item_contact_name"
+        style="@style/Widget.Ardoise.ListRow.Title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/list_item_padding_horizontal"
-        android:ellipsize="end"
-        android:maxLines="1"
+        android:layout_marginHorizontal="@dimen/ardoise_space_3"
         android:textDirection="locale"
-        android:textSize="@dimen/list_primary_text_size"
-        app:layout_constraintBottom_toBottomOf="@id/item_contact_number"
         app:layout_constraintBottom_toTopOf="@+id/item_contact_number"
         app:layout_constraintEnd_toStartOf="@+id/drag_handle_icon"
         app:layout_constraintStart_toEndOf="@+id/item_contact_image"
         app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed"
         tools:text="John Doe" />
 
     <TextView
         android:id="@+id/item_contact_number"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginHorizontal="@dimen/list_item_padding_horizontal"
+        android:layout_marginHorizontal="@dimen/ardoise_space_3"
         android:alpha="0.6"
         android:maxLines="1"
-        android:textSize="@dimen/list_secondary_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Subtext"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toStartOf="@+id/drag_handle_icon"
         app:layout_constraintStart_toEndOf="@+id/item_contact_image"

@@ -14,8 +14,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
 import com.klaver.commons.compose.alert_dialog.*
@@ -33,11 +31,14 @@ class CreateNewFolderDialog(val activity: BaseSimpleActivity, val path: String, 
         view.folderPath.setText("${activity.humanizePath(path).trimEnd('/')}/")
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.create, null)
             .setNegativeButton(R.string.cancel, null)
             .apply {
                 activity.setupDialogStuff(view.root, this, R.string.create_new_folder) { alertDialog ->
                     alertDialog.showKeyboard(view.folderName)
+                    view.folderName.onImeDone {
+                        alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick()
+                    }
                     alertDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(View.OnClickListener {
                         val name = view.folderName.value
                         when {
@@ -52,7 +53,7 @@ class CreateNewFolderDialog(val activity: BaseSimpleActivity, val path: String, 
                                 createFolder("$path/$name", alertDialog)
                             }
 
-                            else -> activity.toast(R.string.invalid_name)
+                            else -> activity.toast(R.string.error_remove_invalid_characters)
                         }
                     })
                 }
@@ -77,7 +78,7 @@ class CreateNewFolderDialog(val activity: BaseSimpleActivity, val path: String, 
                             if (newDir != null) {
                                 sendSuccess(alertDialog, path)
                             } else {
-                                activity.toast(R.string.unknown_error_occurred)
+                                activity.toast(R.string.error_try_again)
                             }
                         } catch (e: SecurityException) {
                             activity.showErrorToast(e)
@@ -141,11 +142,11 @@ fun CreateNewFolderAlertDialog(
                             callback("$path/$name")
                         }
 
-                        else -> context.toast(R.string.invalid_name)
+                        else -> context.toast(R.string.error_remove_invalid_characters)
                     }
                 }
             ) {
-                Text(text = stringResource(id = R.string.ok))
+                Text(text = stringResource(id = R.string.create))
             }
         },
         dismissButton = {
@@ -159,8 +160,7 @@ fun CreateNewFolderAlertDialog(
             Text(
                 text = stringResource(id = R.string.create_new_folder),
                 color = dialogTextColor,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold,
+                style = SimpleTheme.typography.headlineSmall,
             )
         },
         text = {

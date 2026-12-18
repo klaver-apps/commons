@@ -13,13 +13,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.heightIn
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.extensions.rememberMutableInteractionSource
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
 
-private val dropDownPaddings = Modifier.padding(horizontal = 14.dp, vertical = 16.dp)
+// Ardoise (Menu) : éléments de 48dp au moins, padding horizontal space-4, texte body
+private val dropDownPaddings = Modifier
+    .heightIn(min = ArdoiseSizes.touchMin)
+    .padding(horizontal = ArdoiseSpacing.s4, vertical = ArdoiseSpacing.s3)
 
 @Composable
 fun SimpleDropDownMenuItem(
@@ -54,7 +59,8 @@ fun SimpleDropDownMenuItem(
                 text = text,
                 modifier = Modifier
                     .fillMaxWidth(),
-                color = SimpleTheme.colorScheme.onSurface
+                color = SimpleTheme.colorScheme.onSurface,
+                style = SimpleTheme.typography.bodyLarge
             )
         }
     )

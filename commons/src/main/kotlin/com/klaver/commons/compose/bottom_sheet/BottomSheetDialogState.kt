@@ -11,6 +11,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import com.klaver.commons.compose.alert_dialog.dialogContainerColor
 import com.klaver.commons.compose.alert_dialog.dialogElevation
+import com.klaver.commons.compose.theme.SimpleTheme
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 
 @Composable
 fun rememberBottomSheetDialogState(
@@ -106,10 +108,13 @@ class BottomSheetDialogState(
                 onDismissRequest = ::close,
                 sheetState = bottomSheetState,
                 contentWindowInsets = { windowInsets },
-                dragHandle = {}, //leave empty as we provide our own dialog surfaces
+                // poignée Material : visible et utilisable au lecteur d'écran (développer, réduire, fermer)
+                dragHandle = { BottomSheetDefaults.DragHandle(color = SimpleTheme.colorScheme.outline) },
+                scrimColor = SimpleTheme.colorScheme.scrim,
                 shape = bottomSheetDialogShape,
                 containerColor = dialogContainerColor,
                 tonalElevation = dialogElevation,
+                sheetMaxWidth = ArdoiseSpacing.readingMaxWidth,
             ) {
                 content()
             }

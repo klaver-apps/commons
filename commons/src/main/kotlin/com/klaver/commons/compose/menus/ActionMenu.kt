@@ -1,15 +1,13 @@
 package com.klaver.commons.compose.menus
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -19,21 +17,25 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
-import com.klaver.commons.compose.alert_dialog.dialogBorder
 import com.klaver.commons.compose.alert_dialog.dialogContainerColor
 import com.klaver.commons.compose.components.SimpleDropDownMenuItem
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.extensions.rememberMutableInteractionSource
 import com.klaver.commons.compose.theme.AppThemeSurface
-import com.klaver.commons.compose.theme.Shapes
 import com.klaver.commons.compose.theme.SimpleTheme
+import com.klaver.commons.compose.theme.ardoise.ArdoiseElevation
+import com.klaver.commons.compose.theme.ardoise.ArdoisePillShape
+import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
+import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
+import com.klaver.commons.compose.theme.ardoise.ardoiseMenuBorder
 
 /**
  * Essentially a wrapper around a lambda function to give it a name and icon
@@ -50,7 +52,10 @@ data class ActionItem(
     val icon: ImageVector? = null,
     val overflowMode: OverflowMode = OverflowMode.IF_NECESSARY,
     val doAction: () -> Unit,
-    val iconColor: Color? = null
+    val iconColor: Color? = null,
+    /** Ardoise : icône du jeu Material Symbols Outlined (ardoise_ic_*), prioritaire sur [icon]. */
+    @DrawableRes
+    val iconRes: Int? = null,
 ) {
     // allow 'calling' the action like a function
     operator fun invoke() = doAction()
@@ -85,19 +90,21 @@ fun ActionMenu(
     for (item in appbarActions) {
         key(item.hashCode()) {
             val name = stringResource(item.nameRes)
-            if (item.icon != null) {
+            if (item.icon != null || item.iconRes != null) {
                 val iconButtonColor = when {
                     iconsColor != null -> iconsColor
                     item.iconColor != null -> item.iconColor
                     else -> LocalContentColor.current
                 }
                 TooltipBox(
-                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(spacingBetweenTooltipAndAnchor = 18.dp),
+                    positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(
+                spacingBetweenTooltipAndAnchor = ArdoiseSpacing.s4
+            ),
                     tooltip = {
-                        PlainTooltip(shape = Shapes.extraLarge) {
+                        PlainTooltip(shape = ArdoiseShapes.medium) {
                             Text(
                                 text = name,
-                                fontSize = 14.sp,
+                                style = SimpleTheme.typography.bodyMedium,
                                 modifier = Modifier.padding(SimpleTheme.dimens.padding.medium),
                             )
                         }
@@ -108,10 +115,11 @@ fun ActionMenu(
                         onClick = item.doAction,
                         contentColor = iconButtonColor,
                     ) {
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = name
-                        )
+                        if (item.iconRes != null) {
+                            Icon(painter = painterResource(item.iconRes), contentDescription = name)
+                        } else if (item.icon != null) {
+                            Icon(imageVector = item.icon, contentDescription = name)
+                        }
                     }
                 }
             } else {
@@ -123,30 +131,38 @@ fun ActionMenu(
     if (overflowActions.isNotEmpty()) {
         TooltipBox(
             tooltip = {
-                PlainTooltip(shape = Shapes.extraLarge) {
+                PlainTooltip(shape = ArdoiseShapes.medium) {
                     Text(
                         text = stringResource(id = R.string.more_options),
-                        fontSize = 14.sp,
+                        style = SimpleTheme.typography.bodyMedium,
                         modifier = Modifier.padding(SimpleTheme.dimens.padding.medium),
                     )
                 }
             },
             state = rememberTooltipState(),
-            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(spacingBetweenTooltipAndAnchor = 18.dp),
+            positionProvider = TooltipDefaults.rememberPlainTooltipPositionProvider(
+                spacingBetweenTooltipAndAnchor = ArdoiseSpacing.s4
+            ),
         ) {
             ActionIconButton(
                 onClick = { onMenuToggle(true) },
                 contentColor = iconsColor ?: LocalContentColor.current,
             ) {
-                Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(id = R.string.more_options))
+                Icon(
+                    painter = painterResource(R.drawable.ardoise_ic_more_vert),
+                    contentDescription = stringResource(id = R.string.more_options),
+                )
             }
         }
+        // Ardoise (Menu) : surface-raised, radius-md, ombre shadow-float, fine bordure `line`
         DropdownMenu(
-            modifier = Modifier
-                .background(dialogContainerColor)
-                .dialogBorder(),
             expanded = isMenuVisible,
             onDismissRequest = { onMenuToggle(false) },
+            shape = ArdoiseShapes.medium,
+            containerColor = dialogContainerColor,
+            tonalElevation = ArdoiseElevation.none,
+            shadowElevation = ArdoiseTheme.floatElevation,
+            border = ardoiseMenuBorder(),
         ) {
             for (item in overflowActions) {
                 key(item.hashCode()) {
@@ -172,15 +188,15 @@ internal fun ActionIconButton(
     Box(
         modifier = modifier
             .minimumInteractiveComponentSize()
-            .size(40.dp)
-            .clip(RoundedCornerShape(50))
+            .size(ArdoiseSizes.controlMd)
+            .clip(ArdoisePillShape)
             .combinedClickable(
                 onClick = onClick,
                 role = Role.Button,
                 interactionSource = interactionSource,
                 indication = ripple(
                     bounded = false,
-                    radius = 40.dp / 2
+                    radius = ArdoiseSizes.controlMd / 2
                 ),
                 onLongClick = {
                     hapticFeedback.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -246,7 +262,7 @@ private fun ActionMenuPreview() {
     AppThemeSurface {
         val actionMenus = remember {
             listOf(
-                ActionItem(R.string.add_a_blocked_number, icon = Icons.Filled.Add, doAction = { }),
+                ActionItem(R.string.add_a_blocked_number, iconRes = R.drawable.ardoise_ic_add, doAction = { }),
                 ActionItem(R.string.import_blocked_numbers, doAction = {}, overflowMode = OverflowMode.ALWAYS_OVERFLOW),
                 ActionItem(R.string.export_blocked_numbers, doAction = { }, overflowMode = OverflowMode.ALWAYS_OVERFLOW),
             ).toImmutableList()

@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : sept styles de texte, une seule famille (Figtree). Tailles en sp, rien sous 11sp,
+    graisses 400 à 700 (650 pour title). letterSpacing en em. Source : design-system/tokens.json.
+-->
+<resources>
+    <dimen name="ardoise_text_large_title">34sp</dimen>
+    <dimen name="ardoise_text_title">24sp</dimen>
+    <dimen name="ardoise_text_document_title">30sp</dimen>
+    <dimen name="ardoise_text_headline">18sp</dimen>
+    <dimen name="ardoise_text_body">16sp</dimen>
+    <dimen name="ardoise_text_label">15sp</dimen>
+    <dimen name="ardoise_text_subtext">14sp</dimen>
+    <dimen name="ardoise_text_caption">12sp</dimen>
+
+    <dimen name="ardoise_line_large_title">40sp</dimen>
+    <dimen name="ardoise_line_title">30sp</dimen>
+    <dimen name="ardoise_line_document_title">36sp</dimen>
+    <dimen name="ardoise_line_headline">24sp</dimen>
+    <dimen name="ardoise_line_body">24sp</dimen>
+    <dimen name="ardoise_line_label">20sp</dimen>
+    <dimen name="ardoise_line_subtext">20sp</dimen>
+    <dimen name="ardoise_line_caption">16sp</dimen>
+
+    <integer name="ardoise_weight_regular">400</integer>
+    <integer name="ardoise_weight_medium">500</integer>
+    <integer name="ardoise_weight_semibold">600</integer>
+    <integer name="ardoise_weight_title">650</integer>
+    <integer name="ardoise_weight_bold">700</integer>
+
+    <style name="TextAppearance.Ardoise" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="fontFamily">@font/figtree</item>
+        <item name="android:textSize">@dimen/ardoise_text_body</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_body</item>
+        <item name="lineHeight">@dimen/ardoise_line_body</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_regular</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- large-title : grand titre d'écran -->
+    <style name="TextAppearance.Ardoise.LargeTitle">
+        <item name="android:textSize">@dimen/ardoise_text_large_title</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_large_title</item>
+        <item name="lineHeight">@dimen/ardoise_line_large_title</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- title : titre de dialogue, de sheet, d'écran secondaire -->
+    <style name="TextAppearance.Ardoise.Title">
+        <item name="android:textSize">@dimen/ardoise_text_title</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_title</item>
+        <item name="lineHeight">@dimen/ardoise_line_title</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_title</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- document-title : titre du document d'un éditeur de notes (h2 de la maquette du bureau) -->
+    <style name="TextAppearance.Ardoise.DocumentTitle">
+        <item name="android:textSize">@dimen/ardoise_text_document_title</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_document_title</item>
+        <item name="lineHeight">@dimen/ardoise_line_document_title</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_bold</item>
+        <item name="android:letterSpacing">-0.015</item>
+    </style>
+
+    <!-- headline : titre de carte, titre compact de la barre du haut -->
+    <style name="TextAppearance.Ardoise.Headline">
+        <item name="android:textSize">@dimen/ardoise_text_headline</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_headline</item>
+        <item name="lineHeight">@dimen/ardoise_line_headline</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_semibold</item>
+    </style>
+
+    <!-- body : texte courant et titre de ligne de liste -->
+    <style name="TextAppearance.Ardoise.Body" />
+
+    <!-- body en graisse 600 (rôle titleMedium de Material 3) -->
+    <style name="TextAppearance.Ardoise.Body.Emphasis">
+        <item name="android:textFontWeight">@integer/ardoise_weight_semibold</item>
+    </style>
+
+    <!-- label : libellés de boutons, de puces et d'onglets -->
+    <style name="TextAppearance.Ardoise.Label">
+        <item name="android:textSize">@dimen/ardoise_text_label</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_label</item>
+        <item name="lineHeight">@dimen/ardoise_line_label</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_semibold</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
+
+    <!-- subtext : sous-titre de ligne, aide sous un champ, métadonnées (en ink-secondary) -->
+    <style name="TextAppearance.Ardoise.Subtext">
+        <item name="android:textSize">@dimen/ardoise_text_subtext</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_subtext</item>
+        <item name="lineHeight">@dimen/ardoise_line_subtext</item>
+    </style>
+
+    <!-- caption : libellés de la barre de navigation -->
+    <style name="TextAppearance.Ardoise.Caption">
+        <item name="android:textSize">@dimen/ardoise_text_caption</item>
+        <item name="android:lineHeight">@dimen/ardoise_line_caption</item>
+        <item name="lineHeight">@dimen/ardoise_line_caption</item>
+        <item name="android:textFontWeight">@integer/ardoise_weight_medium</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- caption en capitales, en ink-secondary : en-tête de section au-dessus d'un groupe de liste -->
+    <style name="TextAppearance.Ardoise.Caption.Section">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">?android:attr/textColorSecondary</item>
+    </style>
+</resources>

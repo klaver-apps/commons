@@ -6,8 +6,8 @@
     <string name="back">Back</string>
     <string name="nothing">Nothing</string>
     <string name="later">Later</string>
-    <string name="save_as">Save as</string>
-    <string name="file_saved">File saved successfully</string>
+    <string name="save_as">Save as…</string>
+    <string name="file_saved">File saved</string>
     <plurals name="files_saved">
         <item quantity="one">File saved successfully</item>
         <item quantity="other">Files saved successfully</item>
@@ -16,16 +16,14 @@
     <string name="out_of_memory_error">Out of memory error</string>
     <string name="an_error_occurred">An error occurred: %s</string>
     <string name="error">Error: %s</string>
-    <string name="open_with">Open with</string>
-    <string name="edit_with">Edit with</string>
+    <string name="open_with">Open with…</string>
+    <string name="edit_with">Edit with…</string>
     <string name="edit">Edit</string>
     <string name="no_app_found">No valid app found</string>
     <string name="no_browser_found">No browser found</string>
-    <string name="no_email_client_found">No email client found</string>
-    <string name="set_as">Set as</string>
+    <string name="set_as">Set as…</string>
     <string name="copy_to_clipboard">Copy to clipboard</string>
     <string name="copy_number_to_clipboard">Copy number to clipboard</string>
-    <string name="value_copied_to_clipboard">Value copied to clipboard</string>
     <string name="value_copied_to_clipboard_show">Value copied to clipboard:\n%s</string>
     <string name="dial_number">Dial number</string>
     <string name="unknown">Unknown</string>
@@ -39,7 +37,6 @@
     <string name="transparent">Transparent</string>
     <string name="transparent_color">Transparent color</string>
     <string name="select_a_different_color">Select a different color</string>
-    <string name="download">Download</string>
     <string name="notification">Notification</string>
     <string name="notifications">Notifications</string>
     <string name="email">Email</string>
@@ -50,10 +47,9 @@
     <string name="no_contacts_found">No contacts found</string>
     <string name="request_the_required_permissions">Request the required permissions</string>
     <string name="no_access_to_contacts">The app could not access your contacts</string>
-    <string name="no_phone_call_permission">App does not have the permission to initiate phone calls, please grant it in the device settings</string>
     <string name="insert_text_here">Insert text here</string>
     <string name="call_person">Call %s</string>
-    <string name="confirm_calling_person">Confirm calling %s</string>
+    <string name="confirm_calling_person">Call %s?</string>
     <string name="zero">Zero</string>
     <string name="one">One</string>
     <string name="two">Two</string>
@@ -65,10 +61,8 @@
     <string name="eight">Eight</string>
     <string name="nine">Nine</string>
     <string name="value">Value</string>
-    <string name="value_cannot_be_empty">Value cannot be empty</string>
     <string name="create_new_contact">Create new contact</string>
     <string name="add_to_existing_contact">Add to an existing contact</string>
-    <string name="app_corrupt">App Corrupt</string>
     <string name="disclaimer">Disclaimer</string>
     <string name="take_photo">Take photo</string>
     <string name="choose_photo">Choose photo</string>
@@ -94,15 +88,15 @@
     <!-- Phone numbers -->
     <string name="mobile">Mobile</string>
     <string name="main_number">Main</string>
-    <string name="work_fax">Work Fax</string>
-    <string name="home_fax">Home Fax</string>
+    <string name="work_fax">Work fax</string>
+    <string name="home_fax">Home fax</string>
     <string name="pager">Pager</string>
     <string name="no_phone_number_found">No phone number has been found</string>
 
     <!-- View types -->
-    <string name="change_view_type">Change view type</string>
+    <string name="change_view_type">Change view type…</string>
     <string name="grid">Grid</string>
-    <string name="uneven_grid">Uneven Grid</string>
+    <string name="uneven_grid">Uneven grid</string>
     <string name="list">List</string>
     <string name="increase_column_count">Increase column count</string>
     <string name="reduce_column_count">Reduce column count</string>
@@ -132,7 +126,7 @@
     <string name="import_blocked_numbers">Import blocked numbers</string>
     <string name="must_make_default_dialer">You have to make this app the default dialer app to make use of blocked numbers.</string>
     <string name="set_as_default">Set as default</string>
-    <string name="block_confirmation">Are you sure you want to block \"%s\"?</string>
+    <string name="block_confirmation">Block \"%s\"?</string>
     <string name="block_unknown_calls">Block calls from numbers not in contacts</string>
     <string name="block_hidden_calls">Block calls from hidden numbers</string>
     <string name="block_unknown_messages">Block messages from numbers not in contacts</string>
@@ -186,34 +180,21 @@
     <string name="no_camera_permissions">Camera permission is required</string>
     <string name="no_audio_permissions">Audio permission is required</string>
     <string name="no_permission">No permission</string>
-    <string name="allow_notifications_reminders">You must allow the app displaying notifications, else it cannot show reminders.</string>
-    <string name="allow_full_screen_notifications_reminders">You must allow the app displaying full screen notifications, else you may miss some reminders.</string>
-    <string name="allow_notifications_files">You must allow the app displaying notifications, else it cannot show the progress bar.</string>
-    <string name="allow_notifications_music_player">You must allow the app displaying notifications, else it cannot play songs.</string>
-    <string name="allow_notifications_voice_recorder">You must allow the app displaying notifications, else it cannot record audio.</string>
-    <string name="allow_notifications_incoming_calls">You must allow the app displaying notifications, else it cannot show incoming calls.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">You must allow the app displaying full screen notifications, else you may miss some incoming calls.</string>
     <string name="allow_notifications_incoming_messages">You must allow the app displaying notifications, else it cannot show incoming messages.</string>
     <string name="allow_alarm_scheduled_messages">You must allow the app accessing internal alarms, else it cannot send scheduled messages.</string>
-    <string name="allow_alarm_sleep_timer">You must allow the app accessing internal alarms, else it cannot turn off the application after sleep timer.</string>
-    <string name="allow_location_permission">You must allow the app accessing your location, else it won\'t know it.</string>
-    <string name="grant_permission">Grant Permission</string>
-    <string name="permission_required">Permission Required</string>
+    <string name="grant_permission">Grant permission</string>
+    <string name="permission_required">Permission required</string>
 
     <!-- Renaming -->
     <string name="rename_file">Rename file</string>
     <string name="rename_folder">Rename folder</string>
     <string name="rename_file_error">Could not rename the file</string>
     <string name="rename_folder_error">Could not rename the folder</string>
-    <string name="rename_folder_empty">Folder name must not be empty</string>
     <string name="rename_folder_exists">A folder with that name already exists</string>
     <string name="rename_folder_root">Cannot rename the root folder of a storage</string>
-    <string name="rename_folder_ok">Folder renamed successfully</string>
+    <string name="rename_folder_ok">Folder renamed</string>
     <string name="renaming_folder">Renaming folder</string>
-    <string name="filename_cannot_be_empty">Filename cannot be empty</string>
-    <string name="filename_invalid_characters">Filename contains invalid characters</string>
     <string name="filename_invalid_characters_placeholder">Filename \'%s\' contains invalid characters</string>
-    <string name="extension_cannot_be_empty">Extension cannot be empty</string>
     <string name="source_file_doesnt_exist">Source file %s doesn\'t exist</string>
     <string name="prepend_filenames">Add text before filenames</string>
     <string name="append_filenames">Add text after filenames</string>
@@ -230,23 +211,21 @@
     <string name="copy">Copy</string>
     <string name="move">Move</string>
     <string name="copy_move">Copy / Move</string>
-    <string name="copy_to">Copy to</string>
-    <string name="move_to">Move to</string>
+    <string name="copy_to">Copy to…</string>
+    <string name="move_to">Move to…</string>
     <string name="source">Source</string>
     <string name="destination">Destination</string>
     <string name="select_destination">Select destination</string>
-    <string name="click_select_destination">Click here to select destination</string>
     <string name="invalid_destination">Could not write to the selected destination</string>
     <string name="please_select_destination">Please select a destination</string>
     <string name="source_and_destination_same">Source and destination cannot be the same</string>
     <string name="copy_failed">Could not copy the files</string>
     <string name="copying">Copying…</string>
-    <string name="copying_success">Files copied successfully</string>
-    <string name="copying_success_one">File copied successfully</string>
-    <string name="copy_move_failed">An error occurred</string>
+    <string name="copying_success">Files copied</string>
+    <string name="copying_success_one">File copied</string>
     <string name="moving">Moving…</string>
-    <string name="moving_success">Files moved successfully</string>
-    <string name="moving_success_one">File moved successfully</string>
+    <string name="moving_success">Files moved</string>
+    <string name="moving_success_one">File moved</string>
     <string name="moving_success_partial">Some files could not be moved</string>
     <string name="copying_success_partial">Some files could not be copied</string>
     <string name="no_files_selected">No files selected</string>
@@ -298,7 +277,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Please press \'&lt;b&gt;Save&lt;/b&gt;\' at the bottom of the next screen to create the new folder.</string>
     <string name="confirm_selection">Confirm selection</string>
     <string name="loading">Loading…</string>
-    <string name="access_storage_prompt">Please grant our app access to all your files, it might not work well without it.</string>
 
     <plurals name="items">
         <item quantity="one">%d item</item>
@@ -326,8 +304,8 @@
     <string name="select_storage">Select storage</string>
     <string name="storage">Storage</string>
     <string name="internal">Internal</string>
-    <string name="internal_storage">Internal Storage</string>
-    <string name="sd_card">SD Card</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="sd_card">SD card</string>
     <string name="root">Root</string>
     <string name="wrong_root_selected">Wrong folder selected, please select the main folder of your SD card</string>
     <string name="sd_card_usb_same">SD card and USB device paths cannot be the same</string>
@@ -356,8 +334,8 @@
     <string name="gps_coordinates">GPS coordinates</string>
     <string name="altitude">Altitude</string>
     <string name="remove_exif">Remove EXIF</string>
-    <string name="remove_exif_confirmation">Are you sure you want to remove EXIF values like GPS coordinates, camera model etc?</string>
-    <string name="exif_removed">EXIF values removed successfully</string>
+    <string name="remove_exif_confirmation">Remove EXIF values like GPS coordinates and camera model?</string>
+    <string name="exif_removed">EXIF values removed</string>
 
     <!-- Color customization -->
     <string name="background_color">Background color</string>
@@ -377,18 +355,11 @@
     <string name="save">Save</string>
     <string name="discard">Discard</string>
     <string name="undo_changes">Undo changes</string>
-    <string name="undo_changes_confirmation">Are you sure you want to undo your changes?</string>
+    <string name="undo_changes_confirmation">Undo your changes?</string>
     <string name="cannot_be_undone">This action cannot be undone.</string>
     <string name="save_before_closing">You have unsaved changes. Save before exit?</string>
-    <string name="apply_to_all_apps">Apply theme to all Fossify Apps</string>
     <string name="app_icon_color_warning">Caution: Certain launchers may not handle app icon customization correctly. If the icon disappears, attempt launching the app through Google Play or a widget, if accessible.
         After launching, restore the default green icon color #106D1F. In extreme cases, reinstalling the app may be necessary.</string>
-    <string name="global_theme_success">The current theme has been successfully applied to all Fossify apps. Any future changes to this theme will be synced automatically.</string>
-    <string name="purchase_thank_you">
-        <![CDATA[
-            Please purchase <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a> to use this feature and support development. Thank you!
-        ]]>
-    </string>
 
     <!-- Themes -->
     <string name="light_theme">Light</string>
@@ -435,12 +406,11 @@
     <string name="call_from_sim_1">Call from SIM 1</string>
     <string name="call_from_sim_2">Call from SIM 2</string>
     <string name="toggle_filename">Toggle filename visibility</string>
-    <string name="move_to_top">Move to the top</string>
-    <string name="move_to_bottom">Move to the bottom</string>
+    <string name="move_to_top">Move to top</string>
+    <string name="move_to_bottom">Move to bottom</string>
     <string name="pin_item">Pin item</string>
     <string name="unpin_item">Unpin item</string>
     <string name="send_sms">Send SMS</string>
-    <string name="send_email">Send email</string>
     <string name="call">Call</string>
     <string name="contact_details">Contact details</string>
     <string name="add_contact">Add contact</string>
@@ -451,7 +421,7 @@
     <string name="unblock">Unblock</string>
 
     <!-- Sorting -->
-    <string name="sort_by">Sort by</string>
+    <string name="sort_by">Sort by…</string>
     <string name="name">Name</string>
     <string name="size">Size</string>
     <string name="number_of_items">Number of items</string>
@@ -478,22 +448,18 @@
     <string name="reorder_items_by_dragging">Reorder items by dragging</string>
 
     <!-- Confirmation dialog -->
-    <string name="proceed_with_deletion">Are you sure you want to proceed with the deletion?</string>
-    <string name="deletion_confirmation">Are you sure you want to delete %s?</string>    <!-- Are you sure you want to delete 5 items? -->
+    <string name="proceed_with_deletion">Delete permanently?</string>
+    <string name="deletion_confirmation">Delete %s?</string>    <!-- Are you sure you want to delete 5 items? -->
     <string name="deletion_confirmation_short">Delete %s?</string>
-    <string name="move_to_recycle_bin_confirmation">Are you sure you want to move %s into the recycle bin?</string>    <!-- Are you sure you want to move 3 items into the recycle bin? -->
-    <string name="are_you_sure_delete">Are you sure you want to delete this item?</string>
-    <string name="are_you_sure_recycle_bin">Are you sure you want to move this item into the recycle bin?</string>
+    <string name="move_to_recycle_bin_confirmation">Move %s to the recycle bin?</string>    <!-- Are you sure you want to move 3 items into the recycle bin? -->
+    <string name="are_you_sure_delete">Delete this item?</string>
+    <string name="are_you_sure_recycle_bin">Move this item to the recycle bin?</string>
     <string name="do_not_ask_again">Do not ask again in this session</string>
     <string name="do_not_show_again">Do not show again</string>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="maybe">Maybe</string>
 
-    <plurals name="delete_warning">
-        <item quantity="one">WARNING: You are deleting %d folder</item>
-        <item quantity="other">WARNING: You are deleting %d folders</item>
-    </plurals>
 
     <!-- Password protection -->
     <string name="pin">PIN</string>
@@ -516,9 +482,9 @@
     <string name="authentication_failed">Authentication failed</string>
     <string name="authentication_blocked">Authentication blocked, please try again in a moment</string>
     <string name="no_fingerprints_registered">You have no fingerprints registered, please add some in the Settings of your device</string>
-    <string name="go_to_settings">Go to Settings</string>
-    <string name="protection_setup_successfully">Password setup successfully. Please reinstall the app in case you forget it.</string>
-    <string name="fingerprint_setup_successfully">Protection setup successfully. Please reinstall the app in case of problems with resetting it.</string>
+    <string name="go_to_settings">Go to settings</string>
+    <string name="protection_setup_successfully">Password set. If you forget it, reinstall the app.</string>
+    <string name="fingerprint_setup_successfully">Protection set. If you have trouble resetting it, reinstall the app.</string>
     <string name="lock_folder">Lock folder</string>
     <string name="unlock_folder">Unlock folder</string>
     <string name="lock_folder_notice">This protection works in this app only, it is not supposed to replace a real systemwide folder encryption.</string>
@@ -670,7 +636,6 @@
     <string name="time_remaining">Time remaining:\n%s</string>
     <string name="alarm_warning">Please make sure the alarm works properly before relying on it. It could misbehave due to system restrictions related to battery saving.</string>
     <string name="reminder_warning">Please make sure the reminders work properly before relying on them. Check your device battery and notification settings, if there is nothing blocking the reminders, or killing the app in the background.</string>
-    <string name="notifications_disabled">Notifications of this application are disabled. Please go in your device settings for enabling them.</string>
 
     <!-- Alarms -->
     <string name="alarm">Alarm</string>
@@ -679,7 +644,7 @@
     <string name="no_reminder">No reminder</string>
     <string name="at_start">At start</string>
     <string name="system_sounds">System sounds</string>
-    <string name="your_sounds">Your sounds</string>
+    <string name="your_sounds">Sounds</string>
     <string name="add_new_sound">Add a new sound</string>
     <string name="no_sound">No sound</string>
     <string name="during_day_at_hh_mm">During the day at hh:mm</string>
@@ -687,9 +652,6 @@
 
     <!-- Settings -->
     <string name="settings">Settings</string>
-    <string name="purchase_simple_thank_you">Purchase Fossify Thank You</string>
-    <string name="requires_fossify_thank_you">Requires Fossify Thank You</string>
-    <string name="enables_more_customization">Enables more customization</string>
     <string name="general_settings">General</string>
     <string name="color_customization">Look &amp; feel</string>
     <string name="customize_colors">Customize appearance</string>
@@ -714,7 +676,7 @@
     <string name="password_protect_whole_app">Password protect the whole application</string>
     <string name="password_protect_file_deletion">Password protect file deletion and moving</string>
     <string name="keep_last_modified">Keep old last-modified value at file operations</string>
-    <string name="show_info_bubble">Show an info bubble at scrolling items by scrollbar dragging</string>
+    <string name="show_info_bubble">Show letter while dragging the scrollbar</string>
     <string name="prevent_phone_from_sleeping">Prevent phone from sleeping while the app is in foreground</string>
     <string name="skip_delete_confirmation">Always skip delete confirmation dialog</string>
     <string name="enable_pull_to_refresh">Enable pull-to-refresh from the top</string>
@@ -732,8 +694,8 @@
     <string name="force_portrait_mode">Force portrait mode</string>
     <string name="export_settings">Export settings</string>
     <string name="import_settings">Import settings</string>
-    <string name="settings_exported_successfully">Settings exported successfully</string>
-    <string name="settings_imported_successfully">Settings imported successfully</string>
+    <string name="settings_exported_successfully">Settings exported</string>
+    <string name="settings_imported_successfully">Settings imported</string>
     <string name="start_name_with_surname">Start name with surname</string>
     <string name="clear_cache">Clear cache</string>
     <string name="show_call_confirmation_dialog">Show a call confirmation dialog before initiating a call</string>
@@ -765,7 +727,7 @@
     <string name="excluded">(excluded)</string>
     <string name="manage_excluded_folders">Manage excluded folders</string>
     <string name="remove_all">Remove all</string>
-    <string name="remove_all_description">Remove all folders from the list of excluded? This will not delete the folders.</string>
+    <string name="remove_all_description">Remove all folders from the excluded list? The folders themselves won\'t be deleted.</string>
     <string name="temporarily_show_excluded">Temporarily show excluded</string>
     <string name="stop_showing_excluded">Stop showing excluded</string>
 
@@ -774,7 +736,7 @@
     <string name="default_tab_to_open">Tab to open at app start</string>
     <string name="contacts_tab">Contacts</string>
     <string name="favorites_tab">Favorites</string>
-    <string name="call_history_tab">Call History</string>
+    <string name="call_history_tab">Call history</string>
     <string name="groups_tab">Groups</string>
     <string name="last_used_tab">Last used one</string>
     <string name="files_tab">Files</string>
@@ -784,9 +746,9 @@
     <string name="restore_this_file">Restore this file</string>
     <string name="restore_selected_files">Restore selected files</string>
     <string name="restore_all_files">Restore all files</string>
-    <string name="recycle_bin_emptied">The recycle bin has been emptied successfully</string>
-    <string name="files_restored_successfully">Files have been restored successfully</string>
-    <string name="empty_recycle_bin_confirmation">Are you sure you want to empty the recycle bin? The files will be permanently lost.</string>
+    <string name="recycle_bin_emptied">Recycle bin emptied</string>
+    <string name="files_restored_successfully">Files restored</string>
+    <string name="empty_recycle_bin_confirmation">Empty the recycle bin? The files will be deleted permanently.</string>
     <string name="recycle_bin_empty">The recycle bin is empty</string>
     <string name="moving_recycle_bin_items_disabled">Moving recycle bin items is disabled. Please use Restore.</string>
     <string name="show_the_recycle_bin">Show the recycle bin</string>
@@ -802,8 +764,8 @@
     <!-- Import / Export -->
     <string name="importing">Importing…</string>
     <string name="exporting">Exporting…</string>
-    <string name="importing_successful">Importing successful</string>
-    <string name="exporting_successful">Exporting successful</string>
+    <string name="importing_successful">Import complete</string>
+    <string name="exporting_successful">Export complete</string>
     <string name="importing_failed">Importing failed</string>
     <string name="exporting_failed">Exporting failed</string>
     <string name="importing_some_entries_failed">Importing some entries failed</string>
@@ -897,37 +859,11 @@
     <string name="website">Website</string>
     <string name="website_label">For the source codes visit</string>
     <string name="email_label">Send your feedback or suggestions to</string>
-    <string name="known_issues">Known issues</string>
-    <string name="more_fossify_apps">More Fossify apps</string>
-    <string name="invite_friends">Invite friends</string>
-    <string name="share_text">Hey, come check out %1$s at %2$s</string>
-    <string name="invite_via">Invite via</string>
-    <string name="rate_this_app">Rate this app</string>
-    <string name="rate_app_prompt">Enjoying the app? Please rate it on Google Play.</string>
-    <string name="donate">Donate</string>
     <string name="follow_us">Follow us</string>
-    <string name="copyright">v %1$s\nCopyright © Fossify %2$d</string>
-    <string name="support">Support</string>
-    <string name="help_us">Help us</string>
-    <string name="social">Social</string>
     <string name="other">Other</string>
-    <string name="privacy_policy">Privacy policy</string>
-    <string name="version_placeholder">Version %s</string>
-    <string name="hello">Hello :)</string>
-    <string name="about_footer">Made with &#10084;&#65039; in Slovakia</string>
     <string name="additional_info">Additional info</string>
-    <string name="app_version">App version: %s</string>
-    <string name="device_os">Device OS: %s</string>
-    <string name="donate_short">Enjoying Fossify? Support the development of our ad-free apps by purchasing &lt;a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou"&gt;Fossify Thank You&lt;/a&gt;. It\'ll also enable custom fonts and shared customization across Fossify apps. Thank you for your support!</string>
-    <string name="donation_prompt">If you enjoy using this app, please consider supporting Fossify\'s development.</string>
-    <string name="purchase">Purchase</string>
-    <string name="update_thank_you">Please update Fossify Thank You to the latest version</string>
-    <string name="before_asking_question_read_faq">Before you ask a question, please check the app settings and read the Frequently Asked Questions first. Maybe the solution is there.</string>
-    <string name="make_sure_latest">Also make sure that you are using the latest app version.</string>
     <string name="read_it">Read it</string>
-    <string name="read_faq">Read FAQ</string>
     <string name="thank_you">Thank you</string>
-    <string name="all_fossify_apps">All Fossify apps</string>
 
     <!-- New app (do not translate anything on the 4th line) -->
     <string name="new_app">
@@ -960,160 +896,29 @@
     <string name="sms_messenger_short">SMS Messenger</string>
     <string name="thank_you_short">Thank You</string>
     <string name="voice_recorder_short">Voice Recorder</string>
-    <string name="sideloaded_app">
-        <![CDATA[
-            It looks like your app version is corrupt. Please download the original version <a href="%s">here</a>.
-        ]]>
-    </string>
 
     <!-- Donations -->
-    <string name="donate_to_fossify">Donate to Fossify</string>
-    <string name="platforms">Platforms</string>
-    <string name="little_to_no_fee">Little to no fee</string>
-    <string name="fee_up_to_pct">Up to %1$d%% fee</string>
-    <string name="cryptocurrency">Cryptocurrency</string>
 
     <!-- Feature removal -->
     <string name="badge_deprecated">(deprecated)</string>
     <string name="label_with_badge">%1$s %2$s</string>
 
-    <!-- FAQ -->
-    <string name="frequently_asked_questions">Frequently asked questions</string>
-    <string name="before_asking_question">Before you ask a question, please first read the</string>
-    <string name="faq_1_title_commons">How come I don\'t see this apps widget on the list of widgets?</string>
-    <string name="faq_1_text_commons">It is most likely because you moved the app on an SD card. There is an Android system limitation which hides the given app widgets
-        in that case. The only solution is to move the app back onto the Internal Storage via your device settings.</string>
-    <string name="faq_2_title_commons">I want to support you, but I cannot donate money. Is there anything else I can do?</string>
-    <string name="faq_2_text_commons">
-        <![CDATA[
-            Yes, of course. You can spread the word about the apps or give good feedback and ratings. You can also help by translating the apps in a new language, or just update some existing translations.
-            The guide to translating is at <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">this website</a>, or just contact us at <a href="mailto:hello@fossify.org">hello@fossify.org</a> if you have any questions.
-        ]]>
-    </string>
-    <string name="faq_3_title_commons">I deleted some files by mistake, how can I recover them?</string>
-    <string name="faq_3_text_commons">Sadly, you cannot. Files are deleted instantly after the confirmation dialog, there is no trashbin available.</string>
-    <string name="faq_4_title_commons">I don\'t like the widget colors, can I change them?</string>
-    <string name="faq_4_text_commons">Yep, as you drag a widget on your home screen a widget config screen appears. You will see colored squares at the bottom left corner, just press them to pick a new color. You can use the slider for adjusting the alpha too.</string>
-    <string name="faq_5_title_commons">Can I somehow restore deleted files?</string>
-    <string name="faq_5_text_commons">If they were really deleted, you cannot recover them. However, the recycle bin is enabled by default and moves files into the bin instead of deleting them immediately.</string>
-    <string name="faq_6_title_commons">The app launcher icon disappeared. What can I do?</string>
-    <string name="faq_6_text_commons">This issue arises when your launcher does not fully support icon customization. Attempt launching the app through Google Play or a widget, if accessible.
-        After launching, restore the default green icon color #106D1F. In extreme cases, reinstalling the app may be necessary.</string>
-    <string name="faq_7_title_commons">The money has been deducted from my bank account, but I cannot download the app. What can I do?</string>
-    <string name="faq_7_text_commons">Payments are fully handled by Google, their system glitches from time to time. Just clear your Google Play app cache and restart your device, then retry downloading it.</string>
-    <string name="faq_9_title_commons">How can I select multiple items at once?</string>
-    <string name="faq_9_text_commons">There are multiple ways of doing that. The first one is starting the selection mode by long pressing one item, then short clicking on others to select them. The second way is similar to selecting items on PCs with a mouse,
-        just start the selection mode by long pressing one item, then with your finger still down drag it across other items for selecting. The third way of selecting multiple items is long pressing one item, then long pressing another one and everything in between gets selected. If you
-        want to select all items, just long press one item, then click at the selected item counter at the top left corner. That will select or unselect all everything.</string>
-    <string name="faq_10_title_commons">I have purchased the app, but I cannot download it on another device.</string>
-    <string name="faq_10_text_commons">Try clearing your Google Play app cache and restarting your device. It is some Google Play glitch, not really related to the app itself.</string>
 
-    <!-- Contributors -->
-    <string name="contributors">Contributors</string>
-    <string name="translation">Translation</string>
-    <string name="development">Development</string>
-    <string name="other_help">Other help</string>
-    <string name="contributors_label">
-        <![CDATA[
-            This list contains everyone that noticeably helped any app within the Fossify suite, not only this one. Translations are handled by volunteers,
-            let us know if you want to help too. The guide to translating is at <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">this website</a>, or just contact us at <a href="mailto:hello@fossify.org">hello@fossify.org</a> if you have any questions.
-            Thanks to all contributors and other supporters!
-        ]]>
-    </string>
 
-    <string name="translation_arabic">Arabic</string>
-    <string name="translation_azerbaijani">Azerbaijani</string>
     <string name="translation_belarusian">Belarusan</string>
-    <string name="translation_bengali">Bengali</string>
     <string name="translation_breton">Breton</string>
     <string name="translation_bulgarian">Bulgarian</string>
     <string name="translation_central_kurdish">Central Kurdish</string>
-    <string name="translation_catalan">Catalan</string>
     <string name="translation_chuvash">Chuvash</string>
-    <string name="translation_czech">Czech</string>
     <string name="translation_esperanto">Esperanto</string>
-    <string name="translation_welsh">Welsh</string>
-    <string name="translation_danish">Danish</string>
     <string name="translation_english">English</string>
-    <string name="translation_german">German</string>
-    <string name="translation_greek">Greek</string>
-    <string name="translation_spanish">Spanish</string>
-    <string name="translation_basque">Basque</string>
-    <string name="translation_persian">Persian</string>
-    <string name="translation_finnish">Finnish</string>
-    <string name="translation_french">French</string>
-    <string name="translation_galician">Galician</string>
     <string name="translation_gujarati">Gujarati</string>
-    <string name="translation_hindi">Hindi</string>
-    <string name="translation_croatian">Croatian</string>
-    <string name="translation_hungarian">Hungarian</string>
-    <string name="translation_indonesian">Indonesian</string>
-    <string name="translation_italian">Italian</string>
-    <string name="translation_hebrew">Hebrew</string>
-    <string name="translation_japanese">Japanese</string>
     <string name="translation_kabyle">Kabyle</string>
-    <string name="translation_korean">Korean</string>
     <string name="translation_latvian">Latvian</string>
-    <string name="translation_lithuanian">Lithuanian</string>
-    <string name="translation_nepali">Nepali</string>
-    <string name="translation_norwegian">Norwegian</string>
-    <string name="translation_dutch">Dutch</string>
-    <string name="translation_polish">Polish</string>
-    <string name="translation_portuguese">Portuguese</string>
-    <string name="translation_romanian">Romanian</string>
-    <string name="translation_russian">Russian</string>
-    <string name="translation_slovak">Slovak</string>
-    <string name="translation_slovenian">Slovenian</string>
     <string name="translation_serbian">Serbian</string>
-    <string name="translation_swedish">Swedish</string>
-    <string name="translation_tamil">Tamil</string>
-    <string name="translation_turkish">Turkish</string>
-    <string name="translation_ukrainian">Ukrainian</string>
     <string name="translation_vietnamese">Vietnamese</string>
-    <string name="translation_chinese_hk">Chinese (Hong Kong)</string>
-    <string name="translation_chinese_cn">Chinese (Simplified)</string>
-    <string name="translation_chinese_tw">Chinese (Traditional)</string>
 
     <!-- License -->
-    <string name="third_party_licences">Third-party licences</string>
-    <string name="kotlin_title">Kotlin (programming language)</string>
-    <string name="subsampling_title">Subsampling Scale Image View (zoomable imageviews)</string>
-    <string name="glide_title">Glide (image loading and caching)</string>
-    <string name="picasso_title">Picasso (image loading and caching)</string>
-    <string name="cropper_title">Android Image Cropper (image crop and rotate)</string>
-    <string name="rtl_viewpager_title">RtlViewPager (right to left swiping)</string>
-    <string name="joda_title">Joda-Time (Java date replacement)</string>
-    <string name="stetho_title">Stetho (debugging databases)</string>
-    <string name="otto_title">Otto (event bus)</string>
-    <string name="photoview_title">PhotoView (zoomable GIFs)</string>
-    <string name="pattern_title">PatternLockView (pattern protection)</string>
-    <string name="reprint_title">Reprint (fingerprint protection)</string>
-    <string name="gif_drawable_title">Gif Drawable (loading GIFs)</string>
-    <string name="autofittextview_title">AutoFitTextView (resizing text)</string>
-    <string name="robolectric_title">Robolectric (testing framework)</string>
-    <string name="espresso_title">Espresso (testing helper)</string>
-    <string name="gson_title">Gson (JSON parser)</string>
-    <string name="leak_canary_title">Leak Canary (memory leak detector)</string>
-    <string name="number_picker_title">Number Picker (customizable number picker)</string>
-    <string name="exoplayer_title">ExoPlayer (video player)</string>
-    <string name="sanselan_title">Apache Sanselan (reading image metadata)</string>
-    <string name="filters_title">Android Photo Filters (image filters)</string>
-    <string name="gesture_views_title">Gesture Views (zoomable images)</string>
-    <string name="indicator_fast_scroll_title">Indicator Fast Scroll (letters on scrollbar)</string>
-    <string name="event_bus_title">Event Bus (communication within the app)</string>
-    <string name="audio_record_view_title">Audio Record View (audio visualization)</string>
-    <string name="sms_mms_title">SMS MMS (SMS and MMS handling)</string>
-    <string name="apng_title">APNG Android (animated WebP support)</string>
-    <string name="pdf_view_pager_title">PDFViewPager (PDF viewer)</string>
-    <string name="pdf_viewer_title">Android PdfViewer (PDF viewer)</string>
-    <string name="m3u_parser_title">M3U Parser (m3u playlist file handling)</string>
-    <string name="android_lame_title">AndroidLame (mp3 encoder)</string>
-    <string name="zip4j_title">Zip4j (ZIP compression and decompression)</string>
-    <string name="evalex_title">EvalEx (math expression evaluation)</string>
-    <string name="mammoth_title">Mammoth (DOCX converter)</string>
-    <string name="commonmark_title">CommonMark (Markdown parser)</string>
-    <string name="jsoup_title">jsoup (HTML parser)</string>
-    <string name="commons_csv_title">Apache Commons CSV (CSV parser)</string>
 
     <!-- Trial -->
     <string name="trial_expired">Trial expired</string>
@@ -1128,8 +933,96 @@
     </plurals>
 
     <!-- Google Play listing -->
-    <string name="pro_app_refund">Don\'t forget that if you uninstall any paid app within 2 hours, you will automatically be refunded. If you want a refund anytime later, just contact us at hello@fossify.org and you will get it. That makes it easy to try it out :)</string>
 
     <!-- Description of our developer profile on Google Play, it can have max 140 characters -->
     <string name="developer_description">A group of simple, open source Android apps with customizable widgets, without ads and unnecessary permissions.</string>
+
+    <!-- Ardoise -->
+    <string name="appearance">Appearance</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_mode_auto">Automatic</string>
+    <string name="theme_mode_dark">Dark</string>
+    <string name="theme_mode_light">Light</string>
+    <string name="accent_color">Accent color</string>
+    <string name="accent_wallpaper">Wallpaper</string>
+    <string name="accent_mint">Mint</string>
+    <string name="accent_ocean">Ocean</string>
+    <string name="accent_lavender">Lavender</string>
+    <string name="accent_coral">Coral</string>
+    <string name="accent_amber">Amber</string>
+    <string name="appearance_footer">Text size, animations and haptic feedback follow your phone settings.</string>
+    <string name="open_system_display_settings">Open display settings</string>
+    <string name="close_sheet">Close sheet</string>
+    <string name="clear">Clear</string>
+    <string name="clear_search">Clear search</string>
+    <string name="reorder">Reorder</string>
+    <string name="status_success">Done</string>
+    <string name="status_warning">Warning</string>
+    <string name="status_error">Error</string>
+    <string name="status_info">Information</string>
+    <string name="loading_progress">Loading</string>
+    <string name="field_optional">%s (optional)</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete_this_item_question">Delete this item?</string>
+    <string name="delete_item_question">Delete \"%s\"?</string>
+    <string name="delete_consequence">This can\'t be undone.</string>
+    <string name="apply">Apply</string>
+    <string name="choose">Choose</string>
+    <string name="create">Create</string>
+    <string name="export_action">Export</string>
+    <string name="continue_action">Continue</string>
+    <string name="unlock">Unlock</string>
+    <string name="pin_clear">Clear PIN</string>
+    <string name="pin_confirm">Confirm PIN</string>
+    <string name="color_hex_description">Color %s</string>
+    <string name="copy_color_code">Copy color code</string>
+    <string name="select_item">Select</string>
+    <string name="channel_file_operations">File operations</string>
+    <string name="app_shortcuts">Shortcuts</string>
+    <string name="open_settings">Open settings</string>
+    <string name="error_file_access">Couldn\'t access this file. Check that the app is allowed to use it.</string>
+    <string name="error_storage_full">There isn\'t enough space on the device. Free up some space and try again.</string>
+    <string name="error_try_again">Couldn\'t finish this action. Try again.</string>
+    <string name="item_deleted">\"%s\" deleted</string>
+    <string name="items_deleted">%d items deleted</string>
+    <string name="not_now">Not now</string>
+    <string name="error_enter_file_name">Enter a file name</string>
+    <string name="error_enter_folder_name">Enter a folder name</string>
+    <string name="error_enter_value">Enter a value</string>
+    <string name="error_enter_extension">Enter an extension</string>
+    <string name="error_remove_invalid_characters">Remove these characters: / \\ : * ? \" &lt; &gt; |</string>
+    <string name="error_unsupported_file_format">This file format isn\'t supported</string>
+    <string name="error_copy_files">Couldn\'t copy the files. Check the destination and try again.</string>
+    <string name="error_import">Couldn\'t import this file. Check that it\'s an export from the app and try again.</string>
+    <string name="error_export">Couldn\'t export. Choose another location and try again.</string>
+    <string name="error_no_app_to_open">No app on this phone can open this</string>
+    <string name="choose_destination">Choose a destination…</string>
+    <string name="access_storage_rationale">Allow access to all files so the app can manage them.</string>
+    <string name="permission_notifications_reminders">Turn on notifications to get your reminders.</string>
+    <string name="permission_full_screen_notifications_reminders">Turn on full-screen notifications so you don\'t miss reminders.</string>
+    <string name="permission_notifications_files">Turn on notifications to follow the progress of file operations.</string>
+    <string name="permission_notifications_music_player">Turn on notifications to play music.</string>
+    <string name="permission_notifications_voice_recorder">Turn on notifications to record audio.</string>
+    <string name="permission_notifications_incoming_calls">Turn on notifications to see incoming calls.</string>
+    <string name="permission_full_screen_notifications_incoming_calls">Turn on full-screen notifications so you don\'t miss calls.</string>
+    <string name="permission_notifications_incoming_messages">Turn on notifications to see new messages.</string>
+    <string name="permission_alarm_scheduled_messages">Allow alarms and reminders to send scheduled messages.</string>
+    <string name="permission_alarm_sleep_timer">Allow alarms and reminders to use the sleep timer.</string>
+    <string name="permission_location">Allow location access to use this feature.</string>
+    <string name="notifications_off">Notifications are off. Turn them on in settings to get them.</string>
+    <string name="phone_call_permission_needed">Allow the app to make calls in settings.</string>
+    <string name="initial_permission_allow">Allow</string>
+    <string name="initial_permission_skip">Skip</string>
+    <string name="initial_permission_progress">%1$d of %2$d</string>
+    <!-- Credits and licenses: the texts are in the :credits module (klaver_credits_*), these are aliases -->
+    <string name="credits_and_licenses" translatable="false">@string/klaver_credits_title</string>
+    <string name="credits_free_software" translatable="false">@string/klaver_credits_free_software</string>
+    <string name="credits_read_full_text" translatable="false">@string/klaver_credits_read_full_text</string>
+    <string name="credits_source_code" translatable="false">@string/klaver_credits_source_code</string>
+    <string name="credits_components" translatable="false">@string/klaver_credits_components</string>
+    <string name="credits_notice" translatable="false">@string/klaver_credits_notice</string>
+    <string name="credits_author" translatable="false">@string/klaver_credits_author</string>
+    <string name="credits_license" translatable="false">@string/klaver_credits_license</string>
 </resources>

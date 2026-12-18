@@ -1,5 +1,8 @@
 package com.klaver.commons.views.bottomactionmenu
 
+import android.view.animation.AnimationUtils
+import com.klaver.commons.helpers.CONTROL_ANIMATION_DURATION
+import com.klaver.commons.helpers.SHORT_ANIMATION_DURATION
 import android.animation.Animator
 import android.animation.AnimatorListenerAdapter
 import android.animation.TimeInterpolator
@@ -12,7 +15,6 @@ import android.view.ViewPropertyAnimator
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.annotation.IdRes
-import com.google.android.material.animation.AnimationUtils
 import com.klaver.commons.R
 import com.klaver.commons.extensions.applyColorFilter
 import com.klaver.commons.extensions.beVisibleIf
@@ -22,8 +24,9 @@ import com.klaver.commons.helpers.isRPlus
 
 class BottomActionMenuView : LinearLayout {
     companion object {
-        private const val ENTER_ANIMATION_DURATION = 225
-        private const val EXIT_ANIMATION_DURATION = 175
+        // Ardoise : un contrôle entre en 250 ms (courbe d'entrée) et sort en 150 ms (courbe de sortie)
+        private const val ENTER_ANIMATION_DURATION = CONTROL_ANIMATION_DURATION
+        private const val EXIT_ANIMATION_DURATION = SHORT_ANIMATION_DURATION
     }
 
     constructor(context: Context) : super(context)
@@ -67,7 +70,8 @@ class BottomActionMenuView : LinearLayout {
             it.cancel()
             clearAnimation()
         }
-        animateChildTo(0, ENTER_ANIMATION_DURATION.toLong(), AnimationUtils.LINEAR_OUT_SLOW_IN_INTERPOLATOR, true)
+        val interpolator = AnimationUtils.loadInterpolator(context, R.interpolator.ardoise_decelerate)
+        animateChildTo(0, ENTER_ANIMATION_DURATION, interpolator, true)
     }
 
     private fun slideDownToGone() {
@@ -77,8 +81,8 @@ class BottomActionMenuView : LinearLayout {
         }
         animateChildTo(
             height + (layoutParams as MarginLayoutParams).bottomMargin,
-            EXIT_ANIMATION_DURATION.toLong(),
-            AnimationUtils.FAST_OUT_LINEAR_IN_INTERPOLATOR
+            EXIT_ANIMATION_DURATION,
+            AnimationUtils.loadInterpolator(context, R.interpolator.ardoise_accelerate)
         )
     }
 

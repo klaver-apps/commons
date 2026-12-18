@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : jetons de couleur, thème sombre (source : design-system/tokens.json).
+    Le suffixe _hc donne la valeur du thème contrasté (dark-hc), appliqué à l'exécution quand
+    UiModeManager.getContrast() >= 0.5 (Android n'a pas de qualificatif de ressource pour le contraste).
+    Les surfaces, textes et statuts sont fixes ; seuls les rôles d'accent suivent le téléphone ou le choix de l'app.
+-->
+<resources>
+    <color name="ardoise_bg">#111113</color>
+    <color name="ardoise_bg_hc">#000000</color>
+    <color name="ardoise_surface">#1B1B1F</color>
+    <color name="ardoise_surface_hc">#0E0E10</color>
+    <color name="ardoise_surface_raised">#242429</color>
+    <color name="ardoise_surface_raised_hc">#18181B</color>
+    <color name="ardoise_surface_high">#2E2E34</color>
+    <color name="ardoise_surface_high_hc">#232328</color>
+    <color name="ardoise_surface_edge">#00000000</color>
+    <color name="ardoise_surface_edge_hc">#8A8A94</color>
+    <color name="ardoise_bar">#E626262B</color>
+    <color name="ardoise_bar_hc">#0E0E10</color>
+    <!-- Bureau (app Linux) : fond du menu de navigation à gauche, fond de la barre des onglets, lavis de survol -->
+    <color name="ardoise_surface_nav">#18181B</color>
+    <color name="ardoise_surface_nav_hc">#000000</color>
+    <color name="ardoise_surface_tabs">#141417</color>
+    <color name="ardoise_surface_tabs_hc">#000000</color>
+    <color name="ardoise_hover">#14F5F5F7</color>
+    <color name="ardoise_hover_hc">#1AFFFFFF</color>
+    <color name="ardoise_line">#323238</color>
+    <color name="ardoise_line_hc">#8A8A94</color>
+    <color name="ardoise_line_strong">#7A7A84</color>
+    <color name="ardoise_line_strong_hc">#C4C4CC</color>
+    <color name="ardoise_ink">#F5F5F7</color>
+    <color name="ardoise_ink_hc">#FFFFFF</color>
+    <color name="ardoise_ink_secondary">#B4B4BD</color>
+    <color name="ardoise_ink_secondary_hc">#DCDCE2</color>
+    <color name="ardoise_ink_tertiary">#787882</color>
+    <color name="ardoise_ink_tertiary_hc">#A8A8B0</color>
+    <color name="ardoise_success">#7BD88F</color>
+    <color name="ardoise_success_hc">#A3F0B3</color>
+    <color name="ardoise_danger">#FF8A80</color>
+    <color name="ardoise_danger_hc">#FFB0A8</color>
+    <color name="ardoise_on_danger">#2D0605</color>
+    <color name="ardoise_on_danger_hc">#200303</color>
+    <color name="ardoise_danger_soft">#401816</color>
+    <color name="ardoise_danger_soft_hc">#3A0F0C</color>
+    <color name="ardoise_on_danger_soft">#FFC2BC</color>
+    <color name="ardoise_on_danger_soft_hc">#FFD9D5</color>
+    <color name="ardoise_warning">#FFC552</color>
+    <color name="ardoise_warning_hc">#FFD77F</color>
+    <color name="ardoise_warning_soft">#3A2A0A</color>
+    <color name="ardoise_warning_soft_hc">#33250A</color>
+    <color name="ardoise_on_warning_soft">#FFE0A3</color>
+    <color name="ardoise_on_warning_soft_hc">#FFECC4</color>
+    <color name="ardoise_inverse_surface">#E9E9EE</color>
+    <color name="ardoise_inverse_surface_hc">#FFFFFF</color>
+    <color name="ardoise_inverse_ink">#141417</color>
+    <color name="ardoise_inverse_ink_hc">#000000</color>
+    <color name="ardoise_scrim">#A6000000</color>
+    <color name="ardoise_scrim_hc">#CC000000</color>
+
+    <!-- Alias (mêmes valeurs que leur jeton source) -->
+    <color name="ardoise_placeholder">@color/ardoise_ink_secondary</color>
+    <color name="ardoise_placeholder_hc">@color/ardoise_ink_secondary_hc</color>
+
+    <!-- Accent par défaut : rôles du schéma dynamique du téléphone (Material You, fond d'écran) -->
+    <color name="ardoise_accent">@android:color/system_primary_dark</color>
+    <color name="ardoise_on_accent">@android:color/system_on_primary_dark</color>
+    <color name="ardoise_accent_soft">@android:color/system_secondary_container_dark</color>
+    <color name="ardoise_on_accent_soft">@android:color/system_on_secondary_container_dark</color>
+    <color name="ardoise_inverse_accent">@android:color/system_primary_light</color>
+    <color name="ardoise_link">@color/ardoise_accent</color>
+    <color name="ardoise_focus">@color/ardoise_accent</color>
+    <color name="ardoise_selection">@color/ardoise_accent_soft</color>
+
+    <!-- Préréglage « Menthe » : valeurs fixes du design system -->
+    <color name="ardoise_mint_accent">#5CE0B0</color>
+    <color name="ardoise_mint_accent_hc">#86F2CC</color>
+    <color name="ardoise_mint_on_accent">#042A1D</color>
+    <color name="ardoise_mint_on_accent_hc">#00170E</color>
+    <color name="ardoise_mint_accent_soft">#153D30</color>
+    <color name="ardoise_mint_accent_soft_hc">#0D3326</color>
+    <color name="ardoise_mint_on_accent_soft">#A6F5D6</color>
+    <color name="ardoise_mint_on_accent_soft_hc">#CBFFEB</color>
+    <color name="ardoise_mint_inverse_accent">#006B4A</color>
+    <color name="ardoise_mint_inverse_accent_hc">#00553A</color>
+
+    <!-- Préréglages Océan, Lavande, Corail, Ambre : rôles générés depuis leur couleur source
+         (ardoise_seed_*) par SchemeTonalSpot, contraste 0 (standard) ou 1.0 (_hc), comme le système. -->
+    <color name="ardoise_ocean_accent">#ABC7FF</color>
+    <color name="ardoise_ocean_on_accent">#0C305F</color>
+    <color name="ardoise_ocean_accent_soft">#3E4759</color>
+    <color name="ardoise_ocean_on_accent_soft">#DAE2F9</color>
+    <color name="ardoise_ocean_inverse_accent">#425E91</color>
+    <color name="ardoise_ocean_accent_hc">#EBF0FF</color>
+    <color name="ardoise_ocean_on_accent_hc">#000000</color>
+    <color name="ardoise_ocean_accent_soft_hc">#BAC2D8</color>
+    <color name="ardoise_ocean_on_accent_soft_hc">#030B1A</color>
+    <color name="ardoise_ocean_inverse_accent_hc">#2A4879</color>
+    <color name="ardoise_lavender_accent">#CFBDFE</color>
+    <color name="ardoise_lavender_on_accent">#36265D</color>
+    <color name="ardoise_lavender_accent_soft">#4A4458</color>
+    <color name="ardoise_lavender_on_accent_soft">#E8DEF8</color>
+    <color name="ardoise_lavender_inverse_accent">#65558F</color>
+    <color name="ardoise_lavender_accent_hc">#F5EDFF</color>
+    <color name="ardoise_lavender_on_accent_hc">#000000</color>
+    <color name="ardoise_lavender_accent_soft_hc">#C8BFD7</color>
+    <color name="ardoise_lavender_on_accent_soft_hc">#0D081A</color>
+    <color name="ardoise_lavender_inverse_accent_hc">#4E3F77</color>
+    <color name="ardoise_coral_accent">#FFB4AB</color>
+    <color name="ardoise_coral_on_accent">#561E19</color>
+    <color name="ardoise_coral_accent_soft">#5D3F3C</color>
+    <color name="ardoise_coral_on_accent_soft">#FFDAD6</color>
+    <color name="ardoise_coral_inverse_accent">#904A43</color>
+    <color name="ardoise_coral_accent_hc">#FFECE9</color>
+    <color name="ardoise_coral_on_accent_hc">#000000</color>
+    <color name="ardoise_coral_accent_soft_hc">#E3B9B4</color>
+    <color name="ardoise_coral_on_accent_soft_hc">#190605</color>
+    <color name="ardoise_coral_inverse_accent_hc">#74352F</color>
+    <color name="ardoise_amber_accent">#F2BE6E</color>
+    <color name="ardoise_amber_on_accent">#442C00</color>
+    <color name="ardoise_amber_accent_soft">#55442A</color>
+    <color name="ardoise_amber_on_accent_soft">#F9DEBB</color>
+    <color name="ardoise_amber_inverse_accent">#7E570F</color>
+    <color name="ardoise_amber_accent_hc">#FFEDD9</color>
+    <color name="ardoise_amber_on_accent_hc">#000000</color>
+    <color name="ardoise_amber_accent_soft_hc">#D8BF9D</color>
+    <color name="ardoise_amber_on_accent_soft_hc">#130900</color>
+    <color name="ardoise_amber_inverse_accent_hc">#634100</color>
+
+    <!-- Calque d'appui (state-pressed 0,12) posé en ink -->
+    <color name="ardoise_state_pressed">#1FF5F5F7</color>
+    <color name="ardoise_state_pressed_hc">#1FFFFFFF</color>
+</resources>

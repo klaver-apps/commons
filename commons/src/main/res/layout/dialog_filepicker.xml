@@ -37,7 +37,7 @@
                 android:paddingStart="@dimen/activity_margin"
                 android:paddingEnd="@dimen/activity_margin"
                 android:text="@string/loading"
-                android:textSize="@dimen/bigger_text_size"
+                android:textAppearance="@style/TextAppearance.Ardoise.Body"
                 android:textStyle="italic" />
 
             <com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
@@ -71,7 +71,7 @@
                 android:layout_marginTop="@dimen/medium_margin"
                 android:padding="@dimen/activity_margin"
                 android:text="@string/favorites"
-                android:textSize="@dimen/bigger_text_size" />
+                android:textAppearance="@style/TextAppearance.Ardoise.Body" />
 
             <com.klaver.commons.views.MyRecyclerView
                 android:id="@+id/filepicker_favorites_list"
@@ -98,6 +98,7 @@
             android:layout_height="@dimen/fab_size"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:contentDescription="@string/favorites"
             android:src="@drawable/ic_star_vector" />
 
         <com.klaver.commons.views.MyFloatingActionButton
@@ -106,6 +107,7 @@
             android:layout_height="@dimen/fab_size"
             android:layout_marginEnd="@dimen/activity_margin"
             android:layout_marginBottom="@dimen/activity_margin"
+            android:contentDescription="@string/show_hidden_items"
             android:src="@drawable/ic_unhide_vector" />
 
     </LinearLayout>
@@ -116,6 +118,7 @@
         android:layout_height="@dimen/fab_size"
         android:layout_gravity="bottom|end"
         android:layout_margin="@dimen/activity_margin"
+        android:contentDescription="@string/create_new_folder"
         android:src="@drawable/ic_plus_vector"
         android:visibility="gone" />
 

@@ -1,0 +1,9 @@
+{
+  "uniqueId": "com.github.tibbi.reprint:*",
+  "name": "Reprint",
+  "developers": [{ "name": "AJ Alt, Tibor Kaputa" }],
+  "website": "https://github.com/tibbi/reprint",
+  "description": "Override: JitPack POMs without license. Apache 2.0 per LICENSE.txt of the repository. Notice: core/src/main/res/NOTICE of the repository at commit 2cb206415d (the fingerprint strings of the core aar come from the Android Open Source Project), which the aar does not contain (Apache 2.0, section 4(d)); verbatim up to the full Apache License 2.0 text it appends, shown with the license.",
+  "licenses": ["Apache-2.0"],
+  "notice": "notices/reprint.txt"
+}

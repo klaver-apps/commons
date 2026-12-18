@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise : forme d'onde (cinq barres arrondies, dessin propre à Ardoise, grille 960). Blanc, teinté à l'usage. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/ardoise_icon"
+    android:height="@dimen/ardoise_icon"
+    android:viewportWidth="960"
+    android:viewportHeight="960">
+    <group android:translateY="960">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M120,-560a40,40 0 0 1 80,0v160a40,40 0 0 1 -80,0Z M280,-680a40,40 0 0 1 80,0v400a40,40 0 0 1 -80,0Z M440,-800a40,40 0 0 1 80,0v640a40,40 0 0 1 -80,0Z M600,-720a40,40 0 0 1 80,0v480a40,40 0 0 1 -80,0Z M760,-600a40,40 0 0 1 80,0v240a40,40 0 0 1 -80,0Z" />
+    </group>
+</vector>

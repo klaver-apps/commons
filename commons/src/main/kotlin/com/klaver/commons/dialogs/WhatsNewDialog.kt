@@ -12,12 +12,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogProperties
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import com.klaver.commons.R
+import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.alert_dialog.*
 import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.settings.SettingsHorizontalDivider
@@ -33,9 +32,9 @@ class WhatsNewDialog(val activity: Activity, val releases: List<Release>) {
         view.whatsNewContent.text = getNewReleases()
 
         activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok, null)
+            .setPositiveButton(R.string.close, null)
             .apply {
-                activity.setupDialogStuff(view.root, this, R.string.whats_new, cancelOnTouchOutside = false)
+                activity.setupDialogStuff(view.root, this, R.string.whats_new)
             }
     }
 
@@ -65,10 +64,10 @@ fun WhatsNewAlertDialog(
             TextButton(onClick = {
                 alertDialogState.hide()
             }) {
-                Text(text = stringResource(id = R.string.ok))
+                Text(text = stringResource(id = R.string.close))
             }
         },
-        properties = DialogProperties(dismissOnBackPress = false, dismissOnClickOutside = false),
+        properties = DialogProperties(),
         containerColor = dialogContainerColor,
         shape = dialogShape,
         tonalElevation = dialogElevation,
@@ -77,8 +76,7 @@ fun WhatsNewAlertDialog(
             Text(
                 text = stringResource(id = R.string.whats_new),
                 color = dialogTextColor,
-                fontSize = 21.sp,
-                fontWeight = FontWeight.Bold,
+                style = SimpleTheme.typography.headlineSmall,
             )
         },
         text = {
@@ -92,7 +90,7 @@ fun WhatsNewAlertDialog(
                 Text(
                     text = stringResource(id = R.string.whats_new_disclaimer),
                     color = dialogTextColor.copy(alpha = 0.7f),
-                    fontSize = 12.sp
+                    style = SimpleTheme.typography.labelSmall
                 )
             }
         }

@@ -1,0 +1,7 @@
+{
+  "uniqueId": "org.freemarker:freemarker",
+  "description": "Pulled by ez-vcard. Adds the NOTICE of the Apache FreeMarker repository, which the jar does not contain (only META-INF/LICENSE, the Apache License); Apache 2.0, section 4(d). Verbatim at tag v2.3.34 (7926e977).",
+  "notice": {
+    "2.3.34": "notices/freemarker.txt"
+  }
+}

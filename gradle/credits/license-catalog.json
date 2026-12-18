@@ -1,0 +1,325 @@
+{
+  "_comment": "Accepted licenses of the components of Klaver apps (klaver-credits.gradle). id = SPDX id; text = licenses/<id>.txt; match = how POMs name the license (compared lowercase, punctuation ignored) or link to it (scheme, www and extension ignored); needsCopyright = the license text has no copyright line, so the component must ship one (notice); gplCompatible = false for a license a GPL app can't ship alone. Add a license here only after reading it.",
+  "nativeLibsReviewed": {
+    "androidx.graphics:graphics-path": "Native path iterator of AndroidX itself, built from AOSP sources under Apache 2.0; no other third-party library."
+  },
+  "licenses": {
+    "Apache-2.0": {
+      "name": "Apache License 2.0",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "match": {
+        "names": [
+          "Apache License, Version 2.0",
+          "Apache Software License, Version 2.0",
+          "The Apache License, Version 2.0",
+          "The Apache Software License, Version 2.0",
+          "Apache License Version 2.0",
+          "Apache License 2.0",
+          "Apache 2.0",
+          "Apache 2",
+          "Apache-2.0",
+          "Apache License v2.0",
+          "ASL 2.0",
+          "ASF 2.0"
+        ],
+        "urls": [
+          "http://www.apache.org/licenses/LICENSE-2.0",
+          "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "https://opensource.org/licenses/Apache-2.0",
+          "http://opensource.org/licenses/Apache-2.0",
+          "https://spdx.org/licenses/Apache-2.0.html",
+          "http://repository.jboss.org/licenses/apache-2.0.txt",
+          "https://github.com/google/dagger/blob/master/LICENSE.txt"
+        ]
+      }
+    },
+    "MIT": {
+      "name": "MIT License",
+      "url": "https://opensource.org/licenses/MIT",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "MIT",
+          "MIT License",
+          "The MIT License",
+          "The MIT License (MIT)",
+          "MIT-License"
+        ],
+        "urls": [
+          "http://opensource.org/licenses/MIT",
+          "https://opensource.org/license/mit",
+          "http://www.opensource.org/licenses/mit-license.php",
+          "https://spdx.org/licenses/MIT.html"
+        ]
+      }
+    },
+    "MIT-0": {
+      "name": "MIT No Attribution",
+      "url": "https://opensource.org/license/mit-0",
+      "match": {
+        "names": [
+          "MIT No Attribution",
+          "MIT-0",
+          "MIT No Attribution License"
+        ],
+        "urls": [
+          "https://spdx.org/licenses/MIT-0.html",
+          "https://github.com/aws/mit-0",
+          "https://opensource.org/licenses/MIT-0"
+        ]
+      }
+    },
+    "BSD-2-Clause": {
+      "name": "BSD 2-Clause License",
+      "url": "https://opensource.org/licenses/BSD-2-Clause",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "BSD 2-Clause License",
+          "Simplified BSD License",
+          "The BSD 2-Clause License",
+          "BSD-2-Clause",
+          "BSD 2-Clause"
+        ],
+        "urls": [
+          "http://opensource.org/licenses/BSD-2-Clause",
+          "http://www.opensource.org/licenses/bsd-license"
+        ]
+      }
+    },
+    "BSD-3-Clause": {
+      "name": "BSD 3-Clause License",
+      "url": "https://opensource.org/licenses/BSD-3-Clause",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "BSD 3-Clause License",
+          "New BSD License",
+          "The New BSD License",
+          "Modified BSD License",
+          "BSD-3-Clause",
+          "BSD 3-Clause",
+          "3-Clause BSD License"
+        ],
+        "urls": [
+          "http://opensource.org/licenses/BSD-3-Clause",
+          "https://spdx.org/licenses/BSD-3-Clause.html"
+        ]
+      }
+    },
+    "ISC": {
+      "name": "ISC License",
+      "url": "https://opensource.org/license/isc-license-txt",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "ISC License",
+          "ISC",
+          "The ISC License"
+        ],
+        "urls": [
+          "https://opensource.org/licenses/ISC",
+          "https://www.isc.org/licenses/",
+          "https://spdx.org/licenses/ISC.html"
+        ]
+      }
+    },
+    "BSL-1.0": {
+      "name": "Boost Software License 1.0",
+      "url": "https://www.boost.org/LICENSE_1_0.txt",
+      "match": {
+        "names": [
+          "Boost Software License 1.0",
+          "Boost Software License - Version 1.0",
+          "Boost Software License, Version 1.0",
+          "BSL-1.0"
+        ],
+        "urls": [
+          "http://www.boost.org/LICENSE_1_0.txt",
+          "https://opensource.org/licenses/BSL-1.0",
+          "https://spdx.org/licenses/BSL-1.0.html"
+        ]
+      }
+    },
+    "OFL-1.1": {
+      "name": "SIL Open Font License 1.1",
+      "url": "https://openfontlicense.org",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "SIL Open Font License 1.1",
+          "SIL Open Font License, Version 1.1",
+          "OFL-1.1"
+        ],
+        "urls": [
+          "https://scripts.sil.org/OFL",
+          "http://scripts.sil.org/OFL"
+        ]
+      }
+    },
+    "CC0-1.0": {
+      "name": "Creative Commons Zero v1.0 Universal",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "match": {
+        "names": [
+          "CC0",
+          "CC0 1.0 Universal",
+          "Creative Commons Zero v1.0 Universal",
+          "CC0-1.0",
+          "Public Domain, per Creative Commons CC0"
+        ],
+        "urls": [
+          "http://creativecommons.org/publicdomain/zero/1.0/",
+          "https://creativecommons.org/publicdomain/zero/1.0/legalcode"
+        ]
+      }
+    },
+    "GPL-3.0-only": {
+      "name": "GNU General Public License v3.0",
+      "url": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "match": {
+        "names": [
+          "GNU General Public License v3.0",
+          "GNU General Public License, Version 3",
+          "GPL-3.0",
+          "GPLv3",
+          "GNU GPL v3"
+        ],
+        "urls": [
+          "http://www.gnu.org/licenses/gpl-3.0",
+          "https://www.gnu.org/licenses/gpl-3.0.txt",
+          "http://www.gnu.org/licenses/gpl.txt"
+        ]
+      }
+    },
+    "LGPL-3.0-only": {
+      "name": "GNU Lesser General Public License v3.0",
+      "url": "https://www.gnu.org/licenses/lgpl-3.0.html",
+      "match": {
+        "names": [
+          "GNU Lesser General Public License v3.0",
+          "GNU Lesser General Public License, Version 3",
+          "LGPL-3.0",
+          "LGPLv3"
+        ],
+        "urls": [
+          "http://www.gnu.org/licenses/lgpl-3.0",
+          "https://www.gnu.org/licenses/lgpl-3.0.txt",
+          "http://www.gnu.org/licenses/lgpl.txt"
+        ]
+      }
+    },
+    "GPL-2.0-with-classpath-exception": {
+      "name": "GNU General Public License v2.0 with Classpath exception",
+      "url": "https://openjdk.org/legal/gplv2+ce.html",
+      "match": {
+        "names": [
+          "GNU General Public License, version 2, with the Classpath Exception",
+          "GPL2 w/ CPE",
+          "GPLv2 with Classpath Exception"
+        ],
+        "urls": [
+          "https://openjdk.java.net/legal/gplv2+ce.html",
+          "http://openjdk.java.net/legal/gplv2+ce.html"
+        ]
+      }
+    },
+    "GPL-3.0-or-later": {
+      "_comment": "The text of GPL-3.0-only: \"or later\" is a grant of the licensor (the notice of the work), not part of the text; Klaver apps take such code under v3. url: the SPDX page, so that a POM linking to the GNU page maps to GPL-3.0-only. No spelling that loses its \"or later\" once punctuation is ignored (GPLv3+ = GPLv3).",
+      "name": "GNU General Public License v3.0 or later",
+      "url": "https://spdx.org/licenses/GPL-3.0-or-later.html",
+      "text": "GPL-3.0-only.txt",
+      "match": {
+        "names": [
+          "GNU General Public License v3.0 or later",
+          "GNU General Public License, Version 3 or later",
+          "GPL-3.0-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "LGPL-2.0-or-later": {
+      "_comment": "Text: https://www.gnu.org/licenses/old-licenses/lgpl-2.0.txt (GNU Library General Public License, version 2). GPL-compatible: its section 3 lets the code be used under the GNU GPL v2 or later. url: the SPDX page, so that a POM naming LGPL 2.0 without \"or later\" fails instead of being mapped here.",
+      "name": "GNU Library General Public License v2 or later",
+      "url": "https://spdx.org/licenses/LGPL-2.0-or-later.html",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "GNU Library General Public License v2 or later",
+          "LGPL-2.0-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "LGPL-2.1-or-later": {
+      "_comment": "Text: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt (GNU Lesser General Public License, version 2.1). GPL-compatible: its section 3 lets the code be used under the GNU GPL v2 or later. url: the SPDX page, so that a POM naming LGPL 2.1 without \"or later\" fails instead of being mapped here.",
+      "name": "GNU Lesser General Public License v2.1 or later",
+      "url": "https://spdx.org/licenses/LGPL-2.1-or-later.html",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "GNU Lesser General Public License v2.1 or later",
+          "LGPL-2.1-or-later"
+        ],
+        "urls": []
+      }
+    },
+    "CC-BY-SA-3.0": {
+      "_comment": "Text: https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt. For data, images, snippets: attribution (author, title, source, license) in the notice. gplCompatible false: CC BY-SA 3.0 code combined with GPL code is not allowed; an app that ships such content as a separate aggregate (Calendar: holiday data in assets) redefines the license in its credits/licenses/ with its justification.",
+      "name": "Creative Commons Attribution Share Alike 3.0 Unported",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/legalcode",
+      "needsCopyright": true,
+      "gplCompatible": false,
+      "match": {
+        "names": [
+          "Creative Commons Attribution-ShareAlike 3.0 Unported",
+          "CC BY-SA 3.0",
+          "CC-BY-SA-3.0"
+        ],
+        "urls": [
+          "https://creativecommons.org/licenses/by-sa/3.0",
+          "https://spdx.org/licenses/CC-BY-SA-3.0.html"
+        ]
+      }
+    },
+    "CC-BY-2.5": {
+      "_comment": "Text: https://creativecommons.org/licenses/by/2.5/legalcode (Attribution 2.5 Generic). Accepted only for the javax.annotation.concurrent annotations of jsr305 (JCIP, Brian Goetz and Tim Peierls): attribution-only license on annotation types, no functional code. gplCompatible true for that use only; it is no general statement that CC BY 2.5 is GPL-compatible (the FSF does not recommend CC licenses for software). Do not map other components here without reading them.",
+      "name": "Creative Commons Attribution 2.5 Generic",
+      "url": "https://creativecommons.org/licenses/by/2.5/legalcode",
+      "needsCopyright": true,
+      "match": {
+        "names": [
+          "Creative Commons Attribution 2.5 Generic",
+          "Creative Commons Attribution 2.5",
+          "CC BY 2.5",
+          "CC-BY-2.5"
+        ],
+        "urls": [
+          "https://creativecommons.org/licenses/by/2.5",
+          "https://spdx.org/licenses/CC-BY-2.5.html"
+        ]
+      }
+    },
+    "MPL-2.0": {
+      "_comment": "Text: https://www.mozilla.org/media/MPL/2.0/index.txt (Mozilla Public License 2.0). File-level copyleft: the MPL files stay under the MPL, with their source available; combining them with GPL code is allowed (section 3.3, secondary license) unless the file carries the \"Incompatible With Secondary Licenses\" notice (Exhibit B). Components under it must be checked for that notice (the Public Suffix List has none).",
+      "name": "Mozilla Public License 2.0",
+      "url": "https://www.mozilla.org/MPL/2.0/",
+      "match": {
+        "names": [
+          "Mozilla Public License 2.0",
+          "Mozilla Public License, Version 2.0",
+          "Mozilla Public License Version 2.0",
+          "MPL 2.0",
+          "MPL-2.0"
+        ],
+        "urls": [
+          "https://www.mozilla.org/en-US/MPL/2.0",
+          "https://mozilla.org/MPL/2.0",
+          "https://spdx.org/licenses/MPL-2.0.html",
+          "https://opensource.org/licenses/MPL-2.0"
+        ]
+      }
+    }
+  }
+}

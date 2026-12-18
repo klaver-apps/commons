@@ -16,11 +16,9 @@
     <string name="edit">Επεξεργασία</string>
     <string name="no_app_found">Δεν βρέθηκε έγκυρη εφαρμογή</string>
     <string name="no_browser_found">Δεν βρέθηκε φυλλομετρητής</string>
-    <string name="no_email_client_found">Δεν βρέθηκε πελάτης email</string>
     <string name="set_as">Ορισμός ως</string>
     <string name="copy_to_clipboard">Αντιγραφή στο Πρόχειρο</string>
     <string name="copy_number_to_clipboard">Αντιγραφή αριθμού στο Πρόχειρο</string>
-    <string name="value_copied_to_clipboard">Η τιμή αντιγράφηκε στο πρόχειρο</string>
     <string name="value_copied_to_clipboard_show">Η τιμή αντιγράφηκε στο πρόχειρο:\n%s</string>
     <string name="dial_number">Κλήση αριθμού</string>
     <string name="unknown">Άγνωστο</string>
@@ -34,7 +32,6 @@
     <string name="transparent">Διαφάνεια</string>
     <string name="transparent_color">Χρώμα διαφάνειας</string>
     <string name="select_a_different_color">Επιλέξτε διαφορετικό χρώμα</string>
-    <string name="download">Λήψη</string>
     <string name="notification">Ειδοποίηση</string>
     <string name="notifications">Ειδοποιήσεις</string>
     <string name="previous">Προηγούμενο</string>
@@ -44,7 +41,6 @@
     <string name="no_contacts_found">Δεν βρέθηκαν Επαφές</string>
     <string name="request_the_required_permissions">Ζητούνται οι απαιτούμενες Άδειες</string>
     <string name="no_access_to_contacts">Η εφαρμογή δεν έχει πρόσβαση στις επαφές σας</string>
-    <string name="no_phone_call_permission">Η εφαρμογή δεν έχει άδεια πραγματοποίησης τηλεφωνικών κλήσεων, παρακαλούμε παραχωρήσετε την στις ρυθμίσεις της συσκευής</string>
     <string name="insert_text_here">Εισαγωγή κειμένου εδώ</string>
     <string name="call_person">Κλήση %s</string>
     <string name="confirm_calling_person">Επιβεβαίωση κλήσης %s</string>
@@ -58,10 +54,8 @@
     <string name="seven">Επτά</string>
     <string name="eight">Οκτώ</string>
     <string name="nine">Εννέα</string>
-    <string name="value_cannot_be_empty">Η τιμή δεν μπορεί να είναι κενή</string>
     <string name="create_new_contact">Δημιουργία νέας Επαφής</string>
     <string name="add_to_existing_contact">Προσθήκη σε μια υπάρχουσα Επαφή</string>
-    <string name="app_corrupt">Κατεστραμμένη Εφαρμογή</string>
     <string name="disclaimer">Αποποίηση ευθύνης</string>
     <string name="take_photo">Λήψη φωτογραφίας</string>
     <string name="choose_photo">Επιλογή φωτογραφίας</string>
@@ -161,32 +155,19 @@
     <string name="no_camera_permissions">Απαιτείται άδεια Κάμερας</string>
     <string name="no_audio_permissions">Απαιτείται άδεια Ήχου</string>
     <string name="no_permission">Χωρίς άδεια</string>
-    <string name="allow_notifications_reminders">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει υπενθυμίσεις.</string>
-    <string name="allow_full_screen_notifications_reminders">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις σε πλήρη οθόνη, διαφορετικά μπορεί να χάσετε κάποιες υπενθυμίσεις.</string>
-    <string name="allow_notifications_files">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τη γραμμή προόδου..</string>
-    <string name="allow_notifications_music_player">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να αναπαράγει τραγούδια..</string>
-    <string name="allow_notifications_voice_recorder">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να καταγράψει ήχο.</string>
-    <string name="allow_notifications_incoming_calls">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τις εισερχόμενες κλήσεις.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις σε πλήρη οθόνη, διαφορετικά μπορεί να χάσετε κάποιες εισερχόμενες κλήσεις.</string>
     <string name="allow_notifications_incoming_messages">Πρέπει να επιτρέψετε στην εφαρμογή να εμφανίζει ειδοποιήσεις, διαφορετικά δεν μπορεί να εμφανίσει τα εισερχόμενα μηνύματα.</string>
     <string name="allow_alarm_scheduled_messages">Πρέπει να επιτρέψετε στην εφαρμογή την πρόσβαση σε εσωτερικές ειδοποιήσεις, διαφορετικά δεν μπορεί να στείλει προγραμματισμένα μηνύματα.</string>
-    <string name="allow_alarm_sleep_timer">Πρέπει να επιτρέψετε στην εφαρμογή την πρόσβαση σε εσωτερικές ειδοποιήσεις, διαφορετικά δεν μπορεί να απενεργοποιήσει την εφαρμογή μετά τον χρονοδιακόπτη ύπνου..</string>
-    <string name="allow_location_permission">Πρέπει να επιτρέψετε στην εφαρμογή να έχει πρόσβαση στην τοποθεσία σας, διαφορετικά δεν θα την γνωρίζει.</string>
     <string name="grant_permission">Χορήγηση άδειας</string>
     <string name="permission_required">Απαιτείται άδεια</string>
     <string name="rename_file">Μετονομασία αρχείου</string>
     <string name="rename_folder">Μετονομασία φακέλου</string>
     <string name="rename_file_error">Αδύνατη η μετονομασία του αρχείου</string>
     <string name="rename_folder_error">Αδύνατη η μετονομασία του φακέλου</string>
-    <string name="rename_folder_empty">Το όνομα του φακέλου δεν πρέπει να είναι κενό</string>
     <string name="rename_folder_exists">Ένας φάκελος με αυτό το όνομα υπάρχει ήδη</string>
     <string name="rename_folder_root">Αδύνατη η μετονομασία του ριζικού φακέλου ενός χώρου αποθήκευσης</string>
     <string name="rename_folder_ok">Ο φάκελος μετονομάστηκε με επιτυχία</string>
     <string name="renaming_folder">Μετονομασία φακέλου</string>
-    <string name="filename_cannot_be_empty">Το όνομα αρχείου δεν μπορεί να είναι κενό</string>
-    <string name="filename_invalid_characters">Το όνομα περιέχει μη έγκυρους χαρακτήρες</string>
     <string name="filename_invalid_characters_placeholder">Το όνομα \'%s\' περιέχει μη έγκυρους χαρακτήρες</string>
-    <string name="extension_cannot_be_empty">Η επέκταση δεν μπορεί να είναι κενή</string>
     <string name="source_file_doesnt_exist">To αρχείο προέλευσης %s δεν υπάρχει</string>
     <string name="prepend_filenames">Προσθήκη κειμένου πριν τα ονόματα αρχείων</string>
     <string name="append_filenames">Προσθήκη κειμένου μετά τα ονόματα αρχείων</string>
@@ -206,7 +187,6 @@
     <string name="source">Προέλευση</string>
     <string name="destination">Προορισμός</string>
     <string name="select_destination">Επιλογή προορισμού</string>
-    <string name="click_select_destination">Κάντε κλικ εδώ για να επιλέξετε προορισμό</string>
     <string name="invalid_destination">Αδύνατη η εγγραφή στον επιλεγμένο προορισμό</string>
     <string name="please_select_destination">Επιλέξτε έναν προορισμό</string>
     <string name="source_and_destination_same">Η προέλευση και ο προορισμός δεν μπορούν να είναι ίδιες</string>
@@ -214,7 +194,6 @@
     <string name="copying">Αντιγράφονται…</string>
     <string name="copying_success">Τα αρχεία αντιγράφηκαν με επιτυχία</string>
     <string name="copying_success_one">Το αρχείο αντιγράφηκε με επιτυχία</string>
-    <string name="copy_move_failed">Ένα σφάλμα παρουσιάστηκε</string>
     <string name="moving">Μετακινούνται…</string>
     <string name="moving_success">Τα αρχεία μετακινήθηκαν με επιτυχία</string>
     <string name="moving_success_one">Το αρχείο μετακινήθηκε με επιτυχία</string>
@@ -260,7 +239,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Παρακαλώ πατήστε \'&lt;b&gt;Αποθήκευση&lt;/b&gt;\' στο κάτω μέρος της επόμενης οθόνης για να δημιουργήσετε το Νέο φάκελο.</string>
     <string name="confirm_selection">Επιβεβαίωση επιλογής</string>
     <string name="loading">Φόρτωση…</string>
-    <string name="access_storage_prompt">Παρακαλώ παραχωρήστε την πρόσβαση σε όλα τα αρχεία σας, γιατί χωρίς αυτή μπορεί να μην λειτουργεί σωστά.</string>
     <plurals name="items">
         <item quantity="one">%d στοιχείο</item>
         <item quantity="other">%d στοιχεία</item>
@@ -327,8 +305,6 @@
     <string name="undo_changes_confirmation">Είστε βέβαιοι ότι θέλετε να αναιρέσετε τις αλλαγές σας;</string>
     <string name="cannot_be_undone">Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
     <string name="save_before_closing">Έχετε αλλαγές που δεν έχουν αποθηκευτεί. Αποθήκευση πριν από την έξοδο?</string>
-    <string name="global_theme_success">Τα χρώματα ενημερώθηκαν με επιτυχία. Ένα νέο θέμα που ονομάζεται \"Κοινόχρηστο\" έχει προστεθεί, παρακαλούμε να χρησιμοποιήστε το για την ενημέρωση των χρωμάτων όλων των εφαρμ. στο μέλλον.</string>
-    <string name="purchase_thank_you"><![CDATA[\n \u0020 \u0020 \u0020 \u0020 \u0020 \u0020Παρακαλώ αγοράστε την <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a> για να ξεκλειδώσετε αυτή τη λειτουργία για να υποστηρίξετε την ανάπτυξη. Ευχαριστώ!\n \u0020 \u0020 \u0020 \u0020]]></string>
     <string name="light_theme">Φωτεινό</string>
     <string name="dark_theme">Σκοτεινό</string>
     <string name="auto_theme">Αυτόματο</string>
@@ -373,7 +349,6 @@
     <string name="pin_item">Καρφίτσωμα στοιχείου</string>
     <string name="unpin_item">Ξεκαρφίτσωμα στοιχείου</string>
     <string name="send_sms">Αποστολή SMS</string>
-    <string name="send_email">Αποστολή email</string>
     <string name="call">Κλήση</string>
     <string name="contact_details">Στοιχεία επαφής</string>
     <string name="add_contact">Προσθήκη επαφής</string>
@@ -416,10 +391,6 @@
     <string name="yes">Ναί</string>
     <string name="no">Όχι</string>
     <string name="maybe">Ίσως</string>
-    <plurals name="delete_warning">
-        <item quantity="one">Προειδοποίηση: Διαγράφετε %d φάκελο</item>
-        <item quantity="other">Προειδοποίηση: Διαγράφετε %d φακέλους</item>
-    </plurals>
     <string name="enter_pin">Εισαγωγή PIN</string>
     <string name="please_enter_pin">Παρακαλώ εισάγετε ένα PIN</string>
     <string name="wrong_pin">Λάθος PIN</string>
@@ -581,7 +552,6 @@
     <string name="time_remaining">Απομένει:\n%s</string>
     <string name="alarm_warning">Βεβαιωθείτε ότι η ειδοποίηση λειτουργεί σωστά πριν βασιστείτε σε αυτήν. Θα μπορούσε να αποτύχει λόγω των περιορισμών του συστήματος που σχετίζονται με την εξοικονόμηση μπαταρίας.</string>
     <string name="reminder_warning">Βεβαιωθείτε ότι η υπενθύμιση λειτουργεί σωστά πριν βασιστείτε σε αυτήν. Θα μπορούσε να αποτύχει λόγω των περιορισμών του συστήματος που σχετίζονται με την εξοικονόμηση μπαταρίας.</string>
-    <string name="notifications_disabled">Οι ειδοποιήσεις αυτής της εφαρμογής είναι απενεργοποιημένες. Μεταβείτε στις ρυθμίσεις της συσκευής για να τις ενεργοποιήσετε.</string>
     <string name="alarm">Ειδοποιήσεις</string>
     <string name="snooze">Αναβολή</string>
     <string name="dismiss">Απόρριψη</string>
@@ -765,27 +735,10 @@
     <string name="website">Ιστοσελίδα</string>
     <string name="website_label">Για τον κώδικα επισκεφθείτε</string>
     <string name="email_label">Στείλτε τα σχόλιά σας ή τις προτάσεις σας</string>
-    <string name="invite_friends">Πρόσκληση φίλων</string>
-    <string name="share_text">Έι, έλα να δεις %1$s στο %2$s</string>
-    <string name="invite_via">Πρόσκληση μέσω</string>
-    <string name="donate">Δωρεά</string>
     <string name="follow_us">Ακολουθήστε μας</string>
-    <string name="support">Υποστήριξη</string>
-    <string name="help_us">Βοηθήστε μας</string>
-    <string name="social">Κοινωνικά</string>
     <string name="other">Άλλα</string>
-    <string name="privacy_policy">Πολιτική Απορρήτου</string>
-    <string name="version_placeholder">Έκδοση %s</string>
-    <string name="hello">Γεια :)</string>
-    <string name="about_footer">Φτιαγμένο με ❤️ στη Σλοβακία</string>
     <string name="additional_info">Πρόσθετες πληροφορίες</string>
-    <string name="app_version">Έκδοση εφαρμογής: %s</string>
-    <string name="device_os">OS Συσκευής: %s</string>
-    <string name="purchase">Αγορά</string>
-    <string name="before_asking_question_read_faq">Πριν κάνετε μια ερώτηση, ελέγξτε τις ρυθμίσεις της εφαρμογής και διαβάστε πρώτα τις Συχνές Ερωτήσεις. Ίσως η λύση υπάρχει εκεί.</string>
-    <string name="make_sure_latest">Επίσης, βεβαιωθείτε ότι χρησιμοποιείτε την τελευταία έκδοση της εφαρμογής.</string>
     <string name="read_it">Διαβάστε τις</string>
-    <string name="read_faq">Συχνές Ερωτήσεις</string>
     <string name="thank_you">Σας Ευχαριστούμε</string>
     <string name="new_app"><![CDATA[
             Γειά σας,<br><br>
@@ -814,42 +767,6 @@
     <string name="sms_messenger_short">Μηνύματα SMS</string>
     <string name="thank_you_short">Σας Ευχαριστούμε</string>
     <string name="voice_recorder_short">Εγγραφή φωνής</string>
-    <string name="sideloaded_app"><![CDATA[
-            Φαίνεται ότι η έκδοση της εφαρμογής σας είναι κατεστραμμένη. Κατεβάστε την αρχική έκδοση από <a href="%s">εδώ</a>.
-        ]]></string>
-    <string name="frequently_asked_questions">Συχνές ερωτήσεις</string>
-    <string name="before_asking_question">Πριν κάνετε μια ερώτηση, διαβάστε πρώτα τις</string>
-    <string name="faq_1_title_commons">Γιατί δεν βλέπω αυτό το Γραφικό στοιχείο εφαρμογής στη λίστα;</string>
-    <string name="faq_1_text_commons">Είναι πολύ πιθανό επειδή μετακινήσατε την εφαρμογή σε μια κάρτα SD. Υπάρχει ένας περιορισμός του συστήματος Android που αποκρύπτει τα συγκεκριμένα Γραφικά στοιχεία εφαρμογών σε αυτή την περίπτωση. Η μόνη λύση είναι να μετακινήσετε την εφαρμογή πίσω στην εσωτερική αποθήκευση μέσω των ρυθμίσεων της συσκευής σας.</string>
-    <string name="faq_2_title_commons">Θέλω να σας υποστηρίξω, αλλά δεν μπορώ να δωρίσω χρήματα. Υπάρχει κάτι άλλο που μπορώ να κάνω;</string>
-    <string name="faq_2_text_commons"><![CDATA[
-            Ναι, φυσικά. Μπορείτε να διαδώσετε τις εφαρμογές ή να δώσετε καλά σχόλια και αξιολογήσεις. Μπορείτε επίσης να βοηθήσετε με τη μετάφραση των εφαρμογών σε μια νέα γλώσσα ή απλώς να ενημερώστε κάποιες υπάρχουσες μεταφράσεις..
-            Ο οδηγός μετάφρασης βρίσκεται στον <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">ιστότοπο</a>, ή απλά επικοινωνήστε μαζί μας στο <a href="mailto:hello@fossify.org">hello@fossify.org</a> αν έχετε οποιεσδήποτε ερωτήσεις.
-        ]]></string>
-    <string name="faq_3_title_commons">Διαγραφή κάποιων αρχείων κατά λάθος, πώς μπορώ να τα ανακτήσω;</string>
-    <string name="faq_3_text_commons">Δυστυχώς, δεν μπορείτε. Τα αρχεία διαγράφονται αμέσως μετά το παράθυρο διαλόγου επιβεβαίωσης, δεν υπάρχει διαθέσιμος Κάδος ανακύκλωσης.</string>
-    <string name="faq_4_title_commons">Δεν μου αρέσουν τα χρώματα του Γραφικού στοιχείου, μπορώ να τα αλλάξω;</string>
-    <string name="faq_4_text_commons">Ναι, καθώς σύρετε ένα γραφικό στοιχείο στην αρχική οθόνη σας, εμφανίζεται μια οθόνη διαμόρφωσης Γραφικού στοιχείου. Θα δείτε έγχρωμα τετράγωνα στην κάτω αριστερή γωνία, απλά πατήστε τα για να επιλέξετε ένα νέο χρώμα. Μπορείτε να χρησιμοποιήσετε το ρυθμιστικό για να ρυθμίσετε το alpha επίσης.</string>
-    <string name="faq_5_title_commons">Μπορώ να επαναφέρω με κάποιο τρόπο τα διαγραμμένα αρχεία;</string>
-    <string name="faq_5_text_commons">Αν όντως διαγράφηκαν, δεν μπορείτε. Ωστόσο, υπάρχει ενεργοποιημένος από προεπιλογή ο Κάδος ανακύκλωσης, αυτό σημαίνει, οτι τα αρχεία μετακινούνται στον Κάδο αντί για διαγραφή.</string>
-    <string name="faq_6_title_commons">Το εικονίδιο εκκίνησης εφαρμογών εξαφανίστηκε. Τι μπορώ να κάνω?</string>
-    <string name="faq_7_title_commons">Τα χρήματα αφαιρέθηκαν από τον τραπεζικό μου λογαριασμό, αλλά δεν μπορώ να κατεβάσω την εφαρμογή. Τι μπορώ να κάνω?</string>
-    <string name="faq_7_text_commons">Οι πληρωμές διαχειρίζονται πλήρως από την Google, το σύστημα της δυσλειτουργεί περιστασιακά. Απλώς καθαρίστε την προσωρινή μνήμη εφαρμογών του Google Play, επανεκκινήστε τη συσκευή σας, και προσπαθήστε ξανά να την κατεβάσετε.</string>
-    <string name="faq_9_title_commons">Πώς μπορώ να επιλέξω πολλά στοιχεία ταυτόχρονα;</string>
-    <string name="faq_9_text_commons">Υπάρχουν πολλοί τρόποι για να γίνει αυτό. Το πρώτο είναι η εκκίνηση της λειτουργίας επιλογής πατώντας παρατεταμένα ένα στοιχείο και κατόπιν κάνοντας σύντομο κλικ σε άλλα για να τα επιλέξετε. Ο δεύτερος τρόπος είναι παρόμοιος με την επιλογή στοιχείων σε υπολογιστές με ποντίκι. απλά ξεκινήστε τη λειτουργία επιλογής πατώντας παρατεταμένα ένα στοιχείο και, στη συνέχεια, κρατώντας πατημένο το δάχτυλό σας, σύρετέ το σε άλλα στοιχεία για επιλογή. Ο τρίτος τρόπος επιλογής πολλών στοιχείων είναι η μεγάλη διάρκεια πίεσης ενός στοιχείου και κατόπιν η μεγάλη διάρκεια πίεσης ενός άλλου και όλων των ενδιάμεσων γίνεται επιλεγμένη. Εάν θέλετε να επιλέξετε όλα τα στοιχεία, πατήστε μόνο ένα στοιχείο και, στη συνέχεια, κάντε κλικ στον επιλεγμένο μετρητή στοιχείων στην επάνω αριστερή γωνία. Αυτό θα επιλέξει ή θα καταργήσει την επιλογή όλων των στοιχείων.</string>
-    <string name="faq_10_title_commons">Έχω αγοράσει την εφαρμογή, αλλά δεν μπορώ να πραγματοποιήσω λήψη της σε άλλη συσκευή.</string>
-    <string name="faq_10_text_commons">Δοκιμάστε να διαγράψετε την προσωρινή μνήμη εφαρμογών Google Play και να επανεκκινήσετε τη συσκευή σας. Πρόκειται για κάποιο πρόβλημα του Google Play, το οποίο δεν σχετίζεται με την ίδια την εφαρμογή.</string>
-    <string name="contributors">Συντελεστές</string>
-    <string name="translation">Μετάφραση</string>
-    <string name="development">Ανάπτυξη</string>
-    <string name="other_help">Άλλη Βοήθεια</string>
-    <string name="contributors_label"><![CDATA[
-            Αυτή η λίστα περιέχει όλους όσους βοήθησαν αισθητά οποιαδήποτε εφαρμογή της σουίτας Fossify, όχι μόνο αυτή. Οι μεταφράσεις γίνονται από εθελοντές,
-            πείτε μας αν θέλετε να βοηθήσετε κι εσείς. Ο οδηγός για τη μετάφραση βρίσκεται στον <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">ιστότοπο</a>, ή επικοινωνήστε μαζί μας στο <a href="mailto:hello@fossify.org">hello@fossify.org</a> αν έχετε οποιεσδήποτε ερωτήσεις.
-            Ευχαριστούμε όλους τους συνεισφέροντες και υποστηρικτές!
-        ]]></string>
-    <string name="third_party_licences">Άδειες τρίτων</string>
-    <string name="kotlin_title">Kotlin (γλώσσα προγραμματισμού)</string>
     <string name="trial_expired">Η Δοκιμή έληξε</string>
     <string name="start_free_trial">Ξεκινήστε δωρεάν δοκιμή</string>
     <string name="trial_expires_soon">Η Δοκιμή σας λήγει σύντομα.</string>
@@ -859,29 +776,13 @@
         <item quantity="one">Η δοκιμή σας λήγει σε %d ημέρα.</item>
         <item quantity="other">Η δοκιμή σας λήγει σε %d ημέρες.</item>
     </plurals>
-    <string name="pro_app_refund">Μην ξεχνάτε οτι αν απεγκατασταθεί εντός 2 ωρών, θα επιστραφούν αυτόματα τα χρήματα σας. Αν θέλετε επιστροφή χρημάτων οποιαδήποτε στιγμή αργότερα, απλά επικοινωνήστε μαζί μας στο hello@fossify.org και θα τα λάβετε. Αυτό το κάνει εύκολότερο για να την δοκιμάσετε :)</string>
     <string name="developer_description">Μια ομάδα Απλών εφαρμογών Android ανοιχτού κώδικα με προσαρμόσιμα γραφικά στοιχεία, χωρίς διαφημίσεις και περιττές Άδειες.</string>
     <string name="ok">Εντάξει</string>
     <string name="email">Ηλεκτρονικό ταχυδρομείο</string>
     <string name="format_phone_numbers">Μορφοποίηση αριθμών τηλεφώνου</string>
-    <string name="known_issues">Γνωστά προβλήματα</string>
-    <string name="rate_this_app">Αξιολόγηση</string>
-    <string name="donate_to_fossify">Δωρεά στο Fossify</string>
-    <string name="more_fossify_apps">Περισσότερες εφαρμογές Fossify</string>
-    <string name="faq_6_text_commons">Αυτό το πρόβλημα προκύπτει όταν το πρόγραμμα εκκίνησης δεν υποστηρίζει πλήρως την προσαρμογή εικονιδίων. Δοκιμάστε να εκκινήσετε την εφαρμογή μέσω του Google Play ή ενός γραφικού στοιχείου, εάν είναι προσβάσιμο. Μετά την εκκίνηση, επαναφέρετε το προεπιλεγμένο πράσινο χρώμα εικονιδίου #106D1F. Σε ακραίες περιπτώσεις, ενδέχεται να χρειαστεί επανεγκατάσταση της εφαρμογής.</string>
     <string name="theme_and_colors">Χρώματα θέματος</string>
     <string name="app_icon_color_warning">Προσοχή: Ορισμένα προγράμματα εκκίνησης ενδέχεται να μην χειρίζονται σωστά την προσαρμογή εικονιδίων εφαρμογών. Εάν το εικονίδιο εξαφανιστεί, δοκιμάστε να εκκινήσετε την εφαρμογή μέσω του Google Play ή ενός γραφικού στοιχείου, εάν είναι προσβάσιμο. Μετά την εκκίνηση, επαναφέρετε το προεπιλεγμένο πράσινο χρώμα εικονιδίου #106D1F. Σε ακραίες περιπτώσεις, ενδέχεται να χρειαστεί επανεγκατάσταση της εφαρμογής.</string>
-    <string name="apply_to_all_apps">Εφαρμογή θέματος σε όλες τις εφαρμογές Fossify</string>
-    <string name="donate_short">Υποστηρίξτε την ανάπτυξη των χωρίς διαφημίσεις εφαρμογών μας αγοράζοντας το &lt;a href=\"https://play.google.com/store/apps/details?id=org.fossify.thankyou\"&gt;Fossify Ευχαριστώ&lt;/a&gt;. Θα ξεκλειδώσει επίσης την επιλογή γραμματοσειρών και την κοινή προσαρμογή διεπαφής για όλες τις εφαρμογές Fossify!</string>
-    <string name="all_fossify_apps">Όλες οι εφαρμογές Fossify</string>
-    <string name="requires_fossify_thank_you">Χρειάζεται την Fossify Thank You</string>
-    <string name="purchase_simple_thank_you">Αγορά Fossify Thank You</string>
-    <string name="enables_more_customization">Ενεργοποιεί περισσότερη προσαρμογή</string>
     <string name="badge_deprecated">(απαρχαιωμένο)</string>
-    <string name="platforms">Πλατφόρμες</string>
-    <string name="little_to_no_fee">Μικρή έως καθόλου χρέωση</string>
-    <string name="fee_up_to_pct">Μέχρι %1$d%% χρέωση</string>
-    <string name="cryptocurrency">Κρυπτονομίσματα</string>
     <string name="invalid_font_file">Μη έγκυρο αρχείο γραμματοσειράς</string>
     <string name="select_font_file">Επιλογή αρχείου γραμματοσειράς…</string>
     <string name="font_monospace">Monospace</string>
@@ -896,5 +797,4 @@
     <string name="on_contact_click">Στην επιλογή επαφής</string>
     <string name="call_contact">Κλήση επαφής</string>
     <string name="view_contact">Εμφάνιση λεπτομερειών επαφής</string>
-    <string name="donation_prompt">Αν σας αρέσει αυτή η εφαρμογή, παρακαλώ υποστήριξης την ανάπτυξη των εφαρμογών Fossify.</string>
 </resources>

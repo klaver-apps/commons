@@ -1,46 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="color_primary">@color/md_green_900</color>
-    <color name="color_primary_dark">@color/md_green_200_dark</color>
-    <color name="color_accent">@color/color_primary</color>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+        Ardoise : les anciennes couleurs d'origine restent déclarées pour ne pas casser les apps,
+        mais pointent vers les jetons Ardoise (ardoise_colors.xml, clair/sombre via values-night).
+    -->
+    <color name="color_primary">@color/ardoise_accent</color>
+    <color name="color_primary_dark">@color/ardoise_accent</color>
+    <color name="color_accent">@color/ardoise_accent</color>
 
-    <color name="pressed_item_foreground">#08000000</color>
-    <color name="activated_item_foreground">#44888888</color>
-    <color name="divider_grey">#55808080</color>
+    <color name="pressed_item_foreground">@color/ardoise_state_pressed</color>
+    <color name="activated_item_foreground">@color/ardoise_state_pressed</color>
+    <color name="divider_grey">@color/ardoise_line</color>
     <color name="gradient_grey_start">#CC000000</color>
     <color name="dark_grey">#FF333333</color>
-    <color name="bottom_tabs_light_background">#FFF1F1F1</color>
+    <color name="bottom_tabs_light_background">@color/ardoise_bar</color>
     <color name="disabled_text_color_highlight">#00FFFFFF</color>
 
-    <color name="hint_white">#99FFFFFF</color>
-    <color name="hint_black">#66000000</color>
-    <color name="light_grey_stroke">#40FFFFFF</color>
+    <color name="hint_white">@color/ardoise_placeholder</color>
+    <color name="hint_black">@color/ardoise_placeholder</color>
+    <color name="light_grey_stroke">@color/ardoise_surface_edge</color>
 
-    <!-- Color Customization -->
-    <color name="theme_light_text_color">@color/md_grey_800_dark</color>
-    <color name="theme_light_background_color">@color/md_grey_white</color>
-    <color name="theme_dark_text_color">@color/md_grey_200</color>
-    <color name="theme_dark_background_color">#161616</color>
-    <color name="theme_solarized_background_color">@color/md_indigo_900_dark</color>
-    <color name="theme_solarized_text_color">@color/md_amber_700</color>
-    <color name="theme_solarized_primary_color">@color/md_indigo_900</color>
-    <color name="theme_dark_red_primary_color">@color/md_red_700</color>
+    <!-- Anciennes couleurs de personnalisation (thèmes d'origine retirés) -->
+    <color name="theme_light_text_color">@color/ardoise_ink</color>
+    <color name="theme_light_background_color">@color/ardoise_bg</color>
+    <color name="theme_dark_text_color">@color/ardoise_ink</color>
+    <color name="theme_dark_background_color">@color/ardoise_bg</color>
+    <color name="theme_solarized_background_color">@color/ardoise_bg</color>
+    <color name="theme_solarized_text_color">@color/ardoise_ink</color>
+    <color name="theme_solarized_primary_color">@color/ardoise_accent</color>
+    <color name="theme_dark_red_primary_color">@color/ardoise_danger</color>
 
     <!-- Default values -->
-    <color name="default_text_color">@color/theme_dark_text_color</color>
-    <color name="default_background_color">@color/theme_dark_background_color</color>
-    <color name="default_primary_color">@color/color_primary</color>
-    <color name="default_app_icon_color">@color/color_primary</color>
-    <color name="default_accent_color">@color/color_primary</color>
+    <color name="default_text_color">@color/ardoise_ink</color>
+    <color name="default_background_color">@color/ardoise_bg</color>
+    <color name="default_primary_color">@color/ardoise_accent</color>
+    <color name="default_app_icon_color">@color/ardoise_mint_accent</color>
+    <color name="default_accent_color">@color/ardoise_accent</color>
     <color name="default_widget_bg_color">#AA000000</color>
-    <color name="default_widget_text_color">@color/color_primary</color>
+    <color name="default_widget_text_color">@color/ardoise_accent</color>
 
     <!-- SwitchCompat -->
-    <color name="thumb_deactivated">#FFECECEC</color>
-    <color name="track_deactivated">#FFB2B2B2</color>
+    <color name="thumb_deactivated">@color/ardoise_line_strong</color>
+    <color name="track_deactivated">@color/ardoise_surface_high</color>
 
     <!-- Radiobutton -->
-    <color name="radiobutton_disabled">#FF757575</color>
+    <color name="radiobutton_disabled">@color/ardoise_ink_tertiary</color>
+
+    <!-- Anciennes couleurs Material You (values-v31) : alias vers Ardoise -->
+    <color name="you_status_bar_color">@color/ardoise_bg</color>
+    <!-- Barre du mode sélection : surface de niveau 1, jamais l'accent -->
+    <color name="you_contextual_status_bar_color">@color/ardoise_surface</color>
+    <color name="you_background_color">@color/ardoise_bg</color>
+    <!--
+        Bande qu'AppCompat pose sous la barre d'état pendant le mode sélection (noir ou blanc par défaut) :
+        même surface que la barre de sélection, résolue par le thème (contraste élevé compris).
+    -->
+    <color name="abc_decor_view_status_guard" tools:override="true">@color/ardoise_surface_themed</color>
+    <color name="abc_decor_view_status_guard_light" tools:override="true">@color/ardoise_surface_themed</color>
+    <color name="you_bottom_bar_color">@color/ardoise_surface</color>
+    <color name="you_neutral_text_color">@color/ardoise_ink</color>
+    <color name="you_primary_color">@color/ardoise_accent</color>
+    <color name="you_primary_dark_color">@color/ardoise_accent</color>
+    <color name="you_dialog_background_color">@color/ardoise_surface_raised</color>
+    <color name="you_surface_color">@color/ardoise_surface_high</color>
+    <color name="you_selected_item_background_color">@color/ardoise_selection</color>
+    <color name="you_ripple_color">@color/ardoise_state_pressed</color>
 
     <!-- Primary colors -->
     <color name="md_amber">#FFC107</color>

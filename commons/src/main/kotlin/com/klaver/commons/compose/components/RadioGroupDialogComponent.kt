@@ -1,5 +1,7 @@
 package com.klaver.commons.compose.components
 
+import androidx.compose.foundation.selection.selectableGroup
+import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -15,13 +17,14 @@ fun RadioGroupDialogComponent(
     modifier: Modifier = Modifier,
     items: List<String>,
     selected: String?,
-    verticalPadding: Dp = 10.dp,
-    horizontalPadding: Dp = 20.dp,
+    verticalPadding: Dp = ArdoiseSpacing.s1,
+    horizontalPadding: Dp = ArdoiseSpacing.sheet,
     setSelected: (selected: String) -> Unit,
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
+            .selectableGroup()
     ) {
         items.forEach { item ->
             RadioButtonDialogComponent(

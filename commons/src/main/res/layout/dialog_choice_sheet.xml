@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : choix exclusif dans une feuille du bas (RadioGroupDialog). Poignée, titre, puis une ListGroup `choice`
+    (Widget.Ardoise.SettingsGroup.Divided) dont les lignes sont des item_choice_sheet_row.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:id="@+id/choice_sheet_drag_handle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/choice_sheet_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="@dimen/ardoise_space_5"
+        android:paddingBottom="@dimen/ardoise_space_4"
+        android:accessibilityHeading="true"
+        android:textAppearance="@style/TextAppearance.Ardoise.Title"
+        android:textColor="?android:attr/textColorPrimary"
+        android:visibility="gone"
+        tools:text="Title"
+        tools:visibility="visible" />
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/choice_sheet_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:clipToPadding="false">
+
+        <!-- space-6 under the group (between groups) + space-4, as the Compose sheet -->
+        <LinearLayout
+            android:id="@+id/choice_sheet_group"
+            style="@style/Widget.Ardoise.SettingsGroup.Divided"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/ardoise_space_10" />
+
+    </androidx.core.widget.NestedScrollView>
+
+</LinearLayout>

@@ -1,0 +1,8 @@
+{
+  "uniqueId": "com.google.material-symbols:custom",
+  "name": "Material Symbols",
+  "developers": [{ "name": "Google" }],
+  "website": "https://github.com/google/material-design-icons",
+  "description": "The icons of Ardoise (ardoise_ic_*), drawn from Material Symbols Outlined.",
+  "licenses": ["Apache-2.0"]
+}

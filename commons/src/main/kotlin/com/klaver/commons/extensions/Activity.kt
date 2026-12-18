@@ -24,6 +24,7 @@ import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.telecom.PhoneAccountHandle
 import android.telecom.TelecomManager
+import android.text.format.DateFormat
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
@@ -43,9 +44,7 @@ import androidx.fragment.app.FragmentActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.klaver.commons.R
 import com.klaver.commons.activities.BaseSimpleActivity
-import com.klaver.commons.compose.extensions.DEVELOPER_PLAY_STORE_URL
 import com.klaver.commons.databinding.DialogTitleBinding
-import com.klaver.commons.dialogs.AppSideloadedDialog
 import com.klaver.commons.dialogs.ConfirmationAdvancedDialog
 import com.klaver.commons.dialogs.ConfirmationDialog
 import com.klaver.commons.dialogs.CustomIntervalPickerDialog
@@ -69,8 +68,6 @@ import com.klaver.commons.helpers.PROTECTION_FINGERPRINT
 import com.klaver.commons.helpers.REAL_FILE_PATH
 import com.klaver.commons.helpers.REQUEST_EDIT_IMAGE
 import com.klaver.commons.helpers.REQUEST_SET_AS
-import com.klaver.commons.helpers.SIDELOADING_FALSE
-import com.klaver.commons.helpers.SIDELOADING_TRUE
 import com.klaver.commons.helpers.SILENT
 import com.klaver.commons.helpers.ensureBackgroundThread
 import com.klaver.commons.helpers.isOnMainThread
@@ -94,38 +91,8 @@ fun Activity.appLaunched(appId: String) {
     baseConfig.internalStoragePath = getInternalStoragePath()
     updateSDCardPath()
     baseConfig.appId = appId
-    if (baseConfig.appRunCount == 0) {
-        baseConfig.wasOrangeIconChecked = true
-        checkAppIconColor()
-    } else if (!baseConfig.wasOrangeIconChecked) {
-        baseConfig.wasOrangeIconChecked = true
-        val primaryColor = resources.getColor(R.color.color_primary)
-        if (baseConfig.appIconColor != primaryColor) {
-            getAppIconColors().forEachIndexed { index, color ->
-                toggleAppIconColor(appId, index, color, false)
-            }
-
-            val defaultClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, defaultClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_DEFAULT,
-                PackageManager.DONT_KILL_APP
-            )
-
-            val orangeClassName = "${baseConfig.appId.removeSuffix(".debug")}.activities.SplashActivity.Green"
-            packageManager.setComponentEnabledSetting(
-                ComponentName(baseConfig.appId, orangeClassName),
-                PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
-                PackageManager.DONT_KILL_APP
-            )
-
-            baseConfig.appIconColor = primaryColor
-            baseConfig.lastIconColor = primaryColor
-        }
-    }
-
+    // Ardoise : plus de bascule des alias d'icône (couleur d'icône fixe, voir checkAppIconColor)
     baseConfig.appRunCount++
-    showAutomaticSupportPromptIfEligible()
 }
 
 fun Activity.isAppInstalledOnSDCard(): Boolean = try {
@@ -160,7 +127,7 @@ fun BaseSimpleActivity.isShowingSAFDialog(path: String): Boolean {
                         } catch (e: ActivityNotFoundException) {
                             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                         } catch (e: Exception) {
-                            toast(R.string.unknown_error_occurred)
+                            toast(R.string.error_try_again)
                         }
                     }
                 }
@@ -213,7 +180,7 @@ private fun BaseSimpleActivity.openDocumentTreeSdk30(path: String) {
         } catch (e: ActivityNotFoundException) {
             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
         } catch (e: Exception) {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
         }
     }
 }
@@ -244,7 +211,7 @@ fun BaseSimpleActivity.isShowingSAFCreateDocumentDialogSdk30(path: String): Bool
                         } catch (e: ActivityNotFoundException) {
                             toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                         } catch (e: Exception) {
-                            toast(R.string.unknown_error_occurred)
+                            toast(R.string.error_try_again)
                         }
                     }
                 }
@@ -265,7 +232,7 @@ fun BaseSimpleActivity.isShowingAndroidSAFDialog(path: String, openInSystemAppAl
                         this,
                         "",
                         R.string.confirm_storage_access_restricted_text,
-                        positive = android.R.string.ok,
+                        positive = R.string.close,
                         negative = 0
                     ) {}
                 } else {
@@ -375,47 +342,11 @@ fun BaseSimpleActivity.showOTGPermissionDialog(path: String) {
                     } catch (e: ActivityNotFoundException) {
                         toast(R.string.system_service_disabled, Toast.LENGTH_LONG)
                     } catch (e: Exception) {
-                        toast(R.string.unknown_error_occurred)
+                        toast(R.string.error_try_again)
                     }
                 }
             }
         }
-    }
-}
-
-fun Activity.launchPurchaseThankYouIntent() {
-    hideKeyboard()
-    launchViewIntent(getString(R.string.thank_you_url))
-}
-
-fun Activity.launchMoreAppsFromUsIntent() {
-    launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-}
-
-fun Activity.launchViewIntent(id: Int) = launchViewIntent(getString(id))
-
-fun Activity.launchViewIntent(url: String) {
-    hideKeyboard()
-    ensureBackgroundThread {
-        Intent(Intent.ACTION_VIEW, url.toUri()).apply {
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            try {
-                startActivity(this)
-            } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_browser_found)
-            } catch (e: Exception) {
-                showErrorToast(e)
-            }
-        }
-    }
-}
-
-fun Activity.launchAppRatingPage() {
-    hideKeyboard()
-    try {
-        launchViewIntent("market://details?id=${packageName.removeSuffix(".debug")}")
-    } catch (ignored: ActivityNotFoundException) {
-        launchViewIntent(getStoreUrl())
     }
 }
 
@@ -433,7 +364,7 @@ fun Activity.sharePathIntent(path: String, applicationId: String) {
             try {
                 startActivity(Intent.createChooser(this, getString(R.string.share_via)))
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: RuntimeException) {
                 if (e.cause is TransactionTooLargeException) {
                     toast(R.string.maximum_share_reached)
@@ -475,7 +406,7 @@ fun Activity.sharePathsIntent(paths: List<String>, applicationId: String) {
                 try {
                     startActivity(Intent.createChooser(this, getString(R.string.share_via)))
                 } catch (e: ActivityNotFoundException) {
-                    toast(R.string.no_app_found)
+                    toast(R.string.error_no_app_to_open)
                 } catch (e: RuntimeException) {
                     if (e.cause is TransactionTooLargeException) {
                         toast(R.string.maximum_share_reached)
@@ -503,7 +434,7 @@ fun Activity.setAsIntent(path: String, applicationId: String) {
             try {
                 startActivityForResult(chooser, REQUEST_SET_AS)
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: Exception) {
                 showErrorToast(e)
             }
@@ -522,7 +453,7 @@ fun Activity.shareTextIntent(text: String) {
             try {
                 startActivity(Intent.createChooser(this, getString(R.string.share_via)))
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: RuntimeException) {
                 if (e.cause is TransactionTooLargeException) {
                     toast(R.string.maximum_share_reached)
@@ -572,7 +503,7 @@ fun Activity.openEditorIntent(path: String, forceChooser: Boolean, applicationId
                 val chooser = Intent.createChooser(this, getString(R.string.edit_with))
                 startActivityForResult(if (forceChooser) chooser else this, REQUEST_EDIT_IMAGE)
             } catch (e: ActivityNotFoundException) {
-                toast(R.string.no_app_found)
+                toast(R.string.error_no_app_to_open)
             } catch (e: Exception) {
                 showErrorToast(e)
             }
@@ -595,7 +526,7 @@ fun Activity.openPathIntent(
             setDataAndType(newUri, mimeType)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
 
-            if (applicationId == "org.fossify.gallery" || applicationId == "org.fossify.gallery.debug") {
+            if (applicationId == "com.klaver.gallery" || applicationId == "com.klaver.gallery.debug") {
                 putExtra(IS_FROM_GALLERY, true)
             }
 
@@ -610,7 +541,7 @@ fun Activity.openPathIntent(
                 startActivity(if (forceChooser) chooser else this)
             } catch (e: ActivityNotFoundException) {
                 if (!tryGenericMimeType(this, mimeType, newUri)) {
-                    toast(R.string.no_app_found)
+                    toast(R.string.error_no_app_to_open)
                 }
             } catch (e: Exception) {
                 showErrorToast(e)
@@ -637,10 +568,11 @@ fun BaseSimpleActivity.launchCallIntent(recipient: String, handle: PhoneAccountH
                 putExtra(TelecomManager.EXTRA_PHONE_ACCOUNT_HANDLE, handle)
             }
 
-            if (isDefaultDialer()) {
-                val packageName = if (baseConfig.appId.contains(".debug", true)) "org.fossify.phone.debug" else "org.fossify.phone"
-                val className = "org.fossify.phone.activities.DialerActivity"
-                setClassName(packageName, className)
+            // Route the call through Klaver Phone's DialerActivity (it only handles ACTION_CALL), and only
+            // when that app is installed: an explicit intent to a missing app fails with "No app can open this".
+            val dialerPackage = if (baseConfig.appId.contains(".debug", true)) "com.klaver.phone.debug" else "com.klaver.phone"
+            if (action == Intent.ACTION_CALL && isDefaultDialer() && isPackageInstalled(dialerPackage)) {
+                setClassName(dialerPackage, "com.klaver.phone.activities.DialerActivity")
             }
 
             launchActivityIntent(this)
@@ -672,7 +604,7 @@ fun Activity.getFinalUriFromPath(path: String, applicationId: String): Uri? {
     }
 
     if (uri == null) {
-        toast(R.string.unknown_error_occurred)
+        toast(R.string.error_try_again)
         return null
     }
 
@@ -1054,7 +986,7 @@ fun BaseSimpleActivity.renameFile(
             val document = getSomeDocumentFile(oldPath)
             if (document == null || (File(oldPath).isDirectory != document.isDirectory)) {
                 runOnUiThread {
-                    toast(R.string.unknown_error_occurred)
+                    toast(R.string.error_try_again)
                     callback?.invoke(false, Android30RenameFormat.NONE)
                 }
                 return@handleSAFDialog
@@ -1231,7 +1163,7 @@ private fun BaseSimpleActivity.renameCasually(
                                     }
                                 }
                             } else {
-                                toast(R.string.unknown_error_occurred)
+                                toast(R.string.error_try_again)
                                 callback?.invoke(false, Android30RenameFormat.NONE)
                             }
                         }
@@ -1243,7 +1175,7 @@ private fun BaseSimpleActivity.renameCasually(
                 }
             }
         } else {
-            toast(R.string.unknown_error_occurred)
+            toast(R.string.error_try_again)
             callback?.invoke(false, Android30RenameFormat.NONE)
         }
     }
@@ -1676,7 +1608,7 @@ fun Activity.showPickSecondsDialog(
                 TimePickerDialog(
                     this, getTimePickerDialogTheme(),
                     { view, hourOfDay, minute -> callback(hourOfDay * -3600 + minute * -60) },
-                    curSeconds / 3600, curSeconds % 3600, baseConfig.use24HourFormat
+                    curSeconds / 3600, curSeconds % 3600, DateFormat.is24HourFormat(this)
                 ).show()
             }
 
@@ -1730,41 +1662,11 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
     }
 }
 
-fun BaseSimpleActivity.showModdedAppWarning() {
-    val label =
-        "You are using a fake version of the app. For your own safety " +
-                "download the original one from www.fossify.org. Thanks"
-    ConfirmationDialog(
-        activity = this,
-        message = label,
-        positive = R.string.ok,
-        negative = 0
-    ) {
-        launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-    }
-}
+@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
+@Suppress("UnusedReceiverParameter")
+fun BaseSimpleActivity.showModdedAppWarning() = Unit
 
-// Vérification anti-sideloading désactivée (build Klaver)
-fun Activity.checkAppSideloading(): Boolean {
-    baseConfig.appSideloadingStatus = SIDELOADING_FALSE
-    return false
-}
-
-fun Activity.isAppSideloaded(): Boolean {
-    return try {
-        getDrawable(R.drawable.ic_camera_vector)
-        false
-    } catch (e: Exception) {
-        true
-    }
-}
-
-fun Activity.showSideloadingDialog() {
-    AppSideloadedDialog(this) {
-        finish()
-    }
-}
-
+// Vérification anti-sideloading supprimée (build Klaver) : le reset efface le statut d'une installation précédente
 fun Activity.onApplyWindowInsets(callback: (WindowInsetsCompat) -> Unit) {
     window.decorView.setOnApplyWindowInsetsListener { view, insets ->
         callback(WindowInsetsCompat.toWindowInsetsCompat(insets))

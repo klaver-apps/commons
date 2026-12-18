@@ -13,7 +13,7 @@
         android:layout_marginHorizontal="@dimen/big_margin"
         android:layout_marginTop="@dimen/big_margin"
         android:paddingTop="@dimen/small_margin"
-        android:textSize="@dimen/extra_big_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Title"
         android:visibility="gone"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise TextField : boîte `surface`, bord 1dp `line-strong` (colorOutline), radius-md ; bord 2dp `accent` au
+    focus (clavier ou D-pad), `ink` au survol. Mêmes rôles que Widget.Ardoise.TextInputLayout.
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurfaceContainer" />
+            <stroke android:width="2dp" android:color="?attr/colorPrimary" />
+            <corners android:radius="@dimen/ardoise_radius_md" />
+        </shape>
+    </item>
+    <item android:state_hovered="true">
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurfaceContainer" />
+            <stroke android:width="1dp" android:color="?attr/colorOnSurface" />
+            <corners android:radius="@dimen/ardoise_radius_md" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="?attr/colorSurfaceContainer" />
+            <stroke android:width="1dp" android:color="?attr/colorOutline" />
+            <corners android:radius="@dimen/ardoise_radius_md" />
+        </shape>
+    </item>
+</selector>

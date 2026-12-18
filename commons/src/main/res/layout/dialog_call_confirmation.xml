@@ -1,17 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- icône décorative : l'appel se lance avec le bouton « Appeler » du dialogue -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/dialog_holder"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:paddingTop="@dimen/activity_margin">
+    android:layout_height="wrap_content"
+    android:paddingTop="@dimen/activity_margin"
+    android:paddingBottom="@dimen/small_margin">
 
     <ImageView
         android:id="@+id/call_confirm_phone"
-        android:layout_width="@dimen/fingerprint_icon_size"
-        android:layout_height="@dimen/fingerprint_icon_size"
-        android:layout_centerInParent="true"
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:padding="@dimen/activity_margin"
+        android:layout_width="@dimen/normal_icon_size"
+        android:layout_height="@dimen/normal_icon_size"
+        android:layout_gravity="center"
+        android:importantForAccessibility="no"
         android:src="@drawable/ic_phone_vector" />
 
-</RelativeLayout>
+</FrameLayout>

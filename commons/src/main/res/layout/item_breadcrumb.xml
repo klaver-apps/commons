@@ -10,6 +10,6 @@
     android:paddingVertical="@dimen/medium_margin"
     android:paddingStart="0dp"
     android:paddingEnd="@dimen/tiny_margin"
-    android:textSize="@dimen/normal_text_size"
+    android:textAppearance="@style/TextAppearance.Ardoise.Body"
     tools:drawableStart="@drawable/ic_chevron_right_vector"
-    tools:text="Fossify" />
+    tools:text="Klaver" />

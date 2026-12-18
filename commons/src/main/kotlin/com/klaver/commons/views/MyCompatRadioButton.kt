@@ -1,5 +1,8 @@
 package com.klaver.commons.views
 
+import com.klaver.commons.R
+import com.klaver.commons.helpers.getArdoiseColor
+import com.klaver.commons.helpers.ArdoiseColor
 import android.content.Context
 import android.content.res.ColorStateList
 import android.util.AttributeSet
@@ -21,7 +24,7 @@ open class MyCompatRadioButton : AppCompatRadioButton {
     }
 
     private fun init() {
-        if (!isInEditMode) context.applyFontToTextView(this)
+        minimumHeight = resources.getDimensionPixelSize(R.dimen.ardoise_touch_min)
     }
 
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {
@@ -31,7 +34,7 @@ open class MyCompatRadioButton : AppCompatRadioButton {
                 intArrayOf(-android.R.attr.state_checked),
                 intArrayOf(android.R.attr.state_checked)
             ),
-            intArrayOf(textColor.adjustAlpha(0.6f), accentColor)
+            intArrayOf(context.getArdoiseColor(ArdoiseColor.LINE_STRONG), accentColor)
         )
         supportButtonTintList = colorStateList
     }

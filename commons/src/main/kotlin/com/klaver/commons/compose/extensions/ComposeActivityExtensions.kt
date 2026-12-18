@@ -6,27 +6,10 @@ import androidx.compose.ui.platform.LocalContext
 import com.klaver.commons.R
 import com.klaver.commons.compose.alert_dialog.rememberAlertDialogState
 import com.klaver.commons.dialogs.ConfirmationAlertDialog
-import com.klaver.commons.extensions.launchViewIntent
 
+@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
 @Composable
-fun FakeVersionCheck() {
-    val context = LocalContext.current
-    val confirmationDialogAlertDialogState = rememberAlertDialogState().apply {
-        DialogMember {
-            ConfirmationAlertDialog(
-                alertDialogState = this,
-                message = FAKE_VERSION_APP_LABEL,
-                positive = R.string.ok,
-                negative = null
-            ) {
-                context.getActivity().launchViewIntent(DEVELOPER_PLAY_STORE_URL)
-            }
-        }
-    }
-    LaunchedEffect(Unit) {
-        context.fakeVersionCheck(confirmationDialogAlertDialogState::show)
-    }
-}
+fun FakeVersionCheck() = Unit
 
 @Composable
 fun CheckAppOnSdCard() {
@@ -36,7 +19,7 @@ fun CheckAppOnSdCard() {
             ConfirmationAlertDialog(
                 alertDialogState = this,
                 messageId = R.string.app_on_sd_card,
-                positive = R.string.ok,
+                positive = R.string.close,
                 negative = null
             ) {}
         }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pouce des barres de défilement système : ink-secondary translucide, comme ScrollThumbDrawable au repos -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.3" android:color="@color/ardoise_ink_secondary" />
+</selector>

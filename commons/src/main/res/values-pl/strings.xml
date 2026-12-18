@@ -16,11 +16,9 @@
     <string name="edit">Edytuj</string>
     <string name="no_app_found">Nie znaleziono odpowiedniej aplikacji</string>
     <string name="no_browser_found">Nie znaleziono przeglądarki</string>
-    <string name="no_email_client_found">Nie znaleziono klienta poczty e-mail</string>
     <string name="set_as">Ustaw jako</string>
     <string name="copy_to_clipboard">Kopiuj do schowka</string>
     <string name="copy_number_to_clipboard">Skopiuj numer do schowka</string>
-    <string name="value_copied_to_clipboard">Wartość skopiowano do schowka</string>
     <string name="value_copied_to_clipboard_show">Wartość skopiowano do schowka:\n%s</string>
     <string name="dial_number">Wybierz numer</string>
     <string name="unknown">Nieznane</string>
@@ -34,7 +32,6 @@
     <string name="transparent">Przezroczysty</string>
     <string name="transparent_color">Przezroczysty kolor</string>
     <string name="select_a_different_color">Wybierz inny kolor</string>
-    <string name="download">Pobierz</string>
     <string name="notification">Powiadomienie</string>
     <string name="notifications">Powiadomienia</string>
     <string name="email">E-mail</string>
@@ -45,7 +42,6 @@
     <string name="no_contacts_found">Nie znaleziono kontaktów</string>
     <string name="request_the_required_permissions">Poproś o wymagane uprawnienia</string>
     <string name="no_access_to_contacts">Aplikacja nie mogła uzyskać dostępu do Twoich kontaktów</string>
-    <string name="no_phone_call_permission">Aplikacja nie ma uprawnienia do nawiązywania połączeń telefonicznych. Nadaj je w ustawieniach urządzenia.</string>
     <string name="insert_text_here">Tutaj wstaw tekst</string>
     <string name="call_person">Zadzwoń do %s</string>
     <string name="confirm_calling_person">Potwierdź połączenie z %s</string>
@@ -59,10 +55,8 @@
     <string name="eight">Osiem</string>
     <string name="nine">Dziewięć</string>
     <string name="value">Wartość</string>
-    <string name="value_cannot_be_empty">Wartość nie może być pusta</string>
     <string name="create_new_contact">Utwórz nowy kontakt</string>
     <string name="add_to_existing_contact">Dodaj do istniejącego kontaktu</string>
-    <string name="app_corrupt">Aplikacja uszkodzona</string>
     <string name="disclaimer">Uwaga</string>
     <string name="take_photo">Zrób zdjęcie</string>
     <string name="choose_photo">Wybierz zdjęcie</string>
@@ -164,32 +158,19 @@
     <string name="no_camera_permissions">Wymagane jest uprawnienie „Aparat”</string>
     <string name="no_audio_permissions">Wymagane jest uprawnienie „Mikrofon”</string>
     <string name="no_permission">Brak uprawnienia</string>
-    <string name="allow_notifications_reminders">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać przypomnień.</string>
-    <string name="allow_full_screen_notifications_reminders">Musisz zezwolić aplikacji na wyświetlanie powiadomień na pełnym ekranie, w przeciwnym razie możesz przegapić niektóre przypomnienia.</string>
-    <string name="allow_notifications_files">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać paska postępu.</string>
-    <string name="allow_notifications_music_player">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła odtwarzać utworów.</string>
-    <string name="allow_notifications_voice_recorder">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła nagrywać dźwięku.</string>
-    <string name="allow_notifications_incoming_calls">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać połączeń przychodzących.</string>
-    <string name="allow_full_screen_notifications_incoming_calls">Musisz zezwolić aplikacji na wyświetlanie powiadomień na pełnym ekranie, w przeciwnym razie możesz przegapić niektóre połączenia przychodzące.</string>
     <string name="allow_notifications_incoming_messages">Musisz zezwolić aplikacji na wyświetlanie powiadomień, w przeciwnym razie nie będzie mogła wyświetlać wiadomości przychodzących.</string>
     <string name="allow_alarm_scheduled_messages">Musisz zezwolić aplikacji na dostęp do alarmów, w przeciwnym razie nie będzie mogła wysyłać zaplanowanych wiadomości.</string>
-    <string name="allow_alarm_sleep_timer">Musisz zezwolić aplikacji na dostęp do alarmów, w przeciwnym razie nie będzie mogła się wyłączyć po upływie czasu uśpienia.</string>
-    <string name="allow_location_permission">Musisz zezwolić aplikacji na dostęp do Twojej lokalizacji, w przeciwnym razie nie będzie jej znać.</string>
     <string name="grant_permission">Nadaj uprawnienie</string>
     <string name="permission_required">Wymagane uprawnienie</string>
     <string name="rename_file">Zmień nazwę pliku</string>
     <string name="rename_folder">Zmień nazwę folderu</string>
     <string name="rename_file_error">Nie udało się zmienić nazwy pliku</string>
     <string name="rename_folder_error">Nie udało się zmienić nazwy folderu</string>
-    <string name="rename_folder_empty">Nazwa folderu nie może być pusta</string>
     <string name="rename_folder_exists">Folder o tej nazwie już istnieje</string>
     <string name="rename_folder_root">Nie można zmienić nazwy folderu głównego</string>
     <string name="rename_folder_ok">Nazwa folderu została zmieniona</string>
     <string name="renaming_folder">Zmienianie nazwy folderu</string>
-    <string name="filename_cannot_be_empty">Nazwa pliku nie może być pusta</string>
-    <string name="filename_invalid_characters">Nazwa pliku zawiera niedozwolone znaki</string>
     <string name="filename_invalid_characters_placeholder">Nazwa pliku „%s” zawiera niedozwolone znaki</string>
-    <string name="extension_cannot_be_empty">Rozszerzenie nie może być puste</string>
     <string name="source_file_doesnt_exist">Plik źródłowy %s nie istnieje</string>
     <string name="prepend_filenames">Dodaj tekst przed nazwami plików</string>
     <string name="append_filenames">Dodaj tekst po nazwach plików</string>
@@ -209,7 +190,6 @@
     <string name="source">Źródło</string>
     <string name="destination">Cel</string>
     <string name="select_destination">Wybierz miejsce docelowe</string>
-    <string name="click_select_destination">Naciśnij tutaj, aby wybrać miejsce docelowe</string>
     <string name="invalid_destination">Nie udało się zapisać w wybranym miejscu</string>
     <string name="please_select_destination">Wybierz cel</string>
     <string name="source_and_destination_same">Miejsca źródłowe i docelowe nie mogą być takie same</string>
@@ -217,7 +197,6 @@
     <string name="copying">Kopiowanie…</string>
     <string name="copying_success">Pliki zostały skopiowane</string>
     <string name="copying_success_one">Plik został skopiowany</string>
-    <string name="copy_move_failed">Wystąpił błąd</string>
     <string name="moving">Przenoszenie…</string>
     <string name="moving_success">Pliki zostały przeniesione</string>
     <string name="moving_success_one">Plik został przeniesiony</string>
@@ -262,7 +241,6 @@
     <string name="confirm_create_doc_for_new_folder_text">Naciśnij „&lt;b&gt;Zapisz&lt;/b&gt;” na dole następnego ekranu, aby utworzyć nowy folder.</string>
     <string name="confirm_selection">Potwierdź wybór</string>
     <string name="loading">Ładowanie…</string>
-    <string name="access_storage_prompt">Przyznaj naszej aplikacji dostęp do wszystkich swoich plików. Bez niego może nie działać dobrze.</string>
     <plurals name="items">
         <item quantity="one">%d element</item>
         <item quantity="few">%d elementy</item>
@@ -337,12 +315,7 @@
     <string name="undo_changes_confirmation">Czy cofnąć zmiany?</string>
     <string name="cannot_be_undone">Tej akcji nie można cofnąć.</string>
     <string name="save_before_closing">Masz niezapisane zmiany. Czy zapisać je przed wyjściem?</string>
-    <string name="apply_to_all_apps">Zastosuj motyw we wszystkich aplikacjach Fossify</string>
     <string name="app_icon_color_warning">Uwaga: Pewne launchery mogą nie obsługiwać prawidłowo zmiany ikon aplikacji. Jeśli ikona zniknie, spróbuj uruchomić aplikację przez Google Play lub przez widżet, jeśli jest dostępny. Po uruchomieniu przywróć domyślny zielony kolor ikony (#106D1F). W wyjątkowych przypadkach konieczne może okazać się przeinstalowanie aplikacji.</string>
-    <string name="global_theme_success">Obecny motyw został zastosowany do wszystkich aplikacji Fossify. Wszelkie przyszłe zmiany tego motywu będą synchronizowane automatycznie.</string>
-    <string name="purchase_thank_you"><![CDATA[
-            Kup aplikację <a href="https://play.google.com/store/apps/details?id=org.fossify.thankyou">Fossify Thank You</a>, aby używać tej funkcji i wesprzeć rozwój. Dziękujemy!
-        ]]></string>
     <string name="light_theme">Jasny</string>
     <string name="dark_theme">Ciemny</string>
     <string name="auto_theme">Automatyczny</string>
@@ -388,7 +361,6 @@
     <string name="pin_item">Przypnij element</string>
     <string name="unpin_item">Odepnij element</string>
     <string name="send_sms">Wyślij SMS-a</string>
-    <string name="send_email">Wyślij e-mail</string>
     <string name="call">Zadzwoń</string>
     <string name="contact_details">Szczegóły kontaktu</string>
     <string name="add_contact">Dodaj kontakt</string>
@@ -431,12 +403,6 @@
     <string name="yes">Tak</string>
     <string name="no">Nie</string>
     <string name="maybe">Być może</string>
-    <plurals name="delete_warning">
-        <item quantity="one">UWAGA: Usuwasz %d folder</item>
-        <item quantity="few">UWAGA: Usuwasz %d foldery</item>
-        <item quantity="many">UWAGA: Usuwasz %d folderów</item>
-        <item quantity="other">UWAGA: Usuwasz %d folderów</item>
-    </plurals>
     <string name="enter_pin">Wprowadź PIN</string>
     <string name="please_enter_pin">Wprowadź PIN</string>
     <string name="wrong_pin">Nieprawidłowy PIN</string>
@@ -651,7 +617,6 @@
     <string name="time_remaining">Pozostały czas:\n%s</string>
     <string name="alarm_warning">Upewnij się, że alarm działa prawidłowo, zanim zaczniesz na nim polegać. Przez ograniczenia związane m.in. z oszczędzaniem baterii coś może nie zadziałać.</string>
     <string name="reminder_warning">Upewnij się, że przypomnienia działają prawidłowo, zanim zaczniesz na nich polegać. Sprawdź ustawienia baterii i powiadomień w swoim urządzeniu, czy nic nie blokuje przypomnień lub nie wyłącza aplikacji w tle.</string>
-    <string name="notifications_disabled">Powiadomienia tej aplikacji są wyłączone. Przejdź do ustawień urządzenia, aby je włączyć.</string>
     <string name="snooze">Drzemka</string>
     <string name="dismiss">Odrzuć</string>
     <string name="no_reminder">Brak przypomnienia</string>
@@ -663,7 +628,6 @@
     <string name="during_day_at_hh_mm">W ciągu dnia o hh:mm</string>
     <string name="during_day_at">W ciągu dnia o %1$02d:%2$02d</string>
     <string name="settings">Ustawienia</string>
-    <string name="purchase_simple_thank_you">Kup aplikację „Fossify Thank You”</string>
     <string name="general_settings">Ogólne</string>
     <string name="color_customization">Wygląd i styl</string>
     <string name="customize_colors">Dostosuj wygląd</string>
@@ -835,30 +799,10 @@
     <string name="website">Strona internetowa</string>
     <string name="website_label">Kod źródłowy można znaleźć na stronie</string>
     <string name="email_label">Wyślij swoje uwagi lub sugestie na:</string>
-    <string name="invite_friends">Zaproponuj aplikację znajomym</string>
-    <string name="share_text">Hej! Sprawdź aplikację %1$s na %2$s</string>
-    <string name="invite_via">Zaproś za pomocą:</string>
-    <string name="donate">Przekaż datek</string>
     <string name="follow_us">Śledź nas</string>
-    <string name="copyright">Wersja %1$s \nCopyright © Fossify %2$d</string>
-    <string name="support">Wsparcie</string>
-    <string name="help_us">Pomóż nam</string>
-    <string name="social">Portale społecznościowe</string>
     <string name="other">Inne</string>
-    <string name="privacy_policy">Polityka prywatności</string>
-    <string name="version_placeholder">Wersja %s</string>
-    <string name="hello">Cześć :)</string>
-    <string name="about_footer">Zrobione z ❤️ na Słowacji</string>
     <string name="additional_info">Dodatkowe informacje</string>
-    <string name="app_version">Wersja aplikacji: %s</string>
-    <string name="device_os">System: %s</string>
-    <string name="donate_short">Podoba Ci się Fossify? Wesprzyj rozwój naszych aplikacji wolnych od reklam, kupując &lt;a href=\"https://play.google.com/store/apps/details?id=org.fossify.thankyou\"&gt;Fossify Thank You&lt;/a&gt;. Umożliwi to także używanie niestandardowych czcionek i współdzielonej personalizacji między aplikacjami Fossify. Dziękujemy za Twoje wsparcie!</string>
-    <string name="purchase">Kup</string>
-    <string name="update_thank_you">Zaktualizuj aplikację Fossify Thank You do najnowszej wersji</string>
-    <string name="before_asking_question_read_faq">Zanim zadasz pytanie, najpierw sprawdź ustawienia aplikacji i przeczytaj często zadawane pytania. Może znajduje się tam rozwiązanie.</string>
-    <string name="make_sure_latest">Upewnij się też, że używasz najnowszej wersji aplikacji.</string>
     <string name="read_it">Przeczytaj to</string>
-    <string name="read_faq">Przeczytaj FAQ</string>
     <string name="thank_you">Dziękujemy</string>
     <string name="new_app"><![CDATA[
             Cześć!<br><br> Dajemy Ci znać, że ostatnio zostało wydanych kilka nowych aplikacji:<br><br> <a href=%1$s>%2$s</a><br><br> <a href=%3$s>%4$s</a><br><br> <a href=%5$s>%6$s</a><br><br> Możesz je pobrać, naciskając ich nazwy lub ikony.<br><br> Dzięki!
@@ -880,119 +824,11 @@
     <string name="sms_messenger_short">Wiadomości SMS</string>
     <string name="thank_you_short">Podziękowanie</string>
     <string name="voice_recorder_short">Rejestrator głosu</string>
-    <string name="sideloaded_app"><![CDATA[
-            Wygląda na to, że Twoja wersja aplikacji jest uszkodzona/zmodyfikowana. Pobierz <a href="%s">stąd</a> oryginalną wersję.
-        ]]></string>
-    <string name="frequently_asked_questions">Często zadawane pytania (FAQ)</string>
-    <string name="before_asking_question">Zanim zadasz pytanie, przeczytaj najpierw</string>
-    <string name="faq_1_title_commons">Dlaczego nie widzę widżetu tej aplikacji na liście widżetów?</string>
-    <string name="faq_1_text_commons">Jest to najprawdopodobniej spowodowane przeniesieniem aplikacji na kartę pamięci. Istnieje ograniczenie systemu Android, które w takim przypadku ukrywa widżety danej aplikacji. Jedynym rozwiązaniem jest przeniesienie aplikacji z powrotem do pamięci wewnętrznej za pomocą ustawień urządzenia.</string>
-    <string name="faq_2_title_commons">Chcę Was wesprzeć, ale nie mam jak wpłacić pieniędzy. Czy mogę zrobić coś innego?</string>
-    <string name="faq_2_text_commons"><![CDATA[
-            Oczywiście. Możesz powiedzieć światu o naszych aplikacjach lub podzielić się opinią i oceną w Sklepie Google Play. Możesz też pomóc, tłumacząc aplikacje na nowy język lub po prostu zaktualizować istniejące tłumaczenia.
-            Instrukcja jak tłumaczyć znajduje się na <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">tej stronie</a>, albo po prostu skontaktuj się z nami pod adresem <a href="mailto:hello@fossify.org">hello@fossify.org</a>, jeśli masz jakiekolwiek pytania.
-        ]]></string>
-    <string name="faq_3_title_commons">Przypadkowo usunąłem kilka plików. Mogę je jakoś odzyskać?</string>
-    <string name="faq_3_text_commons">Niestety, nie możesz. Pliki są usuwane natychmiast po potwierdzeniu w oknie dialogowym. System Android nie ma wbudowanego kosza.</string>
-    <string name="faq_4_title_commons">Nie podobają mi się kolory widżetów. Czy mogę je zmienić?</string>
-    <string name="faq_4_text_commons">Tak. Po przeciągnięciu widżetu na ekran główny pojawia się okno jego konfiguracji. Zobaczysz na nim kolorowe kółka w lewym dolnym rogu, za pomocą których możesz wybrać nowe kolory. Możesz też użyć suwaka do ustawienia poziomu przezroczystości.</string>
-    <string name="faq_5_title_commons">Czy mogę jakoś odzyskać usunięte pliki?</string>
-    <string name="faq_5_text_commons">Jeśli faktycznie zostały usunięte, to już nie możesz ich odzyskać. Jednakże domyślnie jest włączony kosz, dzięki czemu pliki zostaną przeniesione do niego zamiast zostać usunięte natychmiast.</string>
-    <string name="faq_6_title_commons">Z launchera zniknęła ikona aplikacji. Co mogę zrobić?</string>
-    <string name="faq_6_text_commons">Ten problem się pojawia, gdy Twój launcher nie obsługuje w pełni zmiany ikon aplikacji. Spróbuj uruchomić aplikację przez Google Play lub przez widżet, jeśli jest dostępny. Po uruchomieniu przywróć domyślny zielony kolor ikony (#106D1F). W wyjątkowych przypadkach konieczne może okazać się przeinstalowanie aplikacji.</string>
-    <string name="faq_7_title_commons">Pieniądze zostały odjęte z mojego konta bankowego, ale nie mogę pobrać aplikacji. Co mogę zrobić?</string>
-    <string name="faq_7_text_commons">Płatności są w pełni obsługiwane przez Google, ich system szwankuje od czasu do czasu. Wystarczy wyczyścić pamięć podręczną aplikacji Google Play i zrestartować urządzenie, a następnie ponowić próbę pobrania.</string>
-    <string name="faq_9_title_commons">Jak mogę wybrać wiele elementów jednocześnie?</string>
-    <string name="faq_9_text_commons">Można to zrobić na wiele sposobów. Pierwszym z nich jest uruchomienie trybu wyboru przez długie naciśnięcie jednego elementu, a następnie krótkie naciśnięcie innych, aby je wybrać. Drugi sposób jest podobny do wybierania elementów na komputerach PC za pomocą myszy. Wystarczy uruchomić tryb zaznaczania przez długie naciśnięcie jednego elementu, a następnie z przyciśniętym palcem przeciągnąć go przez inne elementy do zaznaczenia. Trzeci sposób zaznaczania wielu elementów to długie naciśnięcie jednego elementu, a następnie długie naciśnięcie innego, żeby wszystko pomiędzy zostało zaznaczone. Jeśli chcesz zaznaczyć wszystkie elementy, naciśnij długo jeden element, a następnie naciśnij licznik wybranych elementów w lewym górnym rogu. To zaznaczy lub odznaczy wszystko.</string>
-    <string name="faq_10_title_commons">Zakupiłem aplikację, ale nie mogę jej pobrać na inne urządzenie.</string>
-    <string name="faq_10_text_commons">Spróbuj wyczyścić pamięć podręczną aplikacji Google Play i zrestartować urządzenie. Jest to jakaś usterka Google Play, nie do końca związana z samą aplikacją.</string>
-    <string name="contributors">Współtwórcy</string>
-    <string name="translation">Tłumaczenie</string>
-    <string name="development">Rozwój</string>
-    <string name="other_help">Inna pomoc</string>
-    <string name="contributors_label"><![CDATA[
-            Ta lista zawiera wszystkich, którzy zauważalnie pomogli przy którejkolwiek z prostych aplikacji od Fossify, nie tylko przy tej. Tłumaczeniami zajmują się wolontariusze;
-            daj nam znać, jeśli też chcesz pomóc. Instrukcja jak tłumaczyć znajduje się na <a href="https://github.com/FossifyOrg/General-Discussion#contributing-translations">tej stronie</a>, albo po prostu skontaktuj się z nami pod adresem <a href="mailto:hello@fossify.org">hello@fossify.org</a>, jeśli masz jakiekolwiek pytania.
-            Dziękuję wszystkim współtwórcom i innym wspierającym!
-        ]]></string>
-    <string name="translation_arabic">arabski</string>
-    <string name="translation_azerbaijani">azerski</string>
-    <string name="translation_bengali">bengalski</string>
     <string name="translation_breton">bretoński</string>
     <string name="translation_bulgarian">bułgarski</string>
-    <string name="translation_catalan">kataloński</string>
-    <string name="translation_czech">czeski</string>
-    <string name="translation_welsh">walijski</string>
-    <string name="translation_danish">duński</string>
     <string name="translation_english">angielski</string>
-    <string name="translation_german">niemiecki</string>
-    <string name="translation_greek">grecki</string>
-    <string name="translation_spanish">hiszpański</string>
-    <string name="translation_basque">baskijski</string>
-    <string name="translation_persian">perski</string>
-    <string name="translation_finnish">fiński</string>
-    <string name="translation_french">francuski</string>
-    <string name="translation_galician">galicyjski</string>
-    <string name="translation_croatian">chorwacki</string>
-    <string name="translation_hungarian">węgierski</string>
-    <string name="translation_indonesian">indonezyjski</string>
-    <string name="translation_italian">włoski</string>
-    <string name="translation_hebrew">hebrajski</string>
-    <string name="translation_japanese">japoński</string>
-    <string name="translation_korean">koreański</string>
-    <string name="translation_lithuanian">litewski</string>
-    <string name="translation_nepali">nepalski</string>
-    <string name="translation_norwegian">norweski</string>
-    <string name="translation_dutch">niderlandzki</string>
-    <string name="translation_polish">polski</string>
-    <string name="translation_portuguese">portugalski</string>
-    <string name="translation_romanian">rumuński</string>
-    <string name="translation_russian">rosyjski</string>
-    <string name="translation_slovak">słowacki</string>
-    <string name="translation_slovenian">słoweński</string>
     <string name="translation_serbian">serbski</string>
-    <string name="translation_swedish">szwedzki</string>
-    <string name="translation_tamil">tamilski</string>
-    <string name="translation_turkish">turecki</string>
-    <string name="translation_ukrainian">ukraiński</string>
     <string name="translation_vietnamese">wietnamski</string>
-    <string name="translation_chinese_hk">chiński (Hongkong)</string>
-    <string name="translation_chinese_cn">chiński (uproszczony)</string>
-    <string name="translation_chinese_tw">chiński (tradycyjny)</string>
-    <string name="third_party_licences">Licencje innych firm</string>
-    <string name="kotlin_title">Kotlin (język programowania)</string>
-    <string name="subsampling_title">Subsampling Scale Image View (przybliżanie obrazów)</string>
-    <string name="glide_title">Glide (ładowanie obrazów i ich przechowywanie w pamięci podręcznej)</string>
-    <string name="picasso_title">Picasso (ładowanie obrazów i ich przechowywanie w pamięci podręcznej)</string>
-    <string name="cropper_title">Android Image Cropper (kadrowanie i obracanie obrazów)</string>
-    <string name="rtl_viewpager_title">RtlViewPager (przeciąganie ekranu od prawej do lewej strony)</string>
-    <string name="joda_title">Joda-Time (zamiennik obsługi dat w Javie)</string>
-    <string name="stetho_title">Stetho (debugowanie baz danych)</string>
-    <string name="otto_title">Otto (szyna zdarzeń)</string>
-    <string name="photoview_title">PhotoView (przybliżanie GIF-ów)</string>
-    <string name="pattern_title">PatternLockView (ochrona danych wzorem)</string>
-    <string name="reprint_title">Reprint (ochrona danych odciskiem palca)</string>
-    <string name="gif_drawable_title">Gif Drawable (ładowanie GIF-ów)</string>
-    <string name="autofittextview_title">AutoFitTextView (zmiana rozmiaru tekstu)</string>
-    <string name="robolectric_title">Robolectric (testowanie aplikacji)</string>
-    <string name="espresso_title">Espresso (testowanie aplikacji)</string>
-    <string name="gson_title">Gson (parser JSON)</string>
-    <string name="leak_canary_title">Leak Canary (wykrywanie wycieków pamięci)</string>
-    <string name="number_picker_title">Number Picker (konfigurowalny selektor liczb)</string>
-    <string name="exoplayer_title">ExoPlayer (odtwarzacz wideo)</string>
-    <string name="sanselan_title">Apache Sanselan (odczytywanie metadanych obrazów)</string>
-    <string name="filters_title">Android Photo Filters (filtry obrazów)</string>
-    <string name="gesture_views_title">Gesture Views (przybliżanie obrazów)</string>
-    <string name="indicator_fast_scroll_title">Indicator Fast Scroll (litery na pasku przewijania)</string>
-    <string name="event_bus_title">Event Bus (komunikacja w aplikacji)</string>
-    <string name="audio_record_view_title">Audio Record View (wizualizacja audio)</string>
-    <string name="sms_mms_title">SMS MMS (obsługa SMS-ów i MMS-ów)</string>
-    <string name="apng_title">APNG Android (obsługa animowanych WebP)</string>
-    <string name="pdf_view_pager_title">PDFViewPager (czytnik PDF)</string>
-    <string name="pdf_viewer_title">Android PdfViewer (czytnik PDF)</string>
-    <string name="m3u_parser_title">M3U Parser (obsługa plików playlist M3U)</string>
-    <string name="android_lame_title">AndroidLame (koder MP3)</string>
-    <string name="zip4j_title">Zip4j (kompresja i dekompresja ZIP)</string>
     <string name="trial_expired">Okres próbny wygasł</string>
     <string name="start_free_trial">Rozpocznij darmowy okres próbny</string>
     <string name="trial_expires_soon">Twój okres próbny wkrótce wygaśnie.</string>
@@ -1004,10 +840,8 @@
         <item quantity="many">Twój okres próbny wygasa za %d dni.</item>
         <item quantity="other">Twój okres próbny wygasa za %d dni.</item>
     </plurals>
-    <string name="pro_app_refund">Pamiętaj, że jeśli odinstalujesz którąkolwiek z płatnych aplikacji w ciągu 2 godzin, automatycznie otrzymasz zwrot pieniędzy. Jeśli chcesz zwrotu pieniędzy w dowolnym momencie później, wystarczy skontaktować się z nami na hello@fossify.org, a go otrzymasz. To sprawia, że aplikacje są łatwe do wypróbowania :)</string>
     <string name="developer_description">Zestaw prostych, otwartoźródłowych aplikacji na Androida z konfigurowalnymi widżetami, bez reklam i zbędnych uprawnień.</string>
     <string name="alarm">Alarm</string>
-    <string name="translation_hindi">hindi</string>
     <string name="ok">OK</string>
     <string name="zero">Zero</string>
     <string name="audio">Audio</string>
@@ -1027,16 +861,9 @@
     <string name="translation_chuvash">czuwaski</string>
     <string name="translation_gujarati">gudźarati</string>
     <string name="format_phone_numbers">Formatuj numery telefonów</string>
-    <string name="donate_to_fossify">Wesprzyj Fossify</string>
-    <string name="platforms">Platformy</string>
-    <string name="little_to_no_fee">Niewielka prowizja</string>
-    <string name="fee_up_to_pct">Do %1$d%% prowizji</string>
-    <string name="cryptocurrency">Kryptowaluta</string>
     <string name="translation_belarusian">białoruski</string>
     <string name="translation_central_kurdish">środkowokurdyjski</string>
-    <string name="all_fossify_apps">Wszystkie aplikacje Fossify</string>
     <string name="theme_and_colors">Motyw i kolory</string>
-    <string name="known_issues">Znane problemy</string>
     <string name="translation_kabyle">kabylski</string>
     <string name="number_of_items">Liczba elementów</string>
     <string name="reorder_items_by_dragging">Przeorganizuj elementy przeciągając</string>
@@ -1044,11 +871,6 @@
     <string name="confirm_storage_access_restricted_text">Ze względu na ograniczenia systemowe ten folder jest niedostępny.</string>
     <string name="confirm_storage_access_restricted_text_open_system">Otwórz w aplikacji systemowej</string>
     <string name="confirm_storage_access_restricted_text_not_found">Nie znaleziono systemowej aplikacji menedżera plików</string>
-    <string name="more_fossify_apps">Więcej aplikacji Fossify</string>
-    <string name="rate_this_app">Oceń tę aplikację</string>
-    <string name="evalex_title">EvalEx (obliczanie wyrażeń matematycznych)</string>
-    <string name="requires_fossify_thank_you">Wymaga aplikacji „Fossify Thank You”</string>
-    <string name="enables_more_customization">Umożliwia większą personalizację</string>
     <string name="translation_latvian">łotewski</string>
     <plurals name="files_saved">
         <item quantity="one">Plik został zapisany</item>
@@ -1067,10 +889,4 @@
     <string name="on_contact_click">Przy naciśnięciu kontaktu</string>
     <string name="call_contact">Zadzwoń do kontaktu</string>
     <string name="view_contact">Wyświetl szczegóły kontaktu</string>
-    <string name="mammoth_title">Mammoth (konwerter DOCX)</string>
-    <string name="commonmark_title">CommonMark (parser Markdown)</string>
-    <string name="jsoup_title">jsoup (parser HTML)</string>
-    <string name="commons_csv_title">Apache Commons CSV (parser CSV)</string>
-    <string name="rate_app_prompt">Podoba Ci się aplikacja? Oceń ją na Google Play.</string>
-    <string name="donation_prompt">Jeśli lubisz używać tej aplikacji, rozważ wsparcie rozwoju Fossify.</string>
 </resources>

@@ -29,9 +29,7 @@ import com.klaver.commons.compose.bottom_sheet.rememberBottomSheetDialogState
 import com.klaver.commons.compose.extensions.config
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.dialogs.AddOrEditBlockedNumberAlertDialog
-import com.klaver.commons.dialogs.AppSideLoadedAlertDialog
 import com.klaver.commons.dialogs.CallConfirmationAlertDialog
-import com.klaver.commons.dialogs.ChangeDateTimeFormatAlertDialog
 import com.klaver.commons.dialogs.ChangeViewTypeAlertDialog
 import com.klaver.commons.dialogs.ChooserBottomSheetDialog
 import com.klaver.commons.dialogs.ColorPickerAlertDialog
@@ -39,14 +37,12 @@ import com.klaver.commons.dialogs.ConfirmationAdvancedAlertDialog
 import com.klaver.commons.dialogs.ConfirmationAlertDialog
 import com.klaver.commons.dialogs.CreateNewFolderAlertDialog
 import com.klaver.commons.dialogs.CustomIntervalPickerAlertDialog
-import com.klaver.commons.dialogs.DonateAlertDialog
 import com.klaver.commons.dialogs.EnterPasswordAlertDialog
 import com.klaver.commons.dialogs.FileConflictAlertDialog
 import com.klaver.commons.dialogs.FolderLockingNoticeAlertDialog
 import com.klaver.commons.dialogs.LineColorPickerAlertDialog
 import com.klaver.commons.dialogs.OpenDeviceSettingsAlertDialog
 import com.klaver.commons.dialogs.PermissionRequiredAlertDialog
-import com.klaver.commons.dialogs.PurchaseThankYouAlertDialog
 import com.klaver.commons.dialogs.RadioGroupAlertDialog
 import com.klaver.commons.dialogs.WhatsNewAlertDialog
 import com.klaver.commons.dialogs.WritePermissionAlertDialog
@@ -74,18 +70,14 @@ class TestDialogActivity : ComponentActivity() {
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Spacer(modifier = Modifier.padding(top = 16.dp))
-                    ShowButton(getAppSideLoadedDialogState(), text = "App side loaded")
                     ShowButton(getAddBlockedNumberDialogState(), text = "Add blocked number")
                     ShowButton(getConfirmationAlertDialogState(), text = "Confirmation normal")
                     ShowButton(getConfirmationAdvancedAlertDialogState(), text = "Confirmation advanced")
                     ShowButton(getPermissionRequiredAlertDialogState(), text = "Permission required")
-                    ShowButton(getDonateAlertDialogState(), text = "Donate")
-                    ShowButton(getPurchaseThankYouAlertDialogState(), text = "Purchase thank you")
                     ShowButton(getLineColorPickerAlertDialogState(), text = "Line color picker")
                     ShowButton(getOpenDeviceSettingsAlertDialogState(), text = "Open device settings")
                     ShowButton(getColorPickerAlertDialogState(), text = "Color picker")
                     ShowButton(getCallConfirmationAlertDialogState(), text = "Call confirmation")
-                    ShowButton(getChangeDateTimeFormatAlertDialogState(), text = "Change date time")
                     ShowButton(getRadioGroupDialogAlertDialogState(), text = "Radio group")
                     ShowButton(getWhatsNewAlertDialogState(), text = "What's new")
                     ShowButton(getChangeViewTypeAlertDialogState(), text = "Change view type")
@@ -236,16 +228,6 @@ class TestDialogActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun getChangeDateTimeFormatAlertDialogState() = rememberAlertDialogState().apply {
-        DialogMember {
-            ChangeDateTimeFormatAlertDialog(this, is24HourChecked = baseConfig.use24HourFormat) { selectedFormat, is24HourChecked ->
-                baseConfig.dateFormat = selectedFormat
-                baseConfig.use24HourFormat = is24HourChecked
-            }
-        }
-    }
-
-    @Composable
     private fun getLineColorPickerAlertDialogState() = rememberAlertDialogState().apply {
         DialogMember {
             LineColorPickerAlertDialog(
@@ -286,26 +268,11 @@ class TestDialogActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun getPurchaseThankYouAlertDialogState() = rememberAlertDialogState().apply {
-        DialogMember {
-            PurchaseThankYouAlertDialog(alertDialogState = this)
-        }
-    }
-
-    @Composable
     private fun getCallConfirmationAlertDialogState() = rememberAlertDialogState().apply {
         DialogMember {
-            CallConfirmationAlertDialog(alertDialogState = this, callee = "Fossify") {}
+            CallConfirmationAlertDialog(alertDialogState = this, callee = "Klaver") {}
         }
     }
-
-    @Composable
-    private fun getDonateAlertDialogState() =
-        rememberAlertDialogState().apply {
-            DialogMember {
-                DonateAlertDialog(alertDialogState = this)
-            }
-        }
 
 
     @Composable
@@ -314,14 +281,6 @@ class TestDialogActivity : ComponentActivity() {
             ConfirmationAlertDialog(alertDialogState = this, dialogTitle = "Some fancy title") {}
         }
     }
-
-    @Composable
-    private fun getAppSideLoadedDialogState() =
-        rememberAlertDialogState().apply {
-            DialogMember {
-                AppSideLoadedAlertDialog(alertDialogState = this, onDownloadClick = {}) {}
-            }
-        }
 
     @Composable
     private fun getAddBlockedNumberDialogState() =

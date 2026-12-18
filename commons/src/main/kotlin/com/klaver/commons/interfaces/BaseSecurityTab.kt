@@ -1,5 +1,9 @@
 package com.klaver.commons.interfaces
 
+import android.view.View
+import androidx.annotation.DrawableRes
+import com.klaver.commons.helpers.ArdoiseColor
+import com.klaver.commons.helpers.getArdoiseColor
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -46,10 +50,8 @@ abstract class BaseSecurityTab(context: Context, attrs: AttributeSet) : Constrai
             onLockedOutChange(lockedOut = true)
             startCountdown()
         } else {
-            updateTitle(context.getString(wrongTextRes), context.getColor(R.color.md_red))
-            handler.postDelayed(delayInMillis = 1000) {
-                updateTitle(context.getString(defaultTextRes), context.getProperTextColor())
-            }
+            // le message reste affiché jusqu'à la prochaine saisie (pas d'effacement minuté)
+            showError(context.getString(wrongTextRes))
         }
     }
 
@@ -107,7 +109,7 @@ abstract class BaseSecurityTab(context: Context, attrs: AttributeSet) : Constrai
     private fun updateCountdownText(count: Int) {
         removeCallbacks()
         if (count > 0) {
-            updateTitle(context.getString(R.string.too_many_incorrect_attempts, count), context.getColor(R.color.md_red))
+            showError(context.getString(R.string.too_many_incorrect_attempts, count))
         } else {
             updateTitle(context.getString(defaultTextRes), context.getProperTextColor())
         }
@@ -115,9 +117,29 @@ abstract class BaseSecurityTab(context: Context, attrs: AttributeSet) : Constrai
 
     private fun removeCallbacks() = handler.removeCallbacksAndMessages(null)
 
-    private fun updateTitle(text: String, @ColorInt color: Int) {
+    private var isShowingError = false
+
+    /** Erreur près du champ : texte en danger, icône `error` (jamais la couleur seule), annoncée par TalkBack. */
+    protected fun showError(text: String) {
+        isShowingError = true
+        updateTitle(text, context.getArdoiseColor(ArdoiseColor.DANGER), R.drawable.ardoise_ic_error)
+    }
+
+    /** À appeler à chaque nouvelle saisie : le message d'erreur précédent disparaît. */
+    protected fun clearError() {
+        if (isShowingError && !isLockedOut()) {
+            isShowingError = false
+            updateTitle(context.getString(defaultTextRes), context.getProperTextColor())
+        }
+    }
+
+    private fun updateTitle(text: String, @ColorInt color: Int, @DrawableRes icon: Int? = null) {
+        titleTextView.accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         titleTextView.text = text
         titleTextView.setTextColor(color)
+        val drawable = icon?.let { context.getDrawable(it)?.mutate()?.apply { setTint(color) } }
+        titleTextView.setCompoundDrawablesRelativeWithIntrinsicBounds(drawable, null, null, null)
+        titleTextView.compoundDrawablePadding = context.resources.getDimensionPixelSize(R.dimen.ardoise_space_2)
     }
 
     override fun visibilityChanged(isVisible: Boolean) {}

@@ -4,14 +4,17 @@
     android:id="@+id/tab_item_holder"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:layout_marginTop="@dimen/normal_margin"
+    android:layout_marginTop="@dimen/ardoise_space_3"
     android:orientation="vertical">
 
     <ImageView
         android:id="@+id/tab_item_icon"
-        android:layout_width="28dp"
-        android:layout_height="28dp"
+        android:layout_width="@dimen/ardoise_nav_indicator_width"
+        android:layout_height="@dimen/ardoise_nav_indicator_height"
         android:layout_gravity="center_horizontal"
+        android:importantForAccessibility="no"
+        android:paddingTop="@dimen/ardoise_space_1"
+        android:paddingBottom="@dimen/ardoise_space_1"
         android:scaleType="fitCenter"
         tools:src="@drawable/ic_person_vector" />
 
@@ -25,7 +28,7 @@
         android:maxLines="1"
         android:paddingTop="@dimen/small_margin"
         android:paddingBottom="@dimen/medium_margin"
-        android:textSize="@dimen/small_text_size"
+        android:textAppearance="@style/TextAppearance.Ardoise.Caption"
         tools:text="@string/contacts_tab" />
 
 </LinearLayout>

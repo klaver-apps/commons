@@ -1,0 +1,9 @@
+{
+  "uniqueId": "org.jetbrains.kotlin:*",
+  "description": "Adds the NOTICE of the Kotlin repository (license/NOTICE.txt), which the jars do not contain (Apache 2.0, section 4(d)). Verbatim at tags v2.4.20 (890ac1d9) and v2.4.21 (9180ce6a), identical, and v1.8.22 (fe015615) for kotlin-stdlib-jdk7/jdk8. The 2.4 notice also lists the third-party code license/README.md declares in the JVM stdlib, with the 3-clause BSD text of ThreeTen-BP (license/third_party/threetenbp_license.txt), whose binary redistribution clause requires it; GWT and Guava parts are Apache 2.0, the boost part (BSL 1.0) needs no notice in binary form.",
+  "notice": {
+    "2.4.20": "notices/kotlin_2.4.txt",
+    "2.4.21": "notices/kotlin_2.4.txt",
+    "1.8.22": "notices/kotlin_1.8.22.txt"
+  }
+}

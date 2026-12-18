@@ -1,12 +1,9 @@
 package com.klaver.commons.activities
 
-import android.content.Context
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import com.klaver.commons.extensions.baseConfig
-import com.klaver.commons.helpers.MyContextWrapper
 import com.klaver.commons.helpers.REQUEST_APP_UNLOCK
-import com.klaver.commons.helpers.isTiramisuPlus
 
 abstract class BaseComposeActivity : ComponentActivity() {
     private var useBinaryStorageUnits = false
@@ -23,13 +20,5 @@ abstract class BaseComposeActivity : ComponentActivity() {
             return
         }
         maybeLaunchAppUnlockActivity(REQUEST_APP_UNLOCK)
-    }
-
-    override fun attachBaseContext(newBase: Context) {
-        if (newBase.baseConfig.useEnglish && !isTiramisuPlus()) {
-            super.attachBaseContext(MyContextWrapper(newBase).wrap(newBase, "en"))
-        } else {
-            super.attachBaseContext(newBase)
-        }
     }
 }

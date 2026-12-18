@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Ardoise : thèmes XML (vues). Les couleurs viennent de ardoise_colors.xml (values / values-night),
+    la typographie de ardoise_type.xml, les dimensions de ardoise_dimens.xml.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="AppTheme.Ardoise" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:colorBackground">@color/ardoise_bg</item>
+        <item name="colorOnBackground">@color/ardoise_ink</item>
+        <item name="colorSurface">@color/ardoise_bg</item>
+        <item name="colorOnSurface">@color/ardoise_ink</item>
+        <item name="colorSurfaceBright">@color/ardoise_surface_raised</item>
+        <item name="colorSurfaceDim">@color/ardoise_bg</item>
+        <item name="colorSurfaceContainerLowest">@color/ardoise_bg</item>
+        <item name="colorSurfaceContainerLow">@color/ardoise_surface</item>
+        <item name="colorSurfaceContainer">@color/ardoise_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/ardoise_surface_raised</item>
+        <item name="colorSurfaceContainerHighest">@color/ardoise_surface_high</item>
+        <item name="colorSurfaceVariant">@color/ardoise_surface_high</item>
+        <item name="colorOnSurfaceVariant">@color/ardoise_ink_secondary</item>
+        <item name="colorOutline">@color/ardoise_line_strong</item>
+        <item name="colorOutlineVariant">@color/ardoise_line</item>
+        <item name="colorError">@color/ardoise_danger</item>
+        <item name="colorOnError">@color/ardoise_on_danger</item>
+        <item name="colorErrorContainer">@color/ardoise_danger_soft</item>
+        <item name="colorOnErrorContainer">@color/ardoise_on_danger_soft</item>
+        <item name="colorSurfaceInverse">@color/ardoise_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/ardoise_inverse_ink</item>
+        <item name="android:textColorPrimary">@color/ardoise_ink</item>
+        <item name="android:textColorSecondary">@color/ardoise_ink_secondary</item>
+        <item name="android:textColorTertiary">@color/ardoise_ink_tertiary</item>
+        <item name="android:textColorHint">@color/ardoise_placeholder</item>
+        <item name="android:textColor">@color/ardoise_ink</item>
+        <item name="android:windowBackground">@color/ardoise_bg</item>
+        <item name="android:colorControlNormal">@color/ardoise_ink_secondary</item>
+        <item name="android:colorControlHighlight">@color/ardoise_state_pressed</item>
+        <item name="colorControlHighlight">@color/ardoise_state_pressed</item>
+        <item name="android:navigationBarColor">@color/ardoise_bg</item>
+        <item name="ardoiseSurfaceEdge">@color/ardoise_surface_edge</item>
+        <item name="ardoiseMenuEdge">@color/ardoise_line</item>
+        <item name="ardoiseBar">@color/ardoise_bar</item>
+        <item name="colorPrimary">@color/ardoise_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_accent</item>
+        <item name="colorAccent">@color/ardoise_accent</item>
+        <item name="android:colorAccent">@color/ardoise_accent</item>
+        <item name="colorControlActivated">@color/ardoise_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_accent_soft</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="android:windowLightStatusBar">@bool/ardoise_light_system_bars</item>
+        <item name="android:windowLightNavigationBar">@bool/ardoise_light_system_bars</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount</item>
+
+        <!-- Typographie : Figtree partout, échelle Ardoise sur les rôles Material 3 -->
+        <item name="android:fontFamily">@font/figtree</item>
+        <item name="fontFamily">@font/figtree</item>
+        <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="textAppearanceDisplayMedium">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="textAppearanceDisplaySmall">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.Ardoise.Title</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.Ardoise.Title</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.Ardoise.Headline</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.Ardoise.Body.Emphasis</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.Ardoise.Label</item>
+        <item name="textAppearanceBodyLarge">@style/TextAppearance.Ardoise.Body</item>
+        <item name="textAppearanceBodyMedium">@style/TextAppearance.Ardoise.Subtext</item>
+        <item name="textAppearanceBodySmall">@style/TextAppearance.Ardoise.Caption</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.Ardoise.Label</item>
+        <item name="textAppearanceLabelMedium">@style/TextAppearance.Ardoise.Caption</item>
+        <item name="textAppearanceLabelSmall">@style/TextAppearance.Ardoise.Caption</item>
+
+        <!-- Formes : pilule pour les boutons, radius-sm/md/lg/xl pour le reste -->
+        <item name="shapeAppearanceCornerExtraSmall">@style/ShapeAppearance.Ardoise.Small</item>
+        <item name="shapeAppearanceCornerSmall">@style/ShapeAppearance.Ardoise.Small</item>
+        <item name="shapeAppearanceCornerMedium">@style/ShapeAppearance.Ardoise.Medium</item>
+        <item name="shapeAppearanceCornerLarge">@style/ShapeAppearance.Ardoise.Large</item>
+        <item name="shapeAppearanceCornerExtraLarge">@style/ShapeAppearance.Ardoise.ExtraLarge</item>
+        <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.Ardoise.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Ardoise.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/ShapeAppearance.Ardoise.Large</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Ardoise.FloatingActionButton</item>
+        <item name="extendedFloatingActionButtonStyle">@style/Widget.Ardoise.ExtendedFloatingActionButton</item>
+        <item name="materialCardViewStyle">@style/Widget.Ardoise.Card</item>
+        <item name="chipStyle">@style/Widget.Ardoise.Chip.Assist</item>
+        <item name="textInputStyle">@style/Widget.Ardoise.TextInputLayout</item>
+        <item name="materialButtonToggleGroupStyle">@style/Widget.Ardoise.MaterialButtonToggleGroup</item>
+
+        <!-- Composants -->
+        <item name="android:spinnerItemStyle">@style/SpinnerItem</item>
+        <item name="spinnerDropDownItemStyle">@style/SpinnerItem.DropDownItem</item>
+        <item name="android:spinnerDropDownItemStyle">@style/SpinnerItem.DropDownItem</item>
+        <item name="buttonStyle">@style/MyTransparentButton</item>
+        <item name="android:buttonStyle">@style/MyTransparentButton</item>
+        <item name="actionOverflowMenuStyle">@style/TopPopupMenuYou</item>
+        <item name="actionBarPopupTheme">@style/TopPopupMenuTextYou</item>
+        <item name="actionBarStyle">@style/AppTheme.ActionBar</item>
+        <item name="actionModeStyle">@style/AppTheme.ActionModeYou</item>
+        <item name="android:actionModeCloseDrawable">@drawable/ardoise_ic_close</item>
+        <item name="actionModeCloseDrawable">@drawable/ardoise_ic_close</item>
+        <item name="actionModeCloseButtonStyle">@style/Widget.Ardoise.ActionMode.CloseButton</item>
+        <item name="actionModeCloseContentDescription">@string/close</item>
+        <item name="actionOverflowButtonStyle">@style/Widget.Ardoise.ActionButton.Overflow</item>
+        <item name="bottomSheetDialogTheme">@style/AppTheme.Material3.BottomSheetDialogTheme</item>
+        <item name="materialTimePickerTheme">@style/ThemeOverlay.Ardoise.MaterialTimePicker</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.MaterialAlertDialog</item>
+        <item name="windowActionModeOverlay">true</item>    <!-- replace casual top menu with contextual menu after long pressing an item -->
+        <item name="android:actionOverflowButtonStyle">@style/ActionMenuOverflowIcon</item>
+        <item name="android:radioButtonStyle">@style/MyRadioButtonStyle</item>
+        <item name="radioButtonStyle">@style/MyRadioButtonStyle</item>
+        <item name="checkboxStyle">@style/MyCheckboxStyle</item>
+        <item name="android:checkboxStyle">@style/MyCheckboxStyle</item>
+        <item name="toolbarStyle">@style/AppToolbar</item>
+        <item name="android:popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
+        <item name="popupMenuStyle">@style/AppTheme.YouPopupMenu</item>
+        <!-- Barres de défilement système : fines et translucides, comme le pouce ScrollThumbDrawable -->
+        <item name="android:scrollbarThumbVertical">@drawable/ardoise_scrollbar_thumb</item>
+    </style>
+
+    <!-- Contraste élevé (UiModeManager.getContrast() >= 0.5) : noir et blanc purs, bords surface-edge, pas d'ombre -->
+    <style name="ThemeOverlay.Ardoise.HighContrast" parent="">
+        <item name="android:colorBackground">@color/ardoise_bg_hc</item>
+        <item name="colorOnBackground">@color/ardoise_ink_hc</item>
+        <item name="colorSurface">@color/ardoise_bg_hc</item>
+        <item name="colorOnSurface">@color/ardoise_ink_hc</item>
+        <item name="colorSurfaceBright">@color/ardoise_surface_raised_hc</item>
+        <item name="colorSurfaceDim">@color/ardoise_bg_hc</item>
+        <item name="colorSurfaceContainerLowest">@color/ardoise_bg_hc</item>
+        <item name="colorSurfaceContainerLow">@color/ardoise_surface_hc</item>
+        <item name="colorSurfaceContainer">@color/ardoise_surface_hc</item>
+        <item name="colorSurfaceContainerHigh">@color/ardoise_surface_raised_hc</item>
+        <item name="colorSurfaceContainerHighest">@color/ardoise_surface_high_hc</item>
+        <item name="colorSurfaceVariant">@color/ardoise_surface_high_hc</item>
+        <item name="colorOnSurfaceVariant">@color/ardoise_ink_secondary_hc</item>
+        <item name="colorOutline">@color/ardoise_line_strong_hc</item>
+        <item name="colorOutlineVariant">@color/ardoise_line_hc</item>
+        <item name="colorError">@color/ardoise_danger_hc</item>
+        <item name="colorOnError">@color/ardoise_on_danger_hc</item>
+        <item name="colorErrorContainer">@color/ardoise_danger_soft_hc</item>
+        <item name="colorOnErrorContainer">@color/ardoise_on_danger_soft_hc</item>
+        <item name="colorSurfaceInverse">@color/ardoise_inverse_surface_hc</item>
+        <item name="colorOnSurfaceInverse">@color/ardoise_inverse_ink_hc</item>
+        <item name="android:textColorPrimary">@color/ardoise_ink_hc</item>
+        <item name="android:textColorSecondary">@color/ardoise_ink_secondary_hc</item>
+        <item name="android:textColorTertiary">@color/ardoise_ink_tertiary_hc</item>
+        <item name="android:textColorHint">@color/ardoise_placeholder_hc</item>
+        <item name="android:textColor">@color/ardoise_ink_hc</item>
+        <item name="android:windowBackground">@color/ardoise_bg_hc</item>
+        <item name="android:colorControlNormal">@color/ardoise_ink_secondary_hc</item>
+        <item name="android:colorControlHighlight">@color/ardoise_state_pressed_hc</item>
+        <item name="colorControlHighlight">@color/ardoise_state_pressed_hc</item>
+        <item name="android:navigationBarColor">@color/ardoise_bg_hc</item>
+        <item name="ardoiseSurfaceEdge">@color/ardoise_surface_edge_hc</item>
+        <item name="ardoiseMenuEdge">@color/ardoise_surface_edge_hc</item>
+        <item name="ardoiseBar">@color/ardoise_bar_hc</item>
+        <item name="colorPrimary">@color/ardoise_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_accent</item>
+        <item name="colorAccent">@color/ardoise_accent</item>
+        <item name="android:colorAccent">@color/ardoise_accent</item>
+        <item name="colorControlActivated">@color/ardoise_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_accent_soft</item>
+        <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount_hc</item>
+        <item name="android:popupElevation">@dimen/ardoise_elevation_none</item>
+    </style>
+
+    <!-- Accent « Mint » (AccentPicker) -->
+    <style name="ThemeOverlay.Ardoise.Accent.Mint" parent="">
+        <item name="colorPrimary">@color/ardoise_mint_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_mint_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_mint_accent</item>
+        <item name="colorAccent">@color/ardoise_mint_accent</item>
+        <item name="android:colorAccent">@color/ardoise_mint_accent</item>
+        <item name="colorControlActivated">@color/ardoise_mint_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_mint_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_mint_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_mint_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_mint_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_mint_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_mint_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_mint_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_mint_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_mint_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_mint_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_mint_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_mint_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_mint_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_mint_accent_soft</item>
+    </style>
+    <style name="ThemeOverlay.Ardoise.Accent.Mint.HighContrast" parent="">
+        <item name="colorPrimary">@color/ardoise_mint_accent_hc</item>
+        <item name="colorOnPrimary">@color/ardoise_mint_on_accent_hc</item>
+        <item name="colorPrimaryDark">@color/ardoise_mint_accent_hc</item>
+        <item name="colorAccent">@color/ardoise_mint_accent_hc</item>
+        <item name="android:colorAccent">@color/ardoise_mint_accent_hc</item>
+        <item name="colorControlActivated">@color/ardoise_mint_accent_hc</item>
+        <item name="android:colorControlActivated">@color/ardoise_mint_accent_hc</item>
+        <item name="colorPrimaryContainer">@color/ardoise_mint_accent_soft_hc</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_mint_on_accent_soft_hc</item>
+        <item name="colorSecondary">@color/ardoise_mint_accent_hc</item>
+        <item name="colorOnSecondary">@color/ardoise_mint_on_accent_hc</item>
+        <item name="colorSecondaryContainer">@color/ardoise_mint_accent_soft_hc</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_mint_on_accent_soft_hc</item>
+        <item name="colorTertiary">@color/ardoise_mint_accent_hc</item>
+        <item name="colorOnTertiary">@color/ardoise_mint_on_accent_hc</item>
+        <item name="colorTertiaryContainer">@color/ardoise_mint_accent_soft_hc</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_mint_on_accent_soft_hc</item>
+        <item name="colorPrimaryInverse">@color/ardoise_mint_inverse_accent_hc</item>
+        <item name="android:textColorLink">@color/ardoise_mint_accent_hc</item>
+        <item name="android:textColorHighlight">@color/ardoise_mint_accent_soft_hc</item>
+    </style>
+
+    <!-- Accent « Ocean » (AccentPicker) -->
+    <style name="ThemeOverlay.Ardoise.Accent.Ocean" parent="">
+        <item name="colorPrimary">@color/ardoise_ocean_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_ocean_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_ocean_accent</item>
+        <item name="colorAccent">@color/ardoise_ocean_accent</item>
+        <item name="android:colorAccent">@color/ardoise_ocean_accent</item>
+        <item name="colorControlActivated">@color/ardoise_ocean_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_ocean_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_ocean_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_ocean_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_ocean_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_ocean_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_ocean_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_ocean_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_ocean_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_ocean_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_ocean_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_ocean_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_ocean_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_ocean_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_ocean_accent_soft</item>
+    </style>
+    <style name="ThemeOverlay.Ardoise.Accent.Ocean.HighContrast" parent="">
+        <item name="colorPrimary">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorOnPrimary">@color/ardoise_ocean_on_accent_hc</item>
+        <item name="colorPrimaryDark">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorAccent">@color/ardoise_ocean_accent_hc</item>
+        <item name="android:colorAccent">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorControlActivated">@color/ardoise_ocean_accent_hc</item>
+        <item name="android:colorControlActivated">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorPrimaryContainer">@color/ardoise_ocean_accent_soft_hc</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_ocean_on_accent_soft_hc</item>
+        <item name="colorSecondary">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorOnSecondary">@color/ardoise_ocean_on_accent_hc</item>
+        <item name="colorSecondaryContainer">@color/ardoise_ocean_accent_soft_hc</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_ocean_on_accent_soft_hc</item>
+        <item name="colorTertiary">@color/ardoise_ocean_accent_hc</item>
+        <item name="colorOnTertiary">@color/ardoise_ocean_on_accent_hc</item>
+        <item name="colorTertiaryContainer">@color/ardoise_ocean_accent_soft_hc</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_ocean_on_accent_soft_hc</item>
+        <item name="colorPrimaryInverse">@color/ardoise_ocean_inverse_accent_hc</item>
+        <item name="android:textColorLink">@color/ardoise_ocean_accent_hc</item>
+        <item name="android:textColorHighlight">@color/ardoise_ocean_accent_soft_hc</item>
+    </style>
+
+    <!-- Accent « Lavender » (AccentPicker) -->
+    <style name="ThemeOverlay.Ardoise.Accent.Lavender" parent="">
+        <item name="colorPrimary">@color/ardoise_lavender_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_lavender_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_lavender_accent</item>
+        <item name="colorAccent">@color/ardoise_lavender_accent</item>
+        <item name="android:colorAccent">@color/ardoise_lavender_accent</item>
+        <item name="colorControlActivated">@color/ardoise_lavender_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_lavender_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_lavender_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_lavender_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_lavender_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_lavender_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_lavender_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_lavender_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_lavender_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_lavender_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_lavender_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_lavender_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_lavender_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_lavender_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_lavender_accent_soft</item>
+    </style>
+    <style name="ThemeOverlay.Ardoise.Accent.Lavender.HighContrast" parent="">
+        <item name="colorPrimary">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorOnPrimary">@color/ardoise_lavender_on_accent_hc</item>
+        <item name="colorPrimaryDark">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorAccent">@color/ardoise_lavender_accent_hc</item>
+        <item name="android:colorAccent">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorControlActivated">@color/ardoise_lavender_accent_hc</item>
+        <item name="android:colorControlActivated">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorPrimaryContainer">@color/ardoise_lavender_accent_soft_hc</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_lavender_on_accent_soft_hc</item>
+        <item name="colorSecondary">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorOnSecondary">@color/ardoise_lavender_on_accent_hc</item>
+        <item name="colorSecondaryContainer">@color/ardoise_lavender_accent_soft_hc</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_lavender_on_accent_soft_hc</item>
+        <item name="colorTertiary">@color/ardoise_lavender_accent_hc</item>
+        <item name="colorOnTertiary">@color/ardoise_lavender_on_accent_hc</item>
+        <item name="colorTertiaryContainer">@color/ardoise_lavender_accent_soft_hc</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_lavender_on_accent_soft_hc</item>
+        <item name="colorPrimaryInverse">@color/ardoise_lavender_inverse_accent_hc</item>
+        <item name="android:textColorLink">@color/ardoise_lavender_accent_hc</item>
+        <item name="android:textColorHighlight">@color/ardoise_lavender_accent_soft_hc</item>
+    </style>
+
+    <!-- Accent « Coral » (AccentPicker) -->
+    <style name="ThemeOverlay.Ardoise.Accent.Coral" parent="">
+        <item name="colorPrimary">@color/ardoise_coral_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_coral_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_coral_accent</item>
+        <item name="colorAccent">@color/ardoise_coral_accent</item>
+        <item name="android:colorAccent">@color/ardoise_coral_accent</item>
+        <item name="colorControlActivated">@color/ardoise_coral_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_coral_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_coral_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_coral_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_coral_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_coral_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_coral_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_coral_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_coral_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_coral_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_coral_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_coral_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_coral_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_coral_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_coral_accent_soft</item>
+    </style>
+    <style name="ThemeOverlay.Ardoise.Accent.Coral.HighContrast" parent="">
+        <item name="colorPrimary">@color/ardoise_coral_accent_hc</item>
+        <item name="colorOnPrimary">@color/ardoise_coral_on_accent_hc</item>
+        <item name="colorPrimaryDark">@color/ardoise_coral_accent_hc</item>
+        <item name="colorAccent">@color/ardoise_coral_accent_hc</item>
+        <item name="android:colorAccent">@color/ardoise_coral_accent_hc</item>
+        <item name="colorControlActivated">@color/ardoise_coral_accent_hc</item>
+        <item name="android:colorControlActivated">@color/ardoise_coral_accent_hc</item>
+        <item name="colorPrimaryContainer">@color/ardoise_coral_accent_soft_hc</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_coral_on_accent_soft_hc</item>
+        <item name="colorSecondary">@color/ardoise_coral_accent_hc</item>
+        <item name="colorOnSecondary">@color/ardoise_coral_on_accent_hc</item>
+        <item name="colorSecondaryContainer">@color/ardoise_coral_accent_soft_hc</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_coral_on_accent_soft_hc</item>
+        <item name="colorTertiary">@color/ardoise_coral_accent_hc</item>
+        <item name="colorOnTertiary">@color/ardoise_coral_on_accent_hc</item>
+        <item name="colorTertiaryContainer">@color/ardoise_coral_accent_soft_hc</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_coral_on_accent_soft_hc</item>
+        <item name="colorPrimaryInverse">@color/ardoise_coral_inverse_accent_hc</item>
+        <item name="android:textColorLink">@color/ardoise_coral_accent_hc</item>
+        <item name="android:textColorHighlight">@color/ardoise_coral_accent_soft_hc</item>
+    </style>
+
+    <!-- Accent « Amber » (AccentPicker) -->
+    <style name="ThemeOverlay.Ardoise.Accent.Amber" parent="">
+        <item name="colorPrimary">@color/ardoise_amber_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_amber_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_amber_accent</item>
+        <item name="colorAccent">@color/ardoise_amber_accent</item>
+        <item name="android:colorAccent">@color/ardoise_amber_accent</item>
+        <item name="colorControlActivated">@color/ardoise_amber_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_amber_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_amber_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_amber_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_amber_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_amber_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_amber_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_amber_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_amber_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_amber_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_amber_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_amber_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_amber_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_amber_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_amber_accent_soft</item>
+    </style>
+    <style name="ThemeOverlay.Ardoise.Accent.Amber.HighContrast" parent="">
+        <item name="colorPrimary">@color/ardoise_amber_accent_hc</item>
+        <item name="colorOnPrimary">@color/ardoise_amber_on_accent_hc</item>
+        <item name="colorPrimaryDark">@color/ardoise_amber_accent_hc</item>
+        <item name="colorAccent">@color/ardoise_amber_accent_hc</item>
+        <item name="android:colorAccent">@color/ardoise_amber_accent_hc</item>
+        <item name="colorControlActivated">@color/ardoise_amber_accent_hc</item>
+        <item name="android:colorControlActivated">@color/ardoise_amber_accent_hc</item>
+        <item name="colorPrimaryContainer">@color/ardoise_amber_accent_soft_hc</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_amber_on_accent_soft_hc</item>
+        <item name="colorSecondary">@color/ardoise_amber_accent_hc</item>
+        <item name="colorOnSecondary">@color/ardoise_amber_on_accent_hc</item>
+        <item name="colorSecondaryContainer">@color/ardoise_amber_accent_soft_hc</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_amber_on_accent_soft_hc</item>
+        <item name="colorTertiary">@color/ardoise_amber_accent_hc</item>
+        <item name="colorOnTertiary">@color/ardoise_amber_on_accent_hc</item>
+        <item name="colorTertiaryContainer">@color/ardoise_amber_accent_soft_hc</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_amber_on_accent_soft_hc</item>
+        <item name="colorPrimaryInverse">@color/ardoise_amber_inverse_accent_hc</item>
+        <item name="android:textColorLink">@color/ardoise_amber_accent_hc</item>
+        <item name="android:textColorHighlight">@color/ardoise_amber_accent_soft_hc</item>
+    </style>
+
+    <!-- Accent du téléphone en contraste élevé : mêmes rôles système (Android les génère au niveau de contraste demandé) -->
+    <style name="ThemeOverlay.Ardoise.Accent.System" parent="">
+        <item name="colorPrimary">@color/ardoise_accent</item>
+        <item name="colorOnPrimary">@color/ardoise_on_accent</item>
+        <item name="colorPrimaryDark">@color/ardoise_accent</item>
+        <item name="colorAccent">@color/ardoise_accent</item>
+        <item name="android:colorAccent">@color/ardoise_accent</item>
+        <item name="colorControlActivated">@color/ardoise_accent</item>
+        <item name="android:colorControlActivated">@color/ardoise_accent</item>
+        <item name="colorPrimaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnPrimaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorSecondary">@color/ardoise_accent</item>
+        <item name="colorOnSecondary">@color/ardoise_on_accent</item>
+        <item name="colorSecondaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnSecondaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorTertiary">@color/ardoise_accent</item>
+        <item name="colorOnTertiary">@color/ardoise_on_accent</item>
+        <item name="colorTertiaryContainer">@color/ardoise_accent_soft</item>
+        <item name="colorOnTertiaryContainer">@color/ardoise_on_accent_soft</item>
+        <item name="colorPrimaryInverse">@color/ardoise_inverse_accent</item>
+        <item name="android:textColorLink">@color/ardoise_accent</item>
+        <item name="android:textColorHighlight">@color/ardoise_accent_soft</item>
+    </style>
+
+    <style name="ShapeAppearance.Ardoise.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ardoise_radius_sm</item>
+    </style>
+
+    <style name="ShapeAppearance.Ardoise.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ardoise_radius_md</item>
+    </style>
+
+    <style name="ShapeAppearance.Ardoise.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ardoise_radius_lg</item>
+    </style>
+
+    <style name="ShapeAppearance.Ardoise.ExtraLarge" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/ardoise_radius_xl</item>
+    </style>
+
+    <style name="ShapeAppearance.Ardoise.Full" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <!-- FAB : 56dp, radius-lg, accent -->
+    <!--
+        Sélecteur d'heure Material : les boutons qui basculent entre cadran et clavier prennent les symboles
+        Material Symbols Outlined « schedule » et « keyboard » au lieu des icônes Material de la bibliothèque.
+    -->
+    <style name="ThemeOverlay.Ardoise.MaterialTimePicker" parent="ThemeOverlay.Material3.MaterialTimePicker">
+        <item name="materialTimePickerStyle">@style/Widget.Ardoise.MaterialTimePicker</item>
+    </style>
+
+    <style name="Widget.Ardoise.MaterialTimePicker" parent="Widget.Material3.MaterialTimePicker">
+        <item name="clockIcon">@drawable/ardoise_ic_schedule</item>
+        <item name="keyboardIcon">@drawable/ardoise_ic_keyboard</item>
+    </style>
+
+    <style name="Widget.Ardoise.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.Ardoise.Large</item>
+        <item name="backgroundTint">?attr/colorPrimary</item>
+        <item name="tint">?attr/colorOnPrimary</item>
+        <item name="elevation">@dimen/ardoise_elevation_float</item>
+    </style>
+
+    <!--
+        ListRow à avatar (contacts, conversations, appels récents) : mêmes avatar et nom dans toutes les apps.
+        Avatar list-avatar (52dp) sans marge interne ; le layout pose l'écart space-3 avec le nom.
+    -->
+    <style name="Widget.Ardoise.ListRow.Avatar" parent="">
+        <item name="android:layout_width">@dimen/ardoise_list_avatar</item>
+        <item name="android:layout_height">@dimen/ardoise_list_avatar</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <!--
+        Nom d'une ligne à avatar : body en graisse 600 (Figtree variable, entrée 600 de res/font/figtree.xml,
+        résolue par android:textFontWeight dès l'API 28), une ligne tronquée en fin. La hauteur minimale reprend
+        la hauteur de ligne de body, qu'Android n'applique pas à un texte d'une seule ligne. Une graisse qui
+        change selon l'état (conversation non lue) se pose en code avec FontHelper.getWeightedTypeface.
+    -->
+    <!--
+        Grand titre d'écran racine (le nom de l'app, au-dessus du champ de recherche), cf. ArdoiseLargeTitle :
+        large-title en graisse 700, marge de page sur les côtés, légère marge avant la barre de recherche.
+    -->
+    <style name="Widget.Ardoise.LargeTitle" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.LargeTitle</item>
+        <item name="android:paddingStart">@dimen/ardoise_space_4</item>
+        <item name="android:paddingEnd">@dimen/ardoise_space_4</item>
+        <item name="android:paddingTop">@dimen/ardoise_space_2</item>
+        <item name="android:paddingBottom">@dimen/ardoise_space_2</item>
+        <item name="android:accessibilityHeading">true</item>
+    </style>
+
+    <style name="Widget.Ardoise.ListRow.Title" parent="">
+        <item name="android:textAppearance">@style/TextAppearance.Ardoise.Body.Emphasis</item>
+        <item name="android:minHeight">@dimen/ardoise_line_body</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAlignment">viewStart</item>
+    </style>
+</resources>

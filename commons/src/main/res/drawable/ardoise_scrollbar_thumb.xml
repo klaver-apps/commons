@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Pouce des barres de défilement système (non attrapables) : même apparence que ScrollThumbDrawable
+    au repos, 6dp de large à 5dp du bord de fin. La largeur de la barre est celle du drawable.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:end="5dp">
+        <shape android:shape="rectangle">
+            <size android:width="6dp" />
+            <corners android:radius="3dp" />
+            <solid android:color="@color/ardoise_scrollbar_thumb" />
+        </shape>
+    </item>
+</layer-list>

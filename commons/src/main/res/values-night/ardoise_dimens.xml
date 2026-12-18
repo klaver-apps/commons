@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise, thème sombre : voile plus dense et quasi pas d'ombre (la clarté des surfaces fait le travail) -->
+<resources>
+    <item name="ardoise_scrim_amount" format="float" type="dimen">0.65</item>
+    <item name="ardoise_scrim_amount_hc" format="float" type="dimen">0.80</item>
+    <dimen name="ardoise_elevation_float">2dp</dimen>
+</resources>

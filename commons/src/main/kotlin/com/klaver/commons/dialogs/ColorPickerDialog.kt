@@ -103,7 +103,7 @@ class ColorPickerDialog(
 
         val textColor = activity.getProperTextColor()
         val builder = activity.getAlertDialogBuilder()
-            .setPositiveButton(R.string.ok) { _, _ -> confirmNewColor() }
+            .setPositiveButton(R.string.apply) { _, _ -> confirmNewColor() }
             .setNegativeButton(R.string.cancel) { _, _ -> dialogDismissed() }
             .setOnCancelListener { dialogDismissed() }
             .apply {
@@ -239,7 +239,7 @@ fun ColorPickerAlertDialog(
                         context.addRecentColor(newColor)
                         onButtonPressed(true, newColor)
                     }) {
-                        Text(text = stringResource(id = R.string.ok))
+                        Text(text = stringResource(id = R.string.apply))
                     }
                 }
             }
@@ -355,12 +355,15 @@ private fun DialogColorPickerBinding.setupRecentColors(backgroundColor: Int, rec
             this.recentColors.removeView(it)
             recentColorsFlow.removeView(it)
         }
-        val squareSize = root.context.resources.getDimensionPixelSize(R.dimen.colorpicker_hue_width)
+        // Ardoise : chaque pastille est une cible tactile de 48dp, nommée par sa couleur pour TalkBack
+        val squareSize = root.context.resources.getDimensionPixelSize(R.dimen.ardoise_touch_min)
         recentColors.take(RECENT_COLORS_NUMBER).forEach { recentColor ->
             val recentColorView = ImageView(root.context)
             recentColorView.id = View.generateViewId()
             recentColorView.layoutParams = ViewGroup.LayoutParams(squareSize, squareSize)
             recentColorView.setFillWithStroke(recentColor, backgroundColor)
+            recentColorView.contentDescription =
+                root.context.getString(R.string.color_hex_description, "#${getHexCode(recentColor)}")
             recentColorView.setOnClickListener { colorPickerNewHex.setText(getHexCode(recentColor)) }
             this.recentColors.addView(recentColorView)
             recentColorsFlow.addView(recentColorView)

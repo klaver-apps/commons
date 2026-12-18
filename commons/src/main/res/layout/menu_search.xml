@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Ardoise (SearchField) : pilule de 48dp sur surface-high, loupe à gauche, bouton pour effacer à droite.
+     No default focus highlight: the container takes the focus when the field drops it (search validated), and outside
+     touch mode Android drew a rectangle behind the pill. No extract UI: a full-screen white IME editor in landscape. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,28 +11,29 @@
     <FrameLayout
         android:id="@+id/search_bar_container"
         android:layout_width="match_parent"
-        android:layout_height="?attr/actionBarSize"
-        android:paddingStart="@dimen/activity_margin"
-        android:paddingTop="@dimen/medium_margin"
-        android:paddingEnd="@dimen/activity_margin"
-        android:paddingBottom="@dimen/medium_margin">
+        android:layout_height="@dimen/ardoise_top_bar"
+        android:paddingStart="@dimen/ardoise_space_4"
+        android:paddingTop="@dimen/ardoise_space_2"
+        android:paddingEnd="@dimen/ardoise_space_4"
+        android:paddingBottom="@dimen/ardoise_space_2">
 
         <RelativeLayout
             android:id="@+id/toolbar_container"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="@dimen/ardoise_touch_min"
             android:background="@drawable/search_menu_background"
+            android:defaultFocusHighlightEnabled="false"
             android:focusableInTouchMode="true"
             tools:ignore="UselessParent">
 
             <ImageView
                 android:id="@+id/top_toolbar_search_icon"
-                android:layout_width="wrap_content"
+                android:layout_width="@dimen/ardoise_touch_min"
                 android:layout_height="match_parent"
                 android:layout_centerVertical="true"
+                android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/search"
-                android:paddingStart="@dimen/activity_margin"
-                android:paddingEnd="0dp"
+                android:padding="@dimen/ardoise_space_3"
                 android:src="@drawable/ic_search_vector" />
 
             <EditText
@@ -37,25 +41,41 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_centerVertical="true"
-                android:layout_toStartOf="@+id/top_toolbar"
+                android:layout_toStartOf="@+id/top_toolbar_search_clear"
                 android:layout_toEndOf="@+id/top_toolbar_search_icon"
                 android:background="@null"
+                android:defaultFocusHighlightEnabled="false"
                 android:ellipsize="end"
                 android:gravity="start|center_vertical"
                 android:hint="@string/search"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:importantForAutofill="no"
+                android:inputType="text"
                 android:lines="1"
                 android:maxLines="1"
-                android:paddingStart="@dimen/activity_margin"
+                android:paddingStart="@dimen/ardoise_space_1"
                 android:paddingEnd="0dp"
                 android:singleLine="true"
-                android:textSize="@dimen/big_text_size" />
+                android:textAppearance="@style/TextAppearance.Ardoise.Body" />
+
+            <ImageView
+                android:id="@+id/top_toolbar_search_clear"
+                android:layout_width="@dimen/ardoise_touch_min"
+                android:layout_height="match_parent"
+                android:layout_centerVertical="true"
+                android:layout_toStartOf="@+id/top_toolbar"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/clear_search"
+                android:padding="@dimen/ardoise_space_3"
+                android:src="@drawable/ardoise_ic_cancel"
+                android:visibility="gone" />
 
             <com.google.android.material.appbar.MaterialToolbar
                 android:id="@+id/top_toolbar"
                 android:layout_width="wrap_content"
                 android:layout_height="match_parent"
                 android:layout_alignParentEnd="true"
-                android:layout_marginEnd="@dimen/small_margin"
+                android:layout_marginEnd="@dimen/ardoise_space_1"
                 app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
 
         </RelativeLayout>
