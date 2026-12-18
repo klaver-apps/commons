@@ -91,7 +91,7 @@ The config folder is `<repo>/credits/`. A project whose repository root is not t
 ### 3. Generate, read the errors, add entries
 
 ```bash
-export JAVA_HOME=$HOME/android-studio/jbr
+# JAVA_HOME must point to a JDK with a Java compiler (e.g. the JDK bundled with Android Studio)
 ./gradlew :app:generateFossDebugCredits      # variant name: check the flavors of the app (no flavor: generateDebugCredits)
 cat app/build/reports/klaver-credits/fossDebug.txt
 ```
