@@ -16,7 +16,7 @@ This page is the integration guide: what exists, how to add the screen to an app
 | Shared overrides | `commons/gradle/credits/shared/` | Overrides of Maven modules any app may ship, applied to every app (no error when an app doesn't ship the module): upstream NOTICE files missing from the artifacts (Kotlin, kotlinx.coroutines, kotlinx.serialization, FreeMarker, JJWT), the author of `viewbinding`. |
 | Commons components | `commons/gradle/credits/projects/<project>/` | What `:commons` and `:credits` ship beyond Maven (Fossify Commons, Accompanist code, Figtree, Material Symbols) and their overrides of Maven modules (Glide, Reprint, PatternLockView…). Added automatically when the project is in the classpath. |
 | App config | `<repo>/credits/` | `app.json` (app license, source URL, copyright lines), `libraries/*.json` (components and overrides), `notices/*.txt`, optional `licenses/` (a license missing from the catalog). |
-| Module `:credits` | `commons/credits/` | Compose + Material 3 only. Model (`CreditsInfo`…), `CreditsLoader` (reads the assets), the screens (`CreditsNavigation`, `CreditsScreen`, `CreditsTextScreen`), `BaseCreditsActivity` and `CreditsTheme` for apps without Commons, and the Ardoise Compose foundation the screen is drawn with (tokens, `ArdoiseColors`, typography + Figtree, `ArdoiseListGroup/Row/Divider`, selection controls, progress, top bar colors). `:commons` exposes it with `api(project(":credits"))`: same packages as before, one implementation for every app. |
+| Module `:credits` | `commons/credits/` | Compose + Material 3 only. Model (`CreditsInfo`…), `CreditsLoader` (reads the assets), the screens (`CreditsNavigation`, `CreditsScreen`, `CreditsTextScreen`), `BaseCreditsActivity` and `CreditsTheme` for apps without Commons, and the shared Compose foundation the screen is drawn with (design tokens, `ArdoiseColors`, typography + Figtree, `ArdoiseListGroup/Row/Divider`, selection controls, progress, top bar colors). `:commons` exposes it with `api(project(":credits"))`: same packages as before, one implementation for every app. |
 | `CreditsActivity` | `:commons` | The screen in apps using Commons (`AppThemeSurface`). Content: `Application` if it is a `CreditsProvider` (Notes), else the generated assets. |
 | Settings row | `:commons`, `res/layout/item_settings_credits.xml` | The last group of a settings screen made of views, + `BaseSimpleActivity.setupCreditsSettingsEntry(root)`. |
 
@@ -224,8 +224,7 @@ last group), and open the screen with `startCreditsActivity()` (any `BaseSimpleA
 `startActivity(Intent(context, CreditsActivity::class.java))`.
 
 No Kotlin is needed in the `Application`: `KlaverApp` apps (Contacts, Launcher, Phone, Voice-Recorder) work as is.
-An app may still implement `CreditsProvider` to build `CreditsInfo` itself (Notes does: its list is shared with its
-desktop app).
+An app may still implement `CreditsProvider` to build `CreditsInfo` itself (Notes does).
 
 ### 6. Build, check, install
 
@@ -284,10 +283,10 @@ They depend on the `:credits` module only (Compose + Material 3, kotlinx-seriali
    }
    ```
 
-   `CreditsTheme` sets Figtree, the Ardoise type scale, shapes and Material 3 mapping, and the Ardoise colors taken
+   `CreditsTheme` sets Figtree, the type scale, shapes and Material 3 mapping of the design tokens, and the colors taken
    from the app's color scheme (`background` → bg, `surfaceContainer` → groups, `onBackground` → ink,
    `onSurfaceVariant` → secondary ink, `outlineVariant` → lines, `primary` → accent). Weather's `BreezyWeatherTheme`
-   is already an Ardoise scheme: the screen is identical to the commons apps. Purr's "Veilleuse" scheme gives the
+   already follows the design tokens: the screen is identical to the commons apps. Purr's own scheme gives the
    same structure in its colors; check that its `surfaceContainer` differs from `background` (else groups don't stand
    out) and that `onSurfaceVariant` is readable on it, in light and dark. A scheme that only sets a few roles leaves
    the others at the Material 3 defaults (purple): `surfaceContainerHighest` is the track of the loading indicator,
@@ -354,7 +353,7 @@ spelling or URL that also names the `-only` one (`GPLv3+` normalizes to `GPLv3`)
 
 ## Checklist per app
 
-1. Read the app's `CLAUDE.md`; check the variant names (`productFlavors`).
+1. Read the app's `build.gradle.kts` and its contributor docs; check the variant names (`productFlavors`).
 2. Apply `klaver-credits.gradle`; write `credits/app.json` (license, `licenseFile`, source URL, copyright lines from
    the git history and the upstream projects).
 3. Add the origin entry (`pinned: 1`) with its notice; `credits_app_origin` in `values` and `values-fr`.
@@ -365,7 +364,7 @@ spelling or URL that also names the `-only` one (`GPLv3+` normalizes to `GPLv3`)
 6. Settings: include `item_settings_credits` as the last group (or the app's own row) and wire it.
 7. Build every flavor that is distributed (`assembleFossRelease` too if R8 is on: the screen only reads assets),
    install the debug APK, check the screen on the phone (list above).
-8. Report the components count, the manual entries, anything uncertain.
+8. Write down the components count, the manual entries and anything uncertain (in the commit message or pull request).
 
 ## Lessons from the first ten apps
 
@@ -384,9 +383,9 @@ taught. Check each point when adding the screen to an app or a dependency to Com
   `RuntimeTypeAdapterFactory` of gson extras; Files: the GestureViews sample).
 - Data generated by a script kept outside the APK: credit the data with its license, not the script (Calendar: the
   holiday `.ics` of date-holidays are CC BY-SA 3.0; its ISC code is not shipped). Note the generator and data version.
-- Brand logos and images of unknown origin: don't guess a license, list them as doubts for the user.
+- Brand logos and images of unknown origin: don't guess a license, list them as open questions for the maintainer.
 - Audit the assets added by the fork's own commits, not only the upstream ones: `git log --diff-filter=AM --name-only
-  <fork point>..HEAD -- '*/res/*' '*/assets/*'` and read each commit and file header. A conversion made by an agent
+  <fork point>..HEAD -- '*/res/*' '*/assets/*'` and read each commit and file header. A converted asset
   can carry no attribution at all (Weather: its animated weather icons were Meteocons 2.0.0, MIT, converted to
   vector drawables with only "Generated from the dashboard weather icons"; found by hashing the source SVGs against
   the upstream tags).
@@ -419,6 +418,6 @@ taught. Check each point when adding the screen to an app or a dependency to Com
 - One Gradle build at a time on the machine (shared composite build, RAM): before a build,
   `if pgrep -fa '[g]radle-wrapper.jar|[G]radleWrapperMain'; then …wait (bounded loop)…; fi`, and `./gradlew --stop`
   after it. The brackets keep the pattern from matching the shell that runs it.
-- When the tree has unrelated changes (another session at work), stage only your own hunks (explicit paths; in a
+- When the tree has unrelated changes (other work in progress), stage only your own hunks (explicit paths; in a
   file shared with other changes, `git add -p`, or `git apply --cached` of a patch of your hunks), never `git add -A`,
   and check `git diff --cached` before committing.
