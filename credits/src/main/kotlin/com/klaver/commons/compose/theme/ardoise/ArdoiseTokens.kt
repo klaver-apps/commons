@@ -10,8 +10,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.dp
 
 /*
- * Ardoise : jetons non colorés, miroir de design-system/tokens.json et des ressources ardoise_dimens.xml,
- * ardoise_integers.xml et res/interpolator/ardoise_*.xml utilisées par les vues.
+ * Non-color tokens, mirroring the ardoise_dimens.xml, ardoise_integers.xml and res/interpolator/ardoise_*.xml
+ * resources used by the views.
  */
 
 /** Espacements, grille de 4dp. */
@@ -83,7 +83,7 @@ object ArdoiseRadius {
     val checkbox = 4.dp
 }
 
-/** Formes Material 3 d'Ardoise (README § Jetpack Compose mapping). */
+/** Material 3 shapes of the design tokens. */
 val ArdoiseShapes = Shapes(
     extraSmall = RoundedCornerShape(ArdoiseRadius.sm),
     small = RoundedCornerShape(ArdoiseRadius.sm),

@@ -37,7 +37,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
 import com.klaver.commons.helpers.isHighContrastEnabled
 
-/** Accès aux jetons Ardoise depuis Compose, en plus de MaterialTheme.colorScheme / typography / shapes. */
+/** Access to the design tokens from Compose, in addition to MaterialTheme.colorScheme / typography / shapes. */
 object ArdoiseTheme {
     val colors: ArdoiseColors
         @Composable

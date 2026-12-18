@@ -10,8 +10,8 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
 /**
- * Ardoise : un trait `line` sous la barre une fois que le contenu passe dessous. Il apparaît avec la couleur `bar`
- * (même seuil que la couleur de TopAppBar sur [colorTransitionFraction]), invisible au repos.
+ * A `line` under the bar once the content goes under it. It appears with the `bar` color (same threshold as the
+ * TopAppBar color on [colorTransitionFraction]), invisible at rest.
  */
 @Composable
 fun TopAppBarScrollLine(colorTransitionFraction: Float, modifier: Modifier = Modifier) {

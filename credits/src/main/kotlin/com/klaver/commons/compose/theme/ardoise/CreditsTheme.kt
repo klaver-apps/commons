@@ -5,7 +5,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 
 /**
- * The Ardoise theme of the credits screen in an app without Commons (Weather, Purr): Figtree and the Ardoise type
+ * The theme of the credits screen in an app without Commons (Weather, Purr): Figtree and the app's type
  * scale, shapes and Material 3 mapping, with the [colors] of the app. Inside the app's own MaterialTheme:
  *
  *     CreditsTheme(ArdoiseColors.fromColorScheme(MaterialTheme.colorScheme, isDark = isSystemInDarkTheme())) { … }

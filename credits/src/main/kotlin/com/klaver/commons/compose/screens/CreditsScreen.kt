@@ -187,7 +187,7 @@ private fun CreditsParagraph(text: String) {
 }
 
 /**
- * The secondary screen of Ardoise, as SimpleColumnScaffold of Commons draws it: top bar with the back button and the
+ * The secondary screen, as SimpleColumnScaffold of Commons draws it: top bar with the back button and the
  * `title` style, `line` under it once the content scrolls below, reading column of at most 640dp. Kept here so that
  * apps without Commons show the same screen.
  */

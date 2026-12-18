@@ -20,8 +20,8 @@ private const val FIGTREE_WEIGHT_STEP = 50
 private const val TITLE_WEIGHT = 650
 
 /**
- * Figtree, la seule famille d'Ardoise. Toutes les graisses jusqu'à 900 sont déclarées pour que le réglage
- * système « Texte en gras » (fontWeightAdjustment, appliqué par Compose) trouve toujours une graisse.
+ * Figtree, the only font family. All weights up to 900 are declared so that the system "Bold text" setting
+ * (fontWeightAdjustment, applied by Compose) always finds a weight.
  */
 @OptIn(ExperimentalTextApi::class)
 val FigtreeFontFamily = FontFamily(
@@ -34,7 +34,7 @@ val FigtreeFontFamily = FontFamily(
     }
 )
 
-/** Les sept styles d'Ardoise (tokens.json → type). Tailles en sp, rien sous 11sp, jamais de Light. */
+/** The seven text styles of the type scale. Sizes in sp, nothing below 11sp, never Light. */
 object ArdoiseTextStyles {
     val largeTitle = TextStyle(
         fontFamily = FigtreeFontFamily, fontSize = 34.sp, lineHeight = 40.sp,
@@ -67,8 +67,8 @@ object ArdoiseTextStyles {
 }
 
 /**
- * Mapping Ardoise → Material 3 (README § Jetpack Compose mapping). Les rôles non utilisés par Ardoise
- * reprennent le style le plus proche, pour qu'aucun composant M3 n'affiche une autre police ou taille.
+ * Mapping of the type scale to Material 3. Roles the type scale does not use take the closest style, so that no M3
+ * component shows another font or size.
  */
 val ArdoiseTypography = Typography(
     displayLarge = ArdoiseTextStyles.largeTitle,

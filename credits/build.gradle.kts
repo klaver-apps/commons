@@ -2,7 +2,7 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 /*
- * :credits — the "Credits and licenses" screen of every Klaver app, and the Ardoise Compose foundation it is drawn
+ * :credits — the "Credits and licenses" screen of every Klaver app, and the shared Compose foundation it is drawn
  * with (tokens, colors, typography, list rows, selection controls). Compose + Material 3 only, so that apps which
  * don't use the full Commons (Weather, Purr) can show the same screen. :commons exposes it with api(): commons apps
  * and Notes use the same code, there is one implementation. See docs/credits.md.

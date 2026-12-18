@@ -31,7 +31,7 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
-/** Couleurs de l'interrupteur Ardoise : éteint surface-high + bord line-strong, allumé accent + coche. */
+/** Switch colors: off surface-high + line-strong border, on accent + check mark. */
 @Composable
 fun ardoiseSwitchColors(): SwitchColors {
     val colors = ArdoiseTheme.colors
@@ -63,7 +63,7 @@ fun ardoiseSwitchThumb(checked: Boolean): (@Composable () -> Unit)? = if (checke
     null
 }
 
-/** Interrupteur Ardoise avec coche et retour haptique TOGGLE_ON / TOGGLE_OFF. */
+/** Switch with a check mark and TOGGLE_ON / TOGGLE_OFF haptic feedback. */
 @Composable
 fun ArdoiseSwitch(
     checked: Boolean,
@@ -87,7 +87,7 @@ fun ArdoiseSwitch(
     )
 }
 
-/** Case à cocher Ardoise : bord line-strong, coche on-accent sur accent. */
+/** Checkbox: line-strong border, on-accent check mark on accent. */
 @Composable
 fun ardoiseCheckboxColors(): CheckboxColors {
     val colors = ArdoiseTheme.colors
@@ -100,7 +100,7 @@ fun ardoiseCheckboxColors(): CheckboxColors {
     )
 }
 
-/** Bouton radio Ardoise : anneau line-strong, accent quand sélectionné. */
+/** Radio button: line-strong ring, accent when selected. */
 @Composable
 fun ardoiseRadioButtonColors(): RadioButtonColors {
     val colors = ArdoiseTheme.colors

@@ -8,8 +8,8 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
- * Les jetons de couleur d'Ardoise pour le thème courant (clair/sombre, standard/contrasté).
- * Les valeurs viennent des ressources ardoise_colors.xml : une seule source pour les vues et Compose.
+ * The color tokens for the current theme (light/dark, standard/high contrast). The values come from the
+ * ardoise_colors.xml resources: a single source for the views and Compose.
  */
 @Immutable
 data class ArdoiseColors(
@@ -54,12 +54,12 @@ data class ArdoiseColors(
     val focus: Color get() = accent
 
     /**
-     * [from] (in Commons) builds the colors of the Ardoise themes from the resources of Commons; [fromColorScheme]
+     * [from] (in Commons) builds the colors of the app themes from the resources of Commons; [fromColorScheme]
      * maps a Material 3 color scheme, for an app that doesn't use Commons.
      */
     companion object {
         /**
-         * The Ardoise colors of an app that has its own Material 3 theme (Weather, Purr): surfaces, texts and lines
+         * The token colors of an app that has its own Material 3 theme (Weather, Purr): surfaces, texts and lines
          * taken from [scheme], following the mapping of [ardoiseColorScheme] backwards.
          */
         fun fromColorScheme(scheme: ColorScheme, isDark: Boolean, isHighContrast: Boolean = false) = ArdoiseColors(
@@ -104,8 +104,8 @@ val LocalArdoiseColors = staticCompositionLocalOf<ArdoiseColors> {
 }
 
 /**
- * Le ColorScheme Material 3 complet d'Ardoise (mapping du README § Jetpack Compose mapping) :
- * surfaces, textes et statuts fixes, rôles d'accent du téléphone ou du choix de l'app.
+ * The complete Material 3 ColorScheme of the design tokens: fixed surfaces, texts and statuses, accent roles from the
+ * phone or from the choice of the app.
  */
 fun ardoiseColorScheme(colors: ArdoiseColors): ColorScheme {
     val base = if (colors.isDark) darkColorScheme() else lightColorScheme()

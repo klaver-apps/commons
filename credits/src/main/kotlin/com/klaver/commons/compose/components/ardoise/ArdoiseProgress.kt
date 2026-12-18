@@ -13,7 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
-/** Épaisseurs de trait des indicateurs de progression Ardoise. */
+/** Stroke widths of the progress indicators. */
 object ArdoiseProgressDefaults {
     val stroke = 3.dp
     val smallStroke = 2.5.dp
@@ -21,9 +21,9 @@ object ArdoiseProgressDefaults {
 }
 
 /**
- * Indicateur de progression : circulaire (24dp, 20 dans un bouton) ou linéaire (4dp), déterminé si
- * [progress] est fourni. [label] dit à TalkBack ce qui charge. Le linéaire est l'accent posé sur sa
- * piste, comme `.ar-progress-linear` d'Ardoise : sans l'écart ni le point d'arrêt de Material 3.
+ * Progress indicator: circular (24dp, 20 in a button) or linear (4dp), determinate if [progress] is given. [label]
+ * tells TalkBack what is loading. The linear one is the accent laid on its track, without the gap and the stop
+ * indicator of Material 3.
  */
 @Composable
 fun ArdoiseProgressIndicator(
