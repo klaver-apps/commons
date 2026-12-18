@@ -94,7 +94,7 @@ class ViewDialogsActivity : BaseSimpleActivity() {
         }
     }
 
-    /** Contraste élevé et accent forcés par les extras, pour tester les surcouches sans changer de réglage. */
+    /** High contrast and accent forced by the extras, to test the overlays without changing a setting. */
     private fun applyForcedOverlays() {
         val accentName = intent.getStringExtra(EXTRA_ACCENT)
         val accent = AccentChoice.entries.firstOrNull { it.name == accentName }

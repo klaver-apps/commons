@@ -24,7 +24,7 @@ import com.klaver.commons.models.RadioItem
 import com.klaver.commons.models.SimpleListItem
 import java.util.Calendar
 
-// Dialogues ouverts par ViewDialogsActivity, écrits comme les apps les ouvrent.
+// Dialogs opened by ViewDialogsActivity, written the way the apps open them.
 
 internal fun BaseSimpleActivity.confirmSimple() {
     ConfirmationDialog(
@@ -102,7 +102,7 @@ internal fun BaseSimpleActivity.plainSheet() {
     }
 }
 
-/** Menu ancré en haut à droite, comme un menu « Plus d'options » (ancre de 1 px ajoutée au contenu). */
+/** Menu anchored at the top end, like a "More options" menu (1 px anchor added to the content). */
 internal fun BaseSimpleActivity.popupMenu() {
     val content = findViewById<FrameLayout>(android.R.id.content)
     val anchor = View(this)

@@ -40,7 +40,7 @@
             android:enableOnBackInvokedCallback="true"
             android:exported="false" />
 
-        <!-- Banc d’essai des dialogues à vues ; exporté pour être ouvert par adb (extra « open », voir la classe) -->
+        <!-- Test bench for the views-based dialogs; exported so adb can open it (extra "open", see the class) -->
         <activity
             android:name="com.klaver.commons.samples.activities.ViewDialogsActivity"
             android:configChanges="orientation"
