@@ -29,7 +29,7 @@ open class MyMaterialSwitch : MaterialSwitch {
     private var checkIcon: Drawable? = null
 
     init {
-        // Ardoise: the check shows on the thumb only when the switch is on; off, the thumb stays small and empty
+        // The check shows on the thumb only when the switch is on; off, the thumb stays small and empty
         // (MaterialSwitch grows the off thumb as soon as any icon is set, so the icon is removed instead).
         checkIcon = AppCompatResources.getDrawable(context, R.drawable.ardoise_ic_check)
         updateThumbIcon()
@@ -58,7 +58,7 @@ open class MyMaterialSwitch : MaterialSwitch {
         }
     }
 
-    /** Ardoise : éteint = piste surface-high, bord et pouce line-strong ; allumé = piste accent, pouce on-accent. */
+    /** Off = surface-high track, line-strong border and thumb; on = accent track, on-accent thumb. */
     fun setColors(textColor: Int, accentColor: Int, backgroundColor: Int) {
         val onPrimary = context.getAccentRoles().onAccent
         val outlineColor = context.getArdoiseColor(ArdoiseColor.LINE_STRONG)

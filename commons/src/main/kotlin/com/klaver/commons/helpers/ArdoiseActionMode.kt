@@ -12,13 +12,12 @@ import androidx.core.view.forEach
 import com.klaver.commons.extensions.onGlobalLayout
 
 /**
- * Ardoise : couleurs de la barre du mode sélection (appui long dans une liste), pour
- * MyRecyclerViewAdapter et MyRecyclerViewListAdapter.
+ * Colors of the selection mode bar (long press in a list), for MyRecyclerViewAdapter and MyRecyclerViewListAdapter.
  *
- * - Fond : `surface` + bord `surface-edge` (style AppTheme.ActionModeYou), jamais un aplat d'accent.
- * - Titre (le compteur « 2 / 15 ») : TextAppearance.Ardoise.Title en `ink` (layout actionbar_title).
- * - Icônes du menu et bouton « Fermer » (`close`) : `ink`, comme les actions de la barre du haut.
- * - Menu ⋮ : un trait `line` pleine largeur entre deux <group>, comme le menu de la barre du haut.
+ * - Background: `surface` + `surface-edge` border (AppTheme.ActionModeYou style), never a solid accent fill.
+ * - Title (the "2 / 15" counter): TextAppearance.Ardoise.Title in `ink` (actionbar_title layout).
+ * - Menu icons and "Close" button (`close`): `ink`, like the actions of the top bar.
+ * - ⋮ menu: a full-width `line` between two <group>, like the menu of the top bar.
  */
 fun Activity.applyArdoiseActionModeStyle(menu: Menu?, titleView: TextView) {
     val ink = getArdoiseColor(ArdoiseColor.INK)

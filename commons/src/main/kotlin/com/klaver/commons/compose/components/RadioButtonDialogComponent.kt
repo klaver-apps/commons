@@ -31,7 +31,7 @@ fun RadioButtonDialogComponent(
 ) {
     val interactionSource = rememberMutableInteractionSource()
     val indication = LocalIndication.current
-    // Ardoise : toute la ligne (48dp au moins) est annoncée comme bouton radio
+    // The whole row (48dp at least) is announced as a radio button
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier

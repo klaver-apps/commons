@@ -53,7 +53,7 @@ data class ActionItem(
     val overflowMode: OverflowMode = OverflowMode.IF_NECESSARY,
     val doAction: () -> Unit,
     val iconColor: Color? = null,
-    /** Ardoise : icône du jeu Material Symbols Outlined (ardoise_ic_*), prioritaire sur [icon]. */
+    /** Icon from the Material Symbols Outlined set (ardoise_ic_*), takes precedence over [icon]. */
     @DrawableRes
     val iconRes: Int? = null,
 ) {
@@ -154,7 +154,7 @@ fun ActionMenu(
                 )
             }
         }
-        // Ardoise (Menu) : surface-raised, radius-md, ombre shadow-float, fine bordure `line`
+        // Menu: surface-raised, radius-md, shadow-float shadow, thin `line` border
         DropdownMenu(
             expanded = isMenuVisible,
             onDismissRequest = { onMenuToggle(false) },

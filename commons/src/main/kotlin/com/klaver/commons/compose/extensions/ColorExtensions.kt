@@ -5,7 +5,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Color
 import com.klaver.commons.compose.theme.ardoise.LocalArdoiseColors
 
-/** Ardoise : les liens prennent l'accent (et sont toujours soulignés, voir LinkifyTextComponent). */
+/** Links take the accent color (and are always underlined, see LinkifyTextComponent). */
 @Composable
 @ReadOnlyComposable
 fun linkColor(): Color = LocalArdoiseColors.current.link

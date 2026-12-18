@@ -57,8 +57,8 @@ fun Context.recommendedTimeoutMillis(baseMillis: Int, hasAction: Boolean): Long 
 }
 
 /**
- * Hôte de snackbar Ardoise : inverse-surface, radius-md, action en inverse-accent, marges space-4.
- * À placer au-dessus de la barre de navigation et du FAB.
+ * Snackbar host: inverse-surface, radius-md, action in inverse-accent, margins space-4. Place it above the navigation
+ * bar and the FAB.
  */
 @Composable
 fun ArdoiseSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {

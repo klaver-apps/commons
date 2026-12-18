@@ -10,8 +10,8 @@ abstract class BaseSplashActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Ardoise : l'écran de lancement (API SplashScreen d'Android, SplashTheme) montre l'icône sur bg ;
-        // les couleurs viennent des jetons, rien à recopier dans les préférences.
+        // The launch screen (Android SplashScreen API, SplashTheme) shows the icon on bg;
+        // the colors come from the design tokens, nothing to copy into the preferences.
         syncGlobalConfig {
             initActivity()
         }

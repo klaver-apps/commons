@@ -7,15 +7,15 @@ import com.klaver.commons.helpers.accentChoice
 import com.klaver.commons.helpers.isHighContrastEnabled
 
 /**
- * Ardoise : un seul thème (jour/nuit via values-night). Les paramètres sont conservés pour ne pas casser
- * les apps, mais ne changent plus rien : la couleur d'accent vient de Réglages › Apparence ou du téléphone.
+ * A single theme (day/night through values-night). The parameters are kept so as not to break the apps, but no longer
+ * change anything: the accent color comes from Settings › Appearance or from the phone.
  */
 @Suppress("UNUSED_PARAMETER")
 fun Activity.getThemeId(color: Int = 0, showTransparentTop: Boolean = false) = R.style.AppTheme_Ardoise
 
 /**
- * Applique au thème de [this] les surcouches Ardoise : contraste élevé si le téléphone le demande,
- * puis la couleur d'accent choisie. À appeler juste après setTheme(), avant setContentView().
+ * Applies the theme overlays to the theme of [this]: high contrast if the phone asks for it, then the chosen accent
+ * color. Call it right after setTheme(), before setContentView().
  */
 fun Context.applyArdoiseThemeOverlays() {
     val highContrast = isHighContrastEnabled()

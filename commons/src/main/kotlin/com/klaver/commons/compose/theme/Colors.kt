@@ -1,7 +1,7 @@
 package com.klaver.commons.compose.theme
 
-// Ardoise : palette Material 2 d'origine, conservée pour les apps qui en dépendent (avatars, pastilles…).
-// Les couleurs d'interface viennent des jetons Ardoise (ArdoiseTheme.colors, ressources ardoise_*).
+// Original Material 2 palette, kept for the apps that depend on it (avatars, badges…).
+// Interface colors come from the design tokens (ArdoiseTheme.colors, ardoise_* resources).
 
 import androidx.compose.ui.graphics.Color
 

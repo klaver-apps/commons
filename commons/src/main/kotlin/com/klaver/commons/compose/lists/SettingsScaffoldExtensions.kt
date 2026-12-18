@@ -50,7 +50,7 @@ internal fun ScreenBoxSettingsScaffold(paddingValues: PaddingValues, modifier: M
     }
 }
 
-/** Ardoise : la barre défilée prend le jeton `bar`, son contenu reste en ink. */
+/** The scrolled bar takes the `bar` token, its content stays in ink. */
 @Composable
 internal fun statusBarAndContrastColor(context: Context): Pair<Int, Color> {
     val statusBarColor = onEventValue { context.getColoredMaterialStatusBarColor() }

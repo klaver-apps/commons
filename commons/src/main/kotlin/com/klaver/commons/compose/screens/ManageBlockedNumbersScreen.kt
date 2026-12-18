@@ -73,7 +73,7 @@ private const val RESET_IMMEDIATELY = 1L
 private const val RESET_IDLE = -1L
 private const val BETWEEN_CLICKS_TIME = 200 //time between a click which is slightly lower than the reset time
 
-// Ardoise : étendre une sélection par plage = cran fréquent, pas un appui long
+// Extending a selection by range is a frequent tick, not a long press
 private val RANGE_HAPTIC = HapticFeedbackType.SegmentFrequentTick
 
 @Composable
@@ -393,7 +393,7 @@ private fun BlockedNumber(
 private fun blockedNumberListItemColors(
     isSelected: Boolean,
 ) = ListItemDefaults.colors(
-    // Ardoise : sélection en `selection` (accent-soft)
+    // Selection in `selection` (accent-soft)
     containerColor = if (isSelected) ArdoiseTheme.colors.selection else SimpleTheme.colorScheme.surface,
     trailingIconColor = iconsColor
 )
@@ -506,7 +506,7 @@ private fun ActionModeToolbar(
 
         },
         navigationIcon = {
-            // Ardoise : on quitte le mode sélection par « Fermer » (close), comme la barre XML
+            // Selection mode is left with "Close" (close), like the XML bar
             IconButton(onClick = onBackClick, interactionSource = navigationIconInteractionSource) {
                 Icon(
                     painter = painterResource(R.drawable.ardoise_ic_close),
@@ -540,7 +540,7 @@ private fun ActionModeToolbar(
 }
 
 
-/** Ardoise : la barre de sélection prend `surface` (niveau 1), jamais un aplat d'accent. */
+/** The selection bar takes `surface` (level 1), never a solid accent fill. */
 @Composable
 @ReadOnlyComposable
 private fun actionModeBgColor(): Color = ArdoiseTheme.colors.surface

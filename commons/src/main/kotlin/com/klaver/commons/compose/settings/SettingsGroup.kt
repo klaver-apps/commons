@@ -19,8 +19,8 @@ import com.klaver.commons.compose.extensions.MyDevices
 import com.klaver.commons.compose.theme.SimpleTheme
 
 /**
- * Groupe de réglages Ardoise (ListGroup) : en-tête en capitales `caption` ink-secondary au-dessus, lignes
- * dans une surface `surface` aux coins radius-lg, marges d'écran space-4, space-6 entre deux groupes.
+ * Settings group (ListGroup): uppercase `caption` ink-secondary header above, rows in a `surface` container with
+ * radius-lg corners, screen margins space-4, space-6 between two groups.
  */
 @Composable
 fun SettingsGroup(

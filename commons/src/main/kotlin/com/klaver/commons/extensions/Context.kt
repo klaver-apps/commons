@@ -193,9 +193,7 @@ fun Context.showErrorToast(msg: String, length: Int = Toast.LENGTH_LONG) {
     toast(String.format(getString(R.string.error), msg), length)
 }
 
-/**
- * Ardoise : un message humain, sans jargon, qui dit comment s'en sortir ; la trace technique va dans le journal.
- */
+/** A human message, without jargon, that says how to get out of it; the technical trace goes to the log. */
 fun Context.showErrorToast(exception: Exception, length: Int = Toast.LENGTH_LONG) {
     Log.e(ERROR_LOG_TAG, exception.message, exception)
     toast(getErrorMessageRes(exception), length)
@@ -853,8 +851,8 @@ fun Context.saveExifRotation(exif: ExifInterface, degrees: Int) {
 
 fun Context.getLaunchIntent() = packageManager.getLaunchIntentForPackage(baseConfig.appId)
 
-// Ardoise : les dates et les heures suivent toujours le téléphone (locale et réglage 12 h / 24 h) ; l'app n'a plus
-// de réglage de format. Les motifs renvoyés conviennent à SimpleDateFormat, DateTimeFormatter et Joda-Time.
+// Dates and times always follow the phone (locale and 12 h / 24 h setting); the app no longer has
+// a format setting. The returned patterns suit SimpleDateFormat, DateTimeFormatter and Joda-Time.
 
 /** La locale de formatage : celle de l'app, c'est-à-dire la langue du téléphone ou la langue choisie pour l'app. */
 val Context.formattingLocale: Locale
@@ -1088,7 +1086,7 @@ fun Context.getFontSizeText() = getString(
     }
 )
 
-/** Ardoise : la taille du texte courant (body, 16sp), mise à l'échelle par le réglage système. */
+/** The regular text size (body, 16sp), scaled by the system setting. */
 fun Context.getTextSize() = resources.getDimension(R.dimen.ardoise_text_body)
 
 val Context.telecomManager: TelecomManager get() = getSystemService(Context.TELECOM_SERVICE) as TelecomManager
@@ -1292,8 +1290,8 @@ fun Context.getPhoneNumberTypeText(type: Int, label: String): String {
 }
 
 /**
- * Ardoise (NavigationBar) : onglet actif = indicateur pilule accent-soft, icône on-accent-soft (pleine si
- * [drawableId] fournit la version -fill), libellé en ink et en gras ; inactif = ink-secondary.
+ * NavigationBar: active tab = accent-soft pill indicator, on-accent-soft icon (filled if [drawableId] provides the
+ * -fill version), label in bold ink; inactive = ink-secondary.
  */
 fun Context.updateBottomTabItemColors(view: View?, isActive: Boolean, drawableId: Int? = null) {
     val roles = getAccentRoles()
@@ -1419,8 +1417,8 @@ fun Context.formatWithDeprecatedBadge(
 ): CharSequence = formatWithBadge(labelRes, R.string.badge_deprecated, *labelArgs)
 
 /**
- * Ardoise : la police (Figtree) et sa graisse viennent du thème et des styles de texte. Rien n'est appliqué
- * sans [typeface] explicite, pour ne pas écraser la graisse d'un style.
+ * The font (Figtree) and its weight come from the theme and the text styles. Nothing is applied without an explicit
+ * [typeface], so as not to override the weight of a style.
  */
 fun Context.applyFontToTextView(
     textView: TextView,

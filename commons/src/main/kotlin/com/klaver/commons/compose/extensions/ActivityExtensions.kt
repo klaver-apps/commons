@@ -20,7 +20,7 @@ fun ComponentActivity.appLaunchedCompose(
     baseConfig.internalStoragePath = getInternalStoragePath()
     updateSDCardPath()
     baseConfig.appId = appId
-    // Ardoise : plus de bascule des alias d'icône (couleur d'icône fixe, voir checkAppIconColor)
+    // No more toggling of the icon aliases (fixed icon color, see checkAppIconColor)
     baseConfig.appRunCount++
 }
 

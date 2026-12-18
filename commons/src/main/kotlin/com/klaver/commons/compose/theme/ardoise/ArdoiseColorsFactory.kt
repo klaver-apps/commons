@@ -7,7 +7,7 @@ import com.klaver.commons.helpers.ArdoiseColor
 import com.klaver.commons.helpers.getArdoiseColor
 
 /**
- * The Ardoise colors of the current theme from the resources of Commons (ardoise_colors.xml: one source for the
+ * The design-token colors of the current theme from the resources of Commons (ardoise_colors.xml: one source for the
  * views and Compose). [ArdoiseColors] itself is in the :credits module.
  */
 fun ArdoiseColors.Companion.from(context: Context, isDark: Boolean, highContrast: Boolean, accent: AccentRoles): ArdoiseColors {

@@ -32,9 +32,9 @@ import com.klaver.commons.helpers.THEME_MODE_LIGHT
 import com.klaver.commons.helpers.applyArdoiseThemeMode
 
 /**
- * Réglages › Apparence, le seul réglage visuel propre aux apps Ardoise : Thème (Automatique, Sombre, Clair)
- * et Couleur d'accent (« Fond d'écran » par défaut). Les deux s'appliquent tout de suite, cet écran compris.
- * La taille du texte, les animations et le retour tactile restent ceux du téléphone.
+ * Settings › Appearance, the only visual setting of the apps: Theme (Automatic, Dark, Light) and Accent color
+ * ("Wallpaper" by default). Both apply at once, this screen included. Text size, animations and haptic feedback stay
+ * those of the phone.
  */
 class AppearanceActivity : BaseComposeActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

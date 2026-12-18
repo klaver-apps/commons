@@ -5,9 +5,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 
 /**
- * Ardoise : l'ancien écran de personnalisation d'origine (thèmes multiples, nuancier libre, police, taille et
- * couleur d'icône) n'existe plus. La classe reste déclarée dans les manifestes des apps et redirige vers
- * Réglages › Apparence ([AppearanceActivity]).
+ * The original customization screen (multiple themes, free color picker, font, icon size and color) no longer exists.
+ * The class stays declared in the manifests of the apps and redirects to Settings › Appearance
+ * ([AppearanceActivity]).
  */
 @Deprecated("Ardoise : remplacée par AppearanceActivity (thème et couleur d'accent).")
 class CustomizationActivity : ComponentActivity() {

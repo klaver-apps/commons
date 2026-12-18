@@ -24,13 +24,13 @@ import org.robolectric.annotation.Config
 import com.google.android.material.R as MaterialR
 
 /**
- * Gonfle les dialogues à vues de Commons avec la pile de thèmes réelle d'une activité Ardoise
- * (AppTheme.Ardoise, puis contraste élevé, puis accent, comme applyArdoiseThemeOverlays()) :
- * clair / sombre × contraste standard / élevé × chaque accent.
+ * Inflates the view-based dialogs of Commons with the real theme stack of an app activity (AppTheme.Ardoise, then
+ * high contrast, then accent, like applyArdoiseThemeOverlays()): light / dark × standard / high contrast × each
+ * accent.
  *
- * Garde-fou du crash « Failed to resolve attribute … 0x1010036 » : ThemeOverlay.App.MaterialAlertDialog
- * redéfinissait android:textColorPrimary par ?android:attr/textColorPrimary (référence circulaire), et
- * tout dialogue Material plantait au gonflage de DialogTitle.
+ * Guards against the crash "Failed to resolve attribute … 0x1010036": ThemeOverlay.App.MaterialAlertDialog redefined
+ * android:textColorPrimary as ?android:attr/textColorPrimary (circular reference), and every Material dialog crashed
+ * when inflating DialogTitle.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @Config(sdk = [36])
@@ -47,7 +47,7 @@ class ArdoiseDialogThemeTest(
         }
     }
 
-    /** Le contexte d'une activité Ardoise, surcouches comprises. */
+    /** The context of an app activity, overlays included. */
     private fun activityContext(): Context {
         val application = ApplicationProvider.getApplicationContext<Context>()
         val context = ContextThemeWrapper(application, R.style.AppTheme_Ardoise)

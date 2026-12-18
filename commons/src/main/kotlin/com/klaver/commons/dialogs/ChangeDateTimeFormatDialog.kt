@@ -1,4 +1,4 @@
-@file:Suppress("DEPRECATION") // réglages neutralisés par Ardoise, conservés pour compatibilité
+@file:Suppress("DEPRECATION") // settings that no longer have any effect, kept for compatibility
 
 package com.klaver.commons.dialogs
 

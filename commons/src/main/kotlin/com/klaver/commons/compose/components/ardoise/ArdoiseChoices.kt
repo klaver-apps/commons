@@ -107,9 +107,9 @@ val AccentChoice.labelRes: Int
     }
 
 /**
- * Le choix de la couleur d'accent (AccentPicker) : « Fond d'écran » puis les préréglages d'Ardoise.
- * Chaque pastille (44dp, zone tactile 48dp) montre la vraie couleur appliquée dans le thème courant ;
- * la sélection est un anneau ink et une coche on-accent. Haptique SEGMENT_TICK.
+ * The accent color choice (AccentPicker): "Wallpaper", then the presets. Each swatch (44dp, 48dp touch target) shows
+ * the real color applied in the current theme; the selection is an ink ring and an on-accent check mark. SEGMENT_TICK
+ * haptics.
  */
 @Composable
 fun ArdoiseAccentPicker(

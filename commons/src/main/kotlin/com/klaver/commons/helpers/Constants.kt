@@ -42,7 +42,7 @@ const val FIRST_GROUP_ID = 10000L
 const val MD5 = "MD5"
 const val SHA1 = "SHA-1"
 const val SHA256 = "SHA-256"
-// Ardoise : durées de mouvement (state 150 ms, control 250 ms, sheet/écran 300 ms, rien au-delà)
+// Motion durations (state 150 ms, control 250 ms, sheet/screen 300 ms, nothing longer)
 const val SHORT_ANIMATION_DURATION = 150L
 const val CONTROL_ANIMATION_DURATION = 250L
 const val DEFAULT_ANIMATION_DURATION = 300L
@@ -319,7 +319,7 @@ const val FONT_SIZE_LARGE = 2
 const val FONT_SIZE_EXTRA_LARGE = 3
 
 // font types
-// Ardoise : choix de la couleur d'accent (Réglages › Apparence)
+// Accent color choice (Settings › Appearance)
 const val ACCENT_SYSTEM = 0
 const val ACCENT_MINT = 1
 const val ACCENT_OCEAN = 2
@@ -327,7 +327,7 @@ const val ACCENT_LAVENDER = 3
 const val ACCENT_CORAL = 4
 const val ACCENT_AMBER = 5
 
-// Ardoise : thème de l'app (Réglages › Apparence), Automatique par défaut
+// App theme (Settings › Appearance), Automatic by default
 const val THEME_MODE_AUTO = 0
 const val THEME_MODE_DARK = 1
 const val THEME_MODE_LIGHT = 2
@@ -439,7 +439,7 @@ const val TIME_FORMAT_24 = "HH:mm"
 const val TIME_FORMAT_12_WITH_SECS = "hh:mm:ss a"
 const val TIME_FORMAT_24_WITH_SECS = "HH:mm:ss"
 
-// Ardoise : squelettes passés à DateFormat.getBestDateTimePattern, qui en tire le format de la locale du téléphone
+// Skeletons passed to DateFormat.getBestDateTimePattern, which derives the format of the phone locale from them
 const val DATE_SKELETON = "yMMMd"
 const val DATE_SKELETON_NO_YEAR = "MMMd"
 const val TIME_SKELETON_24 = "Hm"

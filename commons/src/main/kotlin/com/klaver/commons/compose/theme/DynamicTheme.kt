@@ -4,8 +4,8 @@ import android.content.Context
 import com.klaver.commons.compose.theme.model.Theme
 
 /**
- * Ardoise : il n'y a plus qu'un thème, qui suit le téléphone (clair/sombre, contraste, accent).
- * Les couleurs effectives sont fournies par [Theme] via LocalArdoiseColors et MaterialTheme.colorScheme.
+ * There is only one theme left, which follows the phone (light/dark, contrast, accent). The actual colors are
+ * provided by [Theme] through LocalArdoiseColors and MaterialTheme.colorScheme.
  */
 @Suppress("UNUSED_PARAMETER")
 fun getTheme(context: Context, materialYouTheme: Theme.SystemDefaultMaterialYou): Theme = materialYouTheme

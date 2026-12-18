@@ -14,7 +14,7 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
-/** Ardoise : coins hauts radius-xl (28dp). */
+/** Top corners in radius-xl (28dp). */
 val bottomSheetDialogShape = ArdoiseSheetShape
 
 /** Bord surface-edge en contraste élevé (aucun dans les thèmes standards). */

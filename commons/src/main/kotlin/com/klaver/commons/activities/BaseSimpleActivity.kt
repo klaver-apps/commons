@@ -161,8 +161,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     /**
-     * Icônes de l'app (icône des tâches récentes). Ardoise : la couleur d'icône n'est plus
-     * personnalisable, une seule icône suffit ; par défaut, celle du manifeste.
+     * App icons (recents icon). The icon color is no longer customizable, so one icon is enough; by default, the one
+     * of the manifest.
      */
     open fun getAppIconIDs(): ArrayList<Int> = arrayListOf(applicationInfo.icon)
 
@@ -172,8 +172,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     /**
      * Return true if the back press was consumed.
      *
-     * Ardoise : le rappel de retour de Commons n'est enregistré que si l'activité surcharge cette méthode. Un rappel
-     * actif empêche l'animation de retour prédictif du système : les écrans qui ne gèrent pas le retour la gardent.
+     * The back callback of Commons is only registered when the activity overrides this method. An active callback
+     * prevents the predictive back animation of the system: screens that don't handle back keep it.
      */
     protected open fun onBackPressedCompat(): Boolean = false
 
@@ -203,7 +203,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        // Ardoise : thème unique, puis contraste élevé et couleur d'accent avant que la vue ne soit créée
+        // Single theme, then high contrast and the accent color, before the view is created
         if (useDynamicTheme) {
             setTheme(getThemeId())
         }
@@ -655,7 +655,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
         }
     }
 
-    /** Ardoise : ouvre Réglages › Apparence (thème et couleur d'accent). */
+    /** Opens Settings › Appearance (theme and accent color). */
     fun startCustomizationActivity() {
         Intent(applicationContext, AppearanceActivity::class.java).apply {
             startActivity(this)
@@ -1150,8 +1150,8 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
     }
 
     /**
-     * Demande une permission au moment où la fonction sert. Ardoise : avec [rationale], une phrase dit d'abord
-     * pourquoi (« Continuer » / « Plus tard ») avant la demande système, quand Android le recommande.
+     * Asks for a permission when the feature needs it. With [rationale], a sentence first says why ("Continue" /
+     * "Later") before the system request, when Android recommends it.
      */
     fun handlePermission(
         permissionId: Int,
@@ -1326,7 +1326,7 @@ abstract class BaseSimpleActivity : EdgeToEdgeActivity() {
 
     fun exportSettings(configItems: LinkedHashMap<String, Any>) {
         configItemsToExport = configItems
-        // Ardoise : directement le sélecteur système (nom proposé, emplacement au choix), sans dialogue intermédiaire
+        // Straight to the system picker (suggested name, location of the user's choice), no intermediate dialog
         Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TITLE, "${getExportSettingsFilename()}.txt")

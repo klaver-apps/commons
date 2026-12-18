@@ -95,7 +95,7 @@ abstract class MyRecyclerViewAdapter(val activity: BaseSimpleActivity, val recyc
                 })
 
                 activity.menuInflater.inflate(getActionMenuId(), menu)
-                // Ardoise : fond surface (thème), titre, icônes et bouton « Fermer » en ink
+                // surface background (theme), title, icons and "Close" button in ink
                 activity.applyArdoiseActionModeStyle(menu, actBarTextView!!)
                 onActionModeCreated()
                 return true

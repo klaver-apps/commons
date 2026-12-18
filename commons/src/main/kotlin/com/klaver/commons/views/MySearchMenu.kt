@@ -56,12 +56,12 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         private set
 
     /**
-     * Écran racine Ardoise : grand titre (le nom de l'app) au-dessus du champ de recherche. Il se replie dès que le
-     * contenu défile et revient quand il est de nouveau en haut ([followScroll]) ; la recherche, elle, reste en place.
+     * Root screen: large title (the app name) above the search field. It collapses as soon as the content scrolls and
+     * comes back when it is at the top again ([followScroll]); the search stays in place.
      *
-     * La vue du contenu est dimensionnée pour la barre repliée : titre déplié, son bas sort de l'écran de la hauteur
-     * du titre. [onHiddenBottomChanged] reçoit cette hauteur, à retirer en marge basse du contenu pour garder le Fab,
-     * la fin de la liste ou les onglets du bas au-dessus du bord.
+     * The content view is sized for the collapsed bar: with the title expanded, its bottom goes off screen by the
+     * height of the title. [onHiddenBottomChanged] receives that height, to subtract as a bottom margin of the
+     * content to keep the Fab, the end of the list or the bottom tabs above the edge.
      */
     fun addLargeTitle(
         text: CharSequence,
@@ -245,7 +245,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         }
 
         binding.topToolbarSearch.onTextChangeListener { text ->
-            // Ardoise : bouton pour effacer, visible dès qu'il y a du texte
+            // Clear button, visible as soon as there is text
             binding.topToolbarSearchClear.beVisibleIf(text.isNotEmpty())
             onSearchTextChangedListener?.invoke(text)
         }
@@ -269,8 +269,8 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
     private var endView: View? = null
 
     /**
-     * Ardoise : un bouton rond à droite du champ de recherche, pour un filtre de l'écran (ex. : les expéditeurs
-     * inconnus de Messages). [view] occupe une cible tactile (48dp) ; la pilule de recherche raccourcit d'autant.
+     * A round button to the right of the search field, for a filter of the screen (e.g. the unknown senders of
+     * Messages). [view] takes a touch target (48dp); the search pill gets shorter by as much.
      */
     fun setEndView(view: View) {
         endView?.let { binding.searchBarContainer.removeView(it) }
@@ -364,7 +364,7 @@ open class MySearchMenu(context: Context, attrs: AttributeSet) : MyAppBarLayout(
         binding.topToolbarSearchIcon.contentDescription = resources.getString(accessibilityString)
     }
 
-    /** Ardoise (SearchField) : pilule surface-high, loupe ink-secondary, texte ink, indicatif `placeholder`. */
+    /** SearchField: surface-high pill, ink-secondary magnifier, ink text, `placeholder` hint. */
     fun updateColors() {
         val backgroundColor = context.getProperBackgroundColor()
         val inkSecondary = context.getArdoiseColor(ArdoiseColor.INK_SECONDARY)

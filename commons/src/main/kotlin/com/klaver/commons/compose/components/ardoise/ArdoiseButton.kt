@@ -31,20 +31,20 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTextStyles
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
-/** Variantes du bouton Ardoise : un seul [Filled] par écran, une action destructrice jamais en principal. */
+/** Button variants: a single [Filled] per screen, a destructive action never as the primary one. */
 enum class ArdoiseButtonVariant { Filled, Tonal, Secondary, Plain, Danger, DangerPlain }
 
 /**
- * Tailles : [Large] 52dp (action principale en bas d'écran), [Medium] 40dp visibles et 48dp touchables,
- * [Small] control-sm (32dp visibles, 48dp touchables) : le bouton d'une barre compacte (« Terminer · 3 »
- * de la caméra des documents de Notes), texte subtext en graisse de label sur une ligne, coupé par « … »
- * s'il manque de place, marges space-2 côté icône et space-3. Comme `ArdoiseButtonSize.Small` du PC.
+ * Sizes: [Large] 52dp (main action at the bottom of the screen), [Medium] 40dp visible and 48dp touchable, [Small]
+ * control-sm (32dp visible, 48dp touchable): the button of a compact bar ("Done · 3" in a document camera), subtext
+ * text in label weight on one line, ellipsized with "…" when space runs out, margins space-2 on the icon side and
+ * space-3.
  */
 enum class ArdoiseButtonSize { Large, Medium, Small }
 
 /**
- * Le bouton Ardoise, en pilule. [text] est un verbe à l'infinitif, sans article (« Créer la liste »).
- * Désactivé seulement si une aide visible dit ce qui manque.
+ * The pill-shaped button. [text] is a verb in the imperative, without article ("Create list"). Disabled only if a
+ * visible hint says what is missing.
  */
 @Composable
 fun ArdoiseButton(

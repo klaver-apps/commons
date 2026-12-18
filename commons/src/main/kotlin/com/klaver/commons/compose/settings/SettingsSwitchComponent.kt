@@ -38,8 +38,8 @@ fun SettingsSwitchComponent(
     val indication = LocalIndication.current
     val view = LocalView.current
 
-    // Ardoise : toute la ligne bascule l'interrupteur, annoncé comme tel par TalkBack ; la coche est toujours
-    // affichée quand c'est activé (le réglage d'accessibilité showCheckmarksOnSwitches n'a plus d'effet).
+    // The whole row toggles the switch, announced as such by TalkBack; the check mark is always
+    // shown when it is on (the showCheckmarksOnSwitches accessibility setting no longer has any effect).
     ListItem(
         modifier = modifier
             .fillMaxWidth()

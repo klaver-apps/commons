@@ -26,18 +26,18 @@ import com.klaver.commons.helpers.getArdoiseColor
 /**
  * A simple dialog without any view, just a messageId, a positive button and optionally a negative button.
  *
- * Ardoise : le titre est la question, le corps la conséquence, le bouton positif répète le verbe
- * (« Supprimer »), jamais « OK » ni « Oui / Non ». Seul le bouton positif déclenche [callback] ;
- * Annuler, Retour et le toucher hors du dialogue appellent [onCancel].
+ * The title is the question, the body the consequence, the positive button repeats the verb ("Delete"), never "OK"
+ * nor "Yes / No". Only the positive button triggers [callback]; Cancel, Back and touching outside the dialog call
+ * [onCancel].
  *
  * @param activity has to be activity context to avoid some Theme.AppCompat issues
  * @param message the dialogs message, can be any String. If empty, messageId is used
  * @param messageId the dialogs messageId ID. Used only if message is empty
- * @param positive positive buttons text ID : un verbe précis (« Supprimer », « Restaurer »)
+ * @param positive positive buttons text ID: a precise verb ("Delete", "Restore")
  * @param negative negative buttons text ID (optional)
- * @param destructive confirmation d'une action irréversible : bouton en rouge, le voile ne ferme pas
- * @param onCancel appelé quand la personne annule (bouton négatif, Retour, toucher hors du dialogue)
- * @param callback appelé uniquement par le bouton positif
+ * @param destructive confirmation of an irreversible action: red button, the scrim does not dismiss
+ * @param onCancel called when the user cancels (negative button, Back, touch outside the dialog)
+ * @param callback called only by the positive button
  */
 class ConfirmationDialog(
     activity: Activity,
@@ -91,11 +91,11 @@ class ConfirmationDialog(
 }
 
 /**
- * Dialogue de confirmation Compose. Seul le bouton de confirmation déclenche [callback] ; le bouton
- * d'annulation, Retour et le toucher hors du dialogue appellent [onCancel] et ne confirment jamais.
+ * Compose confirmation dialog. Only the confirm button triggers [callback]; the dismiss button, Back and touching
+ * outside the dialog call [onCancel] and never confirm.
  *
- * Ardoise : titre en `title` (la question), corps en `body` ink-secondary (la conséquence), bouton de
- * confirmation = le verbe ; [destructive] le met en rouge (`danger-plain`) et le voile ne ferme plus.
+ * Title in `title` (the question), body in `body` ink-secondary (the consequence), confirm button = the verb;
+ * [destructive] makes it red (`danger-plain`) and the scrim no longer dismisses.
  */
 @Composable
 fun ConfirmationAlertDialog(

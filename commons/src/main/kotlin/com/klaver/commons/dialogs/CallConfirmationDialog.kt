@@ -23,8 +23,8 @@ import com.klaver.commons.extensions.getProperTextColor
 import com.klaver.commons.extensions.setupDialogStuff
 
 /**
- * Confirmation d'appel (Ardoise › Dialog) : le titre est la question (« Appeler Marie ? »), le bouton « Appeler »
- * lance l'appel ; « Annuler », Retour et le toucher hors du dialogue le ferment sans appeler. L'icône est décorative.
+ * Call confirmation (Dialog component): the title is the question ("Call Marie?"), the "Call" button places the call;
+ * "Cancel", Back and touching outside the dialog close it without calling. The icon is decorative.
  */
 class CallConfirmationDialog(val activity: BaseSimpleActivity, val callee: String, private val callback: () -> Unit) {
     private var view = DialogCallConfirmationBinding.inflate(activity.layoutInflater, null, false)
@@ -42,8 +42,8 @@ class CallConfirmationDialog(val activity: BaseSimpleActivity, val callee: Strin
 }
 
 /**
- * Confirmation d'appel (Ardoise › Dialog). Seul le bouton « Appeler » lance l'appel ; « Annuler », Retour et le toucher
- * hors du dialogue ferment le dialogue sans appeler (et appellent [onCancel]). L'icône est décorative.
+ * Call confirmation (Dialog component). Only the "Call" button places the call; "Cancel", Back and touching outside
+ * the dialog close the dialog without calling (and call [onCancel]). The icon is decorative.
  */
 @Composable
 fun CallConfirmationAlertDialog(

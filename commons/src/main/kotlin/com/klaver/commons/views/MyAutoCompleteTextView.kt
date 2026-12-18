@@ -24,7 +24,7 @@ open class MyAutoCompleteTextView : AutoCompleteTextView {
         init(attrs)
     }
 
-    /** Champ Ardoise (style Widget.Ardoise.TextField) : la boîte garde son fond, sans teinte d'accent. */
+    /** Text field (Widget.Ardoise.TextField style): the box keeps its background, without accent tint. */
     private var isArdoiseTextField = false
 
     private fun init(attrs: AttributeSet? = null) {

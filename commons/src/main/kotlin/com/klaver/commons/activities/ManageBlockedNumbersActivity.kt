@@ -258,7 +258,7 @@ class ManageBlockedNumbersActivity : BaseSimpleActivity() {
         }
     }
 
-    // Ardoise : directement le sélecteur système, avec un nom proposé, sans dialogue intermédiaire
+    // Straight to the system picker, with a suggested name, no intermediate dialog
     private fun tryExportBlockedNumbers() {
         try {
             val filename = "${getString(R.string.blocked_numbers)}_${getCurrentFormattedDateTime()}"

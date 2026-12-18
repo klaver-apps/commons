@@ -16,17 +16,18 @@ import com.klaver.commons.helpers.ArdoiseMotion
 import kotlin.math.sign
 
 /**
- * Pages des onglets d'un écran (Phone, Clock, dialogue de renommage), au comportement Ardoise (design, patterns
- * « Basculer entre deux vues d'un même écran ») :
- * - pas de balayage horizontal : on change d'onglet en le touchant, le glisser horizontal reste aux listes et au geste
- *   Retour du système ;
- * - changer de page la fait glisser directement depuis la page quittée, en 300 ms avec la courbe d'Ardoise, même entre
- *   deux onglets éloignés (sans défiler les pages intermédiaires). Sans animations système, la page change d'un coup.
+ * Tab pages of a screen (Phone, Clock, rename dialog), following the "Switch between two views of a same screen"
+ * pattern:
+ * - no horizontal swipe: tabs change by touching them, the horizontal drag is left to lists and to the system Back
+ *   gesture;
+ * - changing page slides it directly from the page left, in 300 ms with the standard easing curve, even between two
+ *   distant tabs (without scrolling through the pages in between). Without system animations, the page changes at
+ *   once.
  *
- * Exception : les périodes d'un calendrier (mois, semaines, jours, années) sont un défilement dans le temps, pas des
- * onglets. [swipeEnabled] (attribut XML `app:swipeEnabled`, `false` par défaut) y rétablit le balayage : le doigt fait
- * défiler les pages comme un `ViewPager` ordinaire, et le changement par code ([setCurrentItem], flèches) garde le
- * glissement Ardoise. Ne jamais l'activer pour des onglets.
+ * Exception: the periods of a calendar (months, weeks, days, years) are a scroll through time, not tabs.
+ * [swipeEnabled] (XML attribute `app:swipeEnabled`, `false` by default) restores swiping there: the finger scrolls
+ * the pages like an ordinary `ViewPager`, and page changes from code ([setCurrentItem], arrows) keep the slide. Never
+ * enable it for tabs.
  */
 open class MyViewPager : RtlViewPager {
 
@@ -51,7 +52,7 @@ open class MyViewPager : RtlViewPager {
             return false
         }
 
-        // un doigt posé pendant un glissement Ardoise le termine aussitôt : le balayage part de la page arrivée
+        // a finger put down during a slide ends it at once: the swipe starts from the page reached
         if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
             slideAnimator?.end()
         }

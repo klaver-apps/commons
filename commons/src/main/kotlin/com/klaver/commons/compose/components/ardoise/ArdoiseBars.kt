@@ -193,8 +193,8 @@ fun ArdoiseNavigationBar(
 }
 
 /**
- * Un élément de menu Ardoise. [supportingText] : une seconde ligne en caption ink-secondary (la taille
- * et l'usage d'un choix) ; [selected] : le choix en cours, libellé en semi-gras sur surface-high.
+ * A menu item. [supportingText]: a second line in caption ink-secondary (the size and use of a choice); [selected]:
+ * the current choice, label in semibold on surface-high.
  */
 data class ArdoiseMenuItem(
     val label: String,

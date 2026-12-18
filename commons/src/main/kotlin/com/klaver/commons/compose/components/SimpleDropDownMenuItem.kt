@@ -21,7 +21,7 @@ import com.klaver.commons.compose.extensions.rememberMutableInteractionSource
 import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
 
-// Ardoise (Menu) : éléments de 48dp au moins, padding horizontal space-4, texte body
+// Menu: items of 48dp at least, horizontal padding space-4, body text
 private val dropDownPaddings = Modifier
     .heightIn(min = ArdoiseSizes.touchMin)
     .padding(horizontal = ArdoiseSpacing.s4, vertical = ArdoiseSpacing.s3)

@@ -43,10 +43,10 @@ fun Context.isSystemInDarkMode() = resources.configuration.uiMode and Configurat
 @Suppress("FunctionOnlyReturningConstant") // API conservée pour les apps
 fun Context.isAutoTheme() = false
 
-/** Texte principal : jeton Ardoise `ink`. */
+/** Main text: `ink` token. */
 fun Context.getProperTextColor() = getArdoiseColor(ArdoiseColor.INK)
 
-/** Fond d'écran : jeton Ardoise `bg`. */
+/** Screen background: `bg` token. */
 fun Context.getProperBackgroundColor() = getArdoiseColor(ArdoiseColor.BG)
 
 /** Accent : choix de Réglages › Apparence, ou couleur du téléphone (Material You). */
@@ -58,7 +58,7 @@ fun Context.getProperOnPrimaryColor() = getAccentRoles().onAccent
 fun Context.getProperStatusBarColor() = getProperBackgroundColor()
 
 // get the color of the status bar with material activity, if the layout is scrolled down a bit
-// Ardoise : une barre du haut défilée prend le jeton `bar`, jamais l'accent.
+// A scrolled top bar takes the `bar` token, never the accent.
 fun Context.getColoredMaterialStatusBarColor(): Int = getArdoiseColor(ArdoiseColor.BAR)
 
 fun Context.updateTextColors(viewGroup: ViewGroup) {
@@ -92,8 +92,8 @@ fun Context.getDatePickerDialogTheme() = R.style.MyDialogTheme
 fun Context.getPopupMenuTheme(): Int = R.style.AppTheme_YouPopupMenuStyle
 
 /**
- * Synchronise les réglages partagés par l'app « Thank You ». Ardoise : seules les unités de
- * stockage restent importées ; couleurs, police et coches ne sont plus personnalisables.
+ * Syncs the settings shared through the "Thank You" app. Only the storage units are still imported; colors, font and
+ * check marks are no longer customizable.
  */
 fun Context.syncGlobalConfig(callback: (() -> Unit)? = null) {
     if (canAccessGlobalConfig()) {
@@ -164,9 +164,9 @@ fun Context.ensureFontPresentLocally(fontName: String): Boolean {
 }
 
 /**
- * Ardoise : la couleur de l'icône du lanceur n'est plus personnalisable (fond plein et fixe). Les alias
- * `SplashActivity.<Couleur>` ne sont plus activés ni désactivés : une app qui n'en déclare pas (Notes) ou dont
- * la couleur par défaut diffère de l'accent ne doit plus disparaître du lanceur au premier lancement.
+ * The color of the launcher icon is no longer customizable (solid, fixed background). The `SplashActivity.<Color>`
+ * aliases are no longer enabled or disabled: an app that declares none (Notes) or whose default color differs from
+ * the accent must no longer disappear from the launcher on first launch.
  */
 @Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
 @Suppress("UnusedReceiverParameter")
@@ -178,8 +178,8 @@ fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enabl
 
 fun Context.getAppIconColors() = resources.getIntArray(R.array.md_app_icon_colors).toCollection(ArrayList())
 
-/** Barre de navigation du bas : jeton Ardoise `bar`. */
+/** Bottom navigation bar: `bar` token. */
 fun Context.getBottomNavigationBackgroundColor(): Int = getArdoiseColor(ArdoiseColor.BAR)
 
-/** Dialogues, sheets et menus : jeton Ardoise `surface-raised`. */
+/** Dialogs, sheets and menus: `surface-raised` token. */
 fun Context.getDialogBackgroundColor(): Int = getArdoiseColor(ArdoiseColor.SURFACE_RAISED)

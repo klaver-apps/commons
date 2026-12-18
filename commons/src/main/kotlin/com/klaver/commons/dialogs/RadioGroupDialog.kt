@@ -60,14 +60,14 @@ import com.klaver.commons.extensions.onGlobalLayout
 import com.klaver.commons.models.RadioItem
 
 /**
- * Exclusive choice in a bottom sheet (Ardoise BottomSheet + ListGroup `choice`): the [titleId] title, then one row
+ * Exclusive choice in a bottom sheet (BottomSheet + ListGroup `choice`): the [titleId] title, then one row
  * per item, a check mark at the end of the [checkedItemId] row. Touching a row calls [callback] with its value and
  * closes the sheet; closing it without choosing (swipe down, scrim, back, drag handle) calls [cancelCallback].
  *
  * Works with any [Activity] (a material [BottomSheetDialog], no FragmentManager needed).
  *
  * [showOKButton] is kept for compatibility and has no effect: in a sheet the choice applies at once, and touching
- * the current (checked) row confirms it, which is what the « Choose » button did.
+ * the current (checked) row confirms it, which is what the "Choose" button did.
  */
 class RadioGroupDialog(
     val activity: Activity, val items: ArrayList<RadioItem>, val checkedItemId: Int = -1, val titleId: Int = 0,
@@ -167,7 +167,7 @@ class RadioGroupDialog(
 
 /**
  * Compose counterpart of [RadioGroupDialog]: an exclusive choice in a modal bottom sheet (surface-raised, top
- * corners 28dp, drag handle, fully expanded, 640dp max width) holding an Ardoise ListGroup `choice`.
+ * corners 28dp, drag handle, fully expanded, 640dp max width) holding a ListGroup `choice`.
  *
  * Touching a row calls [callback] with its value, then the sheet slides down and [alertDialogState] is hidden;
  * closing it without choosing (swipe down, scrim, back) calls [cancelCallback]. [showOKButton] is kept for

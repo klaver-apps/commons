@@ -42,7 +42,7 @@ fun SimpleScaffoldTopBar(
                     text = title,
                     modifier = Modifier.fillMaxWidth(),
                     color = scrolledColor,
-                    // Ardoise : « title » (24sp, 650), le titre d'un écran secondaire
+                    // "title" (24sp, 650), the title of a secondary screen
                     style = SimpleTheme.typography.headlineSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
@@ -132,7 +132,7 @@ fun SimpleScaffoldTopBar(
     }
 }
 
-/** Ardoise : fond bg au repos, `bar` une fois défilé, titre et icônes en ink (jamais l'accent). */
+/** bg background at rest, `bar` once scrolled, title and icons in ink (never the accent). */
 @Suppress("UNUSED_PARAMETER")
 @Composable
 fun simpleTopAppBarColors(
@@ -156,7 +156,7 @@ fun Modifier.topAppBarPaddings(
     )
 }
 
-/** Bouton retour : icône arrow_back d'Ardoise (retournée en droite-à-gauche), zone tactile de 48dp. */
+/** Back button: arrow_back icon (mirrored in right-to-left), 48dp touch target. */
 @Composable
 fun SimpleNavigationIcon(
     modifier: Modifier = Modifier,

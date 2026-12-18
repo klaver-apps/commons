@@ -35,8 +35,8 @@ import com.klaver.commons.helpers.BaseConfig
 import com.klaver.commons.helpers.isNightMode
 
 /**
- * Thème Compose Ardoise : quatre schémas (sombre, clair et leurs versions contrastées), surfaces, textes et
- * statuts fixes ; seuls les rôles d'accent suivent le téléphone ou le choix fait dans Réglages › Apparence.
+ * Compose theme: four schemes (dark, light and their high-contrast versions), fixed surfaces, texts and statuses;
+ * only the accent roles follow the phone or the choice made in Settings › Appearance.
  */
 @Composable
 internal fun Theme(

@@ -170,7 +170,7 @@ internal class InitialPermissionsFlow(
         if (activity.resources.configuration.screenHeightDp < SHORT_WINDOW_HEIGHT_DP) {
             binding.compactForShortWindow()
         }
-        // on a large screen the page is a centered reading column (Ardoise, at most 640dp wide)
+        // on a large screen the page is a centered reading column (at most 640dp wide)
         val maxWidth = activity.resources.getDimensionPixelSize(R.dimen.ardoise_reading_max_width)
         binding.root.addOnLayoutChangeListener { view, left, _, right, _, _, _, _, _ ->
             val side = ((right - left - maxWidth) / 2).coerceAtLeast(0)
@@ -198,7 +198,7 @@ private const val SHORT_WINDOW_HEIGHT_DP = 480
 /**
  * A short window (a phone in landscape) keeps room for the title, the text and the content of a sub-step (a list to
  * check) between the pinned top bar and buttons: no icon, less space above the title and around the buttons, and the
- * two buttons on one row, "Not now" then the main action at the end as in a dialog (BUG-35 of Calendar).
+ * two buttons on one row, "Not now" then the main action at the end as in a dialog.
  */
 private fun InitialPermissionPageBinding.compactForShortWindow() {
     val res = root.resources

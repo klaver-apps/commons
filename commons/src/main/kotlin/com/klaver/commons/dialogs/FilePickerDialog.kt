@@ -63,8 +63,8 @@ import java.io.File
  * @param showFAB toggle the displaying of a Floating Action Button for creating new folders
  * @param callback the callback used for returning the selected file/folder
  *
- * Ardoise : préférer le sélecteur système (ActivityResultContracts.OpenDocument / OpenDocumentTree /
- * CreateDocument), qui ne demande pas l'accès à tout le stockage.
+ * Prefer the system picker (ActivityResultContracts.OpenDocument / OpenDocumentTree / CreateDocument),
+ * which does not ask for access to the whole storage.
  */
 @Deprecated("Ardoise : utiliser le sélecteur système (ActivityResultContracts OpenDocument, OpenDocumentTree).")
 class FilePickerDialog(

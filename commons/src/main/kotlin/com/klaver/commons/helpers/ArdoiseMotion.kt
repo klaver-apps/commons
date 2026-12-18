@@ -3,7 +3,7 @@ package com.klaver.commons.helpers
 import android.view.animation.Interpolator
 import android.view.animation.PathInterpolator
 
-/** Mouvement Ardoise (design-system, Motion) : durées et courbes partagées par les animations des apps. */
+/** Motion: durations and easing curves shared by the animations of the apps. */
 object ArdoiseMotion {
     /** Changement d'écran ou d'onglet, feuille : jamais plus long. */
     const val SCREEN_CHANGE_MS = 300L

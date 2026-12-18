@@ -96,8 +96,8 @@ open class BaseConfig(val context: Context) {
 
     private fun getDefaultInternalPath() = if (prefs.contains(INTERNAL_STORAGE_PATH)) "" else context.getInternalStoragePath()
 
-    // Ardoise : ces couleurs suivent les jetons du design system (clair/sombre, contraste élevé)
-    // et le choix d'accent ; elles ne sont plus enregistrées.
+    // These colors follow the design tokens (light/dark, high contrast)
+    // and the accent choice; they are no longer stored.
     @Deprecated(LEGACY_COLOR_DEPRECATION)
     var textColor: Int
         get() = context.getArdoiseColor(ArdoiseColor.INK)
@@ -118,12 +118,12 @@ open class BaseConfig(val context: Context) {
         get() = context.getAccentRoles().accent
         set(@Suppress("UNUSED_PARAMETER") accentColor) = Unit
 
-    /** Ardoise : couleur d'accent choisie dans Réglages › Apparence ([AccentChoice], « Fond d'écran » par défaut). */
+    /** Accent color chosen in Settings › Appearance ([AccentChoice], "Wallpaper" by default). */
     var accentChoice: Int
         get() = prefs.getInt(ACCENT_CHOICE, ACCENT_SYSTEM)
         set(accentChoice) = prefs.edit().putInt(ACCENT_CHOICE, accentChoice).apply()
 
-    /** Ardoise : thème de l'app (Automatique, Sombre, Clair), appliqué par [applyArdoiseThemeMode]. */
+    /** App theme (Automatic, Dark, Light), applied by [applyArdoiseThemeMode]. */
     var themeMode: Int
         get() = prefs.getInt(THEME_MODE, THEME_MODE_AUTO)
         set(themeMode) = prefs.edit().putInt(THEME_MODE, themeMode).apply()
@@ -247,7 +247,7 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getBoolean(KEEP_LAST_MODIFIED, true)
         set(keepLastModified) = prefs.edit().putBoolean(KEEP_LAST_MODIFIED, keepLastModified).apply()
 
-    // Ardoise : la langue de l'app se choisit dans les réglages système (langue par app), jamais dans l'app
+    // The app language is chosen in the system settings (per-app language), never in the app
     @Deprecated("Ardoise : utiliser la langue par app du système (BaseSimpleActivity.launchChangeAppLanguageIntent).")
     var useEnglish: Boolean
         get() = false
@@ -329,7 +329,7 @@ open class BaseConfig(val context: Context) {
         get() = prefs.getInt(LAST_USED_VIEW_PAGER_PAGE, context.resources.getInteger(R.integer.default_viewpager_page))
         set(lastUsedViewPagerPage) = prefs.edit().putInt(LAST_USED_VIEW_PAGER_PAGE, lastUsedViewPagerPage).apply()
 
-    // Ardoise : l'heure suit le réglage 12 h / 24 h du téléphone ; l'app n'a plus de réglage
+    // The time follows the 12 h / 24 h setting of the phone; the app no longer has a setting
     @Deprecated("Ardoise : l'heure suit le réglage 12 h / 24 h du téléphone (DateFormat.is24HourFormat).")
     var use24HourFormat: Boolean
         get() = DateFormat.is24HourFormat(context)
@@ -399,7 +399,7 @@ open class BaseConfig(val context: Context) {
         set(wasAppIconCustomizationWarningShown) = prefs.edit().putBoolean(WAS_APP_ICON_CUSTOMIZATION_WARNING_SHOWN, wasAppIconCustomizationWarningShown)
             .apply()
 
-    // Ardoise : la date suit le format du téléphone (locale de l'app) ; l'app n'a plus de réglage
+    // The date follows the format of the phone (app locale); the app no longer has a setting
     @Deprecated("Ardoise : la date suit le format du téléphone (Context.getSystemDateFormat).")
     var dateFormat: String
         get() = context.getSystemDateFormat()

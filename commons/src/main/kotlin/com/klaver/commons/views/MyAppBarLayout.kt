@@ -68,7 +68,7 @@ open class MyAppBarLayout @JvmOverloads constructor(
         super.onAttachedToWindow()
         ViewCompat.requestApplyInsets(this)
         applyFontToToolbar()
-        // Ardoise: a full-width `line` between two <group> of the overflow menu. The flag lives on the
+        // A full-width `line` between two <group> of the overflow menu. The flag lives on the
         // toolbar's MenuBuilder, so menus inflated later (inflateMenu, menu.clear) keep it.
         if (!isInEditMode) toolbar?.menu?.let { MenuCompat.setGroupDividerEnabled(it, true) }
     }
@@ -103,7 +103,7 @@ open class MyAppBarLayout @JvmOverloads constructor(
     private var scrollLineAnimator: ValueAnimator? = null
 
     /**
-     * Ardoise: a `line` under the bar once the content scrolls under it, shown with the `bar` color
+     * A `line` under the bar once the content scrolls under it, shown with the `bar` color
      * (EdgeToEdgeActivity.setupMaterialScrollListener drives it) and hidden at rest.
      */
     fun setScrollLineVisible(visible: Boolean, animate: Boolean = true) {

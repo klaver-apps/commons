@@ -32,7 +32,7 @@ fun SettingsCheckBoxComponent(
     val interactionSource = rememberMutableInteractionSource()
     val indication = LocalIndication.current
 
-    // Ardoise : toute la ligne coche la case, annoncée comme case à cocher par TalkBack
+    // The whole row toggles the checkbox, announced as a checkbox by TalkBack
     ListItem(
         modifier = modifier
             .fillMaxWidth()

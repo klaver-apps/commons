@@ -24,8 +24,8 @@ import com.klaver.commons.extensions.fromHtml
 import com.klaver.commons.extensions.removeUnderlines
 
 /**
- * Texte avec liens. Ardoise : les liens (accent) sont toujours soulignés, pour ne pas dépendre de la couleur ;
- * la taille vient de [style] (LocalTextStyle par défaut) sauf si [fontSize] est précisé.
+ * Text with links. Links (accent) are always underlined, so as not to rely on color alone; the size comes from
+ * [style] (LocalTextStyle by default) unless [fontSize] is given.
  */
 @Composable
 fun LinkifyTextComponent(

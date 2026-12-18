@@ -355,7 +355,7 @@ private fun DialogColorPickerBinding.setupRecentColors(backgroundColor: Int, rec
             this.recentColors.removeView(it)
             recentColorsFlow.removeView(it)
         }
-        // Ardoise : chaque pastille est une cible tactile de 48dp, nommée par sa couleur pour TalkBack
+        // Each swatch is a 48dp touch target, named by its color for TalkBack
         val squareSize = root.context.resources.getDimensionPixelSize(R.dimen.ardoise_touch_min)
         recentColors.take(RECENT_COLORS_NUMBER).forEach { recentColor ->
             val recentColorView = ImageView(root.context)

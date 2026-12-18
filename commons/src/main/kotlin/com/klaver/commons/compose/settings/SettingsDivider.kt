@@ -12,7 +12,7 @@ import com.klaver.commons.compose.theme.SimpleTheme
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSizes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 
-/** Séparateur Ardoise : 1dp en `line` (outlineVariant), en retrait de la marge d'une ligne (space-4). */
+/** Divider: 1dp in `line` (outlineVariant), inset by the margin of a row (space-4). */
 @Composable
 fun SettingsHorizontalDivider(
     modifier: Modifier = Modifier,

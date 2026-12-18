@@ -24,7 +24,7 @@ import com.klaver.commons.helpers.isRPlus
 
 class BottomActionMenuView : LinearLayout {
     companion object {
-        // Ardoise : un contrôle entre en 250 ms (courbe d'entrée) et sort en 150 ms (courbe de sortie)
+        // A control enters in 250 ms (enter curve) and leaves in 150 ms (exit curve)
         private const val ENTER_ANIMATION_DURATION = CONTROL_ANIMATION_DURATION
         private const val EXIT_ANIMATION_DURATION = SHORT_ANIMATION_DURATION
     }

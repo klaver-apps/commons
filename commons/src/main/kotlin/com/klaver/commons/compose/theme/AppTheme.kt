@@ -14,7 +14,7 @@ import com.klaver.commons.compose.theme.model.Theme
 import com.klaver.commons.compose.theme.model.Theme.Companion.systemDefaultMaterialYou
 
 /**
- * The Ardoise theme of an app in Compose. [systemBars]: the theme makes the system bars transparent,
+ * The theme of an app in Compose. [systemBars]: the theme makes the system bars transparent,
  * their icons following the theme; `false` for a Compose part embedded in a screen of Views that
  * colors its bars itself (the editor of a note of Notes, whose bars follow the color of the note).
  * [dark]: `true` for a screen that is always dark, whatever the theme of the phone (the camera of a

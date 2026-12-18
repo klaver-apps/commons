@@ -10,15 +10,15 @@ import com.klaver.commons.helpers.ArdoiseColor
 import com.klaver.commons.helpers.getAccentRoles
 import com.klaver.commons.helpers.getArdoiseColor
 
-/** Durée minimale d'un snackbar avec action (Ardoise : 10 s au moins). */
+/** Minimum duration of a snackbar with an action (at least 10 s). */
 private const val UNDO_SNACKBAR_MIN_MS = 10_000
 
 /**
- * Ardoise (pattern « Annuler plutôt que confirmer ») : l'action réversible est déjà faite, le snackbar la nomme
- * (« « Courses » supprimé ») et propose « Annuler » au moins 10 s, en respectant le délai d'accessibilité du
- * système. [onUndo] doit ramener l'élément à sa place et y faire défiler l'écran.
+ * "Undo rather than confirm" pattern: the reversible action is already done, the snackbar names it ('"Groceries"
+ * deleted') and offers "Undo" for at least 10 s, honoring the accessibility timeout of the system. [onUndo] must
+ * bring the item back to its place and scroll the screen to it.
  *
- * @param anchor vue au-dessus de laquelle afficher le snackbar (FAB, barre du bas), facultative
+ * @param anchor view above which the snackbar shows (FAB, bottom bar), optional
  */
 fun Activity.showUndoSnackbar(message: String, anchor: View? = null, onUndo: () -> Unit): Snackbar {
     val root = findViewById<View>(android.R.id.content)
@@ -38,7 +38,7 @@ fun Activity.showUndoSnackbar(message: String, anchor: View? = null, onUndo: () 
         }
 }
 
-/** Snackbar Ardoise : inverse-surface, texte inverse-ink, action inverse-accent, radius-md. */
+/** Snackbar: inverse-surface, inverse-ink text, inverse-accent action, radius-md. */
 fun Snackbar.applyArdoiseStyle(activity: Activity): Snackbar {
     val radius = activity.resources.getDimension(R.dimen.ardoise_radius_md)
     view.background = GradientDrawable().apply {

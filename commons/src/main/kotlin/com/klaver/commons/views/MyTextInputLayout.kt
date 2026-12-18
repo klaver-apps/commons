@@ -36,7 +36,7 @@ open class MyTextInputLayout : TextInputLayout {
             editText!!.setTextColor(textColor)
             editText!!.backgroundTintList = ColorStateList.valueOf(accentColor)
 
-            // Ardoise : texte indicatif en `placeholder`, contour au repos en line-strong, accent au focus
+            // Hint text in `placeholder`, outline at rest in line-strong, accent when focused
             val placeholderColor = context.getArdoiseColor(ArdoiseColor.PLACEHOLDER)
             val hintColor = if (editText!!.value.isEmpty()) placeholderColor else textColor
             val defaultTextColor = TextInputLayout::class.java.getDeclaredField("defaultHintTextColor")

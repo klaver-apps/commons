@@ -17,7 +17,7 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseShapes
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
-/** Ardoise : dialogues, sheets et menus sur surface-raised (rôle surfaceContainerHigh). */
+/** Dialogs, sheets and menus on surface-raised (surfaceContainerHigh role). */
 val dialogContainerColor
     @ReadOnlyComposable
     @Composable get() = SimpleTheme.colorScheme.surfaceContainerHigh
@@ -29,7 +29,7 @@ fun Modifier.dialogBackgroundShapeAndBorder(): Modifier = this
     .background(dialogContainerColor, dialogShape)
     .dialogBorder()
 
-/** Ardoise : radius-xl (28dp). */
+/** radius-xl (28dp). */
 val dialogShape = ArdoiseShapes.extraLarge
 
 /** Pas de teinte tonale Material : la profondeur vient de la clarté des surfaces. */

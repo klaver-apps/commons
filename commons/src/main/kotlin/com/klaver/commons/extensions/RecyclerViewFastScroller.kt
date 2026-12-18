@@ -12,11 +12,11 @@ import com.qtalk.recyclerviewfastscroller.RecyclerViewFastScroller
 import com.qtalk.recyclerviewfastscroller.R as FastScrollerR
 
 /**
- * Style Ardoise d'une barre à bulle : le pouce discret [ScrollThumbDrawable] (fin, translucide,
- * qui s'élargit quand on le tient) et une bulle en accent.
+ * Fast scroller with a bubble: the discreet thumb [ScrollThumbDrawable] (thin, translucent, widening while held) and
+ * an accent bubble.
  *
- * Remplace `updateColors()` de la bibliothèque, qui teinterait le pouce en accent. À rappeler quand
- * l'accent ou le contraste peuvent avoir changé (onResume) : le pouce est créé une seule fois.
+ * Replaces `updateColors()` of the library, which would tint the thumb with the accent. Call it again when the accent
+ * or the contrast may have changed (onResume): the thumb is created only once.
  */
 fun RecyclerViewFastScroller.applyArdoiseStyle() {
     val thumb =

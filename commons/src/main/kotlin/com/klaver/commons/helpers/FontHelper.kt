@@ -8,9 +8,9 @@ import com.klaver.commons.R
 import java.io.File
 
 /**
- * Ardoise : une seule famille, Figtree (res/font/figtree.xml, police variable). Les thèmes XML et Compose
- * l'appliquent déjà ; cet utilitaire sert aux vues créées dans le code et aux dessins sur Canvas.
- * L'ancienne police personnalisée d'origine (import d'un fichier, monospace) n'existe plus.
+ * A single family, Figtree (res/font/figtree.xml, variable font). The XML and Compose themes already apply it; this
+ * helper serves views created in code and drawings on a Canvas. The former custom font of the original (file import,
+ * monospace) no longer exists.
  */
 object FontHelper {
     private const val REGULAR_WEIGHT = 400
@@ -30,8 +30,8 @@ object FontHelper {
     }
 
     /**
-     * Figtree dans une graisse Ardoise, pour les vues dont la graisse change selon l'état (une conversation non lue,
-     * par exemple). [weightRes] est un des jetons `R.integer.ardoise_weight_*` (400 à 700).
+     * Figtree in one of the design weights, for views whose weight changes with their state (an unread conversation,
+     * for example). [weightRes] is one of the `R.integer.ardoise_weight_*` tokens (400 to 700).
      */
     fun getWeightedTypeface(context: Context, @IntegerRes weightRes: Int, italic: Boolean = false): Typeface {
         val weight = context.resources.getInteger(weightRes)

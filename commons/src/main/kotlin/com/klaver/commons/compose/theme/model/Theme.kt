@@ -7,8 +7,8 @@ import androidx.compose.ui.platform.LocalContext
 import com.klaver.commons.compose.extensions.config
 
 /**
- * Ardoise : seul [SystemDefaultMaterialYou] est encore produit. Les autres variantes sont conservées pour la
- * compatibilité des apps, mais ne sont plus jamais renvoyées.
+ * Only [SystemDefaultMaterialYou] is still produced. The other variants are kept for the compatibility of the apps,
+ * but are never returned anymore.
  */
 @Stable
 sealed class Theme : CommonTheme {
