@@ -43,7 +43,7 @@ ezVcard = "0.12.2"
 #gson
 gson = "2.14.0"
 #jodaTime
-jodaTime = "2.14.3"
+jodaTime = "2.15.2"
 #Tests
 junit = "4.13.2"
 robolectric = "4.17"
