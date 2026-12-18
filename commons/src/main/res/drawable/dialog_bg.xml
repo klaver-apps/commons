@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : dialogue en radius-xl -->
+<!-- Dialog in radius-xl -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
     <corners android:radius="@dimen/ardoise_radius_xl" />
 </shape>

@@ -1,4 +1,4 @@
-<!-- Ardoise : la taille du texte vient du réglage système, jamais agrandie selon l'écran -->
+<!-- The text size comes from the system setting, never enlarged depending on the screen -->
 <resources>
     <dimen name="social_logo">50dp</dimen>
     <dimen name="colorpicker_color_width">80dp</dimen>

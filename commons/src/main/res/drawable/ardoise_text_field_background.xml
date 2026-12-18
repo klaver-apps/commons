@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise TextField : boîte `surface`, bord 1dp `line-strong` (colorOutline), radius-md ; bord 2dp `accent` au
-    focus (clavier ou D-pad), `ink` au survol. Mêmes rôles que Widget.Ardoise.TextInputLayout.
+    TextField: `surface` box, 1dp `line-strong` border (colorOutline), radius-md; 2dp `accent` border when
+    focused (keyboard or D-pad), `ink` on hover. Same roles as Widget.Ardoise.TextInputLayout.
 -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_focused="true">

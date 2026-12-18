@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise (SearchField) : pilule de 48dp sur surface-high, loupe à gauche, bouton pour effacer à droite.
+<!-- SearchField: 48dp pill on surface-high, magnifier on the left, clear button on the right.
      No default focus highlight: the container takes the focus when the field drops it (search validated), and outside
      touch mode Android drew a rectangle behind the pill. No extract UI: a full-screen white IME editor in landscape. -->
 <merge xmlns:android="http://schemas.android.com/apk/res/android"

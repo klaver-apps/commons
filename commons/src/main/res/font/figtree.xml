@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : famille Figtree (variable, axe wght 300 à 900). Une entrée par graisse, car la graisse par défaut du fichier est 300 (Light). -->
+<!--
+    Figtree family (variable, wght axis 300 to 900). One entry per weight, as the default weight of the file is 300
+    (Light).
+-->
 <font-family xmlns:android="http://schemas.android.com/apk/res/android">
     <font
         android:font="@font/figtree_variable"

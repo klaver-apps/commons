@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : segment actif en accent-soft, les autres transparents sur la piste -->
+<!-- Active segment in accent-soft, the others transparent on the track -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="?attr/colorSecondaryContainer" android:state_checked="true" />
     <item android:color="@android:color/transparent" />

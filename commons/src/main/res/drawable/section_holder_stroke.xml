@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : groupe de liste (ListGroup), surface en radius-lg, bord surface-edge en contraste élevé -->
+<!-- List group (ListGroup), surface in radius-lg, surface-edge border in high contrast -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <corners android:radius="@dimen/ardoise_radius_lg" />

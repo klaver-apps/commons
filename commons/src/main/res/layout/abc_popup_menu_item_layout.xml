@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise: override of the AppCompat 1.7.1 layout of the same name (popup and overflow menu items, used when
+    Override of the AppCompat 1.7.1 layout of the same name (popup and overflow menu items, used when
     Menu.setGroupDividerEnabled(true)). Only the group divider changes: a full-width 1dp `line`
     (?attr/colorOutlineVariant) right between two groups, without the 4dp margins above and below it, as in
     ArdoiseDropdownMenu. Keep the rest identical to AppCompat (ListMenuItemView looks its children up by id).

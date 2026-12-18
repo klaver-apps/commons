@@ -1,14 +1,14 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
 
     <!--
-        Ardoise : thème unique, jour/nuit (values / values-night). Surfaces, textes et statuts fixes ;
-        seuls les rôles d'accent suivent le téléphone (Material You) ou le choix fait dans l'app
-        (ThemeOverlay.Ardoise.Accent.*). Le contraste élevé passe par ThemeOverlay.Ardoise.HighContrast,
-        appliqué à l'exécution (voir ardoise_themes.xml).
+        Single theme, day/night (values / values-night). Fixed surfaces, texts and statuses;
+        only the accent roles follow the phone (Material You) or the choice made in the app
+        (ThemeOverlay.Ardoise.Accent.*). High contrast goes through ThemeOverlay.Ardoise.HighContrast,
+        applied at runtime (see ardoise_themes.xml).
     -->
     <style name="AppTheme.Base" parent="AppTheme.Ardoise" />
 
-    <!-- Conservés pour compatibilité : tous pointent vers le thème Ardoise -->
+    <!-- Kept for compatibility: all point to the app theme -->
     <style name="AppTheme.Base.Core" parent="AppTheme.Ardoise" />
     <style name="AppTheme.Base.System" parent="AppTheme.Ardoise" />
     <style name="AppTheme.Base.System.Light" parent="AppTheme.Ardoise" />
@@ -69,7 +69,7 @@
     </style>
 
     <style name="ActionMenuOverflowIcon" parent="@style/Widget.AppCompat.ActionButton.Overflow">
-        <!-- Ardoise : « more_vert » Material Symbols Outlined, aussi pour les barres du framework (android:src) -->
+        <!-- "more_vert" from Material Symbols Outlined, also for the framework bars (android:src) -->
         <item name="android:src">@drawable/ardoise_ic_more_vert</item>
         <item name="srcCompat">@drawable/ardoise_ic_more_vert</item>
         <item name="android:tint">?android:attr/textColorPrimary</item>
@@ -150,9 +150,9 @@
     </style>
 
     <!--
-        Titre de la barre du haut d'un écran secondaire : style Ardoise « title » (24sp, graisse 650).
-        Ce style est passé tel quel à app:titleTextAppearance : c'est donc lui-même une TextAppearance
-        (un item android:textAppearance y serait ignoré, et le titre retombait sur la taille par défaut).
+        Top bar title of a secondary screen: "title" style (24sp, weight 650).
+        This style is passed as is to app:titleTextAppearance, so it is itself a TextAppearance
+        (an android:textAppearance item would be ignored there, and the title fell back to the default size).
     -->
     <style name="AppTheme.ActionBar.TitleTextStyle" parent="TextAppearance.Ardoise.Title" />
 
@@ -184,7 +184,7 @@
         <item name="android:inputType">textNoSuggestions|textMultiLine</item>
     </style>
 
-    <!-- Dialogues et sélecteurs date / heure : surfaces et textes Ardoise, accent seulement sur les contrôles -->
+    <!-- Dialogs and date / time pickers: design-token surfaces and texts, accent only on the controls -->
     <style name="MyDialogTheme" parent="Theme.Material3.DayNight.Dialog">
         <item name="colorPrimary">@color/ardoise_accent</item>
         <item name="colorOnPrimary">@color/ardoise_on_accent</item>
@@ -225,7 +225,7 @@
     <style name="MaterialDialogButtonStyle" parent="DialogButtonStyle" />
 
     <!--
-        For windowless activities that only show a dialog. Derived from the Ardoise theme (day / night via values-night);
+        For windowless activities that only show a dialog. Derived from the app theme (day / night via values-night);
         the activity calls applyArdoiseThemeOverlays() before super.onCreate() for high contrast and the accent.
     -->
     <style name="Theme.Transparent" parent="AppTheme.Ardoise">
@@ -250,7 +250,7 @@
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
     </style>
 
-    <!-- Bouton Ardoise filled (accent, pilule, 52dp) -->
+    <!-- Filled button (accent, pill, 52dp) -->
     <style name="ColoredButtonStyle" parent="@android:style/Widget.TextView">
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
         <item name="android:textColor">?attr/colorOnPrimary</item>
@@ -263,7 +263,7 @@
         <item name="android:gravity">center</item>
     </style>
 
-    <!-- Bouton Ardoise secondary (surface-high, pilule, 40dp visibles / 48dp touchables) -->
+    <!-- Secondary button (surface-high, pill, 40dp visible / 48dp touchable) -->
     <style name="StrokeButtonStyle" parent="@android:style/Widget.TextView">
         <item name="android:textAppearance">@style/TextAppearance.Ardoise.Label</item>
         <item name="android:textColor">?android:attr/textColorPrimary</item>

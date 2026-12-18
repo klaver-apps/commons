@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : ListGroup en encart (surface, radius-lg), bord surface-edge visible en contraste élevé seulement -->
+<!-- Inset ListGroup (surface, radius-lg), surface-edge border visible in high contrast only -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="?attr/colorSurfaceContainer" />
     <corners android:radius="@dimen/ardoise_radius_lg" />

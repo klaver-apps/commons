@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : une ligne d'une ListGroup `choice` (56dp minimum, body), coche accent en fin sur le choix courant -->
+<!-- A row of a ListGroup `choice` (56dp minimum, body), accent check mark at the end on the current choice -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

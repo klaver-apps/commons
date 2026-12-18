@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : les anciennes icônes de Commons pointent vers le jeu Material Symbols Outlined du design system
-    (ardoise_ic_*), pour que les apps qui les utilisent passent au bon jeu sans changement de code.
+    The former icons of Commons point to the Material Symbols Outlined set
+    (ardoise_ic_*), so that the apps using them switch to the right set without code changes.
 -->
 <resources>
     <item name="ic_search_vector" type="drawable">@drawable/ardoise_ic_search</item>

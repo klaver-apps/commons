@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : sept styles de texte, une seule famille (Figtree). Tailles en sp, rien sous 11sp,
-    graisses 400 à 700 (650 pour title). letterSpacing en em. Source : design-system/tokens.json.
+    Seven text styles, a single family (Figtree). Sizes in sp, nothing below 11sp,
+    weights 400 to 700 (650 for title). letterSpacing in em.
 -->
 <resources>
     <dimen name="ardoise_text_large_title">34sp</dimen>
@@ -57,7 +57,7 @@
         <item name="android:letterSpacing">-0.01</item>
     </style>
 
-    <!-- document-title : titre du document d'un éditeur de notes (h2 de la maquette du bureau) -->
+    <!-- document-title: title of the document in a note editor -->
     <style name="TextAppearance.Ardoise.DocumentTitle">
         <item name="android:textSize">@dimen/ardoise_text_document_title</item>
         <item name="android:lineHeight">@dimen/ardoise_line_document_title</item>

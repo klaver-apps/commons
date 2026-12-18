@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : jetons de couleur, thème sombre (source : design-system/tokens.json).
-    Le suffixe _hc donne la valeur du thème contrasté (dark-hc), appliqué à l'exécution quand
-    UiModeManager.getContrast() >= 0.5 (Android n'a pas de qualificatif de ressource pour le contraste).
-    Les surfaces, textes et statuts sont fixes ; seuls les rôles d'accent suivent le téléphone ou le choix de l'app.
+    Color tokens, dark theme.
+    The _hc suffix gives the value of the high-contrast theme (dark-hc), applied at runtime when
+    UiModeManager.getContrast() >= 0.5 (Android has no resource qualifier for contrast).
+    Surfaces, texts and statuses are fixed; only the accent roles follow the phone or the choice of the app.
 -->
 <resources>
     <color name="ardoise_bg">#111113</color>
@@ -18,7 +18,7 @@
     <color name="ardoise_surface_edge_hc">#8A8A94</color>
     <color name="ardoise_bar">#E626262B</color>
     <color name="ardoise_bar_hc">#0E0E10</color>
-    <!-- Bureau (app Linux) : fond du menu de navigation à gauche, fond de la barre des onglets, lavis de survol -->
+    <!-- Large-screen layout: background of the left navigation menu, background of the tab bar, hover wash -->
     <color name="ardoise_surface_nav">#18181B</color>
     <color name="ardoise_surface_nav_hc">#000000</color>
     <color name="ardoise_surface_tabs">#141417</color>
@@ -72,7 +72,7 @@
     <color name="ardoise_focus">@color/ardoise_accent</color>
     <color name="ardoise_selection">@color/ardoise_accent_soft</color>
 
-    <!-- Préréglage « Menthe » : valeurs fixes du design system -->
+    <!-- "Mint" preset: fixed values -->
     <color name="ardoise_mint_accent">#5CE0B0</color>
     <color name="ardoise_mint_accent_hc">#86F2CC</color>
     <color name="ardoise_mint_on_accent">#042A1D</color>

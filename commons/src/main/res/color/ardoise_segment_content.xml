@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : libellé et icône d'un segment, on-accent-soft quand il est actif, ink-secondary sinon -->
+<!-- Label and icon of a segment, on-accent-soft when active, ink-secondary otherwise -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:alpha="@dimen/ardoise_state_disabled" android:color="?attr/colorOnSurface" android:state_enabled="false" />
     <item android:color="?attr/colorOnSecondaryContainer" android:state_checked="true" />

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : durées de mouvement, en ms. Rien au-delà de 300 ms. -->
+<!-- Motion durations, in ms. Nothing longer than 300 ms. -->
 <resources>
     <integer name="ardoise_duration_state">150</integer>
     <integer name="ardoise_duration_control">250</integer>

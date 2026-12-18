@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : l'ancien thème « Noir et blanc » est remplacé par le contraste élevé ; même fond que les dialogues -->
+<!-- The former "Black and white" theme is replaced by high contrast; same background as the dialogs -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="?attr/colorSurfaceContainerHigh" />
     <corners android:radius="@dimen/ardoise_radius_xl" />

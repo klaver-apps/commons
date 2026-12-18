@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : champ de recherche en pilule (radius-full) sur surface-high -->
+<!-- Pill search field (radius-full) on surface-high -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <corners android:radius="@dimen/ardoise_radius_full" />
     <solid android:color="@color/ardoise_surface_high" />

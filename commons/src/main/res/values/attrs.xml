@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Ardoise : jetons sans rôle Material équivalent, résolus par le thème (standard ou contraste élevé) -->
+    <!-- Tokens without an equivalent Material role, resolved by the theme (standard or high contrast) -->
     <attr name="ardoiseSurfaceEdge" format="color" />
     <attr name="ardoiseBar" format="color" />
     <!-- Border of popup / overflow menus: line in the standard themes, surface-edge in high contrast -->
@@ -24,7 +24,7 @@
         <attr name="applyWindowInsets" />
     </declare-styleable>
 
-    <!-- Ardoise TextField (Widget.Ardoise.TextField) : la boîte garde son fond, setColors ne le teinte plus en accent -->
+    <!-- TextField (Widget.Ardoise.TextField): the box keeps its background, setColors no longer tints it -->
     <attr name="ardoiseTextField" format="boolean" />
 
     <declare-styleable name="MyEditText">

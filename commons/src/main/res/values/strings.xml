@@ -937,7 +937,7 @@
     <!-- Description of our developer profile on Google Play, it can have max 140 characters -->
     <string name="developer_description">A group of simple, open source Android apps with customizable widgets, without ads and unnecessary permissions.</string>
 
-    <!-- Ardoise -->
+    <!-- Appearance and shared components -->
     <string name="appearance">Appearance</string>
     <string name="theme_mode">Theme</string>
     <string name="theme_mode_auto">Automatic</string>

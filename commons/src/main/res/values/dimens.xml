@@ -1,4 +1,4 @@
-<!-- Ardoise : les anciens dimens d'origine pointent vers les jetons (ardoise_dimens.xml, ardoise_type.xml) -->
+<!-- The former original dimens point to the tokens (ardoise_dimens.xml, ardoise_type.xml) -->
 <resources>
     <dimen name="one_dp">1dp</dimen>
     <dimen name="tiny_margin">@dimen/ardoise_space_1</dimen>
@@ -95,8 +95,8 @@
     <dimen name="list_touch_target_min">@dimen/ardoise_touch_min</dimen>
 
     <!--
-        Ardoise, valeur dérivée des jetons : marge d'un symbole dans une pastille ronde (avatar sans photo,
-        bouton de lecture), (avatar - icon) / 2 / avatar = (40 - 24) / 2 / 40. Proportionnelle à la pastille.
+        Value derived from the tokens: margin of a symbol in a round badge (avatar without photo,
+        play button), (avatar - icon) / 2 / avatar = (40 - 24) / 2 / 40. Proportional to the badge.
     -->
     <fraction name="disc_glyph_inset">20%</fraction>
 </resources>

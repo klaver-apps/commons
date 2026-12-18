@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : barre du mode sélection. Surface de niveau 1 (`surface`, opaque, distincte de `bg`),
-    jamais un aplat d'accent ; bord inférieur `surface-edge` (invisible en standard, ≥ 3:1 en contraste élevé).
+    Selection mode bar. Level 1 surface (`surface`, opaque, distinct from `bg`), never a solid accent fill;
+    bottom border `surface-edge` (invisible in standard contrast, ≥ 3:1 in high contrast).
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>

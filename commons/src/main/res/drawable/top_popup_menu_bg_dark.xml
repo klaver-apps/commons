@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : identique à popup_menu_bg_you (le thème suit values-night) -->
+<!-- Same as popup_menu_bg_you (the theme follows values-night) -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android" android:drawable="@drawable/popup_menu_bg_you" />

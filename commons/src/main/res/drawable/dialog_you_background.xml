@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : dialogue sur surface-raised, radius-xl, bord surface-edge en contraste élevé -->
+<!-- Dialog on surface-raised, radius-xl, surface-edge border in high contrast -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
     <solid android:color="?attr/colorSurfaceContainerHigh" />
     <corners android:radius="@dimen/ardoise_radius_xl" />

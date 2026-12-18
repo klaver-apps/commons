@@ -851,7 +851,7 @@
     <string name="badge_deprecated">(déprécié)</string>
     <string name="label_with_badge">%1$s %2$s</string>
 
-    <!-- Ardoise -->
+    <!-- Appearance and shared components -->
     <string name="appearance">Apparence</string>
     <string name="theme_mode">Thème</string>
     <string name="theme_mode_auto">Automatique</string>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : thèmes XML (vues). Les couleurs viennent de ardoise_colors.xml (values / values-night),
-    la typographie de ardoise_type.xml, les dimensions de ardoise_dimens.xml.
+    XML themes (views). Colors come from ardoise_colors.xml (values / values-night),
+    typography from ardoise_type.xml, dimensions from ardoise_dimens.xml.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools">
 
@@ -66,7 +66,7 @@
         <item name="android:forceDarkAllowed">false</item>
         <item name="android:backgroundDimAmount">@dimen/ardoise_scrim_amount</item>
 
-        <!-- Typographie : Figtree partout, échelle Ardoise sur les rôles Material 3 -->
+        <!-- Typography: Figtree everywhere, the type scale mapped on the Material 3 roles -->
         <item name="android:fontFamily">@font/figtree</item>
         <item name="fontFamily">@font/figtree</item>
         <item name="textAppearanceDisplayLarge">@style/TextAppearance.Ardoise.LargeTitle</item>

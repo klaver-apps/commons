@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Ardoise : contour d'un TextField, accent au focus, danger en erreur (géré par TextInputLayout), line-strong sinon -->
+<!-- TextField outline: accent when focused, danger on error (handled by TextInputLayout), line-strong otherwise -->
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:color="?attr/colorPrimary" android:state_focused="true" />
     <item android:color="?attr/colorOnSurface" android:state_hovered="true" />

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : choix exclusif dans une feuille du bas (RadioGroupDialog). Poignée, titre, puis une ListGroup `choice`
-    (Widget.Ardoise.SettingsGroup.Divided) dont les lignes sont des item_choice_sheet_row.
+    Exclusive choice in a bottom sheet (RadioGroupDialog). Handle, title, then a ListGroup `choice`
+    (Widget.Ardoise.SettingsGroup.Divided) whose rows are item_choice_sheet_row.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"

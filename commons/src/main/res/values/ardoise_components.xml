@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    Ardoise : styles XML des composants (vues), branchés dans AppTheme.Ardoise. Les valeurs viennent des jetons
-    (ardoise_colors, ardoise_dimens, ardoise_type) via les attributs du thème : elles suivent le mode clair / sombre,
-    le contraste élevé et la couleur d'accent. Spécifications : design/design-system/components/<Composant>/README.md.
+    XML styles of the components (views), wired into AppTheme.Ardoise. Values come from the tokens
+    (ardoise_colors, ardoise_dimens, ardoise_type) through the theme attributes: they follow light / dark mode,
+    high contrast and the accent color.
 -->
 <resources>
 
@@ -93,8 +93,8 @@
     </style>
 
     <!--
-        ListGroup XML (DS-028) : groupe de réglages en encart, surface aux coins radius-lg, marges space-4.
-        À poser sur le conteneur (LinearLayout vertical) des lignes SettingsHolder* d'une même section.
+        ListGroup XML: inset settings group, surface with radius-lg corners, margins space-4.
+        Put it on the container (vertical LinearLayout) of the SettingsHolder* rows of one section.
     -->
     <style name="Widget.Ardoise.SettingsGroup" parent="">
         <item name="android:orientation">vertical</item>
