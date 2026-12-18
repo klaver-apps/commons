@@ -46,7 +46,7 @@ gson = "2.14.0"
 jodaTime = "2.14.3"
 #Tests
 junit = "4.13.2"
-robolectric = "4.17"
+robolectric = "4.18.1"
 androidx-test-core = "1.7.0"
 #Gradle
 gradlePlugins-agp = "9.5.0"
