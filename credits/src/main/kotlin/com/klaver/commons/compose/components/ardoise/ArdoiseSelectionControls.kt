@@ -50,7 +50,7 @@ fun ardoiseSwitchColors(): SwitchColors {
     )
 }
 
-/** La coche du pouce : toujours affichée quand l'interrupteur est activé (l'état ne dépend pas de la couleur). */
+/** The check mark of the thumb: always shown when the switch is on (the state does not depend on color). */
 fun ardoiseSwitchThumb(checked: Boolean): (@Composable () -> Unit)? = if (checked) {
     {
         Icon(
@@ -113,8 +113,8 @@ fun ardoiseRadioButtonColors(): RadioButtonColors {
 }
 
 /**
- * Une option radio : toute la ligne (48dp au moins) est sélectionnable et annoncée comme bouton radio.
- * À placer dans un conteneur `Modifier.selectableGroup()`.
+ * A radio option: the whole row (at least 48dp) is selectable and announced as a radio button.
+ * To place in a `Modifier.selectableGroup()` container.
  */
 @Composable
 fun ArdoiseRadioRow(

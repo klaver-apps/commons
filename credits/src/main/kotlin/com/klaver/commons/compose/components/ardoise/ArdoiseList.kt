@@ -44,8 +44,8 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
 /**
- * En-tête de section au-dessus d'un groupe : caption en capitales, ink-secondary (jamais l'accent),
- * annoncé comme titre par TalkBack.
+ * Section header above a group: uppercase caption, ink-secondary (never the accent),
+ * announced as a heading by TalkBack.
  */
 @Composable
 fun ArdoiseSectionHeader(text: String, modifier: Modifier = Modifier) {
@@ -60,9 +60,9 @@ fun ArdoiseSectionHeader(text: String, modifier: Modifier = Modifier) {
 }
 
 /**
- * Liste groupée en encart (ListGroup) : le modèle des écrans de réglages et de détail.
- * Surface `surface`, coins radius-lg, marges d'écran space-4, space-6 entre deux groupes.
- * [choice] : les lignes forment un choix exclusif (groupe de boutons radio pour TalkBack).
+ * Inset grouped list (ListGroup): the model of the settings and detail screens.
+ * `surface` surface, radius-lg corners, space-4 screen margins, space-6 between two groups.
+ * [choice]: the rows form an exclusive choice (radio button group for TalkBack).
  */
 @Composable
 fun ArdoiseListGroup(
@@ -107,8 +107,8 @@ fun ArdoiseListGroup(
 }
 
 /**
- * Séparateur entre deux lignes d'un groupe, aligné sur le texte : en retrait de 16dp des deux côtés ; avec une icône
- * de tête, aligné sur le texte au début (16 + 32 + 12 = 60dp) et jusqu'au bord de fin.
+ * Separator between two rows of a group, aligned with the text: inset by 16dp on both sides; with a leading
+ * icon, aligned with the text at the start (16 + 32 + 12 = 60dp) and up to the end edge.
  */
 @Composable
 fun ArdoiseListDivider(modifier: Modifier = Modifier, hasLeadingIcon: Boolean = false) {
@@ -125,34 +125,34 @@ fun ArdoiseListDivider(modifier: Modifier = Modifier, hasLeadingIcon: Boolean = 
     )
 }
 
-/** L'élément de fin d'une ligne : un seul par ligne. */
+/** The trailing element of a row: only one per row. */
 sealed interface ArdoiseRowTrailing {
-    /** Ouvre un écran. */
+    /** Opens a screen. */
     data object Chevron : ArdoiseRowTrailing
 
-    /** Choix exclusif dans un groupe `choice` (coche quand sélectionné). */
+    /** Exclusive choice in a `choice` group (check mark when selected). */
     data class Selected(val selected: Boolean) : ArdoiseRowTrailing
 
-    /** Interrupteur : toute la ligne le bascule. */
+    /** Switch: the whole row toggles it. */
     data class SwitchControl(val checked: Boolean, val onCheckedChange: (Boolean) -> Unit) : ArdoiseRowTrailing
 
-    /** Case à cocher : toute la ligne la bascule. */
+    /** Checkbox: the whole row toggles it. */
     data class CheckboxControl(val checked: Boolean, val onCheckedChange: (Boolean) -> Unit) : ArdoiseRowTrailing
 
     /**
-     * Un élément à soi, touchable seul (bouton d'icône, petit bouton) : télécharger, annuler, menu ⋮
-     * d'une ligne. La ligne garde son propre toucher ([ArdoiseListRow] `onClick`).
+     * An element of its own, touchable alone (icon button, small button): download, cancel, ⋮ menu
+     * of a row. The row keeps its own touch handling ([ArdoiseListRow] `onClick`).
      */
     class Content(val content: @Composable () -> Unit) : ArdoiseRowTrailing
 }
 
 /**
- * Une ligne de liste (ListRow) : 56dp minimum (72 avec sous-titre), rien n'est tronqué quand le texte
- * grossit. Un interrupteur ou une case est annoncé comme tel et toute la ligne le bascule.
+ * A list row (ListRow): 56dp minimum (72 with a subtitle), nothing is truncated when the text
+ * grows. A switch or a checkbox is announced as such and the whole row toggles it.
  *
- * [error] : la ligne dit un échec (un téléchargement qui n'a pas abouti) : son icône de tête et son
- * sous-titre en `danger`, le titre reste en `ink` (à la différence de [destructive]). [below] : sous
- * le titre et le sous-titre, sur la largeur du texte (la barre d'un téléchargement en cours).
+ * [error]: the row reports a failure (a download that did not complete): its leading icon and its
+ * subtitle in `danger`, the title stays in `ink` (unlike [destructive]). [below]: below the title
+ * and the subtitle, across the width of the text (the bar of a download in progress).
  */
 @Composable
 fun ArdoiseListRow(
@@ -214,7 +214,7 @@ fun ArdoiseListRow(
     }
 }
 
-/** Le comportement de toute la ligne : bascule (interrupteur, case), choix exclusif ou simple toucher. */
+/** The behavior of the whole row: toggle (switch, checkbox), exclusive choice or plain tap. */
 private fun Modifier.rowInteraction(
     trailing: ArdoiseRowTrailing?,
     enabled: Boolean,
@@ -270,7 +270,7 @@ private fun RowTrailing(trailing: ArdoiseRowTrailing?, enabled: Boolean) {
     }
 }
 
-/** Carte (Card) : `surface`, radius-lg, padding 16dp, sans bordure (bord surface-edge en contraste élevé). */
+/** Card (Card): `surface`, radius-lg, 16dp padding, no border (surface-edge border in high contrast). */
 @Composable
 fun ArdoiseCard(
     modifier: Modifier = Modifier,

@@ -51,7 +51,7 @@ object ArdoiseTheme {
     val state get() = ArdoiseState
     val textStyles get() = ArdoiseTextStyles
 
-    /** Élévation de ce qui flotte (sheet, dialogue, menu, snackbar, FAB) pour le thème courant. */
+    /** Elevation of what floats (sheet, dialog, menu, snackbar, FAB) for the current theme. */
     val floatElevation: Dp
         @Composable
         @ReadOnlyComposable
@@ -64,10 +64,10 @@ object ArdoiseTheme {
         }
 }
 
-/** Vrai quand « Supprimer les animations » est activé : fondus courts au lieu des glissements. */
+/** True when "Remove animations" is on: short fades instead of slides. */
 val LocalReduceMotion = staticCompositionLocalOf { false }
 
-/** Le niveau de contraste du téléphone, mis à jour en direct (thèmes dark-hc / light-hc). */
+/** The phone's contrast level, updated live (dark-hc / light-hc themes). */
 @Composable
 fun rememberHighContrast(): Boolean {
     val context = LocalContext.current
@@ -87,7 +87,7 @@ fun rememberHighContrast(): Boolean {
     return highContrast
 }
 
-/** Vrai quand les animations système sont désactivées (échelle de durée à 0). */
+/** True when the system animations are disabled (duration scale at 0). */
 @Composable
 fun rememberReduceMotion(): Boolean {
     val context = LocalContext.current
@@ -98,7 +98,7 @@ fun rememberReduceMotion(): Boolean {
     }
 }
 
-/** Bord surface-edge : invisible dans les thèmes standards, 1dp contrasté en contraste élevé. */
+/** surface-edge border: invisible in the standard themes, 1dp with strong contrast in high contrast. */
 @Composable
 @ReadOnlyComposable
 fun Modifier.ardoiseSurfaceEdge(shape: Shape = RectangleShape): Modifier {
@@ -118,8 +118,8 @@ fun ardoiseMenuBorder(): BorderStroke {
 }
 
 /**
- * Anneau de focus clavier / D-pad (focus-ring) : [gap] de fond (bg) puis [width] d'accent autour de l'élément,
- * en suivant sa forme. Placer ce modificateur avant le clickable / toggleable de l'élément.
+ * Keyboard / D-pad focus ring (focus-ring): a [gap] of background (bg) then [width] of accent around the element,
+ * following its shape. Place this modifier before the clickable / toggleable of the element.
  */
 fun Modifier.ardoiseFocusRing(colors: ArdoiseColors, shape: Shape): Modifier = this then FocusRingElement(
     ringColor = colors.focus,
@@ -180,7 +180,7 @@ private class FocusRingNode(
         drawRing(ringColor, gapPx + ringPx / 2, ringPx)
     }
 
-    // trait centré à [offset] à l'extérieur du bord de l'élément
+    // stroke centered at [offset] outside the edge of the element
     private fun ContentDrawScope.drawRing(color: Color, offset: Float, strokeWidth: Float) {
         val ringSize = Size(size.width + offset * 2, size.height + offset * 2)
         val outline = shape.createOutline(ringSize, layoutDirection, this)
@@ -191,9 +191,9 @@ private class FocusRingNode(
 }
 
 /**
- * Une colonne de lecture centrée, limitée à 640dp sur grand écran (tablette, fenêtre large). Elle occupe toute la
- * largeur disponible jusqu'à cette limite, même si son contenu ne la mesure pas : un enfant en `matchParentSize()`
- * (la colonne défilante des écrans de réglages) ne donne aucune taille à son parent, qui serait sinon large de 0.
+ * A centered reading column, limited to 640dp on large screens (tablet, wide window). It fills the whole
+ * available width up to that limit, even if its content does not measure it: a `matchParentSize()` child
+ * (the scrolling column of the settings screens) gives no size to its parent, which would otherwise be 0 wide.
  */
 fun Modifier.readableWidth(): Modifier = this
     .fillMaxWidth()

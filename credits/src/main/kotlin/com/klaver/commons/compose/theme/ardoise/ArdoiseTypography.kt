@@ -11,12 +11,12 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.klaver.credits.R
 
-/** Graisses de la police variable Figtree (axe wght 300 à 900, défaut 300 : toujours fixer la graisse). */
+/** Weights of the Figtree variable font (wght axis 300 to 900, default 300: always set the weight). */
 private const val FIGTREE_MIN_WEIGHT = 300
 private const val FIGTREE_MAX_WEIGHT = 900
 private const val FIGTREE_WEIGHT_STEP = 50
 
-/** Graisse du style `title` (entre SemiBold et Bold). */
+/** Weight of the `title` style (between SemiBold and Bold). */
 private const val TITLE_WEIGHT = 650
 
 /**

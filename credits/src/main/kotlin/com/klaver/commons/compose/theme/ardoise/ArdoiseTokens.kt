@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
  * resources used by the views.
  */
 
-/** Espacements, grille de 4dp. */
+/** Spacing, 4dp grid. */
 @Immutable
 object ArdoiseSpacing {
     val s1 = 4.dp
@@ -26,23 +26,23 @@ object ArdoiseSpacing {
     val s8 = 32.dp
     val s10 = 40.dp
 
-    /** Marge d'écran gauche/droite. */
+    /** Left/right screen margin. */
     val screen = s4
 
-    /** Padding des sheets et des dialogues. */
+    /** Padding of sheets and dialogs. */
     val sheet = s5
 
-    /** Entre deux groupes de liste ou deux sections. */
+    /** Between two list groups or two sections. */
     val betweenGroups = s6
 
-    /** Marge basse du contenu qui défile sous une barre flottante. */
+    /** Bottom margin of content that scrolls under a floating bar. */
     val floatingBarClearance = 104.dp
 
-    /** Largeur maximale d'une colonne de lecture, d'une sheet. */
+    /** Maximum width of a reading column, of a sheet. */
     val readingMaxWidth = 640.dp
 }
 
-/** Dimensions fixes des contrôles. */
+/** Fixed sizes of the controls. */
 @Immutable
 object ArdoiseSizes {
     val touchMin = 48.dp
@@ -92,16 +92,16 @@ val ArdoiseShapes = Shapes(
     extraLarge = RoundedCornerShape(ArdoiseRadius.xl),
 )
 
-/** Pilule (radius-full) : boutons, interrupteurs, recherche, indicateur de navigation, avatars. */
+/** Pill (radius-full): buttons, switches, search, navigation indicator, avatars. */
 val ArdoisePillShape = CircleShape
 
-/** Coins hauts d'une bottom sheet (radius-xl). */
+/** Top corners of a bottom sheet (radius-xl). */
 val ArdoiseSheetShape = RoundedCornerShape(
     topStart = CornerSize(ArdoiseRadius.xl), topEnd = CornerSize(ArdoiseRadius.xl),
     bottomEnd = CornerSize(0.dp), bottomStart = CornerSize(0.dp),
 )
 
-/** Ombre flottante : en clair seulement une ombre douce, quasi nulle en sombre, aucune en contraste élevé. */
+/** Floating shadow: only a soft shadow in light, almost none in dark, none in high contrast. */
 @Immutable
 object ArdoiseElevation {
     val floatLight = 6.dp
@@ -109,7 +109,7 @@ object ArdoiseElevation {
     val none = 0.dp
 }
 
-/** Calques d'état Material, posés en ink (ou on-accent sur un fond accent). */
+/** Material state layers, drawn in ink (or on-accent on an accent background). */
 @Immutable
 object ArdoiseState {
     const val HOVER = 0.08f
@@ -126,7 +126,7 @@ object ArdoiseState {
     )
 }
 
-/** Mouvement : 150 / 250 / 300 ms, rien au-delà ; courbes standard, entrée, sortie. */
+/** Motion: 150 / 250 / 300 ms, nothing longer; standard, enter and exit curves. */
 @Immutable
 object ArdoiseMotion {
     const val STATE_MS = 150
@@ -141,12 +141,12 @@ object ArdoiseMotion {
     private const val ACCELERATE_X2 = 0.8f
     private const val ACCELERATE_Y2 = 0.15f
 
-    /** cubic-bezier(0.2, 0, 0, 1) : ce qui bouge à l'écran. */
+    /** cubic-bezier(0.2, 0, 0, 1): what moves on screen. */
     val Standard = CubicBezierEasing(STANDARD_X1, 0f, 0f, 1f)
 
-    /** cubic-bezier(0.05, 0.7, 0.1, 1) : ce qui entre. */
+    /** cubic-bezier(0.05, 0.7, 0.1, 1): what enters. */
     val Decelerate = CubicBezierEasing(DECELERATE_X1, DECELERATE_Y1, DECELERATE_X2, 1f)
 
-    /** cubic-bezier(0.3, 0, 0.8, 0.15) : ce qui sort. */
+    /** cubic-bezier(0.3, 0, 0.8, 0.15): what exits. */
     val Accelerate = CubicBezierEasing(ACCELERATE_X1, 0f, ACCELERATE_X2, ACCELERATE_Y2)
 }

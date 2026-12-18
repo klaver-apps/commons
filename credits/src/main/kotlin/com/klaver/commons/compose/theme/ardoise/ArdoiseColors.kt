@@ -44,13 +44,13 @@ data class ArdoiseColors(
     val inverseInk: Color,
     val scrim: Color,
 ) {
-    /** Liens : alias de l'accent, toujours soulignés. */
+    /** Links: alias of the accent, always underlined. */
     val link: Color get() = accent
 
-    /** Fond d'un élément ou d'un texte sélectionné. */
+    /** Background of a selected item or text. */
     val selection: Color get() = accentSoft
 
-    /** Anneau de focus clavier / D-pad. */
+    /** Keyboard / D-pad focus ring. */
     val focus: Color get() = accent
 
     /**
