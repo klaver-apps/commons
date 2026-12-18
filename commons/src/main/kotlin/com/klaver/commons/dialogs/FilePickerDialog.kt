@@ -66,7 +66,7 @@ import java.io.File
  * Prefer the system picker (ActivityResultContracts.OpenDocument / OpenDocumentTree / CreateDocument),
  * which does not ask for access to the whole storage.
  */
-@Deprecated("Ardoise : utiliser le sélecteur système (ActivityResultContracts OpenDocument, OpenDocumentTree).")
+@Deprecated("Use the system picker (ActivityResultContracts OpenDocument, OpenDocumentTree).")
 class FilePickerDialog(
     private val activity: BaseSimpleActivity,
     private var currPath: String = Environment.getExternalStorageDirectory().toString(),

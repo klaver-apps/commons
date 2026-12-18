@@ -35,30 +35,30 @@ android {
     }
 }
 
-logger.lifecycle("Commons : branche ${commonsBranch}, commit ${commonsLabel}")
+logger.lifecycle("Commons: branch ${commonsBranch}, commit ${commonsLabel}")
 
 def allowDirtyCommons = providers.gradleProperty('allowDirtyCommons').isPresent()
 
 def checkCommonsClean = tasks.register('checkCommonsClean') {
     group = 'verification'
-    description = 'Échoue si ../commons n\'est pas sur la branche klaver ou a des modifications non commitées.'
+    description = 'Fails if ../commons is not on the klaver branch or has uncommitted changes.'
     doLast {
         def problems = []
         if (commonsBranch != 'klaver') {
-            problems << "Commons est sur la branche « ${commonsBranch} » au lieu de « klaver »."
+            problems << "Commons is on the branch \"${commonsBranch}\" instead of \"klaver\"."
         }
         if (commonsDirty) {
-            problems << "Commons a des modifications non commitées :\n${commonsChanges}"
+            problems << "Commons has uncommitted changes:\n${commonsChanges}"
         }
         if (problems.isEmpty()) {
             return
         }
         if (allowDirtyCommons) {
-            logger.warn("checkCommonsClean ignoré (-PallowDirtyCommons) : " + problems.join(' '))
+            logger.warn("checkCommonsClean skipped (-PallowDirtyCommons): " + problems.join(' '))
         } else {
             throw new GradleException(
-                problems.join('\n') + '\nCommitez Commons avant un build publié, ou passez -PallowDirtyCommons ' +
-                    'pour un build local qui ne sera pas publié.'
+                problems.join('\n') + '\nCommit Commons before a published build, or pass -PallowDirtyCommons ' +
+                    'for a local build that will not be published.'
             )
         }
     }
@@ -70,7 +70,7 @@ tasks.matching { it.name ==~ /^(assemble|bundle)\w*(Release|Beta)$/ }.configureE
 
 tasks.register('tagCommons') {
     group = 'publishing'
-    description = 'Pose sur ../commons le tag <app>-v<versionName> de la version publiée.'
+    description = 'Puts the <app>-v<versionName> tag of the published version on ../commons.'
     dependsOn checkCommonsClean
     doLast {
         def tag = "${rootProject.name.toLowerCase()}-v${android.defaultConfig.versionName}"
@@ -78,8 +78,8 @@ tasks.register('tagCommons') {
                        "${rootProject.name} ${android.defaultConfig.versionName}"].execute()
         def error = process.err.text
         if (process.waitFor() != 0) {
-            throw new GradleException("Impossible de poser le tag ${tag} sur Commons : ${error}")
+            throw new GradleException("Cannot put the tag ${tag} on Commons: ${error}")
         }
-        logger.lifecycle("Tag ${tag} posé sur Commons (${commonsRev}).")
+        logger.lifecycle("Tag ${tag} put on Commons (${commonsRev}).")
     }
 }

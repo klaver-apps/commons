@@ -19,7 +19,7 @@ import java.util.Locale
 import kotlin.reflect.KProperty0
 
 private const val LEGACY_COLOR_DEPRECATION =
-    "Ardoise : surfaces, textes et accent ne sont plus personnalisables. Lecture = jeton Ardoise, écriture ignorée."
+    "Surfaces, texts and accent are no longer customizable. Reads return the design token, writes are ignored."
 
 open class BaseConfig(val context: Context) {
     protected val prefs = context.getSharedPrefs()
@@ -248,26 +248,26 @@ open class BaseConfig(val context: Context) {
         set(keepLastModified) = prefs.edit().putBoolean(KEEP_LAST_MODIFIED, keepLastModified).apply()
 
     // The app language is chosen in the system settings (per-app language), never in the app
-    @Deprecated("Ardoise : utiliser la langue par app du système (BaseSimpleActivity.launchChangeAppLanguageIntent).")
+    @Deprecated("Use the system per-app language (BaseSimpleActivity.launchChangeAppLanguageIntent).")
     var useEnglish: Boolean
         get() = false
         set(@Suppress("UNUSED_PARAMETER") useEnglish) = Unit
 
     val useEnglishFlow = ::useEnglish.asFlowNonNull()
 
-    @Deprecated("Ardoise : le réglage « Utiliser l'anglais » n'existe plus.")
+    @Deprecated("The \"Use English language\" setting no longer exists.")
     var wasUseEnglishToggled: Boolean
         get() = false
         set(@Suppress("UNUSED_PARAMETER") wasUseEnglishToggled) = Unit
 
     val wasUseEnglishToggledFlow = ::wasUseEnglishToggled.asFlowNonNull()
 
-    @Deprecated("Ardoise : le thème global de l'app Thank You n'est plus appliqué.")
+    @Deprecated("The global theme of the Thank You app is no longer applied.")
     var isGlobalThemeEnabled: Boolean
         get() = false
         set(@Suppress("UNUSED_PARAMETER") isGlobalThemeEnabled) = Unit
 
-    @Deprecated("Ardoise : un seul thème, qui suit toujours le téléphone (accent compris).")
+    @Deprecated("A single theme, which always follows the phone (accent included).")
     var isSystemThemeEnabled: Boolean
         get() = true
         set(@Suppress("UNUSED_PARAMETER") isSystemThemeEnabled) = Unit
@@ -330,7 +330,7 @@ open class BaseConfig(val context: Context) {
         set(lastUsedViewPagerPage) = prefs.edit().putInt(LAST_USED_VIEW_PAGER_PAGE, lastUsedViewPagerPage).apply()
 
     // The time follows the 12 h / 24 h setting of the phone; the app no longer has a setting
-    @Deprecated("Ardoise : l'heure suit le réglage 12 h / 24 h du téléphone (DateFormat.is24HourFormat).")
+    @Deprecated("The time follows the phone's 12 h / 24 h setting (DateFormat.is24HourFormat).")
     var use24HourFormat: Boolean
         get() = DateFormat.is24HourFormat(context)
         set(@Suppress("UNUSED_PARAMETER") use24HourFormat) = Unit
@@ -400,7 +400,7 @@ open class BaseConfig(val context: Context) {
             .apply()
 
     // The date follows the format of the phone (app locale); the app no longer has a setting
-    @Deprecated("Ardoise : la date suit le format du téléphone (Context.getSystemDateFormat).")
+    @Deprecated("The date follows the phone's format (Context.getSystemDateFormat).")
     var dateFormat: String
         get() = context.getSystemDateFormat()
         set(@Suppress("UNUSED_PARAMETER") dateFormat) = Unit
@@ -445,7 +445,7 @@ open class BaseConfig(val context: Context) {
 
     val isBlockingHiddenNumbers: Flow<Boolean> = ::blockHiddenNumbers.asFlowNonNull()
 
-    @Deprecated("Ardoise : la taille du texte est celle du réglage système, plus de réglage dans l'app.")
+    @Deprecated("The text size follows the system setting; there is no in-app setting anymore.")
     var fontSize: Int
         get() = FONT_SIZE_MEDIUM
         set(@Suppress("UNUSED_PARAMETER") size) = Unit
@@ -604,7 +604,7 @@ open class BaseConfig(val context: Context) {
         set(firstDayOfWeek) = prefs.edit().putInt(FIRST_DAY_OF_WEEK, firstDayOfWeek).apply()
 
     // Accessibility
-    @Deprecated("Ardoise : un interrupteur activé affiche toujours sa coche.")
+    @Deprecated("A switch that is on always shows its check mark.")
     var showCheckmarksOnSwitches: Boolean
         get() = true
         set(@Suppress("UNUSED_PARAMETER") showCheckmarksOnSwitches) = Unit
@@ -618,12 +618,12 @@ open class BaseConfig(val context: Context) {
     val useBinaryStorageUnitsFlow = ::useBinaryStorageUnits.asFlowNonNull()
 
     // Font customization
-    @Deprecated("Ardoise : une seule police, Figtree.")
+    @Deprecated("A single font, Figtree.")
     var fontType: Int
         get() = FONT_TYPE_SYSTEM_DEFAULT
         set(@Suppress("UNUSED_PARAMETER") customFontType) = Unit
 
-    @Deprecated("Ardoise : une seule police, Figtree.")
+    @Deprecated("A single font, Figtree.")
     var fontName: String
         get() = ""
         set(@Suppress("UNUSED_PARAMETER") customFontFileName) = Unit

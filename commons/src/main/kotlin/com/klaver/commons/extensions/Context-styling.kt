@@ -25,21 +25,21 @@ import com.klaver.commons.views.MyTextInputLayout
 import com.klaver.commons.views.MyTextView
 import java.io.File
 
-@Deprecated("Ardoise : un seul thème, qui suit toujours le téléphone.", ReplaceWith("true"))
+@Deprecated("A single theme, which always follows the phone.", ReplaceWith("true"))
 @Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isDynamicTheme() = true
 
-@Deprecated("Ardoise : le thème « Noir et blanc » est remplacé par le contraste élevé.", ReplaceWith("false"))
+@Deprecated("The \"Black & White\" theme is replaced by high contrast.", ReplaceWith("false"))
 @Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isBlackAndWhiteTheme(): Boolean = false
 
-@Deprecated("Ardoise : le thème « Blanc » n'existe plus.", ReplaceWith("false"))
+@Deprecated("The \"White\" theme no longer exists.", ReplaceWith("false"))
 @Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isWhiteTheme(): Boolean = false
 
 fun Context.isSystemInDarkMode() = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_YES != 0
 
-@Deprecated("Ardoise : minSdk 36, le thème dynamique existe toujours.", ReplaceWith("false"))
+@Deprecated("minSdk 36: the dynamic theme always exists.", ReplaceWith("false"))
 @Suppress("FunctionOnlyReturningConstant") // API kept for the apps
 fun Context.isAutoTheme() = false
 
@@ -168,11 +168,11 @@ fun Context.ensureFontPresentLocally(fontName: String): Boolean {
  * aliases are no longer enabled or disabled: an app that declares none (Notes) or whose default color differs from
  * the accent must no longer disappear from the launcher on first launch.
  */
-@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Deprecated("The icon color is no longer customizable: no effect")
 @Suppress("UnusedReceiverParameter")
 fun Context.checkAppIconColor() = Unit
 
-@Deprecated("La couleur de l'icône n'est plus personnalisable : sans effet")
+@Deprecated("The icon color is no longer customizable: no effect")
 @Suppress("UnusedReceiverParameter", "UNUSED_PARAMETER")
 fun Context.toggleAppIconColor(appId: String, colorIndex: Int, color: Int, enable: Boolean) = Unit
 

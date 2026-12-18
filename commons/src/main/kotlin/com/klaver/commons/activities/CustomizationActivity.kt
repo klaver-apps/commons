@@ -9,7 +9,7 @@ import androidx.activity.ComponentActivity
  * The class stays declared in the manifests of the apps and redirects to Settings › Appearance
  * ([AppearanceActivity]).
  */
-@Deprecated("Ardoise : remplacée par AppearanceActivity (thème et couleur d'accent).")
+@Deprecated("Replaced by AppearanceActivity (theme and accent color).")
 class CustomizationActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

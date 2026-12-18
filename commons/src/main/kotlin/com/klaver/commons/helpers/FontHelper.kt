@@ -47,22 +47,22 @@ object FontHelper {
         weightedTypefaces.clear()
     }
 
-    @Deprecated("Ardoise : plus de police importée.")
+    @Deprecated("Imported fonts are no longer supported.")
     fun getFontsDir(context: Context): File {
         return File(context.filesDir, "fonts").apply {
             if (!exists()) mkdirs()
         }
     }
 
-    @Deprecated("Ardoise : plus de police importée.")
+    @Deprecated("Imported fonts are no longer supported.")
     @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun saveFontData(context: Context, fontData: ByteArray, fileName: String): Boolean = false
 
-    @Deprecated("Ardoise : plus de police importée.")
+    @Deprecated("Imported fonts are no longer supported.")
     @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun getFontData(context: Context, fileName: String): ByteArray? = null
 
-    @Deprecated("Ardoise : plus de police importée.")
+    @Deprecated("Imported fonts are no longer supported.")
     @Suppress("UNUSED_PARAMETER", "FunctionOnlyReturningConstant") // API kept for the apps
     fun deleteFont(context: Context, fileName: String): Boolean = true
 }

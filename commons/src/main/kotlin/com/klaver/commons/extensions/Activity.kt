@@ -1662,7 +1662,7 @@ fun BaseSimpleActivity.getAlarmSounds(type: Int, callback: (ArrayList<AlarmSound
     }
 }
 
-@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
+@Deprecated("The original modified-version check was removed; this does nothing.")
 @Suppress("UnusedReceiverParameter")
 fun BaseSimpleActivity.showModdedAppWarning() = Unit
 

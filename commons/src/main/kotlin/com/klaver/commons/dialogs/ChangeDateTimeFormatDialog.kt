@@ -43,7 +43,7 @@ import com.klaver.commons.helpers.*
 import java.util.Calendar
 import java.util.Locale
 
-@Deprecated("Ardoise : les dates et les heures suivent le format du téléphone ; ne plus proposer ce réglage.")
+@Deprecated("Dates and times follow the phone's format; stop offering this setting.")
 class ChangeDateTimeFormatDialog(val activity: Activity, val callback: () -> Unit) {
     private val view = DialogChangeDateTimeFormatBinding.inflate(activity.layoutInflater, null, false)
 
@@ -105,7 +105,7 @@ class ChangeDateTimeFormatDialog(val activity: Activity, val callback: () -> Uni
 }
 
 
-@Deprecated("Ardoise : les dates et les heures suivent le format du téléphone ; ne plus proposer ce réglage.")
+@Deprecated("Dates and times follow the phone's format; stop offering this setting.")
 @Composable
 fun ChangeDateTimeFormatAlertDialog(
     alertDialogState: AlertDialogState,

@@ -7,7 +7,7 @@ import com.klaver.commons.R
 import com.klaver.commons.compose.alert_dialog.rememberAlertDialogState
 import com.klaver.commons.dialogs.ConfirmationAlertDialog
 
-@Deprecated("Klaver : contrôle anti-« version modifiée » d'origine supprimé, ne fait plus rien.")
+@Deprecated("The original modified-version check was removed; this does nothing.")
 @Composable
 fun FakeVersionCheck() = Unit
 

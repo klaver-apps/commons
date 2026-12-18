@@ -42,7 +42,7 @@ open class MyMaterialSwitch : MaterialSwitch {
         }
     }
 
-    @Deprecated("Ardoise : la coche est toujours affichée quand l'interrupteur est activé.")
+    @Deprecated("The check mark is always shown when the switch is on.")
     @Suppress("UNUSED_PARAMETER")
     fun setShowCheckmark(showCheckmark: Boolean) = Unit
 
