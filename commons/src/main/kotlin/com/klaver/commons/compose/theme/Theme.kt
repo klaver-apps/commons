@@ -48,7 +48,7 @@ internal fun Theme(
     val baseContext = LocalContext.current
     val baseConfig = remember { baseContext.config }
     val isDark = dark ?: isSystemInDarkTheme()
-    // Les couleurs se lisent dans les ressources du thème demandé : un contexte de nuit (ou de jour) quand [dark] l'impose
+    // Colors are read from the resources of the requested theme: a night (or day) context when [dark] forces it
     val context = remember(baseContext, isDark) { baseContext.withNightMode(isDark) }
     val highContrast = rememberHighContrast()
     val reduceMotion = rememberReduceMotion()
@@ -107,7 +107,7 @@ private fun rememberAccentChoice(baseConfig: BaseConfig, theme: Theme): AccentCh
     return accentChoice.value
 }
 
-/** Ce contexte, ou une copie dans le mode nuit [night] quand le sien est l'autre. */
+/** This context, or a copy in night mode [night] when its own mode is the other one. */
 private fun Context.withNightMode(night: Boolean): Context {
     if (isNightMode() == night) return this
     val configuration = Configuration(resources.configuration)

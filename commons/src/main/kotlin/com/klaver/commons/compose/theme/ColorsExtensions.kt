@@ -6,16 +6,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.klaver.commons.compose.theme.ardoise.LocalArdoiseColors
 
-/** Contenu désactivé : jeton ink-tertiary. */
+/** Disabled content: ink-tertiary token. */
 @get:ReadOnlyComposable
 val disabledTextColor @Composable get() = LocalArdoiseColors.current.inkTertiary
 
-/** Texte secondaire (sous-titres, métadonnées) : jeton ink-secondary. */
+/** Secondary text (subtitles, metadata): ink-secondary token. */
 @get:ReadOnlyComposable
 val textSubTitleColor
     @Composable get() = LocalArdoiseColors.current.inkSecondary
 
-/** Icônes d'action : jeton ink. */
+/** Action icons: ink token. */
 @get:ReadOnlyComposable
 val iconsColor
     @Composable get() = LocalArdoiseColors.current.ink

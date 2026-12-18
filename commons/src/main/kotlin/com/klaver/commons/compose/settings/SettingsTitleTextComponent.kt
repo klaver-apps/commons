@@ -17,8 +17,8 @@ import com.klaver.commons.compose.theme.AppThemeSurface
 import com.klaver.commons.compose.theme.SimpleTheme
 
 /**
- * Titre de section des réglages : caption en capitales, ink-secondary (jamais l'accent), annoncé comme titre.
- * Il passe à la ligne au lieu d'être tronqué quand le texte grossit.
+ * Section title of the settings: uppercase caption, ink-secondary (never the accent), announced as a heading.
+ * It wraps instead of being truncated when the text grows.
  */
 @Composable
 fun SettingsTitleTextComponent(

@@ -108,7 +108,7 @@ class BottomSheetDialogState(
                 onDismissRequest = ::close,
                 sheetState = bottomSheetState,
                 contentWindowInsets = { windowInsets },
-                // poignée Material : visible et utilisable au lecteur d'écran (développer, réduire, fermer)
+                // Material drag handle: visible and usable with a screen reader (expand, collapse, dismiss)
                 dragHandle = { BottomSheetDefaults.DragHandle(color = SimpleTheme.colorScheme.outline) },
                 scrimColor = SimpleTheme.colorScheme.scrim,
                 shape = bottomSheetDialogShape,

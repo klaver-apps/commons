@@ -17,12 +17,12 @@ import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 /** Top corners in radius-xl (28dp). */
 val bottomSheetDialogShape = ArdoiseSheetShape
 
-/** Bord surface-edge en contraste élevé (aucun dans les thèmes standards). */
+/** surface-edge border in high contrast (none in the standard themes). */
 @Composable
 @ReadOnlyComposable
 fun Modifier.bottomSheetDialogBorder(): Modifier = ardoiseSurfaceEdge(bottomSheetDialogShape)
 
-/** Espace sous le contenu d'une sheet : la barre gestuelle du système, plus le padding de sheet (space-5). */
+/** Space below the content of a sheet: the system gesture bar, plus the sheet padding (space-5). */
 @Composable
 fun BottomSheetSpacerEdgeToEdge() {
     Spacer(

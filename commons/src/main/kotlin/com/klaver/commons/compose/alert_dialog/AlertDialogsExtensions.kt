@@ -32,12 +32,12 @@ fun Modifier.dialogBackgroundShapeAndBorder(): Modifier = this
 /** radius-xl (28dp). */
 val dialogShape = ArdoiseShapes.extraLarge
 
-/** Pas de teinte tonale Material : la profondeur vient de la clarté des surfaces. */
+/** No Material tonal tint: depth comes from the lightness of the surfaces. */
 val dialogElevation = ArdoiseElevation.none
 
 val dialogTextColor @Composable @ReadOnlyComposable get() = SimpleTheme.colorScheme.onSurface
 
-/** Bord surface-edge en contraste élevé (aucun dans les thèmes standards). */
+/** surface-edge border in high contrast (none in the standard themes). */
 @Composable
 @ReadOnlyComposable
 fun Modifier.dialogBorder(): Modifier = ardoiseSurfaceEdge(dialogShape)

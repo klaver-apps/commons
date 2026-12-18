@@ -42,13 +42,13 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
-/** Durée minimale d'un snackbar avec action, avant prise en compte du délai d'accessibilité du système. */
+/** Minimum duration of a snackbar with an action, before the system accessibility timeout is applied. */
 const val SNACKBAR_WITH_ACTION_MIN_MS = 10_000
 
-/** Durée d'un snackbar sans action. */
+/** Duration of a snackbar without an action. */
 const val SNACKBAR_WITHOUT_ACTION_MS = 4_000
 
-/** Délai d'affichage qui respecte le réglage système « Délai pour agir » (accessibilité). */
+/** Display time that honors the "Time to take action" system setting (accessibility). */
 fun Context.recommendedTimeoutMillis(baseMillis: Int, hasAction: Boolean): Long {
     val manager = getSystemService(AccessibilityManager::class.java) ?: return baseMillis.toLong()
     val flags = AccessibilityManager.FLAG_CONTENT_TEXT or
@@ -80,9 +80,9 @@ fun ArdoiseSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier)
 }
 
 /**
- * Affiche « [message] · Annuler » après une action réversible (« Courses » supprimée), au moins 10 s et
- * selon le délai d'accessibilité du système. [onUndo] est appelé si la personne touche « Annuler » :
- * ramener l'élément à sa place et y faire défiler l'écran.
+ * Shows "[message] · Undo" after a reversible action ("Groceries" deleted), for at least 10 s and according
+ * to the system accessibility timeout. [onUndo] is called if the person taps "Undo": put the item back in its
+ * place and scroll the screen to it.
  */
 suspend fun SnackbarHostState.showUndoSnackbar(
     context: Context,
@@ -105,7 +105,7 @@ suspend fun SnackbarHostState.showUndoSnackbar(
     }
 }
 
-/** Affiche un message bref sans action (4 s, ou plus selon le délai d'accessibilité). */
+/** Shows a short message without an action (4 s, or longer according to the accessibility timeout). */
 suspend fun SnackbarHostState.showMessageSnackbar(context: Context, message: String) {
     val timeout = context.recommendedTimeoutMillis(SNACKBAR_WITHOUT_ACTION_MS, hasAction = false)
     withTimeoutOrNull(timeout) {
@@ -115,8 +115,8 @@ suspend fun SnackbarHostState.showMessageSnackbar(context: Context, message: Str
 }
 
 /**
- * Écran ou zone vide (EmptyState) : icône 48dp en ink-secondary, phrase en headline, explication en
- * subtext, puis un bouton tonal pour la première action.
+ * Empty screen or area (EmptyState): 48dp icon in ink-secondary, sentence in headline, explanation in
+ * subtext, then a tonal button for the first action.
  */
 @Composable
 fun ArdoiseEmptyState(
@@ -154,12 +154,12 @@ fun ArdoiseEmptyState(
     }
 }
 
-/** Ton d'un bandeau : toujours une icône, jamais la couleur seule. */
+/** Tone of a banner: always an icon, never color alone. */
 enum class ArdoiseBannerTone { Info, Warning, Danger, Success }
 
 /**
- * Bandeau (Banner) : un message dans le contenu, qui dure tant que la situation dure. Radius-md,
- * fond tonal selon le ton, une seule action utile.
+ * Banner (Banner): a message inside the content, which lasts as long as the situation lasts. Radius-md,
+ * tonal background according to the tone, a single useful action.
  */
 @Composable
 fun ArdoiseBanner(

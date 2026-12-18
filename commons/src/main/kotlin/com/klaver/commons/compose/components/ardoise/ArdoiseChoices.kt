@@ -49,9 +49,9 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.helpers.AccentChoice
 
 /**
- * Contrôle segmenté (SegmentedControl) : choix exclusif entre 2 et 4 options courtes qui changent la vue
- * en place. Piste surface-high en pilule, segment actif accent-soft ; 40dp visibles, 48dp touchables ;
- * haptique SEGMENT_TICK au changement.
+ * Segmented control (SegmentedControl): exclusive choice between 2 and 4 short options that change the view
+ * in place. surface-high pill track, accent-soft active segment; 40dp visible, 48dp touch target;
+ * SEGMENT_TICK haptic on change.
  */
 @Composable
 fun ArdoiseSegmentedControl(
@@ -95,7 +95,7 @@ fun ArdoiseSegmentedControl(
     }
 }
 
-/** Libellé de chaque choix d'accent. */
+/** Label of each accent choice. */
 val AccentChoice.labelRes: Int
     get() = when (this) {
         AccentChoice.SYSTEM -> R.string.accent_wallpaper
@@ -194,8 +194,8 @@ fun ArdoiseAccentPicker(
 }
 
 /**
- * Puce de filtre (Chip) : 32dp visibles, 48dp touchables, radius-sm, bord line-strong ; sélectionnée en
- * accent-soft avec une coche.
+ * Filter chip (Chip): 32dp visible, 48dp touch target, radius-sm, line-strong border; selected in
+ * accent-soft with a check mark.
  */
 @Composable
 fun ArdoiseChip(

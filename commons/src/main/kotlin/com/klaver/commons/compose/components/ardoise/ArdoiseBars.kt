@@ -45,8 +45,8 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 import com.klaver.commons.compose.theme.ardoise.ardoiseSurfaceEdge
 
 /**
- * Bouton d'action flottant (Fab) : 56dp, radius-lg, accent, ombre shadow-float. [label] est toujours le nom
- * accessible ; avec [extended], il est aussi affiché.
+ * Floating action button (Fab): 56dp, radius-lg, accent, shadow-float shadow. [label] is always the accessible
+ * name; with [extended], it is also displayed.
  */
 @Composable
 fun ArdoiseFab(
@@ -81,7 +81,7 @@ fun ArdoiseFab(
     }
 }
 
-/** Une action d'une barre d'outils flottante : icône seule, toujours libellée pour TalkBack. */
+/** An action of a floating toolbar: icon only, always labeled for TalkBack. */
 data class ArdoiseToolbarAction(
     val icon: Painter,
     val label: String,
@@ -90,8 +90,8 @@ data class ArdoiseToolbarAction(
 )
 
 /**
- * Barre d'outils flottante (FloatingToolbar) : 2 à 4 actions de l'écran en pilule `bar`, plus le FAB accolé
- * pour l'action principale. Centrée à space-6 du bas ; le contenu garde 104dp de marge en bas.
+ * Floating toolbar (FloatingToolbar): 2 to 4 actions of the screen in a `bar` pill, plus the attached FAB for the
+ * main action. Centered at space-6 from the bottom; the content keeps a 104dp bottom margin.
  */
 @Composable
 fun ArdoiseFloatingToolbar(
@@ -135,7 +135,7 @@ fun ArdoiseFloatingToolbar(
 
 private const val MAX_TOOLBAR_ACTIONS = 4
 
-/** Un onglet de la barre de navigation : icône pleine quand sélectionné, libellé toujours visible. */
+/** A tab of the navigation bar: filled icon when selected, label always visible. */
 data class ArdoiseNavItem(
     val icon: Painter,
     val selectedIcon: Painter,
@@ -144,8 +144,8 @@ data class ArdoiseNavItem(
 )
 
 /**
- * Barre de navigation (NavigationBar) : seulement pour une app à 3 à 5 domaines indépendants. 80dp, fond
- * `bar`, un trait `line` au-dessus, indicateur accent-soft en pilule, libellés caption.
+ * Navigation bar (NavigationBar): only for an app with 3 to 5 independent areas. 80dp, `bar` background,
+ * a `line` stroke above, accent-soft pill indicator, caption labels.
  */
 @Composable
 fun ArdoiseNavigationBar(
@@ -207,9 +207,9 @@ data class ArdoiseMenuItem(
 )
 
 /**
- * Menu (Menu) : surface-raised, radius-md, ombre shadow-float, éléments de 48dp en body, séparateur `line`
- * entre groupes, élément destructif en danger, dernier et seul dans son groupe. Fine bordure `line` autour
- * du menu (surface-edge en contraste élevé).
+ * Menu (Menu): surface-raised, radius-md, shadow-float shadow, 48dp items in body, `line` separator between
+ * groups, destructive item in danger, last and alone in its group. Thin `line` border around the menu
+ * (surface-edge in high contrast).
  */
 @Composable
 fun ArdoiseDropdownMenu(

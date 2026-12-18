@@ -85,7 +85,7 @@ fun Activity.setTurnScreenOnCompat(turnScreenOn: Boolean) {
 
 fun Activity.setFullscreenCompat(fullScreen: Boolean) {
     if (isOreoMr1Plus()) {
-        // c'est l'utilisateur qui entre en plein écran et qui en sort : on ne masque que si c'est demandé
+        // the user enters and leaves full screen: the bars are hidden only when asked
         val controller = WindowCompat.getInsetsController(window, window.decorView.rootView)
         if (fullScreen) {
             controller.hide(WindowInsetsCompat.Type.statusBars())

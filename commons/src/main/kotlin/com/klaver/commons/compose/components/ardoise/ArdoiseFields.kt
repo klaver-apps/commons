@@ -41,9 +41,9 @@ import com.klaver.commons.compose.theme.ardoise.ArdoiseSpacing
 import com.klaver.commons.compose.theme.ardoise.ArdoiseTheme
 
 /**
- * Champ de saisie (TextField) : libellé fixe au-dessus (jamais flottant), 52dp, fond surface, bord 1dp
- * line-strong → accent au focus, radius-md. Erreur sous le champ avec l'icône `error`, qui dit comment
- * corriger. [password] ajoute le bouton afficher / masquer et l'autoremplissage du mot de passe.
+ * Text field (TextField): fixed label above (never floating), 52dp, surface background, 1dp line-strong
+ * border → accent on focus, radius-md. Error below the field with the `error` icon, saying how to fix it.
+ * [password] adds the show / hide button and password autofill.
  */
 @Composable
 fun ArdoiseTextField(
@@ -143,8 +143,8 @@ fun ArdoiseTextField(
 }
 
 /**
- * Champ de recherche (SearchField) en pilule : loupe 20dp à gauche, bouton pour effacer à droite dès qu'il y a
- * du texte, 48dp de haut sur surface-high. [placeholder] nomme le périmètre (« Rechercher dans les listes »).
+ * Pill-shaped search field (SearchField): 20dp magnifier at the start, a clear button at the end as soon as there
+ * is text, 48dp high on surface-high. [placeholder] names the scope ("Search lists").
  */
 @Composable
 fun ArdoiseSearchField(

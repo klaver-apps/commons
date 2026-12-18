@@ -49,7 +49,7 @@ fun SettingsGroup(
     }
 }
 
-/** En-tête de section : caption en capitales, ink-secondary (jamais l'accent), annoncé comme titre. */
+/** Section header: uppercase caption, ink-secondary (never the accent), announced as a heading. */
 @Composable
 fun SettingsGroupTitle(
     modifier: Modifier = Modifier,

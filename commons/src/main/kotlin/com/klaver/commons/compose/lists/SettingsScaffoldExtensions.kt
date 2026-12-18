@@ -39,7 +39,7 @@ internal fun ScreenBoxSettingsScaffold(paddingValues: PaddingValues, modifier: M
                 end = paddingValues.calculateEndPadding(layoutDirection)
             )
     ) {
-        // une colonne de lecture d'au plus 640dp, centrée sur grand écran
+        // a reading column of at most 640dp, centered on large screens
         Box(
             modifier = Modifier
                 .readableWidth()

@@ -231,7 +231,7 @@ internal fun ManageBlockedNumbersScreen(
                             modifier = Modifier
                                 .animateItem()
                                 .semantics {
-                                    // l'état de sélection est annoncé (pas seulement la couleur)
+                                    // the selection state is announced (not only the color)
                                     if (isInActionMode) selected = isSelected
                                     if (!isInActionMode) {
                                         onLongClick(selectLabel) {
@@ -354,7 +354,7 @@ private fun BlockedNumber(
         modifier = modifier,
         leadingContent = if (isSelected) {
             {
-                // coche visible : la sélection ne repose pas sur la seule couleur
+                // visible check mark: the selection does not rely on color alone
                 Icon(
                     painter = painterResource(R.drawable.ardoise_ic_check_circle),
                     contentDescription = null,
@@ -531,7 +531,7 @@ private fun ActionModeToolbar(
         modifier = modifier
             .topAppBarPaddings()
             .drawBehind {
-                // bord surface-edge : invisible en standard, ≥ 3:1 en contraste élevé
+                // surface-edge border: invisible in standard, ≥ 3:1 in high contrast
                 val edge = ArdoiseSizes.line.toPx()
                 drawRect(color = surfaceEdge, topLeft = Offset(0f, size.height - edge), size = Size(size.width, edge))
             },
@@ -554,7 +554,7 @@ private fun BlockedNumberActionMenu(
     iconColor: Color? = null,
 ) {
     val actionMenus = remember(selectedIdsCount) {
-        // « Tout sélectionner » existe aussi dans le menu (le toucher du compteur est un raccourci caché)
+        // "Select all" is also in the menu (tapping the counter is a hidden shortcut)
         val selectAll = ActionItem(
             nameRes = R.string.select_all, doAction = onSelectAll, overflowMode = OverflowMode.ALWAYS_OVERFLOW,
         )
