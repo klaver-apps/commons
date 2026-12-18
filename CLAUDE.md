@@ -1,7 +1,7 @@
 # Klaver Commons
 
-Shared Android library for the Klaver apps (a fork of FossifyOrg/commons). It holds the common UI, theming, helpers,
-dialogs, settings screens and the "Credits and licenses" screen used by every app.
+Shared Android library for the Klaver apps. It holds the common UI, theming, helpers, dialogs,
+settings screens and the "Credits and licenses" screen used by every app.
 
 ## Layout
 
@@ -29,24 +29,14 @@ can corrupt the Kotlin caches.
 
 ## Build, test, lint
 
-Use JDK 17 or newer that includes a Java compiler (the JDK bundled with Android Studio works); set `JAVA_HOME`
-accordingly before running Gradle.
-
-```bash
-./gradlew :commons:assembleDebug        # build the library
-./gradlew :credits:assembleDebug        # build the credits module
-./gradlew :samples:assembleFossDebug    # build the samples app; also runs generateFossDebugCredits
-./gradlew :commons:testDebugUnitTest    # unit tests (commons/src/test)
-./gradlew :credits:testDebugUnitTest    # unit tests (credits/src/test)
-./gradlew :commons:lintDebug :credits:lintDebug
-./gradlew :commons:detekt
-```
+Prerequisites, the table of Gradle commands (build, tests, lint, detekt, samples app, credits generation, local
+publishing), flavors, release signing and how the apps consume this repository are in `docs/DEVELOPMENT.md`. Set
+`JAVA_HOME` to a JDK 17+ that includes a Java compiler before running Gradle (the JDK bundled with Android Studio
+works).
 
 - Lint uses `lint.xml` and the per-module `lint-baseline.xml`; detekt uses `detekt.yml` and `detekt-baseline.xml`. Do
   not add new issues; do not grow the baselines to hide them.
 - Keep `:credits:lintDebug` passing when changing that module: its low minSdk makes `NewApi` strict.
-- Publish locally for an app that does not use the composite build:
-  `./gradlew -PVERSION=1.2.3 publishToMavenLocal`.
 
 ## Code conventions
 
