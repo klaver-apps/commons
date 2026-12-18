@@ -3,7 +3,7 @@
   "name": "Figtree",
   "developers": [{ "name": "The Figtree Project Authors" }],
   "website": "https://github.com/erikdkennedy/figtree",
-  "description": "The typeface of Ardoise (res/font/figtree_variable.ttf of the :credits module).",
+  "description": "The typeface of the library (res/font/figtree_variable.ttf of the :credits module).",
   "licenses": ["OFL-1.1"],
   "notice": "notices/figtree.txt"
 }
