@@ -82,10 +82,10 @@ android {
         getByName("test").java.directories.add("src/test/kotlin")
     }
 
-    // Tests Robolectric des thèmes : ils gonflent de vrais dialogues avec les ressources de Commons
+    // Robolectric theme tests: they inflate real dialogs with the Commons resources
     testOptions {
         unitTests.isIncludeAndroidResources = true
-        // Robolectric pour Android 16 (SDK 36) touche aux descripteurs de fichiers internes du JDK
+        // Robolectric for Android 16 (SDK 36) accesses internal JDK file descriptors
         unitTests.all { it.jvmArgs("--add-opens=java.base/jdk.internal.access=ALL-UNNAMED") }
     }
 }

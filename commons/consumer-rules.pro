@@ -65,14 +65,14 @@
   <init>();
 }
 
-# BaseSimpleActivity n'enregistre son rappel de retour que si l'activité surcharge onBackPressedCompat() :
-# le nom de la méthode est lu par réflexion et doit survivre à l'obfuscation des apps.
+# BaseSimpleActivity registers its back callback only if the activity overrides onBackPressedCompat():
+# the method name is read through reflection and must survive the obfuscation of the apps.
 -keepclassmembernames class * extends com.klaver.commons.activities.BaseSimpleActivity {
     boolean onBackPressedCompat();
 }
 
-# ez-vcard embarque FreeMarker, qui référence des API absentes d'Android (java.beans, Jython, JRebel) :
-# sans ces règles, R8 échoue dans une app minifiée qui ne garde pas déjà ces avertissements (Notes).
+# ez-vcard bundles FreeMarker, which references APIs missing on Android (java.beans, Jython, JRebel):
+# without these rules, R8 fails in a minified app that does not already keep these warnings (Notes).
 -dontwarn java.beans.**
 -dontwarn org.python.core.PyObject
 -dontwarn org.zeroturnaround.javarebel.**
