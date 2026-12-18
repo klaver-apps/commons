@@ -35,7 +35,7 @@ class MainActivity : BaseSimpleActivity() {
                         startActivity(Intent(this@MainActivity, ViewDialogsActivity::class.java))
                     },
                     openTestButton = {
-                        // confirmation destructive Ardoise : seul « Supprimer » appelle le callback
+                        // destructive confirmation: only "Delete" calls the callback
                         ConfirmationDialog(
                             activity = this@MainActivity,
                             messageId = com.klaver.commons.R.string.delete_consequence,

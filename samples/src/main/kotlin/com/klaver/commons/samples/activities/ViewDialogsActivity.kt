@@ -36,16 +36,16 @@ import com.klaver.commons.helpers.applyArdoiseThemeMode
 import com.klaver.commons.models.Release
 
 /**
- * Banc d'essai des dialogues à vues de Commons (thème XML Ardoise, pas Compose) : chaque bouton ouvre un
- * dialogue tel que les apps l'ouvrent. Sert à vérifier qu'aucun ne plante au gonflage (DialogTitle,
- * sélecteurs, sheets) en clair, en sombre, en contraste élevé et avec chaque accent.
+ * Test bench of the view-based dialogs of Commons (XML theme, not Compose): each button opens a dialog the way the
+ * apps open it. Used to check that none crashes on inflation (DialogTitle, pickers, sheets) in light, dark, high
+ * contrast and with each accent.
  *
- * Pilotable par adb sans toucher l'écran :
+ * Can be driven through adb without touching the screen:
  * `adb shell am start -n com.klaver.commons.samples/.activities.ViewDialogsActivity --es open confirm_destructive`
- * Extras : `open` (clé d'un dialogue, voir [dialogs]), `hc` (booléen : surcouche de contraste élevé forcée),
- * `accent` (MINT, OCEAN, LAVENDER, CORAL, AMBER, SYSTEM : surcouche d'accent forcée, sans rien enregistrer),
- * `mode` (light, dark, auto : thème de l'app samples seule, via [applyArdoiseThemeMode] ; à passer sans `open`,
- * car le changement recrée l'activité).
+ * Extras: `open` (key of a dialog, see [dialogs]), `hc` (boolean: forced high-contrast overlay), `accent` (MINT,
+ * OCEAN, LAVENDER, CORAL, AMBER, SYSTEM: forced accent overlay, nothing saved), `mode` (light, dark, auto: theme of
+ * the samples app only, through [applyArdoiseThemeMode]; pass it without `open`, as the change recreates the
+ * activity).
  */
 class ViewDialogsActivity : BaseSimpleActivity() {
 
