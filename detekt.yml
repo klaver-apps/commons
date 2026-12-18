@@ -55,7 +55,7 @@ naming:
 Compose: # io.nlopez.compose.rules
   CompositionLocalAllowlist:
     active: true
-    # Ardoise : couleurs étendues (README § Jetpack Compose mapping) et « Supprimer les animations »
+    # Extended colors (LocalArdoiseColors) and the "Remove animations" setting (LocalReduceMotion)
     allowedCompositionLocals: LocalArdoiseColors,LocalReduceMotion
   ComposableParametersOrdering:
     active: true
